@@ -8,6 +8,9 @@
   <link rel="icon" href="station.svg" type="image/svg+xml">
   <title>星間通信局 | 英語学習ステーション</title>
   <link rel="stylesheet" href="station.css">
+
+<link rel="stylesheet" href="https://manabitane.jp/portal/share.css">
+<script async src="https://manabitane.jp/portal/share.js"></script>
 </head>
   <body>
   <div class="app-shell">
@@ -1561,6 +1564,7 @@
         <section class="home-learning">
             <div class="welcome-row"><div><h2>今日の学習</h2><p class="rank-inline">${icon("star")} ${rankName(state.rankHighWater)}</p></div><div class="home-progress"><span>通信士の成長</span><div class="meter"><span>進捗</span><span class="meter-track"><span class="meter-fill" style="--value:${progress.overall}%"></span></span><span>${progress.overall}%</span></div></div></div>
             <div class="mission-board">${cards}</div>
+            <button type="button" class="mb-share" data-share-url="https://manabitane.jp/english-station/" data-share-title="星間通信局" data-share-kind="material" hidden>この教材を共有</button>
             <div class="activity-band"><button type="button" data-start-review ${reviewItems().length ? "" : "disabled"}>${icon("refresh-cw")}<span><strong>今日の復習</strong><small>${reviewItems().length ? `復習するもの ${reviewItems().length}件` : "今はありません"}</small></span></button><button type="button" data-start-mission>${icon("rocket")}<span><strong>ミッション</strong><small>音・単語・表現・会話</small></span></button><button type="button" data-start-pair>${icon("users")}<span><strong>ペアで話す</strong><small>じぶんのこと</small></span></button></div>
             ${ui.reviewFinished ? `<p role="status">復習セットが終了しました。</p>` : ""}
         </section>
