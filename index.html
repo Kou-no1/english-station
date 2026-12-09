@@ -79,6 +79,7 @@
       <section class="view" id="view-situation"></section>
       <section class="view" id="view-phrases"></section>
       <section class="view" id="view-sentences"></section>
+      <section class="view" id="view-visual-lab"></section>
       <section class="view" id="view-teacher"></section>
     </main>
 
@@ -825,6 +826,7 @@
       situation: null,
       phrasePractice: null,
       sentencePractice: null,
+      visualPractice: null,
       pair: { topic: "likes", stage: 0, checked: {} },
       teacherTab: "packs",
       pendingPack: null,
@@ -1168,6 +1170,7 @@
       ui.situation = null;
       ui.phrasePractice = null;
       ui.sentencePractice = null;
+      ui.visualPractice = null;
       ui.pack = pack;
       ui.packAnswered = 0;
       state.gradeMode = pack.grade;
@@ -1792,7 +1795,7 @@
       container.innerHTML = decorateIcons(markup);
       if (key) {
         const buttons = [...container.querySelectorAll("button, input, select, textarea")];
-        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next") || button.hasAttribute("data-phrase-next") || button.hasAttribute("data-sentence-next") || button.hasAttribute("data-sentence-check") || button.hasAttribute("data-sentence-tile") || button.hasAttribute("data-sentence-choice")));
+        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next") || button.hasAttribute("data-phrase-next") || button.hasAttribute("data-visual-next") || button.hasAttribute("data-visual-check") || button.hasAttribute("data-visual-zone") || button.hasAttribute("data-sentence-next") || button.hasAttribute("data-sentence-check") || button.hasAttribute("data-sentence-tile") || button.hasAttribute("data-sentence-choice")));
         replacement?.focus({ preventScroll: true });
       }
     }
@@ -1817,9 +1820,10 @@
     }
 
     function setView(view) {
-      if (["situation","phrases","word-catalog","sentences"].includes(view) && ui.pack) view = "home";
+      if (["situation","phrases","word-catalog","sentences","visual-lab"].includes(view) && ui.pack) view = "home";
       if (view !== "phrases" && ui.activeView === "phrases") ui.phrasePractice = null;
       if (view !== "sentences" && ui.activeView === "sentences") ui.sentencePractice = null;
+      if (view !== "visual-lab" && ui.activeView === "visual-lab") ui.visualPractice = null;
       if (view !== "situation" && ui.activeView === "situation") ui.situation = null;
       stopAudio();
       cancelWarp();
@@ -1845,6 +1849,7 @@
       if (ui.activeView === "situation") renderSituation();
       if (ui.activeView === "phrases") renderPhrasePractice();
       if (ui.activeView === "sentences") renderSentences();
+      if (ui.activeView === "visual-lab") renderVisual();
       if (ui.activeView === "teacher") renderTeacher();
       renderSessionBar();
     }
@@ -1854,6 +1859,7 @@
       ui.situation = null;
       ui.phrasePractice = null;
       ui.sentencePractice = null;
+      ui.visualPractice = null;
       stopAudio();
       cancelWarp();
       ui.pack = null;
@@ -1976,7 +1982,7 @@
         content = resume + '<div class="learning-recommend"><h3>きょうのおすすめ</h3><p>' + reason + '</p>' + learningCard(rec, true) + '</div>' +
           '<h3 class="learning-other-title">学校で学んでいること・ほかのテーマ</h3><div class="learning-units">' + others.map(unit => learningCard(unit)).join('') + '</div>';
       }
-      if (rec && grade >= 5) content += renderSentenceEntrance();
+      if (rec && grade >= 5) content += renderSentenceEntrance() + renderVisualEntrance();
       return '<section class="learning-nav" aria-label="学年から学ぶ"><div class="learning-heading"><div><p class="learning-kicker">MISSION ROUTE</p><h2>なんねんせい？</h2></div>' +
         '<button type="button" class="learning-free" data-learning-free>' + icon("book-open") + ' 自由にえらぶ</button></div>' +
         '<div class="learning-grades" role="group" aria-label="学年を選ぶ">' + gradeCards + '</div>' + content +
@@ -2216,7 +2222,7 @@
         ${renderLearningNav()}
         <section class="home-learning" id="free-learning">
             ${renderSituationEntrance()}
-            ${!(state.learningNav.grade >= 5) ? renderSentenceEntrance() : ""}
+            ${!(state.learningNav.grade >= 5) ? renderSentenceEntrance() + renderVisualEntrance() : ""}
             <div class="welcome-row"><div><h2>自由に学ぶ・今日の学習</h2><p class="rank-inline">${icon("star")} ${rankName(state.rankHighWater)}</p></div><div class="home-progress"><span>通信士の成長</span><div class="meter"><span>進捗</span><span class="meter-track"><span class="meter-fill" style="--value:${progress.overall}%"></span></span><span>${progress.overall}%</span></div></div></div>
             <div class="mission-board">${cards}</div>
             ${!ui.pack ? renderCatalogEntrance() : ""}
@@ -3025,6 +3031,7 @@
       ui.situation = null;
       ui.phrasePractice = null;
       ui.sentencePractice = null;
+      ui.visualPractice = null;
       stopAudio();
       cancelWarp();
       Object.assign(state, normalizeState(next));
@@ -3067,6 +3074,7 @@
       ui.situation = null;
       ui.phrasePractice = null;
       ui.sentencePractice = null;
+      ui.visualPractice = null;
       stopAudio();
       cancelWarp();
       const next = { ...freshState(), studentId: state.studentId, gradeMode: state.gradeMode, learningNav: { grade: state.learningNav.grade, lastUnit: "" }, settings: { ...state.settings } };
@@ -3105,6 +3113,7 @@
       if (handleSituationClick(target)) return;
       if (handlePhraseClick(target)) return;
       if (handleSentenceClick(target)) return;
+      if (handleVisualClick(target)) return;
       if (target.dataset.catalogGroup && !ui.pack && ui.activeView==="word-catalog") { ui.catalogGroup=Object.hasOwn(vocabularyGroups,target.dataset.catalogGroup)?target.dataset.catalogGroup:"";renderWordCatalog();return; }
       if (target.dataset.catalogCategory && !ui.pack && ui.activeView==="word-catalog") { startCatalogCategory(target.dataset.catalogCategory);return; }
       if (target.dataset.learningGrade) { selectLearningGrade(Number(target.dataset.learningGrade)); return; }
@@ -3884,6 +3893,90 @@
       else if(has("data-sentence-listen"))speak(e.tokens.join(" "));
       else if(has("data-sentence-hint")&&!s.correct){s.hint=!s.hint;renderSentences();}
       else if(has("data-sentence-next"))nextSentence();
+      return true;
+    }
+
+
+    // Visual grammar: explicit time anchors, deterministic position models and fixed accepted answers.
+    const visualTimeItems = [{"id":"t1","en":"I played soccer yesterday.","accepted":["past"],"ja":"きのうサッカーをした。","hint":"played は play の過去の形。"},{"id":"t2","en":"I am reading a book now.","accepted":["now"],"ja":"今、本を読んでいる。","hint":"am reading は今している動作。"},{"id":"t3","en":"I will visit the park tomorrow.","accepted":["future"],"ja":"明日、公園へ行くつもり。","hint":"will visit はこれからすること。"},{"id":"t4","en":"We went to the zoo last Sunday.","accepted":["past"],"ja":"この前の日曜日、動物園へ行った。","hint":"went は go の過去の形。"},{"id":"t5","en":"She is eating lunch now.","accepted":["now"],"ja":"彼女は今、昼ご飯を食べている。","hint":"is eating は今している動作。"},{"id":"t6","en":"We will play tennis next Sunday.","accepted":["future"],"ja":"次の日曜日、テニスをするつもり。","hint":"will play はこれからすること。"},{"id":"t7","en":"He watched TV last night.","accepted":["past"],"ja":"彼は昨夜、テレビを見た。","hint":"watched は watch の過去の形。"},{"id":"t8","en":"They are playing music now.","accepted":["now"],"ja":"彼らは今、音楽を演奏している。","hint":"are playing は今している動作。"},{"id":"t9","en":"She will make a cake tomorrow.","accepted":["future"],"ja":"彼女は明日、ケーキを作るつもり。","hint":"will make はこれからすること。"}];
+    const visualPositionItems = [{"id":"p1","scene":"table","en":"The ball is on the table.","accepted":["on"],"ja":"ボールは机の上にある。","hint":"on はこの文では、机の上に接している位置。"},{"id":"p2","scene":"table","en":"The ball is under the table.","accepted":["under"],"ja":"ボールは机の下にある。","hint":"under はこの文では、机より下の位置。"},{"id":"p3","scene":"box","en":"The ball is in the box.","accepted":["inside"],"ja":"ボールは箱の中にある。","hint":"in はこの文では、箱の内側の位置。"},{"id":"p4","scene":"table","en":"The ball is next to the table.","accepted":["left","right"],"ja":"ボールは机のとなりにある。","hint":"next to はすぐ横。左右どちらでもよい。"},{"id":"p5","scene":"box","en":"The ball is to the left of the box.","accepted":["left"],"ja":"ボールは箱の左にある。","hint":"to the left of は、この図を見る人から見て左。"},{"id":"p6","scene":"table","en":"The ball is to the right of the table.","accepted":["right"],"ja":"ボールは机の右にある。","hint":"to the right of は、この図を見る人から見て右。"},{"id":"p7","scene":"box","en":"The ball is next to the box.","accepted":["left","right"],"ja":"ボールは箱のとなりにある。","hint":"next to はすぐ横。左右どちらでもよい。"},{"id":"p8","scene":"table","en":"Put the ball on the table.","accepted":["on"],"ja":"ボールを机の上に置こう。","hint":"Put は物を置くという動作の指示。on は上に接する位置。"},{"id":"p9","scene":"box","en":"Put the ball in the box.","accepted":["inside"],"ja":"ボールを箱の中に入れよう。","hint":"in は箱の内側。"},{"id":"p10","scene":"table","en":"Put the ball under the table.","accepted":["under"],"ja":"ボールを机の下に置こう。","hint":"under は下の位置。"},{"id":"p11","scene":"box","en":"Put the ball to the right of the box.","accepted":["right"],"ja":"ボールを箱の右に置こう。","hint":"to the right of はこの図を見る人から見て右。"},{"id":"p12","scene":"table","en":"Put the ball to the left of the table.","accepted":["left"],"ja":"ボールを机の左に置こう。","hint":"to the left of はこの図を見る人から見て左。"}];
+    const visualLabels = {past:"前・過去",now:"今している",future:"これから・未来",on:"上に置く",under:"下に置く",inside:"中に入れる",left:"左に置く",right:"右に置く"};
+    function visualAvailable(){return !ui.pack&&ui.activeView==="visual-lab";}
+    function visualPool(mode){return mode==="time"?visualTimeItems:mode==="place"?visualPositionItems:[];}
+    function activeVisual(){
+      const s=ui.visualPractice;return visualAvailable()&&s&&!s.done?visualPool(s.mode).find(x=>x.id===s.ids[s.index])||null:null;
+    }
+    function visualZones(e){
+      if(!e)return [];
+      if(!e.scene)return ["past","now","future"];
+      return e.scene==="table"?["on","under","left","right"]:["inside","left","right"];
+    }
+    function startVisual(mode,ids=null){
+      if(!visualAvailable())return false;
+      const pool=visualPool(mode).filter(x=>!ids||ids.includes(x.id));
+      if(!pool.length)return false;
+      stopAudio();ui.visualPractice={mode,ids:pool.map(e=>e.id),index:0,selected:"",correct:false,done:false,hint:false,message:"",missed:[],mistakes:0};
+      renderVisual();return true;
+    }
+    function selectVisual(zone){
+      const e=activeVisual(),s=ui.visualPractice;
+      if(!e||s.correct||!visualZones(e).includes(zone))return false;
+      s.selected=zone;s.message="";renderVisual();return true;
+    }
+    function checkVisual(){
+      const e=activeVisual(),s=ui.visualPractice;
+      if(!e||s.correct||!visualZones(e).includes(s.selected))return false;
+      stopAudio();
+      const ok=e.accepted.includes(s.selected);
+      if(ok){s.correct=true;s.message="正解！ 英語と動きの意味がつながったね。";}
+      else{s.mistakes++;if(!s.missed.includes(e.id))s.missed.push(e.id);s.message="もう一度、英語の意味を考えて動かしてみよう。";}
+      renderVisual();return ok;
+    }
+    function nextVisual(){
+      const e=activeVisual(),s=ui.visualPractice;if(!e||!s.correct)return false;
+      stopAudio();s.index++;s.done=s.index>=s.ids.length;s.selected="";s.correct=false;s.hint=false;s.message="";
+      renderVisual();return true;
+    }
+    function renderVisualEntrance(){
+      if(ui.pack)return "";
+      return '<section class="sentence-entrance visual-entrance"><div><p class="learning-kicker">VISUAL GRAMMAR</p><h3>時間と場所を動かす</h3><p>小5・6向けの発展。英語の意味を、時間の線とボールの位置で確かめよう。</p></div><button type="button" class="sentence-cta" data-go="visual-lab"><span class="visual-mini" aria-hidden="true"><b>前</b><b>今</b><b>先</b><span>↔</span></span><strong>動かして学ぶ</strong>'+icon("arrow-right")+'</button></section>';
+    }
+    function visualTimeline(e,s){
+      return '<div class="visual-timeline" role="group" aria-label="時間の線">'+visualZones(e).map(zone=>'<button type="button" class="visual-time" data-visual-zone="'+zone+'" aria-pressed="'+(s.selected===zone)+'" '+(s.correct?"disabled":"")+'><span class="visual-time-label">'+visualLabels[zone]+'</span><span class="visual-time-point" aria-hidden="true"></span><span class="visual-time-card" lang="en">'+(s.selected===zone?escapeHtml(e.en):"　")+'</span></button>').join("")+'</div><p class="visual-note">文の動きが、今より前・今・これからのどこかを選ぼう。</p>';
+    }
+    function visualPlace(e,s){
+      const target=e.scene==="table"?"机":"箱";
+      const shown=s.selected?visualLabels[s.selected].replace(/置く|入れる/g,""):"まだ置いていません";
+      return '<div class="visual-diagram-wrap"><div class="visual-diagram visual-scene-'+e.scene+'" role="img" aria-label="'+target+'の図。ボール：'+shown+'"><span class="visual-ground" aria-hidden="true"></span><span class="visual-object" aria-hidden="true"></span>'+(s.selected?'<span aria-hidden="true" class="visual-ball" data-pos="'+s.selected+'"></span>':'')+'</div><p class="visual-note">'+target+' ・ ボール：'+shown+'</p></div><div class="visual-zone-grid" role="group" aria-label="ボールを動かす">'+visualZones(e).map(zone=>'<button type="button" data-visual-zone="'+zone+'" aria-pressed="'+(s.selected===zone)+'" '+(s.correct?"disabled":"")+'>'+visualLabels[zone]+'</button>').join("")+'</div><p class="visual-note">左・右は画面を見ている自分から見た向きです。</p>';
+    }
+    function renderVisual(){
+      const s=ui.visualPractice,e=activeVisual();
+      const top='<div class="situation-head"><div><p class="learning-kicker">VISUAL GRAMMAR</p><h2>動かして学ぶ英文法</h2></div><button type="button" data-go="home">ホームへ</button></div>';
+      const display=body=>renderInto("view-visual-lab",'<section class="situation-shell sentence-lab visual-lab">'+top+body+'</section>');
+      if(ui.pack){display('<p>授業セットを終了してから使えます。</p>');return;}
+      if(!s){
+        display('<p>英語の意味を、自分で動かして見つけよう。学校の単元に関係なく自由に練習できます。</p><div class="visual-courses"><article class="sentence-course"><small>TIME ・ 9問</small><h3>時間を旅する</h3><div class="visual-mini" aria-hidden="true"><b>過去</b><b>今</b><b>未来</b></div><p>英文を時間の線に置く。</p><button type="button" class="situation-primary" data-visual-mode="time">時間のミッション</button></article><article class="sentence-course"><small>PLACE ・ 12問</small><h3>ボールを動かす</h3><div class="visual-mini" aria-hidden="true"><span class="visual-preview-ball"></span><span class="visual-preview-box"></span></div><p>英語の指示を読んで、机や箱のまわりに置く。</p><button type="button" class="situation-primary" data-visual-mode="place">場所のミッション</button></article></div><p class="situation-note">今の動き・時点を練習する入門教材です。英語のすべての時制・前置詞の使い方を扱うものではありません。結果は保存しません。</p>');return;
+      }
+      if(s.done){
+        display('<div class="situation-finish"><img src="assets/guide.webp" width="94" height="118" alt=""><h3>ミッション完了！</h3><p>'+s.ids.length+'文を練習したね。まちがえた文：'+s.missed.length+'文</p><div class="sentence-actions">'+(s.missed.length?'<button type="button" class="situation-primary" data-visual-retry>まちがえた文をもう一度</button>':'')+'<button type="button" data-visual-mode="'+s.mode+'">同じミッションをもう一度</button><button type="button" data-visual-menu>ミッション一覧へ</button></div></div>');return;
+      }
+      if(!e){ui.visualPractice=null;renderVisual();return;}
+      const body=s.mode==="time"?visualTimeline(e,s):visualPlace(e,s);
+      const explanation=s.correct?'<div class="sentence-explanation"><h3>英語の意味</h3><p>'+escapeHtml(e.ja)+'</p><p>'+escapeHtml(e.hint)+'</p><button type="button" class="situation-primary" data-visual-next>次へ '+icon("arrow-right")+'</button></div>':"";
+      display('<p class="situation-note">'+(s.mode==="time"?"時間":"場所")+' ・ '+(s.index+1)+' / '+s.ids.length+'</p><div class="phrase-context"><p class="learning-kicker">英文を読んで動かそう</p><h3 class="sentence-reading" lang="en">'+escapeHtml(e.en)+'</h3></div>'+body+'<div class="sentence-actions"><button type="button" data-visual-listen>'+icon("volume-2")+' 英語を聞く</button><button type="button" data-visual-hint aria-pressed="'+s.hint+'" '+(s.correct?"disabled":"")+'>'+(s.hint?"ヒントを閉じる":"ヒントを見る")+'</button><button type="button" class="situation-primary" data-visual-check '+(!s.selected||s.correct?"disabled":"")+'>答え合わせ</button></div>'+(s.hint&&!s.correct?'<p class="sentence-hint">'+escapeHtml(e.ja)+' ・ '+escapeHtml(e.hint)+'</p>':"")+'<p role="status" class="situation-result '+(s.correct?"good":"bad")+'">'+escapeHtml(s.message)+'</p>'+explanation+'<button type="button" class="secondary-button" data-visual-menu>ミッション一覧へ戻る</button>');
+    }
+    function handleVisualClick(target){
+      const d=target.dataset,has=n=>target.hasAttribute(n);
+      if(d.visualMode){startVisual(d.visualMode);return true;}
+      if(has("data-visual-menu")){if(visualAvailable()){stopAudio();ui.visualPractice=null;renderVisual();}return true;}
+      if(has("data-visual-retry")){const s=ui.visualPractice;if(visualAvailable()&&s?.done&&s.missed.length)startVisual(s.mode,s.missed);return true;}
+      if(!(d.visualZone||has("data-visual-check")||has("data-visual-listen")||has("data-visual-hint")||has("data-visual-next")))return false;
+      const e=activeVisual(),s=ui.visualPractice;if(!e)return true;
+      if(d.visualZone)selectVisual(d.visualZone);
+      else if(has("data-visual-check"))checkVisual();
+      else if(has("data-visual-listen"))speak(e.en);
+      else if(has("data-visual-hint")&&!s.correct){s.hint=!s.hint;renderVisual();}
+      else if(has("data-visual-next"))nextVisual();
       return true;
     }
 

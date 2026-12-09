@@ -139,6 +139,31 @@ try {
     await evaluate('setView("home")');
   }
 
+
+  // Visual grammar time and position movement at all target widths.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    await evaluate('setView("home");document.querySelector("[data-go=visual-lab]").click();document.querySelector("[data-visual-mode=time]").click()');
+    await evaluate('document.querySelector("[data-visual-zone=now]").click();document.querySelector("[data-visual-check]").click()');
+    assert.equal(await evaluate('ui.visualPractice.mistakes===1&&!ui.visualPractice.correct'),true);
+    await evaluate('document.querySelector("[data-visual-zone=past]").click();document.querySelector("[data-visual-check]").click()');
+    assert.equal(await evaluate('ui.visualPractice.correct && document.querySelector("[data-visual-zone=past] .visual-time-card").textContent===activeVisual().en'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    const timeCapture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'visual-time-'+width+'.png'),Buffer.from(timeCapture.data,'base64'));
+    await evaluate('document.querySelector("[data-visual-menu]").click();document.querySelector("[data-visual-mode=place]").click();document.querySelector("[data-visual-zone=under]").click()');
+    const before=await evaluate('document.querySelector(".visual-ball").getBoundingClientRect().top');
+    await evaluate('document.querySelector("[data-visual-zone=on]").click()');
+    await until('document.querySelector(".visual-ball").getBoundingClientRect().top < document.querySelector(".visual-object").getBoundingClientRect().top');
+    assert.ok(await evaluate('document.querySelector(".visual-ball").getBoundingClientRect().top')<before);
+    await evaluate('document.querySelector("[data-visual-check]").click()');
+    assert.equal(await evaluate('ui.visualPractice.correct'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    const placeCapture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'visual-place-'+width+'.png'),Buffer.from(placeCapture.data,'base64'));
+    await evaluate('setView("home")');
+  }
+
   // Direct phrase practice with no collection prerequisite.
   for (const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});

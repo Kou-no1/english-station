@@ -899,3 +899,50 @@ test('sentence reading gives hints and never skips wrong answers; teacher pack t
   assert.equal(f.run('startSentencePractice("1","build")'),false);
   assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="sentences"/);
 });
+
+test('visual grammar corpus and accepted zones are valid',()=>{
+  const f=fixture();
+  assert.equal(f.run('visualTimeItems.length'),9);
+  assert.equal(f.run('visualPositionItems.length'),12);
+  assert.equal(f.run('new Set([...visualTimeItems,...visualPositionItems].map(e=>e.id)).size'),21);
+  assert.equal(f.run('[...visualTimeItems,...visualPositionItems].every(e=>e.accepted.length&&e.accepted.every(z=>visualZones(e).includes(z)))'),true);
+  assert.equal(f.run('visualPositionItems.filter(e=>e.en.includes("next to")).every(e=>e.accepted.includes("left")&&e.accepted.includes("right"))'),true);
+});
+test('visual grammar completes all 21 examples without changing saved state',()=>{
+  const f=fixture();f.run('setView("visual-lab")');const before=f.run('JSON.stringify(state)');
+  for(const mode of ['time','place']){
+    assert.equal(f.run('startVisual('+JSON.stringify(mode)+')'),true);
+    const total=f.run('ui.visualPractice.ids.length');
+    for(let i=0;i<total;i++){
+      assert.equal(f.run('checkVisual()'),false);
+      assert.equal(f.run('nextVisual()'),false);
+      assert.equal(f.run('selectVisual("bogus")'),false);
+      assert.equal(f.run('selectVisual(activeVisual().accepted[0])'),true);
+      assert.equal(f.run('checkVisual()'),true);
+      assert.equal(f.run('checkVisual()'),false);
+      assert.equal(f.run('nextVisual()'),true);
+    }
+    assert.equal(f.run('ui.visualPractice.done'),true);
+  }
+  assert.equal(f.run('JSON.stringify(state)'),before);
+});
+test('visual positions allow both sides, correct errors and preserve lesson restrictions',()=>{
+  const f=fixture();f.run('setView("visual-lab");startVisual("place",["p4"])');
+  f.click({visualZone:'on'});f.click({},['data-visual-check']);
+  assert.equal(f.run('ui.visualPractice.mistakes'),1);
+  f.click({visualZone:'right'});f.click({},['data-visual-check']);
+  assert.equal(f.run('ui.visualPractice.correct'),true);
+  f.click({},['data-visual-next']);f.click({},['data-visual-retry']);
+  assert.equal(f.run('ui.visualPractice.ids.join()'),"p4");
+  assert.equal(f.run('selectVisual("left");checkVisual()'),true);
+  f.run('changeGradeMode("3-4")');
+  assert.equal(f.run('ui.visualPractice'),null);
+  f.run('startVisual("time");setView("home")');
+  assert.equal(f.run('ui.visualPractice'),null);
+  f.run('setView("visual-lab");startVisual("place");switchProfile(addProfile("別の通信士"))');
+  assert.equal(f.run('ui.visualPractice'),null);
+  f.run('applyPack(defaultPack("5-6"));setView("visual-lab")');
+  assert.equal(f.run('ui.activeView'),"home");
+  assert.equal(f.run('startVisual("time")'),false);
+  assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="visual-lab"/);
+});
