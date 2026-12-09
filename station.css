@@ -435,3 +435,93 @@ dialog::backdrop { background: #25333e70; backdrop-filter: blur(3px); }
 #free-learning { scroll-margin-top:16px; }
 @media (max-width:760px) { .learning-units { grid-template-columns:1fr; } }
 @media (max-width:520px) { .learning-grades { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .learning-grade { min-height:58px; } .learning-unit { grid-template-columns:minmax(64px,86px) minmax(0,1fr) 18px; padding:9px; gap:8px; } .learning-unit-copy strong { font-size:16px; } .learning-heading { gap:8px; } .learning-heading .learning-free { padding:8px 10px; } .learning-unit-copy > span { font-size:14px; } }
+
+/* Field missions: scene preview, direct action, visible feedback, no additional storage. */
+.situation-entrance { border:1px solid #bacdd8; background:#fff; border-radius:16px; padding:clamp(14px,2.5vw,24px); margin:0 0 24px; }
+.situation-entrance-head { display:flex; align-items:center; gap:12px; justify-content:space-between; margin-bottom:12px; }
+.situation-entrance-head > div { min-width:0; }
+.situation-entrance-head h2 { font-size:clamp(20px,2.4vw,26px); margin:0 0 4px; }
+.situation-entrance-head p:not(.learning-kicker) { color:#38535e; font-size:15px; margin:0; }
+.situation-entrance-head img { object-fit:contain; width:64px; height:80px; flex:none; }
+.situation-entry-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.situation-entry { min-height:104px; display:grid; grid-template-columns:minmax(84px,116px) minmax(0,1fr) 22px; gap:12px; text-align:left; padding:12px; border:1px solid #8eaab5; border-radius:12px; color:#204452; background:#f7fbfc; }
+.situation-entry strong { display:block; font-size:18px; line-height:1.4; }
+.situation-entry small { display:block; margin-top:4px; color:#38535e; font-size:14px; font-weight:500; }
+.situation-entry-preview { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px; border-radius:10px; min-height:72px; padding:6px; font-size:22px; background:#e8f5f7; border:1px solid #aac8d2; color:#14596a; }
+.situation-entry-preview b { font-size:22px; }
+.shop-preview { background:#fff2db; border-color:#c9ae71; color:#654916; }
+.route-preview { background:#e7f4f9; border-color:#94b7cb; }
+.route-preview span { font-size:14px; font-weight:800; }
+.situation-note { margin:10px 0 0; font-size:13px; color:#415966; }
+.situation-inline { margin:0 0 14px; min-height:56px; background:#e6f5f7; border-color:#7da9b6; color:#174d60; }
+.situation-shell { background:#fff; border:1px solid #bfced6; border-radius:16px; padding:clamp(12px,2.5vw,28px); }
+.situation-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:12px; }
+.situation-head h2 { font-size:clamp(20px,2.6vw,28px); margin:0 0 4px; }
+.situation-head p:not(.learning-kicker) { color:#36515e; margin:0; }
+.situation-head > button { flex:none; padding:8px 12px; }
+.situation-prompt { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px; border:1px solid #a0c0cc; border-radius:12px; background:#e8f5f8; padding:14px; }
+.situation-english { font-size:clamp(20px,2.8vw,30px); font-weight:800; color:#183b4c; margin:0; overflow-wrap:anywhere; }
+.situation-primary { min-height:52px; background:#126578; border:2px solid #126578; color:#fff; border-radius:10px; }
+.situation-primary:hover:not(:disabled) { background:#0e5060; border-color:#0e5060; }
+.situation-primary:active:not(:disabled) { background:#093d48; }
+.situation-prompt .feedback { grid-column:1/-1; margin:0; min-height:0; }
+.situation-prompt .feedback:empty { display:none; }
+.situation-hint { grid-column:1/-1; margin:0; color:#294b5a; font-size:15px; }
+.situation-result { min-height:24px; margin:8px 0; font-weight:700; }
+.situation-result.good { color:#146846; }
+.situation-result.bad { color:#9b2c29; }
+.situation-game { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr); gap:16px; }
+.situation-work,.situation-basket { min-width:0; border:1px solid #c2d1da; border-radius:12px; padding:14px; }
+.situation-work h3,.situation-basket h3 { margin:0 0 10px; font-size:18px; }
+.situation-products,.situation-counts,.situation-moves { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:14px; }
+.situation-product,.situation-quantity,.situation-move { display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; min-height:64px; padding:8px 4px; border:2px solid #acbec8; background:#fff; color:#263e4b; }
+.situation-product { min-height:116px; }
+.situation-product > span { font-size:36px; line-height:1.1; }
+.situation-product strong { font-size:15px; overflow-wrap:anywhere; }
+.situation-product small,.situation-quantity small,.situation-move small { font-size:13px; font-weight:500; color:#435f6b; overflow-wrap:anywhere; }
+.situation-product[aria-pressed=true],.situation-quantity[aria-pressed=true] { border-color:#126578; background:#dff2f5; box-shadow:0 0 0 1px #126578; }
+.situation-product[aria-pressed=true] strong::after,.situation-quantity[aria-pressed=true] strong::after { content:" ✓"; }
+.situation-quantity strong { font-size:26px; }
+.situation-basket { align-self:start; background:#f5fafb; }
+.situation-basket-item { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; min-height:118px; padding:12px; background:#fff; border:1px dashed #789ca9; border-radius:12px; text-align:center; margin-bottom:12px; }
+.situation-basket-item > span[aria-hidden] { font-size:48px; }
+.situation-basket-item b { font-size:24px; }
+.situation-basket > .situation-primary { width:100%; }
+.situation-basket p { margin-bottom:10px; font-size:15px; }
+.situation-map { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; background:#d2e3e9; padding:6px; border:1px solid #91b1bf; border-radius:12px; }
+.situation-map-cell { min-width:0; min-height:104px; border-radius:8px; background:#fff; border:2px solid #bdced6; padding:6px 3px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; overflow-wrap:anywhere; }
+.situation-map-cell > span { font-weight:800; font-size:16px; }
+.situation-map-cell > small { color:#415966; font-size:12px; }
+.situation-map-cell.goal { border-style:dashed; border-color:#996b1b; background:#fff6df; }
+.situation-destination { color:#765011; font-size:12px; }
+.situation-map-cell.current { border-style:solid; border-color:#126578; background:#e2f3f6; box-shadow:inset 0 0 0 1px #126578; }
+.situation-marker { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px; font-size:11px; color:#135668; }
+.situation-marker > span { font-size:24px; line-height:1; }
+.situation-current { font-size:15px; font-weight:700; color:#244c5d; margin:0 0 10px; }
+.situation-move { min-height:88px; gap:3px; }
+.situation-move b { font-size:28px; }
+.situation-move > span { font-size:14px; white-space:normal; }
+.situation-finish { text-align:center; padding:24px 12px; background:#e8f5f7; border-radius:12px; }
+.situation-finish img { object-fit:contain; }
+.situation-finish .button-row { justify-content:center; }
+@media (max-width:760px) {
+  .situation-entry-grid,.situation-game { grid-template-columns:1fr; }
+  .situation-prompt { grid-template-columns:1fr 1fr; }
+  .situation-prompt > div:first-child { grid-column:1/-1; }
+  .situation-prompt > button { padding:8px 6px; min-width:0; }
+}
+@media (max-width:520px) {
+  .situation-entrance-head img { width:46px; height:58px; }
+  .situation-entry { grid-template-columns:minmax(64px,80px) minmax(0,1fr) 18px; gap:8px; padding:9px; }
+  .situation-entry strong { font-size:16px; }
+  .situation-entry small { font-size:13px; }
+  .situation-shell { padding:10px; }
+  .situation-work,.situation-basket { padding:9px; }
+  .situation-products,.situation-counts,.situation-moves { gap:6px; }
+  .situation-product { min-height:98px; }
+  .situation-product > span { font-size:30px; }
+  .situation-product strong { font-size:13px; }
+  .situation-product small { font-size:12px; }
+  .situation-map-cell { min-height:92px; }
+  .situation-map-cell > span { font-size:14px; }
+}

@@ -75,6 +75,7 @@
       <section class="view" id="view-review"></section>
       <section class="view" id="view-mission"></section>
       <section class="view" id="view-pair"></section>
+      <section class="view" id="view-situation"></section>
       <section class="view" id="view-teacher"></section>
     </main>
 
@@ -765,6 +766,7 @@
       sceneQuiz: null,
       unifiedReview: null,
       mission: null,
+      situation: null,
       pair: { topic: "likes", stage: 0, checked: {} },
       teacherTab: "packs",
       pendingPack: null,
@@ -1097,6 +1099,7 @@
     function applyPack(value) {
       const pack = validatePack(value);
       stopAudio(); cancelWarp();
+      ui.situation = null;
       ui.pack = pack;
       ui.packAnswered = 0;
       state.gradeMode = pack.grade;
@@ -1720,7 +1723,7 @@
       container.innerHTML = decorateIcons(markup);
       if (key) {
         const buttons = [...container.querySelectorAll("button, input, select, textarea")];
-        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next")));
+        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next")));
         replacement?.focus({ preventScroll: true });
       }
     }
@@ -1745,6 +1748,8 @@
     }
 
     function setView(view) {
+      if (view === "situation" && ui.pack) view = "home";
+      if (view !== "situation" && ui.activeView === "situation") ui.situation = null;
       stopAudio();
       cancelWarp();
       ui.activeView = view;
@@ -1765,12 +1770,14 @@
       if (ui.activeView === "review") renderReview();
       if (ui.activeView === "mission") renderMission();
       if (ui.activeView === "pair") renderPair();
+      if (ui.activeView === "situation") renderSituation();
       if (ui.activeView === "teacher") renderTeacher();
       renderSessionBar();
     }
 
     function changeGradeMode(grade) {
       if (!["3-4", "5-6"].includes(grade)) return;
+      ui.situation = null;
       stopAudio();
       cancelWarp();
       ui.pack = null;
@@ -1899,6 +1906,217 @@
         '<details class="learning-source"><summary>先生・保護者の方へ（学年の目安）</summary><p>文部科学省の学習指導要領（平成29年告示）解説では3・4年、5・6年のまとまりで目標が示されています。ここでは既存教材を学年別のおすすめに整理しています。教科書ごとの単元・時期を指定するものではありません。フォニックスの発展練習も含みます。読み書き・語彙の全範囲を網羅するものではありません。</p><a href="https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf#page=175" target="_blank" rel="noopener noreferrer">学習指導要領解説（外国語活動・外国語編）</a></details></section>';
     }
 
+
+    // Scene practice is deliberately session-only: no storage keys, scores, student data or new awards.
+    const sceneProducts = [
+      { id: "apple", en: "apple", plural: "apples", ja: "りんご", symbol: "🍎" },
+      { id: "banana", en: "banana", plural: "bananas", ja: "バナナ", symbol: "🍌" },
+      { id: "orange", en: "orange", plural: "oranges", ja: "オレンジ", symbol: "🍊" },
+      { id: "egg", en: "egg", plural: "eggs", ja: "たまご", symbol: "🥚" },
+      { id: "cookie", en: "cookie", plural: "cookies", ja: "クッキー", symbol: "🍪" },
+      { id: "sandwich", en: "sandwich", plural: "sandwiches", ja: "サンドイッチ", symbol: "🥪" }
+    ];
+    const shopOrders = [
+      { product: "apple", count: 2 }, { product: "banana", count: 1 },
+      { product: "orange", count: 3 }, { product: "egg", count: 1 },
+      { product: "cookie", count: 2 }, { product: "sandwich", count: 3 }
+    ];
+    const routePlaces = [
+      { id: "school", en: "School", ja: "学校" }, { id: "hospital", en: "Hospital", ja: "病院" }, { id: "museum", en: "Museum", ja: "博物館" },
+      { id: "park", en: "Park", ja: "公園" }, { id: "square", en: "Square", ja: "広場" }, { id: "library", en: "Library", ja: "図書館" },
+      { id: "shop", en: "Shop", ja: "お店" }, { id: "station", en: "Station", ja: "駅" }, { id: "cafe", en: "Cafe", ja: "カフェ" }
+    ];
+    const routeCourses = [
+      { id: "library", start: { x: 1, y: 2, heading: 0 }, goal: "library", moves: ["straight","right","straight"] },
+      { id: "park", start: { x: 2, y: 2, heading: 0 }, goal: "park", moves: ["straight","left","straight","straight"] },
+      { id: "station", start: { x: 0, y: 0, heading: 1 }, goal: "station", moves: ["right","straight","left","straight","right","straight"] }
+    ];
+    const routeCommands = {
+      straight: { en: "Go straight.", ja: "向いている方へ1マス進む", symbol: "↑" },
+      left: { en: "Turn left.", ja: "左に向きを変える（その場で）", symbol: "↶" },
+      right: { en: "Turn right.", ja: "右に向きを変える（その場で）", symbol: "↷" }
+    };
+    const headingNames = ["北（上）", "東（右）", "南（下）", "西（左）"];
+    const headingArrows = ["↑","→","↓","←"];
+    function routeMove(position, move) {
+      if (!position || !Object.hasOwn(routeCommands, move)) return null;
+      const p = { ...position };
+      if (move === "right") p.heading = (p.heading + 1) % 4;
+      else if (move === "left") p.heading = (p.heading + 3) % 4;
+      else { p.x += [0,1,0,-1][p.heading]; p.y += [-1,0,1,0][p.heading]; }
+      return p.x >= 0 && p.x < 3 && p.y >= 0 && p.y < 3 ? p : null;
+    }
+
+    function sceneOrderText(order) {
+      const product = sceneProducts.find(item => item.id === order.product);
+      const quantity = order.count === 1 ? (["apple","orange","egg"].includes(product.id) ? "an" : "a") : ["","","two","three"][order.count];
+      return "I'd like " + quantity + " " + (order.count === 1 ? product.en : product.plural) + ", please.";
+    }
+
+    function renderSituationEntrance() {
+      if (ui.pack) return "";
+      return '<section class="situation-entrance" aria-label="英語でミッション"><div class="situation-entrance-head"><div><p class="learning-kicker">FIELD MISSION</p><h2>英語を使ってミッションに挑戦</h2><p>聞いた英語で、実際にものを選んだり、ロボットを動かしたりしよう。</p></div><img src="assets/guide.webp" width="64" height="80" alt=""></div>' +
+        '<div class="situation-entry-grid"><button type="button" class="situation-entry" data-situation-start="shop"><span class="situation-entry-preview shop-preview" aria-hidden="true"><span>🍎</span><b>× 2</b><span>🛒</span></span><span><strong>お店で注文を聞く</strong><small>品物と数を選んで、お客さんにわたそう。</small></span>' + icon("arrow-right") + '</button>' +
+        '<button type="button" class="situation-entry" data-situation-start="route"><span class="situation-entry-preview route-preview" aria-hidden="true"><b>↑</b><b>↱</b><span>GO!</span></span><span><strong>英語で道を進む</strong><small>道案内を聞いて、地図の目的地に向かおう。</small></span>' + icon("arrow-right") + '</button></div><p class="situation-note">小5・6年生におすすめ。学年を選ばず試せます。記録に星は加えません。</p></section>';
+    }
+
+    function startSituation(kind) {
+      if (ui.pack || !["shop","route"].includes(kind)) return false;
+      stopAudio();
+      const session = { kind, index: 0, step: 0, choice: "", count: 0, correct: false, finished: false, hint: false, message: "", tone: "", mistakes: 0, position: null };
+      if (kind === "route") session.position = { ...routeCourses[0].start };
+      ui.situation = session;
+      delete ui.feedback["situation:main"];
+      setView("situation");
+      return true;
+    }
+
+    function activeSituation() {
+      return !ui.pack && ui.activeView === "situation" ? ui.situation : null;
+    }
+
+    function situationPrompt(s) {
+      return s.kind === "shop" ? sceneOrderText(shopOrders[s.index]) : routeCommands[routeCourses[s.index].moves[s.step]].en;
+    }
+
+    function situationSelect(key, value) {
+      const s = activeSituation();
+      if (!s || s.kind !== "shop" || s.finished || s.correct) return false;
+      if (key === "product" && sceneProducts.some(item => item.id === value)) s.choice = value;
+      else if (key === "count" && [1,2,3].includes(value)) s.count = value;
+      else return false;
+      s.message = ""; s.tone = "";
+      renderSituation();
+      return true;
+    }
+
+    function checkShopOrder() {
+      const s = activeSituation();
+      if (!s || s.kind !== "shop" || s.finished || s.correct || !s.choice || !s.count) return false;
+      const order = shopOrders[s.index];
+      const product = sceneProducts.find(item => item.id === order.product);
+      stopAudio();
+      if (s.choice === order.product && s.count === order.count) {
+        s.correct = true; s.message = "Here you are! " + product.ja + "を" + order.count + "こ、わたせたね。"; s.tone = "good";
+      } else {
+        s.mistakes++; s.message = s.choice !== order.product && s.count !== order.count ? "品物と数の両方を、もう一度聞いてみよう。" : s.choice !== order.product ? "数は合っているよ。品物の英語を聞き直そう。" : "品物は合っているよ。いくつか聞き直そう。";
+        s.tone = "bad";
+      }
+      renderSituation();
+      return s.correct;
+    }
+
+    function checkRouteMove(move) {
+      const s = activeSituation();
+      if (!s || s.kind !== "route" || s.finished || s.correct || !Object.hasOwn(routeCommands, move)) return false;
+      const expected = routeCourses[s.index].moves[s.step];
+      stopAudio();
+      if (move !== expected) {
+        s.mistakes++; s.message = "もう一度聞いて、進むのか、向きを変えるのか考えよう。"; s.tone = "bad";
+      } else {
+        const next = routeMove(s.position, move);
+        if (!next) return false;
+        s.position = next; s.correct = true;
+        s.message = routeCommands[move].en + " " + routeCommands[move].ja + "ことができたね。"; s.tone = "good";
+      }
+      renderSituation();
+      return s.correct;
+    }
+
+    function nextSituation() {
+      const s = activeSituation();
+      if (!s || s.finished || !s.correct) return false;
+      stopAudio();
+      s.correct = false; s.hint = false; s.message = ""; s.tone = ""; s.choice = ""; s.count = 0;
+      delete ui.feedback["situation:main"];
+      if (s.kind === "shop") {
+        s.index++;
+        if (s.index >= shopOrders.length) s.finished = true;
+      } else {
+        const course = routeCourses[s.index];
+        s.step++;
+        if (s.step >= course.moves.length) {
+          // Guard against accidental invalid curriculum data.
+          if (routePlaces[s.position.y * 3 + s.position.x]?.id !== course.goal) {
+            s.message = "コースの設定を確認してください。"; s.tone = "bad"; s.finished = true;
+          } else {
+            s.index++; s.step = 0;
+            if (s.index >= routeCourses.length) s.finished = true;
+            else s.position = { ...routeCourses[s.index].start };
+          }
+        }
+      }
+      renderSituation();
+      return true;
+    }
+
+    function situationAudio(s) {
+      const line = situationPrompt(s);
+      const show = state.settings.subtitles || s.hint || s.correct;
+      const fallback = s.kind === "shop" ? "数のことば：one = 1、two = 2、three = 3" : "Go = 進む、Turn = 向きを変える、left = 左、right = 右";
+      return '<div class="situation-prompt"><div><span class="learning-kicker">' + (s.kind === "shop" ? "お客さんの注文" : "通信局からの指示") + '</span>' +
+        '<p class="situation-english" lang="en">' + (show ? escapeHtml(line) : "Listen!") + '</p></div>' +
+        '<button type="button" class="situation-primary" data-situation-audio>' + icon("volume-2") + ' 英語を聞く</button>' +
+        '<button type="button" class="secondary-button" data-situation-hint aria-pressed="' + s.hint + '">' + (s.hint ? "ヒントを閉じる" : "文字・ヒントを見る") + '</button>' +
+        (s.hint ? '<p class="situation-hint">' + escapeHtml(fallback) + '</p>' : "") +
+        feedbackHtml() + '</div>';
+    }
+
+    function renderShopScene(s) {
+      const chosen = sceneProducts.find(item => item.id === s.choice);
+      const products = sceneProducts.map(product => '<button type="button" class="situation-product" data-situation-product="' + product.id + '" aria-pressed="' + (s.choice === product.id) + '" ' + (s.correct ? "disabled" : "") + '><span aria-hidden="true">' + product.symbol + '</span><strong>' + escapeHtml(product.ja) + '</strong><small lang="en">' + escapeHtml(product.en) + '</small></button>').join("");
+      const quantities = [1,2,3].map(n => '<button type="button" class="situation-quantity" data-situation-count="' + n + '" aria-pressed="' + (s.count === n) + '" ' + (s.correct ? "disabled" : "") + '><strong>' + n + '</strong><small>こ</small></button>').join("");
+      return '<div class="situation-game"><div class="situation-work"><h3>1. 品物をえらぶ</h3><div class="situation-products" role="group" aria-label="品物を選ぶ">' + products + '</div><h3>2. いくつ？</h3><div class="situation-counts" role="group" aria-label="数を選ぶ">' + quantities + '</div></div>' +
+        '<aside class="situation-basket"><h3>お届けする品物</h3><div class="situation-basket-item">' + (chosen ? '<span aria-hidden="true">' + chosen.symbol + '</span><strong>' + escapeHtml(chosen.ja) + '</strong><b>× ' + (s.count || "？") + '</b>' : '<span>まだ選んでいません</span>') + '</div><p>' + (s.correct ? "注文どおりにわたせたね！" : !s.choice || !s.count ? "品物と数を選ぶと確認できます。" : "注文と同じか確認しよう。") + '</p>' +
+        (s.correct ? '<button type="button" class="situation-primary" data-situation-next>次の注文へ ' + icon("arrow-right") + '</button>' : '<button type="button" class="situation-primary" data-situation-check ' + (!s.choice || !s.count ? "disabled" : "") + '>注文を確認する ' + icon("check") + '</button>') + '</aside></div>';
+    }
+
+    function renderRouteScene(s) {
+      const course = routeCourses[s.index];
+      const goal = routePlaces.find(place => place.id === course.goal);
+      const current = routePlaces[s.position.y * 3 + s.position.x];
+      const currentIndex = s.position.y * 3 + s.position.x;
+      const tiles = routePlaces.map((place,i) => '<div class="situation-map-cell' + (i === currentIndex ? " current" : "") + (place.id === course.goal ? " goal" : "") + '"><span>' + escapeHtml(place.ja) + '</span><small lang="en">' + escapeHtml(place.en) + '</small>' + (place.id === course.goal ? '<b class="situation-destination">目的地</b>' : "") + (i === currentIndex ? '<b class="situation-marker"><span aria-hidden="true">' + headingArrows[s.position.heading] + '</span> 現在地</b>' : "") + '</div>').join("");
+      const buttons = ["left","straight","right"].map(move => '<button type="button" class="situation-move" data-situation-move="' + move + '" ' + (s.correct ? "disabled" : "") + '><b aria-hidden="true">' + routeCommands[move].symbol + '</b><span>' + (move === "straight" ? "前へ進む" : move === "left" ? "左を向く" : "右を向く") + '</span><small>' + (move === "straight" ? "1マス" : "その場で") + '</small></button>').join("");
+      return '<div class="situation-game route-game"><div class="situation-work"><h3>地図で目的地を探そう</h3><p class="situation-current" role="status">現在地：' + escapeHtml(current.ja) + ' / 向き：' + headingNames[s.position.heading] + '</p><div class="situation-map" aria-label="上が北の3×3の練習用地図">' + tiles + '</div><p class="situation-note">どのマスからも、となりのマスに進める練習用地図です。</p></div>' +
+        '<aside class="situation-basket"><h3>目的地：' + escapeHtml(goal.ja) + ' <small lang="en">' + escapeHtml(goal.en) + '</small></h3><p>指示 ' + (s.step + 1) + ' / ' + course.moves.length + '</p><div class="situation-moves" role="group" aria-label="ロボットを動かす">' + buttons + '</div>' +
+        (s.correct ? '<button type="button" class="situation-primary" data-situation-next>' + (s.step === course.moves.length - 1 ? "到着！次へ" : "次の指示へ") + ' ' + icon("arrow-right") + '</button>' : '<p class="situation-note">左・右はその場で向きだけ変えます。</p>') + '</aside></div>';
+    }
+
+    function renderSituation() {
+      const s = activeSituation();
+      if (!s) {
+        renderInto("view-situation", '<section class="panel panel-pad"><h2>場面ミッション</h2>' + (ui.pack ? '<p>授業セットを終了してから利用できます。</p>' : renderSituationEntrance()) + '<button type="button" data-go="home">ホームへ</button></section>');
+        return;
+      }
+      const title = s.kind === "shop" ? "スペースマーケット" : "まちの道案内";
+      const total = s.kind === "shop" ? shopOrders.length : routeCourses.length;
+      if (s.finished) {
+        renderInto("view-situation", '<section class="situation-shell"><h2>' + title + '</h2><div class="situation-finish"><img src="assets/guide.webp" width="94" height="118" alt=""><h3>' + (s.tone === "bad" ? "ミッション終了" : "ミッション完了！") + '</h3><p>' + (s.tone === "bad" ? escapeHtml(s.message) : total + 'つの' + (s.kind === "shop" ? "注文" : "コース") + 'をクリアしたよ。聞き直しも大切な練習だね。') + '</p><p>練習中に聞き直した回数：' + s.mistakes + '回（誤った選択の回数）</p><div class="button-row"><button type="button" class="situation-primary" data-situation-start="' + s.kind + '">もう一度挑戦する</button><button type="button" data-go="home">ホームへ</button></div><p class="situation-note">結果はこの練習中だけ表示し、星や既存の成績には反映しません。</p></div></section>');
+        return;
+      }
+      renderInto("view-situation", '<section class="situation-shell"><div class="situation-head"><div><p class="learning-kicker">FIELD MISSION</p><h2>' + title + '</h2><p>' + (s.kind === "shop" ? "注文 " : "コース ") + (s.index + 1) + " / " + total + '</p></div><button type="button" data-go="home">ホームへ</button></div>' +
+        situationAudio(s) + '<p role="status" class="situation-result ' + s.tone + '">' + escapeHtml(s.message) + '</p>' +
+        (s.kind === "shop" ? renderShopScene(s) : renderRouteScene(s)) + '<p class="situation-note">何度でも聞き直せます。音声が使えない端末では文字・ヒントで練習できます。</p></section>');
+    }
+
+    function handleSituationClick(target) {
+      const data = target.dataset;
+      const has = name => target.hasAttribute(name);
+      if (data.situationStart) { startSituation(data.situationStart); return true; }
+      if (!(data.situationProduct || data.situationCount || data.situationMove || has("data-situation-audio") || has("data-situation-hint") || has("data-situation-check") || has("data-situation-next"))) return false;
+      const s = activeSituation();
+      if (!s || s.finished) return true;
+      if (data.situationProduct) situationSelect("product", data.situationProduct);
+      else if (data.situationCount) situationSelect("count", Number(data.situationCount));
+      else if (data.situationMove) checkRouteMove(data.situationMove);
+      else if (has("data-situation-check")) checkShopOrder();
+      else if (has("data-situation-next")) nextSituation();
+      else if (has("data-situation-hint")) { s.hint = !s.hint; renderSituation(); }
+      else if (has("data-situation-audio")) speak(situationPrompt(s));
+      return true;
+    }
+
     function renderHome() {
       const progress = getProgress();
       const cards = departments.map(dept => {
@@ -1920,6 +2138,7 @@
       renderInto("view-home", `
         ${renderLearningNav()}
         <section class="home-learning" id="free-learning">
+            ${renderSituationEntrance()}
             <div class="welcome-row"><div><h2>自由に学ぶ・今日の学習</h2><p class="rank-inline">${icon("star")} ${rankName(state.rankHighWater)}</p></div><div class="home-progress"><span>通信士の成長</span><div class="meter"><span>進捗</span><span class="meter-track"><span class="meter-fill" style="--value:${progress.overall}%"></span></span><span>${progress.overall}%</span></div></div></div>
             <div class="mission-board">${cards}</div>
             <div class="activity-band"><button type="button" data-start-review ${reviewItems().length ? "" : "disabled"}>${icon("refresh-cw")}<span><strong>今日の復習</strong><small>${reviewItems().length ? `復習するもの ${reviewItems().length}件` : "今はありません"}</small></span></button><button type="button" data-start-mission>${icon("rocket")}<span><strong>ミッション</strong><small>音・単語・表現・会話</small></span></button><button type="button" data-start-pair>${icon("users")}<span><strong>ペアで話す</strong><small>じぶんのこと</small></span></button></div>
@@ -2479,6 +2698,7 @@
           <button class="warm-button" data-start-pair>${icon("users")} ペアで話す</button>
         </div>
         <div class="topic-picker">${topicSelect("talk", topics, ui.smallTalkTopic)}</div>
+        ${!ui.pack && ["shopping", "directions"].includes(topic?.id) ? `<button type="button" class="situation-inline" data-situation-start="${topic.id === "shopping" ? "shop" : "route"}">${icon("rocket")} ${topic.id === "shopping" ? "お店で注文を聞いてみる" : "地図を使って案内を聞く"} ${icon("arrow-right")}</button>` : ""}
         <div class="layout">
           <section class="panel panel-pad">${topic ? renderTalkTopic(topic) : ""}</section>
           <aside class="panel panel-pad">
@@ -2601,6 +2821,7 @@
     }
 
     function replaceProgress(next) {
+      ui.situation = null;
       stopAudio();
       cancelWarp();
       Object.assign(state, normalizeState(next));
@@ -2640,6 +2861,7 @@
     function resetAll() {
       const ok = window.confirm("この端末に保存された星間通信局の進捗をリセットします。よろしいですか？");
       if (!ok) return false;
+      ui.situation = null;
       stopAudio();
       cancelWarp();
       const next = { ...freshState(), studentId: state.studentId, gradeMode: state.gradeMode, learningNav: { grade: state.learningNav.grade, lastUnit: "" }, settings: { ...state.settings } };
@@ -2675,6 +2897,7 @@
       const target = event.target.closest("button, [data-sky-word]");
       if (!target) return;
       if (handleExtensionClick(target)) return;
+      if (handleSituationClick(target)) return;
       if (target.dataset.learningGrade) { selectLearningGrade(Number(target.dataset.learningGrade)); return; }
       if (target.dataset.learningUnit) { startLearningUnit(target.dataset.learningUnit); return; }
       if (target.hasAttribute("data-learning-free")) { if (!ui.pack) { state.learningNav = { grade: null, lastUnit: "" }; saveState(); renderHome(); document.getElementById("free-learning")?.scrollIntoView?.({ block: "start" }); document.querySelector("#free-learning .dept-card")?.focus?.({ preventScroll: true }); } return; }

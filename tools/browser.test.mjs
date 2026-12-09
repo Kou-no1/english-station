@@ -89,6 +89,37 @@ try {
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await evaluate('document.getElementById("grade-56").click();setView("home")');
 
+
+  // Field missions: real DOM interaction, all 4 target widths, and state isolation.
+  for (const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]) {
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setView("home");document.querySelector("[data-situation-start=shop]").click()');
+    assert.equal(await evaluate('ui.activeView==="situation" && ui.situation.kind==="shop"'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'shop overflow at '+width);
+    assert.equal(await evaluate('[...document.querySelectorAll(".view.active button")].every(b=>b.getBoundingClientRect().height>=48 && b.getBoundingClientRect().width>=48)'),true,'shop target size at '+width);
+    const snapshot=await evaluate('JSON.stringify(state)');
+    await evaluate('document.querySelector("[data-situation-product=apple]").click();document.querySelector("[data-situation-count=\\"1\\"]").click();document.querySelector("[data-situation-check]").click()');
+    assert.equal(await evaluate('ui.situation.correct===false && ui.situation.mistakes===1'),true);
+    await evaluate('document.querySelector("[data-situation-count=\\"2\\"]").click();document.querySelector("[data-situation-check]").click()');
+    assert.equal(await evaluate('ui.situation.correct'),true);
+    const shopCapture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'field-shop-'+width+'.png'),Buffer.from(shopCapture.data,'base64'));
+    await evaluate('document.querySelector("[data-situation-next]").click();setView("home");document.querySelector("[data-situation-start=route]").click()');
+    assert.equal(await evaluate('ui.situation.kind==="route" && ui.situation.position.y===2'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'route overflow at '+width);
+    assert.equal(await evaluate('[...document.querySelectorAll(".view.active button")].every(b=>b.getBoundingClientRect().height>=48 && b.getBoundingClientRect().width>=48)'),true,'route target size at '+width);
+    await evaluate('document.querySelector("[data-situation-move=right]").click()');
+    assert.equal(await evaluate('ui.situation.position.heading===0 && ui.situation.mistakes===1'),true);
+    await evaluate('document.querySelector("[data-situation-move=straight]").click();document.querySelector("[data-situation-next]").click();document.querySelector("[data-situation-move=right]").click()');
+    assert.equal(await evaluate('ui.situation.position.heading===1 && ui.situation.position.y===1'),true);
+    const routeCapture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'field-route-'+width+'.png'),Buffer.from(routeCapture.data,'base64'));
+    await evaluate('document.querySelector("[data-situation-next]").click();document.querySelector("[data-situation-move=straight]").click();document.querySelector("[data-situation-next]").click();setView("home")');
+    assert.equal(await evaluate('JSON.stringify(state)'),snapshot);
+    assert.equal(await evaluate('ui.situation===null'),true);
+  }
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+
   const colors = [];
   for (const id of ['color_red', 'color_blue']) {
     await evaluate(`setView("vocab");ui.vocabCategory="numbers_colors";ui.vocabIndex=vocabCategories[0].words.findIndex(w=>w.id===${JSON.stringify(id)});renderVocab()`);

@@ -597,3 +597,132 @@ test('free selection and legacy grade controls still work', () => {
   assert.equal(f.run('state.learningNav.grade'),null);
   assert.equal(f.run('state.gradeMode'),'3-4');
 });
+
+
+test('field missions are accessible without a grade selection and do not modify stored progress', () => {
+  const f = fixture();
+  const before = f.run('JSON.stringify(state)');
+  const savedBefore = f.storage.get('interstellar_english_workspace_v1');
+  assert.match(f.node('view-home').innerHTML,/data-situation-start="shop"/);
+  f.click({situationStart:'shop'});
+  assert.equal(f.run('ui.activeView'),'situation');
+  f.click({situationProduct:'apple'});
+  f.click({situationCount:'2'});
+  f.click({},['data-situation-check']);
+  assert.equal(f.run('ui.situation.correct'),true);
+  f.click({},['data-situation-next']);
+  assert.equal(f.run('ui.situation.index'),1);
+  assert.equal(f.run('JSON.stringify(state)'),before);
+  assert.equal(f.storage.get('interstellar_english_workspace_v1'),savedBefore);
+});
+
+test('shop orders use appropriate singular and plural articles and all products have valid quantities', () => {
+  const f = fixture();
+  assert.equal(f.run('shopOrders.length'),6);
+  assert.equal(f.run('sceneOrderText({product:"egg",count:1})'),"I'd like an egg, please.");
+  assert.equal(f.run('sceneOrderText({product:"banana",count:1})'),"I'd like a banana, please.");
+  assert.equal(f.run('sceneOrderText({product:"sandwich",count:3})'),"I'd like three sandwiches, please.");
+  assert.equal(f.run('shopOrders.every(o=>sceneProducts.some(p=>p.id===o.product)&&[1,2,3].includes(o.count))'),true);
+});
+
+test('shop requires both selections, gives specific feedback, and does not accept repeat confirmation', () => {
+  const f = fixture();
+  f.run('startSituation("shop")');
+  assert.equal(f.run('checkShopOrder()'),false);
+  assert.equal(f.run('nextSituation()'),false);
+  assert.equal(f.run('situationSelect("product","nonexistent")'),false);
+  assert.equal(f.run('situationSelect("count",4)'),false);
+  f.run('situationSelect("product","apple");situationSelect("count",1)');
+  assert.equal(f.run('checkShopOrder()'),false);
+  assert.match(f.run('ui.situation.message'),/品物は合っている/);
+  assert.equal(f.run('ui.situation.mistakes'),1);
+  f.run('situationSelect("count",2)');
+  assert.equal(f.run('checkShopOrder()'),true);
+  assert.equal(f.run('checkShopOrder()'),false);
+  assert.equal(f.run('situationSelect("count",3)'),false);
+  assert.equal(f.run('ui.situation.index'),0);
+  assert.equal(f.run('nextSituation()'),true);
+  assert.equal(f.run('nextSituation()'),false);
+});
+
+test('all six orders can be completed and replayed with no persisted score', () => {
+  const f=fixture();
+  f.run('startSituation("shop")');
+  const ok=f.run('shopOrders.every(o=>situationSelect("product",o.product)&&situationSelect("count",o.count)&&checkShopOrder()&&nextSituation())');
+  assert.equal(ok,true);
+  assert.equal(f.run('ui.situation.finished'),true);
+  assert.match(f.node('view-situation').innerHTML,/ミッション完了/);
+  assert.equal(f.run('nextSituation()'),false);
+  f.run('startSituation("shop")');
+  assert.equal(f.run('ui.situation.index'),0);
+  assert.equal(f.run('ui.situation.finished'),false);
+});
+
+test('every route stays in bounds, turns in place, and arrives at its named destination', () => {
+  const f=fixture();
+  assert.equal(f.run('routeCourses.length'),3);
+  assert.equal(f.run('routeCourses.every(c=>{let p={...c.start};for(const m of c.moves){const q=routeMove(p,m);if(!q||((m==="left"||m==="right")&&(q.x!==p.x||q.y!==p.y)))return false;p=q;}return routePlaces[p.y*3+p.x].id===c.goal;})'),true);
+  assert.equal(f.run('routeMove({x:0,y:0,heading:0},"straight")'),null);
+  assert.equal(f.run('routeMove({x:1,y:1,heading:0},"left").heading'),3);
+  assert.equal(f.run('routeMove({x:1,y:1,heading:3},"right").heading'),0);
+});
+
+test('wrong route movement does not move the robot and a correct move is applied only once', () => {
+  const f=fixture();
+  f.run('startSituation("route")');
+  const before=f.run('JSON.stringify(ui.situation.position)');
+  f.click({situationMove:"right"});
+  assert.equal(f.run('JSON.stringify(ui.situation.position)'),before);
+  assert.equal(f.run('ui.situation.mistakes'),1);
+  f.click({situationMove:"straight"});
+  assert.equal(f.run('ui.situation.position.y'),1);
+  assert.equal(f.run('ui.situation.position.heading'),0);
+  f.click({situationMove:"straight"});
+  assert.equal(f.run('ui.situation.position.y'),1);
+  f.click({},['data-situation-next']);
+  f.click({situationMove:"right"});
+  assert.equal(f.run('ui.situation.position.heading'),1);
+  assert.equal(f.run('ui.situation.position.y'),1);
+});
+
+test('all route courses can be played to completion without modifying grade or progress', () => {
+  const f=fixture();
+  f.run('selectLearningGrade(3)');
+  const before=f.run('JSON.stringify(state)');
+  f.run('startSituation("route")');
+  assert.equal(f.run('routeCourses.every(c=>c.moves.every(m=>checkRouteMove(m)&&nextSituation()))'),true);
+  assert.equal(f.run('ui.situation.finished'),true);
+  assert.equal(f.run('JSON.stringify(state)'),before);
+});
+
+test('audio prompt follows the current command and optional subtitles work with audio unavailable', () => {
+  const f=fixture();
+  f.run('state.settings.subtitles=false;startSituation("route")');
+  assert.match(f.node('view-situation').innerHTML,/Listen!/);
+  f.click({},['data-situation-hint']);
+  assert.match(f.node('view-situation').innerHTML,/Go straight\./);
+  f.click({},['data-situation-audio']);
+  assert.equal(f.utterances.at(-1).text,"Go straight.");
+  f.run('checkRouteMove("straight");nextSituation()');
+  assert.equal(f.run('ui.situation.hint'),false);
+  f.click({},['data-situation-audio']);
+  assert.equal(f.utterances.at(-1).text,"Turn right.");
+});
+
+test('field missions do not bypass teacher packs and clear transient data on exit or profile change', () => {
+  const f=fixture();
+  f.run('startSituation("shop");situationSelect("product","apple");setView("home")');
+  assert.equal(f.run('ui.situation'),null);
+  f.run('startSituation("route");applyPack(defaultPack("3-4"))');
+  assert.equal(f.run('ui.situation'),null);
+  assert.equal(f.run('startSituation("route")'),false);
+  assert.equal(f.run('renderSituationEntrance()'),'');
+  f.run('setView("situation")');
+  assert.equal(f.run('ui.activeView'),'home');
+  f.click({},['data-exit-pack']);
+  f.run('startSituation("shop")');
+  const next=f.run('addProfile("別の通信士")');
+  f.run('switchProfile('+JSON.stringify(next)+')');
+  assert.equal(f.run('ui.situation'),null);
+  assert.equal(f.run('state.learningNav.grade'),null);
+});
