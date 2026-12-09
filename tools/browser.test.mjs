@@ -146,6 +146,25 @@ try {
   }
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
 
+
+  // Atlas: category choice, text cue, quiz and viewport checks.
+  for (const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]) {
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('document.getElementById("grade-56").click();setView("home");document.querySelector("[data-go=word-catalog]").click()');
+    assert.equal(await evaluate('ui.activeView==="word-catalog" && document.querySelectorAll("[data-catalog-group]").length===8'),true);
+    await evaluate('document.querySelector("[data-catalog-group=nature]").click()');
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'atlas overflow at '+width);
+    assert.equal(await evaluate('[...document.querySelectorAll(".view.active button")].every(b=>b.getBoundingClientRect().height>=48&&b.getBoundingClientRect().width>=48)'),true);
+    const capture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'vocabulary-atlas-'+width+'.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('document.querySelector("[data-catalog-category=plus_animal_wild]").click()');
+    assert.equal(await evaluate('ui.vocabCategory==="plus_animal_wild" && document.querySelector(".view.active .word-art-text").textContent==="オオカミ"'),true);
+    await evaluate('document.querySelector("[data-vocab-mode=quiz]").click()');
+    assert.equal(await evaluate('ui.vocabQuiz.choices.length===4&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('setView("home")');
+  }
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+
   const colors = [];
   for (const id of ['color_red', 'color_blue']) {
     await evaluate(`setView("vocab");ui.vocabCategory="numbers_colors";ui.vocabIndex=vocabCategories[0].words.findIndex(w=>w.id===${JSON.stringify(id)});renderVocab()`);
@@ -288,7 +307,7 @@ try {
   await call('Page.reload');
   await until(`performance.timeOrigin>${offlineNavigation} && document.readyState==="complete" && typeof ui!=="undefined" && document.getElementById("pack-dialog")?.open`);
   assert.equal(await evaluate('document.querySelector("h1").textContent'), '星間通信局');
-  assert.equal(await evaluate('vocabCategories.flatMap(category=>category.words).length'), 200);
+  assert.equal(await evaluate('vocabCategories.flatMap(category=>category.words).length'), 600);
   assert.equal(await evaluate('getComputedStyle(document.body).backgroundColor'), 'rgb(247, 249, 251)');
   assert.equal(await evaluate('document.querySelector(".guide-header img").complete && document.querySelector(".guide-header img").naturalWidth>0'), true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });

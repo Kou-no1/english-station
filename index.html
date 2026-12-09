@@ -71,6 +71,7 @@
       <section class="view" id="view-phonics"></section>
       <section class="view" id="view-smalltalk"></section>
       <section class="view" id="view-vocab"></section>
+      <section class="view" id="view-word-catalog"></section>
       <section class="view" id="view-gacha"></section>
       <section class="view" id="view-review"></section>
       <section class="view" id="view-mission"></section>
@@ -99,7 +100,12 @@
       return markup.replace(/>(▶|↓|▣|↶|×|■)(?= |<)/g, (_, symbol) => `>${icon({ "▶": "volume-2", "↓": "download", "▣": "printer", "↶": "rotate-ccw", "×": "x", "■": "square" }[symbol])}`);
     }
     function topicSelect(kind, items, selected, label = "テーマ") {
-      return `<label>${label}<select data-topic-select="${kind}" aria-label="${label}">${items.map(item => `<option value="${escapeHtml(item.id)}" ${item.id === selected ? "selected" : ""}>${escapeHtml(item.label)}</option>`).join("")}</select></label>`;
+      const option = item => '<option value="'+escapeHtml(item.id)+'" '+(item.id===selected?'selected':'')+'>'+escapeHtml(item.label)+'</option>';
+      const options = ["vocab","sky"].includes(kind) ? Object.entries(vocabularyGroups).map(([id,name])=>{
+        const list=items.filter(item=>vocabularyGroup(item)===id);
+        return list.length?'<optgroup label="'+escapeHtml(name)+'">'+list.map(option).join("")+'</optgroup>':"";
+      }).join("") : items.map(option).join("");
+      return '<label>'+escapeHtml(label)+'<select data-topic-select="'+kind+'" aria-label="'+escapeHtml(label)+'">'+options+'</select></label>';
     }
     const STORAGE_KEY = "interstellar_english_progress_v1";
 
@@ -497,6 +503,53 @@
       { id: "months", label: "月・誕生日", grade: ["5-6"], color: "#bf9cff", entries: [["January","1がつ","1"],["February","2がつ","2"],["March","3がつ","3"],["April","4がつ","4"],["May","5がつ","5"],["June","6がつ","6"],["July","7がつ","7"],["August","8がつ","8"],["September","9がつ","9"],["October","10がつ","10"],["November","11がつ","11"],["December","12がつ","12"]] }
     ];
     additionalVocabulary.forEach(({ entries, ...category }) => vocabCategories.push({ ...category, words: entries.map(([en, ja, icon, color]) => ({ id: `${category.id}_${en.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, en, ja, icon, ...(color ? { color } : {}) })) }));
+    // Original 200 entries above are immutable. New lexical entries use distinct IDs and meaning cues.
+    const vocabularyGroups = {"basic":"数・色・形","nature":"生き物・自然","food":"食べ物・飲み物","home":"家・生活・からだ","school":"学校・スポーツ・趣味","actions":"動作・気持ち・様子","world":"町・世界・仕事","time":"曜日・時間・行事"};
+    const legacyCategoryGroups = {"numbers_colors":"basic","animals":"nature","foods":"food","school":"school","town_world":"world","actions_feelings":"actions","sports":"school","family_jobs":"home","weather_seasons":"nature","body_parts":"home","numbers_more":"basic","colors_shapes":"basic","foods_more":"food","animals_more":"nature","clothes":"home","school_items":"school","transport":"world","daily_actions":"actions","days_times":"time","months":"time"};
+    const expandedVocabulary = [
+      {"id":"plus_number_15_24","label":"数15〜24","group":"basic","grade":["3-4","5-6"],"color":"#55d7ee","entries":[["fifteen","15"],["sixteen","16"],["seventeen","17"],["eighteen","18"],["nineteen","19"],["twenty","20"],["twenty-one","21"],["twenty-two","22"],["twenty-three","23"],["twenty-four","24"]]},
+      {"id":"plus_number_tens","label":"大きな数","group":"basic","grade":["5-6"],"color":"#55d7ee","entries":[["thirty","30"],["forty","40"],["fifty","50"],["sixty","60"],["seventy","70"],["eighty","80"],["ninety","90"],["hundred","100"],["thousand","1000"],["zero","0"]]},
+      {"id":"plus_colors_shapes_more","label":"色・形・模様","group":"basic","grade":["3-4","5-6"],"color":"#55d7ee","entries":[["brown","ちゃいろ"],["gray","はいいろ"],["gold","金色"],["silver","銀色"],["oval","だえん"],["diamond","ひし形"],["heart","ハート形"],["stripe","しま模様"],["dot","水玉の点"],["pattern","模様"]]},
+      {"id":"plus_sizes_positions","label":"大きさ・位置","group":"basic","grade":["3-4","5-6"],"color":"#55d7ee","entries":[["big","大きい"],["small","小さい"],["long","長い"],["short","短い"],["tall","背が高い"],["low","低い"],["wide","幅が広い"],["narrow","幅がせまい"],["top","上の部分"],["bottom","底の部分"]]},
+      {"id":"plus_animal_wild","label":"野生動物","group":"nature","grade":["3-4","5-6"],"color":"#79dfa7","entries":[["wolf","オオカミ"],["fox","キツネ"],["deer","シカ"],["koala","コアラ"],["kangaroo","カンガルー"],["hippo","カバ"],["rhino","サイ"],["gorilla","ゴリラ"],["camel","ラクダ"],["squirrel","リス"]]},
+      {"id":"plus_animal_ocean","label":"海や川の生き物","group":"nature","grade":["3-4","5-6"],"color":"#79dfa7","entries":[["whale","クジラ"],["dolphin","イルカ"],["shark","サメ"],["octopus","タコ"],["squid","イカ"],["crab","カニ"],["shrimp","エビ"],["seal","アザラシ"],["jellyfish","クラゲ"],["starfish","ヒトデ"]]},
+      {"id":"plus_animal_insects","label":"昆虫・小さな生き物","group":"nature","grade":["3-4","5-6"],"color":"#79dfa7","entries":[["ant","アリ"],["bee","ハチ"],["butterfly","チョウ"],["dragonfly","トンボ"],["beetle","甲虫"],["grasshopper","バッタ"],["ladybug","テントウムシ"],["spider","クモ"],["snail","カタツムリ"],["worm","ミミズ"]]},
+      {"id":"plus_animal_birds","label":"鳥・は虫類など","group":"nature","grade":["3-4","5-6"],"color":"#79dfa7","entries":[["penguin","ペンギン"],["owl","フクロウ"],["eagle","ワシ"],["parrot","オウム"],["swan","ハクチョウ"],["crow","カラス"],["flamingo","フラミンゴ"],["snake","ヘビ"],["lizard","トカゲ"],["frog","カエル"]]},
+      {"id":"plus_fruit_vegetables","label":"もっと野菜・果物","group":"food","grade":["3-4","5-6"],"color":"#f6c65b","entries":[["pear","洋なし"],["pineapple","パイナップル"],["melon","メロン"],["kiwi","キウイフルーツ"],["cherry","さくらんぼ"],["cabbage","キャベツ"],["lettuce","レタス"],["pumpkin","かぼちゃ"],["broccoli","ブロッコリー"],["corn","とうもろこし"]]},
+      {"id":"plus_meals","label":"食事・料理","group":"food","grade":["3-4","5-6"],"color":"#f6c65b","entries":[["sandwich","サンドイッチ"],["hamburger","ハンバーガー"],["salad","サラダ"],["soup","スープ"],["noodles","めん類"],["pasta","パスタ"],["sushi","すし"],["toast","トースト"],["steak","ステーキ"],["omelet","オムレツ"]]},
+      {"id":"plus_snacks_drinks","label":"おやつ・飲み物","group":"food","grade":["3-4","5-6"],"color":"#f6c65b","entries":[["cake","ケーキ"],["cookie","クッキー"],["chocolate","チョコレート"],["candy","あめ"],["ice cream","アイスクリーム"],["popcorn","ポップコーン"],["water","水"],["juice","ジュース"],["tea","お茶"],["coffee","コーヒー"]]},
+      {"id":"plus_ingredients","label":"食材・調味料","group":"food","grade":["5-6"],"color":"#f6c65b","entries":[["cheese","チーズ"],["butter","バター"],["yogurt","ヨーグルト"],["beef","牛肉"],["pork","豚肉"],["ham","ハム"],["salt","塩"],["sugar","砂糖"],["pepper","こしょう"],["flour","小麦粉"]]},
+      {"id":"plus_kitchen","label":"食卓と台所","group":"home","grade":["3-4","5-6"],"color":"#bf9cff","entries":[["cup","カップ"],["glass","コップ"],["plate","皿"],["bowl","深い器"],["spoon","スプーン"],["fork","フォーク"],["knife","ナイフ"],["chopsticks","はし"],["pan","フライパン"],["pot","なべ"]]},
+      {"id":"plus_home_rooms","label":"家の中","group":"home","grade":["3-4","5-6"],"color":"#bf9cff","entries":[["house","家"],["room","部屋"],["kitchen","台所"],["bathroom","浴室"],["bedroom","寝室"],["living room","居間"],["door","ドア"],["window","窓"],["wall","壁"],["floor","床"]]},
+      {"id":"plus_home_items","label":"家具・生活用品","group":"home","grade":["3-4","5-6"],"color":"#bf9cff","entries":[["bed","ベッド"],["table","テーブル"],["sofa","ソファ"],["lamp","ランプ"],["mirror","鏡"],["curtain","カーテン"],["blanket","毛布"],["pillow","まくら"],["towel","タオル"],["soap","せっけん"]]},
+      {"id":"plus_clothing_more","label":"服と身につけるもの","group":"home","grade":["3-4","5-6"],"color":"#bf9cff","entries":[["sweater","セーター"],["coat","コート"],["shorts","半ズボン"],["jeans","ジーンズ"],["uniform","制服"],["gloves","手袋"],["scarf","マフラー"],["boots","ブーツ"],["belt","ベルト"],["watch","腕時計"]]},
+      {"id":"plus_people_more","label":"身近な人","group":"home","grade":["3-4","5-6"],"color":"#bf9cff","entries":[["friend","友だち"],["child","子ども"],["baby","赤ちゃん"],["parent","親"],["uncle","おじ"],["aunt","おば"],["cousin","いとこ"],["neighbor","近所の人"],["classmate","クラスメート"],["student","児童・生徒"]]},
+      {"id":"plus_classroom_more","label":"学校の道具","group":"school","grade":["3-4","5-6"],"color":"#9fd7ff","entries":[["pencil case","筆箱"],["paper","紙"],["marker","マーカー"],["chalk","チョーク"],["board","黒板"],["folder","フォルダー"],["dictionary","辞書"],["map","地図"],["calendar","カレンダー"],["brush","筆"]]},
+      {"id":"plus_school_places","label":"校内の場所","group":"school","grade":["5-6"],"color":"#9fd7ff","entries":[["classroom","教室"],["gym","体育館"],["playground","運動場"],["hallway","廊下"],["entrance","入口"],["office","事務室"],["stairs","階段"],["restroom","トイレ"],["music room","音楽室"],["science room","理科室"]]},
+      {"id":"plus_school_subjects","label":"教科・学校生活","group":"school","grade":["5-6"],"color":"#9fd7ff","entries":[["Japanese","国語"],["social studies","社会"],["art","図画工作"],["home economics","家庭科"],["lesson","授業"],["homework","宿題"],["test","テスト"],["question","質問"],["answer","答え"],["practice","練習"]]},
+      {"id":"plus_sports_more","label":"スポーツ・運動","group":"school","grade":["3-4","5-6"],"color":"#9fd7ff","entries":[["golf","ゴルフ"],["rugby","ラグビー"],["judo","柔道"],["karate","空手"],["boxing","ボクシング"],["gymnastics","体操"],["cycling","自転車競技"],["hiking","ハイキング"],["surfing","サーフィン"],["running","ランニング"]]},
+      {"id":"plus_hobbies","label":"趣味・遊び","group":"school","grade":["3-4","5-6"],"color":"#9fd7ff","entries":[["painting","絵を描くこと"],["reading","読書"],["dancing","ダンスをすること"],["singing","歌を歌うこと"],["camping","キャンプ"],["fishing","魚釣り"],["shopping","買い物"],["traveling","旅行すること"],["gardening","園芸"],["photography","写真撮影"]]},
+      {"id":"plus_music_arts","label":"楽器・表現","group":"school","grade":["3-4","5-6"],"color":"#9fd7ff","entries":[["piano","ピアノ"],["guitar","ギター"],["violin","バイオリン"],["flute","フルート"],["drum","太鼓"],["trumpet","トランペット"],["recorder","リコーダー"],["song","歌"],["picture","絵"],["movie","映画"]]},
+      {"id":"plus_body_more","label":"からだの部分","group":"home","grade":["3-4","5-6"],"color":"#bf9cff","entries":[["finger","手の指"],["toe","足の指"],["neck","首"],["shoulder","肩"],["knee","ひざ"],["elbow","ひじ"],["back","背中"],["face","顔"],["tooth","歯"],["stomach","おなか"]]},
+      {"id":"plus_daily_routine_words","label":"生活の動作","group":"actions","grade":["5-6"],"color":"#ff9278","entries":[["get up","起きる"],["brush my teeth","歯をみがく"],["wash my face","顔を洗う"],["get dressed","服を着る"],["have breakfast","朝食をとる"],["go to school","学校へ行く"],["come home","帰宅する"],["take a bath","お風呂に入る"],["do homework","宿題をする"],["go to bed","寝床に入る"]]},
+      {"id":"plus_action_more","label":"よく使う動詞","group":"actions","grade":["3-4","5-6"],"color":"#ff9278","entries":[["open","開ける"],["close","閉める"],["sit","座る"],["stand","立つ"],["look","見る"],["touch","さわる"],["throw","投げる"],["catch","受け止める"],["push","押す"],["pull","引く"]]},
+      {"id":"plus_action_learning","label":"学び・会話の動詞","group":"actions","grade":["5-6"],"color":"#ff9278","entries":[["ask","たずねる"],["tell","伝える"],["show","見せる"],["learn","学ぶ"],["teach","教える"],["study","勉強する"],["think","考える"],["remember","覚えている"],["forget","忘れる"],["understand","理解する"]]},
+      {"id":"plus_action_life","label":"生活・移動の動詞","group":"actions","grade":["5-6"],"color":"#ff9278","entries":[["buy","買う"],["sell","売る"],["pay","支払う"],["give","あげる"],["take","取る"],["bring","持ってくる"],["carry","運ぶ"],["help","助ける"],["make","作る"],["use","使う"]]},
+      {"id":"plus_feelings_more","label":"気持ち・体調","group":"actions","grade":["3-4","5-6"],"color":"#ff9278","entries":[["excited","わくわくした"],["surprised","おどろいた"],["scared","こわがっている"],["worried","心配している"],["bored","たいくつな"],["nervous","緊張している"],["thirsty","のどがかわいた"],["sick","具合が悪い"],["fine","元気な"],["proud","誇らしい"]]},
+      {"id":"plus_adjectives","label":"ものの様子","group":"actions","grade":["5-6"],"color":"#ff9278","entries":[["new","新しい"],["old","古い"],["fast","速い"],["slow","遅い"],["easy","かんたんな"],["difficult","むずかしい"],["clean","きれいな"],["dirty","よごれた"],["strong","強い"],["weak","弱い"]]},
+      {"id":"plus_nature_land","label":"自然・地形","group":"nature","grade":["3-4","5-6"],"color":"#79dfa7","entries":[["mountain","山"],["river","川"],["lake","湖"],["sea","海"],["island","島"],["forest","森林"],["tree","木"],["flower","花"],["grass","草"],["stone","石"]]},
+      {"id":"plus_nature_sky","label":"空・自然現象","group":"nature","grade":["5-6"],"color":"#79dfa7","entries":[["sun","太陽"],["moon","月（天体）"],["cloud","雲"],["rain","雨"],["snow","雪"],["wind","風"],["rainbow","虹"],["storm","あらし"],["thunder","雷の音"],["sky","空"]]},
+      {"id":"plus_town_places","label":"町の施設","group":"world","grade":["5-6"],"color":"#55d7ee","entries":[["museum","博物館"],["zoo","動物園"],["aquarium","水族館"],["restaurant","レストラン"],["cafe","カフェ"],["bakery","パン屋"],["post office","郵便局"],["bank","銀行"],["hotel","ホテル"],["airport","空港"]]},
+      {"id":"plus_travel_more","label":"交通・旅行","group":"world","grade":["5-6"],"color":"#55d7ee","entries":[["subway","地下鉄"],["truck","トラック"],["motorcycle","オートバイ"],["helicopter","ヘリコプター"],["ticket","切符"],["passport","パスポート"],["suitcase","スーツケース"],["bridge","橋"],["road","道路"],["traffic light","信号機"]]},
+      {"id":"plus_location_words","label":"位置を伝える言葉","group":"world","grade":["5-6"],"color":"#55d7ee","entries":[["left","左"],["right","右"],["straight","まっすぐ"],["near","近く"],["far","遠く"],["next to","となりに"],["between","間に"],["behind","後ろに"],["in front of","前に"],["across from","向かいに"]]},
+      {"id":"plus_countries_more","label":"世界の国","group":"world","grade":["5-6"],"color":"#55d7ee","entries":[["China","中国"],["India","インド"],["Korea","韓国"],["France","フランス"],["Italy","イタリア"],["Germany","ドイツ"],["Spain","スペイン"],["Egypt","エジプト"],["Mexico","メキシコ"],["Thailand","タイ"]]},
+      {"id":"plus_jobs_more","label":"仕事・将来の夢","group":"world","grade":["5-6"],"color":"#55d7ee","entries":[["nurse","看護師"],["dentist","歯科医師"],["firefighter","消防士"],["pilot","パイロット"],["driver","運転手"],["chef","料理人"],["artist","芸術家"],["singer","歌手"],["scientist","科学者"],["engineer","技術者"]]},
+      {"id":"plus_time_more","label":"時を表す言葉","group":"time","grade":["5-6"],"color":"#f6c65b","entries":[["today","今日"],["tomorrow","明日"],["yesterday","昨日"],["week","週"],["month","月（期間）"],["year","年"],["hour","時間（1時間）"],["minute","分"],["evening","夕方から夜"],["noon","正午"]]},
+      {"id":"plus_ordinal_numbers","label":"順番を表す数","group":"time","grade":["5-6"],"color":"#f6c65b","entries":[["first","1番目"],["second","2番目"],["third","3番目"],["fourth","4番目"],["fifth","5番目"],["sixth","6番目"],["seventh","7番目"],["eighth","8番目"],["ninth","9番目"],["tenth","10番目"]]},
+      {"id":"plus_events","label":"行事・思い出","group":"time","grade":["5-6"],"color":"#f6c65b","entries":[["birthday","誕生日"],["festival","祭り"],["party","パーティー"],["holiday","休日"],["trip","小旅行"],["concert","コンサート"],["competition","大会"],["picnic","ピクニック"],["summer vacation","夏休み"],["New Year","新年"]]}
+    ];
+    expandedVocabulary.forEach(({entries,...category})=>vocabCategories.push({...category, words:entries.map(([en,ja])=>({id:`${category.id}_${en.toLowerCase().replace(/[^a-z0-9]+/g,"_")}`,en,ja,icon:ja,textCue:true}))}));
+    function vocabularyGroup(category) { return category.group || legacyCategoryGroups[category.id] || "basic"; }
     const courseUnits = Object.fromEntries(vocabCategories.map(category => [category.id, category.label]));
     for (const category of vocabCategories) for (const word of category.words) { word.unit = courseUnits[category.id]; word.tags = [category.id]; }
 
@@ -732,6 +785,7 @@
     const ui = {
       activeView: "home",
       vocabCategory: "numbers_colors",
+      catalogGroup: "",
       vocabIndex: 0,
       vocabMode: "flash",
       vocabRevealed: false,
@@ -878,7 +932,7 @@
     function exerciseFor(entry) {
       if (entry.kind === "vocab") {
         const item = availableWords().find(word => word.id === entry.id);
-        return { prompt: "音に合う絵はどれ？", item, choices: shuffle([item, ...vocabAlternatives(item)]) };
+        return { prompt: "聞いた英語の意味はどれ？", item, choices: shuffle([item, ...vocabAlternatives(item)]) };
       }
       if (entry.kind === "phonics") {
         const item = availablePhonics().find(signal => signal.id === entry.id);
@@ -938,18 +992,26 @@
       renderReview();
     }
 
+    function vocabularySoundKey(en) {
+      const key=en.toLowerCase();
+      const homophones={two:"to",too:"to",right:"write",sea:"see",one:"won",four:"for",eight:"ate",blue:"blew",hear:"here",no:"know",flower:"flour",sun:"son",week:"weak",night:"knight"};
+      return homophones[key]||key;
+    }
+
     function pictureKey(word) { return word.art || `${word.icon}:${word.color || ""}`; }
 
     function vocabAlternatives(word) {
       const pictures = new Set([pictureKey(word)]);
-      const sounds = new Set([word.en.toLowerCase()]);
+      const sounds = new Set([vocabularySoundKey(word.en)]);
+      const meanings = new Set([word.ja]);
       const choices = [];
       for (const candidate of shuffle(availableWords())) {
         const picture = pictureKey(candidate);
-        const sound = candidate.en.toLowerCase();
-        if (pictures.has(picture) || sounds.has(sound)) continue;
+        const sound = vocabularySoundKey(candidate.en);
+        if (pictures.has(picture) || sounds.has(sound) || meanings.has(candidate.ja)) continue;
         pictures.add(picture);
         sounds.add(sound);
+        meanings.add(candidate.ja);
         choices.push(candidate);
         if (choices.length === 3) break;
       }
@@ -1691,6 +1753,7 @@
     }
 
     function wordArt(word) {
+      if (word.textCue) return `<span class="word-art word-art-text" aria-hidden="true">${escapeHtml(word.ja)}</span>`;
       const drawings = {
         school_items_eraser: '<path d="M18 65 42 30h42L60 65Z" fill="#f582bd" stroke="#263b4b" stroke-width="3"/><path d="m18 65 18 15h42L60 65Z" fill="#ededee"/><path d="m42 30 18 15h42L84 30Z" fill="#a6dce8"/>',
         school_items_desk: '<path d="M10 35h80v16H10Z" fill="#79dfa7"/><path d="M20 51v36M80 51v36" stroke="#d9e8ed" stroke-width="8"/>',
@@ -1751,7 +1814,7 @@
     }
 
     function setView(view) {
-      if (["situation","phrases"].includes(view) && ui.pack) view = "home";
+      if (["situation","phrases","word-catalog"].includes(view) && ui.pack) view = "home";
       if (view !== "phrases" && ui.activeView === "phrases") ui.phrasePractice = null;
       if (view !== "situation" && ui.activeView === "situation") ui.situation = null;
       stopAudio();
@@ -1768,6 +1831,7 @@
       updateStatus();
       renderHome();
       if (ui.activeView === "vocab") renderVocab();
+      if (ui.activeView === "word-catalog") renderWordCatalog();
       if (ui.activeView === "gacha") renderGacha();
       if (ui.activeView === "phonics") renderPhonics();
       if (ui.activeView === "smalltalk") renderSmallTalk();
@@ -2147,6 +2211,7 @@
             ${renderSituationEntrance()}
             <div class="welcome-row"><div><h2>自由に学ぶ・今日の学習</h2><p class="rank-inline">${icon("star")} ${rankName(state.rankHighWater)}</p></div><div class="home-progress"><span>通信士の成長</span><div class="meter"><span>進捗</span><span class="meter-track"><span class="meter-fill" style="--value:${progress.overall}%"></span></span><span>${progress.overall}%</span></div></div></div>
             <div class="mission-board">${cards}</div>
+            ${!ui.pack ? renderCatalogEntrance() : ""}
             <div class="activity-band"><button type="button" data-start-review ${reviewItems().length ? "" : "disabled"}>${icon("refresh-cw")}<span><strong>今日の復習</strong><small>${reviewItems().length ? `復習するもの ${reviewItems().length}件` : "今はありません"}</small></span></button><button type="button" data-start-mission>${icon("rocket")}<span><strong>ミッション</strong><small>音・単語・表現・会話</small></span></button><button type="button" data-start-pair>${icon("users")}<span><strong>ペアで話す</strong><small>じぶんのこと</small></span></button></div>
             ${ui.reviewFinished ? `<p role="status">復習セットが終了しました。</p>` : ""}
         </section>
@@ -2203,8 +2268,8 @@
 
     function renderSkyMap(focusCategory = "") {
       const available = availableCategories();
-      const selected = available.find(category => category.id === focusCategory);
-      const categories = selected ? [selected] : available;
+      const selected = available.find(category => category.id === focusCategory) || available[0];
+      const categories = selected ? [selected] : [];
       const groups = categories.map(category => {
         const categoryPoints = constellationPoints(category);
         const words = category.words;
@@ -2226,6 +2291,29 @@
       const index = selected ? vocabCategories.findIndex(category => category.id === selected.id) : 0;
       const viewBox = selected ? `${index % 5 * 190} ${Math.floor(index / 5) * 210} 210 220` : `0 0 1000 ${Math.max(260, Math.ceil(vocabCategories.length / 5) * 210 + 30)}`;
       return `<svg viewBox="${viewBox}" role="img" aria-label="自分の星図">${groups}</svg>`;
+    }
+
+
+    function renderCatalogEntrance() {
+      const cats=availableCategories(),total=cats.reduce((n,c)=>n+c.words.length,0);
+      return '<button type="button" class="catalog-entrance" data-go="word-catalog"><span class="catalog-sample" aria-hidden="true"><b>apple</b><span>りんご</span></span><span><strong>単語をテーマから探す</strong><small>今の学年モード：'+cats.length+'テーマ・'+total+'語句</small></span>'+icon("arrow-right")+'</button>';
+    }
+    function startCatalogCategory(id) {
+      if(ui.pack||!availableCategories().some(c=>c.id===id))return false;
+      const category=availableCategories().find(c=>c.id===id);
+      stopAudio();
+      ui.vocabCategory=id;ui.vocabMode="flash";
+      ui.vocabIndex=Math.max(0,category.words.findIndex(w=>!state.vocab.mastered.includes(w.id)));
+      ui.vocabQuiz=null;ui.vocabRevealed=false;ui.vocabAnswered=false;ui.vocabRecent=[];ui.vocabVisited=[];ui.reviewing=false;ui.reviewQueue=[];
+      delete ui.feedback["vocab:main"];setView("vocab");return true;
+    }
+    function renderWordCatalog() {
+      const cats=availableCategories(),groups=Object.entries(vocabularyGroups).map(([id,label])=>({id,label,cats:cats.filter(c=>vocabularyGroup(c)===id)})).filter(g=>g.cats.length);
+      const selected=groups.find(g=>g.id===ui.catalogGroup);
+      const groupCards=groups.map(g=>'<button type="button" class="catalog-group" aria-pressed="'+(g.id===selected?.id)+'" data-catalog-group="'+g.id+'"><strong>'+escapeHtml(g.label)+'</strong><small>'+g.cats.length+'テーマ ・ '+g.cats.reduce((n,c)=>n+c.words.length,0)+'語句</small></button>').join("");
+      const themeCards=selected?selected.cats.map(c=>{const done=c.words.filter(w=>state.vocab.mastered.includes(w.id)).length;
+        const example=c.words[0];return '<button type="button" class="catalog-theme" data-catalog-category="'+c.id+'"><span class="catalog-sample"><b lang="en">'+escapeHtml(example.en)+'</b><span>'+escapeHtml(example.ja)+'</span></span><span><strong>'+escapeHtml(c.label)+'</strong><small>'+done+'/'+c.words.length+' 星 ・ '+(done===c.words.length?'練習済み':done?'取り組み中':'これから')+'</small></span>'+icon("arrow-right")+'</button>';}).join(""):"";
+      renderInto("view-word-catalog",'<section class="situation-shell"><div class="situation-head"><div><p class="learning-kicker">VOCABULARY ATLAS</p><h2>単語のテーマを探す</h2><p>今の学年モード：'+(state.gradeMode==="3-4"?"3・4年":"5・6年")+' ・ '+cats.length+'テーマ</p></div><button type="button" data-go="vocab">単語練習へ</button></div><h3>1. 学びたい分野は？</h3><div class="catalog-groups">'+groupCards+'</div><h3 class="catalog-section-title">2. 練習したいテーマ</h3>'+(selected?'<div class="catalog-themes">'+themeCards+'</div>':'<p>上の分野をえらぶと、テーマが表示されるよ。</p>')+'<p class="situation-note">学年はおすすめの目安です。上の学年モードを切り替えると発展のテーマも選べます。新しい語句は日本語の意味カードから練習します。</p></section>');
     }
 
     function renderVocab() {
@@ -2257,6 +2345,7 @@
           <section class="panel panel-pad">${card}</section>
           <aside class="panel panel-pad">
             <h3>星座の記録</h3>
+            ${!ui.pack && !ui.reviewing ? `<button type="button" class="catalog-backlink" data-go="word-catalog">テーマから単語を探す ${icon("arrow-right")}</button>` : ""}
             <div class="constellation-list">${renderConstellationList(category ? [category] : [])}</div>
             <details><summary>ほかの星座</summary><div class="constellation-list">${list}</div></details>
           </aside>
@@ -3005,6 +3094,8 @@
       if (handleExtensionClick(target)) return;
       if (handleSituationClick(target)) return;
       if (handlePhraseClick(target)) return;
+      if (target.dataset.catalogGroup && !ui.pack && ui.activeView==="word-catalog") { ui.catalogGroup=Object.hasOwn(vocabularyGroups,target.dataset.catalogGroup)?target.dataset.catalogGroup:"";renderWordCatalog();return; }
+      if (target.dataset.catalogCategory && !ui.pack && ui.activeView==="word-catalog") { startCatalogCategory(target.dataset.catalogCategory);return; }
       if (target.dataset.learningGrade) { selectLearningGrade(Number(target.dataset.learningGrade)); return; }
       if (target.dataset.learningUnit) { startLearningUnit(target.dataset.learningUnit); return; }
       if (target.hasAttribute("data-learning-free")) { if (!ui.pack) { state.learningNav = { grade: null, lastUnit: "" }; saveState(); renderHome(); document.getElementById("free-learning")?.scrollIntoView?.({ block: "start" }); document.querySelector("#free-learning .dept-card")?.focus?.({ preventScroll: true }); } return; }

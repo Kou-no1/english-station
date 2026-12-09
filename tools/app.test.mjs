@@ -245,8 +245,8 @@ test('progress replacement clears in-flight exercises and pending awards', () =>
 
 test('course content covers the promised scope and has stable unique identifiers', () => {
   const f = fixture();
-  assert.equal(f.run('vocabCategories.length'), 20);
-  assert.equal(f.run('vocabCategories.flatMap(c=>c.words).length'), 200);
+  assert.equal(f.run('vocabCategories.length'), 60);
+  assert.equal(f.run('vocabCategories.flatMap(c=>c.words).length'), 600);
   assert.equal(f.run('phonicsItems.filter(p=>p.level===1).length'), 26);
   assert.equal(f.run('phonicsItems.length'), 44);
   assert.equal(f.run('smallTalkTopics.length'), 9);
@@ -381,7 +381,7 @@ test('lesson answer quota rejects further answers and exiting restores free navi
   assert.equal(f.run('Object.keys(state.retention).length'), 0);
   f.click({}, ['data-exit-pack']);
   assert.equal(f.run('ui.pack'), null);
-  assert.equal(f.run('availableCategories().length'), 20);
+  assert.equal(f.run('availableCategories().length'), 60);
 });
 
 test('classroom snapshots deduplicate identities, reject stale imports, and do not replace active learning', () => {
@@ -405,7 +405,7 @@ test('CSV output escapes formulas and quotations and quiz rows match template co
   assert.ok(csv.includes("'@SUM(A1)"));
   assert.ok(csv.includes('A""B'));
   const rows = f.run('quizExportRows(vocabCategories.flatMap(category=>category.words))');
-  assert.equal(rows.length, 200);
+  assert.equal(rows.length, 600);
   for (const row of rows) {
     assert.equal(row.length, 7);
     assert.equal(row[5], 20);
@@ -783,4 +783,60 @@ test('phrase practice is unavailable during teacher packs and clears temporary s
   f.click({},['data-exit-pack']);
   f.run('openPhrasePractice();startPhrasePractice("greeting");setView("home")');
   assert.equal(f.run('ui.phrasePractice'),null);
+});
+
+
+test('vocabulary expansion appends 400 new entries without colliding with the original 200',()=>{
+  const f=fixture();
+  assert.equal(f.run('vocabCategories.slice(0,20).flatMap(c=>c.words).length'),200);
+  assert.equal(f.run('vocabCategories.slice(20).length'),40);
+  assert.equal(f.run('vocabCategories.slice(20).every(c=>c.id.startsWith("plus_")&&c.words.length===10&&c.words.every(w=>w.id.startsWith(c.id+"_")&&w.textCue&&w.ja))'),true);
+  assert.equal(f.run('new Set(vocabCategories.flatMap(c=>c.words.map(w=>w.en.toLowerCase()))).size'),599);
+  assert.equal(f.run('Object.keys(vocabularyGroups).length'),8);
+  assert.equal(f.run('vocabCategories.every(c=>Object.hasOwn(vocabularyGroups,vocabularyGroup(c)))'),true);
+});
+test('legacy words, acquired stars, badges, records and rank survive the expansion',()=>{
+  const f=fixture();
+  const old=f.run('vocabCategories.find(c=>c.id==="animals").words.map(w=>w.id)');
+  f.run('for(const w of vocabCategories.find(c=>c.id==="animals").words){markWord(w.id,true);markWord(w.id,true)}');
+  assert.equal(f.run('state.vocab.categoriesComplete.includes("animals")'),true);
+  const raw=f.run('exportProgress()');
+  const resumed=fixture(JSON.stringify(JSON.parse(raw).progress));
+  assert.equal(resumed.run('state.vocab.categoriesComplete.includes("animals")'),true);
+  assert.equal(resumed.run('state.vocab.badges.includes("animals")'),true);
+  assert.equal(resumed.run('state.vocab.mastered.length'),old.length);
+  assert.equal(resumed.run('state.vocab.records.animal_dog.correct'),2);
+  assert.equal(resumed.run('state.vocab.mastered.some(id=>id.startsWith("plus_"))'),false);
+  assert.equal(f.run('JSON.stringify(state.vocab.mastered)'),JSON.stringify(old));
+});
+test('group catalog finds new words, starts the matching theme, and honors grade and pack restrictions',()=>{
+  const f=fixture();
+  f.run('setView("word-catalog")');
+  assert.match(f.node('view-word-catalog').innerHTML,/data-catalog-group="nature"/);
+  f.click({catalogGroup:"nature"});
+  assert.match(f.node('view-word-catalog').innerHTML,/data-catalog-category="plus_animal_wild"/);
+  f.click({catalogCategory:"plus_animal_wild"});
+  assert.equal(f.run('ui.activeView'),'vocab');
+  assert.equal(f.run('ui.vocabCategory'),'plus_animal_wild');
+  assert.match(f.node('view-vocab').innerHTML,/word-art-text/);
+  f.run('selectLearningGrade(3);setView("word-catalog");ui.catalogGroup="world";renderWordCatalog()');
+  assert.equal(f.run('startCatalogCategory("plus_countries_more")'),false);
+  f.run('applyPack(defaultPack("3-4"))');
+  assert.equal(f.run('startCatalogCategory("plus_animal_wild")'),false);
+  f.run('setView("word-catalog")');
+  assert.equal(f.run('ui.activeView'),'home');
+});
+test('new vocabulary saves and exports through the existing version 3 format',()=>{
+  const f=fixture();
+  f.run('startCatalogCategory("plus_animal_wild");markWord("plus_animal_wild_wolf",true);markWord("plus_animal_wild_wolf",true)');
+  assert.equal(f.run('state.vocab.mastered.includes("plus_animal_wild_wolf")'),true);
+  const json=f.run('exportProgress()');
+  assert.equal(JSON.parse(json).formatVersion,3);
+  assert.equal(f.run('parseProgressImport('+JSON.stringify(json)+').vocab.mastered.includes("plus_animal_wild_wolf")'),true);
+});
+test('new listening alternatives avoid known same-sounding words and duplicate meanings',()=>{
+  const f=fixture();
+  assert.equal(f.run('vocabularySoundKey("right")===vocabularySoundKey("write")'),true);
+  assert.equal(f.run('vocabularySoundKey("flower")===vocabularySoundKey("flour")'),true);
+  assert.equal(f.run('availableWords().every(w=>{const a=[w,...vocabAlternatives(w)];return a.length===4&&new Set(a.map(x=>vocabularySoundKey(x.en))).size===4&&new Set(a.map(x=>x.ja)).size===4})'),true);
 });
