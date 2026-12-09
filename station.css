@@ -395,3 +395,43 @@ dialog::backdrop { background: #25333e70; backdrop-filter: blur(3px); }
   .print-card svg { width: 42px; height: 42px; }
   .print-card h3 { margin: 8px 0; font-size: 20px; }
 }
+
+/* Grade mission route: local-first, keyboard-operable and independent of lesson packs. */
+.learning-nav { background:#fff; border:1px solid #c8dce2; border-radius:16px; padding:clamp(14px,2.2vw,28px); margin:0 0 24px; }
+.learning-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+.learning-heading h2 { margin:0; font-size:clamp(21px,2.8vw,28px); }
+.learning-kicker { font-size:12px; font-weight:800; letter-spacing:.09em; color:#086575; margin:0 0 3px; }
+.learning-free { min-height:48px; color:#185468; background:#f3f9fb; border-color:#8aadb9; }
+.learning-grades { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.learning-grade { flex-direction:column; align-items:center; min-height:64px; padding:8px; gap:1px; border:2px solid #a8c9d3; background:#f3f9fb; color:#194657; }
+.learning-grade strong { font-size:19px; }
+.learning-grade small { font-size:12px; color:#385f70; }
+.learning-grade[aria-pressed="true"] { border-color:#096779; background:#126578; color:#fff; box-shadow:0 0 0 2px #12657833; }
+.learning-grade[aria-pressed="true"] small { color:#fff; }
+.learning-grade[aria-pressed="true"] strong::after { content:" ✓"; }
+.learning-help { font-size:16px; color:#365665; margin:14px 0 0; }
+.learning-recommend { margin-top:16px; }
+.learning-recommend h3,.learning-other-title { margin:0 0 4px; font-size:18px; }
+.learning-recommend p { margin:0 0 8px; color:#365665; font-size:14px; }
+.learning-other-title { margin-top:18px; margin-bottom:8px; }
+.learning-units { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.learning-unit { display:grid; grid-template-columns:minmax(72px,112px) minmax(0,1fr) 20px; text-align:left; justify-content:stretch; align-items:center; gap:12px; width:100%; min-height:104px; padding:12px; border:1px solid #94aebc; border-radius:12px; background:#fff; }
+.learning-unit-primary { min-height:112px; border:2px solid #126578; background:#e9f6f8; }
+.learning-preview { display:flex; justify-content:center; align-items:center; min-height:68px; padding:8px 6px; text-align:center; overflow-wrap:anywhere; font-family:var(--mono); font-size:clamp(15px,1.6vw,20px); font-weight:800; border-radius:9px; border:1px solid #b1cbd4; color:#174d60; background:#eaf6f8; }
+.learning-preview[data-kind="smalltalk"] { background:#fff0e9; border-color:#d7b5a7; color:#793d2e; border-radius:12px 12px 12px 3px; }
+.learning-preview[data-kind="vocab"] { background:#fff6d9; border-color:#cbb673; color:#73500f; }
+.learning-unit-copy { min-width:0; display:grid; gap:3px; white-space:normal; overflow-wrap:anywhere; }
+.learning-unit-copy small { color:#405b68; font-size:12px; font-weight:700; }
+.learning-unit-copy strong { font-size:17px; line-height:1.4; }
+.learning-unit-copy > span { font-size:14px; font-weight:500; line-height:1.45; color:#38535e; }
+.learning-arrow { color:#14697b; width:20px; }
+.learning-resume { display:flex; align-items:center; justify-content:flex-start; text-align:left; width:100%; margin-top:12px; padding:12px; background:#fff; border-color:#8aadb9; }
+.learning-resume > span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.learning-resume small { display:block; font-weight:500; font-size:13px; color:#38535e; }
+.learning-source { margin-top:14px; color:#405b68; font-size:13px; }
+.learning-source summary { cursor:pointer; min-height:48px; display:list-item; padding:12px 0; }
+.learning-source p { margin:6px 0; }
+.learning-source a { color:#125f7d; }
+#free-learning { scroll-margin-top:16px; }
+@media (max-width:760px) { .learning-units { grid-template-columns:1fr; } }
+@media (max-width:520px) { .learning-grades { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .learning-grade { min-height:58px; } .learning-unit { grid-template-columns:minmax(64px,86px) minmax(0,1fr) 18px; padding:9px; gap:8px; } .learning-unit-copy strong { font-size:16px; } .learning-heading { gap:8px; } .learning-heading .learning-free { padding:8px 10px; } .learning-unit-copy > span { font-size:14px; } }

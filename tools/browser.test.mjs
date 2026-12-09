@@ -71,6 +71,24 @@ try {
       }
     }
   }
+
+  // Exercise the new self-study entry at each supported viewport, then clear it for legacy flow tests.
+  for (const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]) {
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setView("home");document.querySelector("[data-learning-grade=\\"3\\"]").click()');
+    assert.equal(await evaluate('state.learningNav.grade===3 && document.querySelector("[data-learning-grade=\\"3\\"]").getAttribute("aria-pressed")==="true"'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evaluate('[...document.querySelectorAll(".learning-grade,.learning-unit")].every(b=>b.getBoundingClientRect().height>=48 && b.getBoundingClientRect().width>=48)'),true);
+    const capture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'learning-route-'+width+'.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('document.querySelector("[data-learning-unit=g3-hello]").click()');
+    assert.equal(await evaluate('ui.activeView==="smalltalk" && ui.smallTalkTopic==="greeting" && state.learningNav.lastUnit==="g3-hello"'),true);
+    await evaluate('setView("home");document.querySelector("[data-learning-free]").click()');
+    assert.equal(await evaluate('state.learningNav.grade===null'),true);
+  }
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await evaluate('document.getElementById("grade-56").click();setView("home")');
+
   const colors = [];
   for (const id of ['color_red', 'color_blue']) {
     await evaluate(`setView("vocab");ui.vocabCategory="numbers_colors";ui.vocabIndex=vocabCategories[0].words.findIndex(w=>w.id===${JSON.stringify(id)});renderVocab()`);
@@ -141,7 +159,7 @@ try {
   await evaluate('setView("smalltalk");const talkSelect=document.querySelector("[data-topic-select=talk]");talkSelect.value="shopping";talkSelect.dispatchEvent(new Event("change",{bubbles:true}));true');
   assert.equal(await evaluate('ui.smallTalkTopic'), 'shopping');
   assert.equal(await evaluate('state.missions.completed'), 1);
-  await evaluate('startPair();ui.pair.topic="likes";renderPair();document.querySelector("details").open=true;const field=document.querySelector("[data-personal=like]");field.value="curry";field.dispatchEvent(new Event("change",{bubbles:true}))');
+  await evaluate('startPair();ui.pair.topic="likes";renderPair();document.querySelector(".view.active details").open=true;const field=document.querySelector("[data-personal=like]");field.value="curry";field.dispatchEvent(new Event("change",{bubbles:true}))');
   await until('state.personal.like==="curry"');
   for (let turn = 0; turn < 4; turn++) await evaluate('document.querySelector("[data-pair-next]").click()');
   for (let index = 0; index < 3; index++) {

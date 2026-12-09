@@ -511,3 +511,89 @@ test('all local UI assets and Lucide icons are bundled for offline use', () => {
   assert.ok(worker.includes('assets/guide.webp'));
   assert.ok(!html.includes('<style>'));
 });
+
+
+test('grade navigation starts unselected and preserves legacy grade mode and progress', () => {
+  const f = fixture(JSON.stringify({gradeMode:"3-4",vocab:{mastered:["num_one"]}}));
+  assert.equal(f.run('state.learningNav.grade'), null);
+  assert.equal(f.run('state.gradeMode'), '3-4');
+  assert.equal(f.run('state.vocab.mastered.includes("num_one")'), true);
+  assert.match(f.node('view-home').innerHTML,/data-learning-grade="3"/);
+  assert.match(f.node('view-home').innerHTML,/data-learning-free/);
+});
+
+test('all 22 learning routes point to available content for their recommended grade', () => {
+  const f = fixture();
+  assert.equal(f.run('learningUnits.length'),22);
+  assert.equal(f.run('new Set(learningUnits.map(u=>u.id)).size'),22);
+  assert.equal(f.run('learningUnits.every(u=>{selectLearningGrade(u.grade);return startLearningUnit(u.id)&&ui.activeView===u.kind&&(u.kind==="vocab"?ui.vocabCategory===u.target:u.kind==="phonics"?ui.phonicsLevel===u.target:ui.smallTalkTopic===u.target)})'), true);
+});
+
+test('grade cards open an actionable learning route without destroying previous records', () => {
+  const f = fixture();
+  f.run('markWord("num_one",true);markWord("num_one",true)');
+  f.click({learningGrade:"3"});
+  assert.equal(f.run('state.learningNav.grade'),3);
+  assert.equal(f.run('state.gradeMode'),'3-4');
+  f.click({learningUnit:"g3-number"});
+  assert.equal(f.run('ui.activeView'),'vocab');
+  assert.equal(f.run('ui.vocabCategory'),'numbers_colors');
+  assert.equal(f.run('state.learningNav.lastUnit'),'g3-number');
+  f.click({learningGrade:"6"});
+  assert.equal(f.run('state.vocab.mastered.includes("num_one")'),true);
+  assert.equal(f.run('state.learningNav.lastUnit'),'');
+  assert.equal(f.run('state.gradeMode'),'5-6');
+});
+
+test('resume targets are normalized, exported and profile isolated', () => {
+  const f = fixture();
+  f.run('selectLearningGrade(5);startLearningUnit("g5-school")');
+  const original = f.run('workspace.activeId');
+  const snapshot = f.run('exportProgress()');
+  assert.equal(f.run('normalizeState({learningNav:{grade:5,lastUnit:"g6-shop"}}).learningNav.lastUnit'),'');
+  assert.equal(f.run('normalizeState({learningNav:{grade:8,lastUnit:"g6-shop"}}).learningNav.grade'),null);
+  assert.equal(f.run('parseProgressImport('+JSON.stringify(snapshot)+').learningNav.lastUnit'),'g5-school');
+  const second = f.run('addProfile("another")');
+  f.run('switchProfile('+JSON.stringify(second)+')');
+  assert.equal(f.run('state.learningNav.grade'),null);
+  f.run('selectLearningGrade(3);startLearningUnit("g3-hello");switchProfile('+JSON.stringify(original)+')');
+  assert.equal(f.run('state.learningNav.lastUnit'),'g5-school');
+  const reloaded = fixture(f.storage.get('interstellar_english_progress_v1'),false,f.storage.get('interstellar_english_workspace_v1'));
+  assert.equal(reloaded.run('state.learningNav.lastUnit'),'g5-school');
+});
+
+test('recommendations use real progress without treating unanswered items as weak', () => {
+  const f = fixture();
+  f.run('selectLearningGrade(3)');
+  assert.equal(f.run('recommendedUnit(3).id'),'g3-hello');
+  assert.equal(f.run('unitStatus(learningUnits.find(u=>u.id==="g3-number"))'),'これから');
+  f.run('markWord("num_one",true)');
+  assert.equal(f.run('recommendedUnit(3).id'),'g3-number');
+  f.run('state.smalltalk.completedTopics.push("greeting")');
+  assert.equal(f.run('unitStatus(learningUnits.find(u=>u.id==="g3-hello"))'),'練習済み');
+});
+
+test('teacher packs take precedence over self-study navigation and restore grade preference', () => {
+  const f = fixture();
+  f.run('selectLearningGrade(6);startLearningUnit("g6-shop");applyPack(defaultPack("3-4"))');
+  assert.equal(f.run('renderLearningNav()'),'');
+  assert.equal(f.run('selectLearningGrade(5)'),false);
+  assert.equal(f.run('startLearningUnit("g6-shop")'),false);
+  assert.equal(f.run('state.gradeMode'),'3-4');
+  f.click({},['data-exit-pack']);
+  assert.equal(f.run('state.gradeMode'),'5-6');
+  assert.equal(f.run('state.learningNav.lastUnit'),'g6-shop');
+});
+
+test('free selection and legacy grade controls still work', () => {
+  const f = fixture();
+  f.run('selectLearningGrade(6);startLearningUnit("g6-shop")');
+  f.click({},['data-learning-free']);
+  assert.equal(f.run('state.learningNav.grade'),null);
+  f.click({go:"phonics"});
+  assert.equal(f.run('ui.activeView'),'phonics');
+  f.run('selectLearningGrade(6)');
+  f.click({grade:"3-4"});
+  assert.equal(f.run('state.learningNav.grade'),null);
+  assert.equal(f.run('state.gradeMode'),'3-4');
+});
