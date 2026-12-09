@@ -1,4 +1,4 @@
-const CACHE = 'english-station-v10-visual-grammar';
+const CACHE = 'english-station-v11-junior-grammar';
 const scope = new URL('./', self.location.href);
 const assets = ['index.html', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg'].map(path => new URL(path, scope).href);
 

@@ -80,6 +80,7 @@
       <section class="view" id="view-phrases"></section>
       <section class="view" id="view-sentences"></section>
       <section class="view" id="view-visual-lab"></section>
+      <section class="view" id="view-junior"></section>
       <section class="view" id="view-teacher"></section>
     </main>
 
@@ -827,6 +828,7 @@
       phrasePractice: null,
       sentencePractice: null,
       visualPractice: null,
+      juniorPractice: null,
       pair: { topic: "likes", stage: 0, checked: {} },
       teacherTab: "packs",
       pendingPack: null,
@@ -1171,6 +1173,7 @@
       ui.phrasePractice = null;
       ui.sentencePractice = null;
       ui.visualPractice = null;
+      ui.juniorPractice = null;
       ui.pack = pack;
       ui.packAnswered = 0;
       state.gradeMode = pack.grade;
@@ -1795,7 +1798,7 @@
       container.innerHTML = decorateIcons(markup);
       if (key) {
         const buttons = [...container.querySelectorAll("button, input, select, textarea")];
-        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next") || button.hasAttribute("data-phrase-next") || button.hasAttribute("data-visual-next") || button.hasAttribute("data-visual-check") || button.hasAttribute("data-visual-zone") || button.hasAttribute("data-sentence-next") || button.hasAttribute("data-sentence-check") || button.hasAttribute("data-sentence-tile") || button.hasAttribute("data-sentence-choice")));
+        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next") || button.hasAttribute("data-phrase-next") || button.hasAttribute("data-junior-next") || button.hasAttribute("data-junior-start") || button.hasAttribute("data-junior-check") || button.hasAttribute("data-junior-answer") || button.hasAttribute("data-visual-next") || button.hasAttribute("data-visual-check") || button.hasAttribute("data-visual-zone") || button.hasAttribute("data-sentence-next") || button.hasAttribute("data-sentence-check") || button.hasAttribute("data-sentence-tile") || button.hasAttribute("data-sentence-choice")));
         replacement?.focus({ preventScroll: true });
       }
     }
@@ -1820,10 +1823,11 @@
     }
 
     function setView(view) {
-      if (["situation","phrases","word-catalog","sentences","visual-lab"].includes(view) && ui.pack) view = "home";
+      if (["situation","phrases","word-catalog","sentences","visual-lab","junior"].includes(view) && ui.pack) view = "home";
       if (view !== "phrases" && ui.activeView === "phrases") ui.phrasePractice = null;
       if (view !== "sentences" && ui.activeView === "sentences") ui.sentencePractice = null;
       if (view !== "visual-lab" && ui.activeView === "visual-lab") ui.visualPractice = null;
+      if (view !== "junior" && ui.activeView === "junior") ui.juniorPractice = null;
       if (view !== "situation" && ui.activeView === "situation") ui.situation = null;
       stopAudio();
       cancelWarp();
@@ -1850,6 +1854,7 @@
       if (ui.activeView === "phrases") renderPhrasePractice();
       if (ui.activeView === "sentences") renderSentences();
       if (ui.activeView === "visual-lab") renderVisual();
+      if (ui.activeView === "junior") renderJunior();
       if (ui.activeView === "teacher") renderTeacher();
       renderSessionBar();
     }
@@ -1860,6 +1865,7 @@
       ui.phrasePractice = null;
       ui.sentencePractice = null;
       ui.visualPractice = null;
+      ui.juniorPractice = null;
       stopAudio();
       cancelWarp();
       ui.pack = null;
@@ -1985,7 +1991,7 @@
       if (rec && grade >= 5) content += renderSentenceEntrance() + renderVisualEntrance();
       return '<section class="learning-nav" aria-label="学年から学ぶ"><div class="learning-heading"><div><p class="learning-kicker">MISSION ROUTE</p><h2>なんねんせい？</h2></div>' +
         '<button type="button" class="learning-free" data-learning-free>' + icon("book-open") + ' 自由にえらぶ</button></div>' +
-        '<div class="learning-grades" role="group" aria-label="学年を選ぶ">' + gradeCards + '</div>' + content +
+        '<div class="learning-grades" role="group" aria-label="学年を選ぶ">' + gradeCards + '</div>' + renderJuniorEntrance() + content +
         '<details class="learning-source"><summary>先生・保護者の方へ（学年の目安）</summary><p>文部科学省の学習指導要領（平成29年告示）解説では3・4年、5・6年のまとまりで目標が示されています。ここでは既存教材を学年別のおすすめに整理しています。教科書ごとの単元・時期を指定するものではありません。フォニックスの発展練習も含みます。読み書き・語彙の全範囲を網羅するものではありません。</p><a href="https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf#page=175" target="_blank" rel="noopener noreferrer">学習指導要領解説（外国語活動・外国語編）</a></details></section>';
     }
 
@@ -3032,6 +3038,7 @@
       ui.phrasePractice = null;
       ui.sentencePractice = null;
       ui.visualPractice = null;
+      ui.juniorPractice = null;
       stopAudio();
       cancelWarp();
       Object.assign(state, normalizeState(next));
@@ -3075,6 +3082,7 @@
       ui.phrasePractice = null;
       ui.sentencePractice = null;
       ui.visualPractice = null;
+      ui.juniorPractice = null;
       stopAudio();
       cancelWarp();
       const next = { ...freshState(), studentId: state.studentId, gradeMode: state.gradeMode, learningNav: { grade: state.learningNav.grade, lastUnit: "" }, settings: { ...state.settings } };
@@ -3114,6 +3122,7 @@
       if (handlePhraseClick(target)) return;
       if (handleSentenceClick(target)) return;
       if (handleVisualClick(target)) return;
+      if (handleJuniorClick(target)) return;
       if (target.dataset.catalogGroup && !ui.pack && ui.activeView==="word-catalog") { ui.catalogGroup=Object.hasOwn(vocabularyGroups,target.dataset.catalogGroup)?target.dataset.catalogGroup:"";renderWordCatalog();return; }
       if (target.dataset.catalogCategory && !ui.pack && ui.activeView==="word-catalog") { startCatalogCategory(target.dataset.catalogCategory);return; }
       if (target.dataset.learningGrade) { selectLearningGrade(Number(target.dataset.learningGrade)); return; }
@@ -3977,6 +3986,100 @@
       else if(has("data-visual-listen"))speak(e.en);
       else if(has("data-visual-hint")&&!s.correct){s.hint=!s.hint;renderVisual();}
       else if(has("data-visual-next"))nextVisual();
+      return true;
+    }
+
+
+    // Junior bridge is intentionally separate from elementary grade bands and their persistent progress.
+    const juniorLessons=[{"id":"be","title":"be動詞","goal":"主語に合わせて am / is / are を選ぶ","rule":"I には am、he・she や単数の名詞には is、you・we・they や複数の名詞には are を使う。","before":"I","after":"I am a student.","example":"am は I に対応する。"},{"id":"verb","title":"一般動詞","goal":"動きを表す動詞と原形を使う","rule":"I・you・we・they を主語にした現在の肯定文では、一般動詞の原形を使う。","before":"I","after":"I play soccer.","example":"play が動きを表す。"},{"id":"third","title":"三人称単数","goal":"he / she などの現在の肯定文をつくる","rule":"一般動詞の現在の肯定文では、he・she・it などの三人称単数主語に合わせて動詞を変える。","before":"I play tennis.","after":"She plays tennis.","example":"play → plays。go → goes、study → studies、have → has など。"},{"id":"negative","title":"否定文","goal":"be動詞と一般動詞の否定を区別する","rule":"be動詞には not を付ける。一般動詞は don't / doesn't + 動詞の原形。","before":"He likes music.","after":"He doesn't like music.","example":"doesn't の後は likes ではなく like。"},{"id":"question","title":"疑問文","goal":"be動詞・Do・Does を文頭に置く","rule":"be動詞は主語の前へ。一般動詞の現在の疑問文は Do / Does + 主語 + 動詞の原形。","before":"She plays tennis.","after":"Does she play tennis?","example":"Does を使うと、plays は play に戻る。"},{"id":"past","title":"過去の文","goal":"過去の動詞と did の使い方をつかむ","rule":"一般動詞の過去の肯定文は過去形。did / didn't を使う疑問・否定では動詞の原形。be動詞の過去は was / were。","before":"I went to the park.","after":"Did you go to the park?","example":"did が過去を示すので go は原形。主語は会話に合わせて I から you に変更。"}];
+    const juniorItems=[{"id":"j01","unit":"be","frame":"I | a student.","answer":"am","options":["am","is","are"],"ja":"私は生徒です。","hint":"I の後は am。"},{"id":"j02","unit":"be","frame":"She | my sister.","answer":"is","options":["is","am","are"],"ja":"彼女は私の姉妹です。","hint":"She は単数なので is。"},{"id":"j03","unit":"be","frame":"They | happy.","answer":"are","options":["are","is","am"],"ja":"彼らはうれしいです。","hint":"They は複数なので are。"},{"id":"j04","unit":"be","frame":"You | very kind.","answer":"are","options":["are","is","am"],"ja":"あなたはとても親切です。","hint":"You には are。"},{"id":"j05","unit":"be","frame":"This | my bag.","answer":"is","options":["is","are","am"],"ja":"これは私のかばんです。","hint":"This は単数なので is。"},{"id":"j06","unit":"be","frame":"We | friends.","answer":"are","options":["are","am","is"],"ja":"私たちは友だちです。","hint":"We には are。"},{"id":"j07","unit":"verb","frame":"I | soccer after school.","answer":"play","options":["play","plays","playing"],"ja":"私は放課後にサッカーをします。","hint":"I が主語の現在の肯定文。play は原形。"},{"id":"j08","unit":"verb","frame":"We | English every day.","answer":"study","options":["study","studies","studying"],"ja":"私たちは毎日英語を勉強します。","hint":"We には study。"},{"id":"j09","unit":"verb","frame":"They | to school by bus.","answer":"go","options":["go","goes","going"],"ja":"彼らはバスで学校へ行きます。","hint":"They には go。"},{"id":"j10","unit":"verb","frame":"You | a new bike.","answer":"have","options":["have","has","having"],"ja":"あなたは新しい自転車を持っています。","hint":"You には have。"},{"id":"j11","unit":"verb","frame":"I | music.","answer":"like","options":["like","likes","liking"],"ja":"私は音楽が好きです。","hint":"I には like。"},{"id":"j12","unit":"verb","frame":"We | lunch at noon.","answer":"eat","options":["eat","eats","eating"],"ja":"私たちは正午に昼食を食べます。","hint":"We には eat。"},{"id":"j13","unit":"third","frame":"He | tennis on Sundays.","answer":"plays","options":["plays","play","playing"],"ja":"彼は日曜日にテニスをします。","hint":"He が主語なので plays。"},{"id":"j14","unit":"third","frame":"She | to school by bus.","answer":"goes","options":["goes","go","gos"],"ja":"彼女はバスで学校へ行きます。","hint":"go は goes になる。"},{"id":"j15","unit":"third","frame":"My brother | English.","answer":"studies","options":["studies","study","studys"],"ja":"兄（弟）は英語を勉強します。","hint":"study は y を i に変え es を付ける。"},{"id":"j16","unit":"third","frame":"Ken | a dog.","answer":"has","options":["has","have","haves"],"ja":"ケンは犬を飼っています。","hint":"have の三人称単数現在形は has。"},{"id":"j17","unit":"third","frame":"My sister | TV after dinner.","answer":"watches","options":["watches","watch","watchs"],"ja":"姉（妹）は夕食後にテレビを見ます。","hint":"watch は es を付けて watches。"},{"id":"j18","unit":"third","frame":"The cat | milk.","answer":"likes","options":["likes","like","liking"],"ja":"その猫はミルクが好きです。","hint":"The cat は三人称単数なので likes。"},{"id":"j19","unit":"negative","frame":"I am | tired.","answer":"not","options":["not","don't","doesn't"],"ja":"私は疲れていません。","hint":"be動詞 am の後に not。"},{"id":"j20","unit":"negative","frame":"She | not a teacher.","answer":"is","options":["is","do","does"],"ja":"彼女は先生ではありません。","hint":"be動詞 is + not。"},{"id":"j21","unit":"negative","frame":"I | like carrots.","answer":"don't","options":["don't","doesn't","am not"],"ja":"私はにんじんが好きではありません。","hint":"一般動詞 like の否定は I don't like。"},{"id":"j22","unit":"negative","frame":"He | play baseball.","answer":"doesn't","options":["doesn't","don't","is not"],"ja":"彼は野球をしません。","hint":"He には doesn't + 原形 play。"},{"id":"j23","unit":"negative","frame":"She doesn't | music.","answer":"like","options":["like","likes","liking"],"ja":"彼女は音楽が好きではありません。","hint":"doesn't の後は原形 like。"},{"id":"j24","unit":"negative","frame":"They | not busy.","answer":"are","options":["are","do","does"],"ja":"彼らは忙しくありません。","hint":"They are not。be動詞の後に not。"},{"id":"j25","unit":"question","frame":"| you a student?","answer":"Are","options":["Are","Do","Does"],"ja":"あなたは生徒ですか。","hint":"You are の順番を変えて Are you。"},{"id":"j26","unit":"question","frame":"| he your brother?","answer":"Is","options":["Is","Do","Are"],"ja":"彼はあなたの兄弟ですか。","hint":"He is → Is he。"},{"id":"j27","unit":"question","frame":"| you like music?","answer":"Do","options":["Do","Does","Are"],"ja":"あなたは音楽が好きですか。","hint":"一般動詞 like、主語 you なので Do。"},{"id":"j28","unit":"question","frame":"| she play tennis?","answer":"Does","options":["Does","Do","Is"],"ja":"彼女はテニスをしますか。","hint":"She が主語なので Does。"},{"id":"j29","unit":"question","frame":"Does Ken | a bike?","answer":"have","options":["have","has","having"],"ja":"ケンは自転車を持っていますか。","hint":"Does の後は原形 have。"},{"id":"j30","unit":"question","frame":"Where | you live?","answer":"do","options":["do","does","are"],"ja":"あなたはどこに住んでいますか。","hint":"Where + do + you + live。"},{"id":"j31","unit":"past","frame":"I | soccer yesterday.","answer":"played","options":["played","play","playing"],"ja":"私は昨日サッカーをしました。","hint":"yesterday の出来事。play の過去形 played。"},{"id":"j32","unit":"past","frame":"She | to the zoo last Sunday.","answer":"went","options":["went","goes","go"],"ja":"彼女はこの前の日曜日に動物園へ行きました。","hint":"go の過去形は went。"},{"id":"j33","unit":"past","frame":"We | lunch an hour ago.","answer":"ate","options":["ate","eat","eating"],"ja":"私たちは1時間前に昼食を食べました。","hint":"eat の過去形は ate。"},{"id":"j34","unit":"past","frame":"Did you | the movie?","answer":"watch","options":["watch","watched","watches"],"ja":"あなたはその映画を見ましたか。","hint":"Did の後は原形 watch。"},{"id":"j35","unit":"past","frame":"He didn't | to school yesterday.","answer":"go","options":["go","went","goes"],"ja":"彼は昨日学校に行きませんでした。","hint":"didn't の後は原形 go。"},{"id":"j36","unit":"past","frame":"They | happy yesterday.","answer":"were","options":["were","was","are"],"ja":"彼らは昨日うれしかったです。","hint":"They の be動詞の過去形は were。"}];
+    function juniorAvailable(){return !ui.pack&&ui.activeView==="junior";}
+    function activeJunior(){
+      const s=ui.juniorPractice;
+      return juniorAvailable()&&s&&s.phase==="quiz"?juniorItems.find(e=>e.id===s.ids[s.index])||null:null;
+    }
+    function juniorLesson(id){return juniorLessons.find(l=>l.id===id)||null;}
+    function openJuniorLesson(id){
+      if(!juniorAvailable()||!juniorLesson(id))return false;
+      stopAudio();ui.juniorPractice={unit:id,phase:"learn"};renderJunior();return true;
+    }
+    function startJunior(id,ids=null){
+      if(!juniorAvailable()||!juniorLesson(id))return false;
+      const list=juniorItems.filter(e=>e.unit===id&&(!ids||ids.includes(e.id)));
+      if(!list.length)return false;
+      stopAudio();ui.juniorPractice={unit:id,phase:"quiz",ids:list.map(e=>e.id),index:0,selected:"",correct:false,hint:false,message:"",missed:[],mistakes:0};
+      renderJunior();return true;
+    }
+    function juniorSentence(e,answer){return e.frame.replace("|",answer);}
+    function juniorOptions(e){
+      const shift=juniorItems.indexOf(e)%3;
+      return e.options.map((_,i)=>e.options[(i+shift)%3]);
+    }
+    function selectJunior(answer){
+      const e=activeJunior(),s=ui.juniorPractice;
+      if(!e||s.correct||!e.options.includes(answer))return false;
+      s.selected=answer;s.message="";renderJunior();return true;
+    }
+    function checkJunior(){
+      const e=activeJunior(),s=ui.juniorPractice;
+      if(!e||s.correct||!e.options.includes(s.selected))return false;
+      stopAudio();const ok=s.selected===e.answer;
+      if(ok){s.correct=true;s.message="正解！ 文のしくみを確かめよう。";}
+      else{s.mistakes++;if(!s.missed.includes(e.id))s.missed.push(e.id);s.message="主語と動詞の形をもう一度見てみよう。";}
+      renderJunior();return ok;
+    }
+    function nextJunior(){
+      const e=activeJunior(),s=ui.juniorPractice;
+      if(!e||!s.correct)return false;
+      stopAudio();s.index++;
+      if(s.index===s.ids.length)s.phase="done";
+      s.selected="";s.correct=false;s.hint=false;s.message="";
+      renderJunior();return true;
+    }
+    function renderJuniorEntrance(){
+      if(ui.pack)return "";
+      return '<button type="button" class="junior-entry" data-go="junior"><span class="junior-entry-symbol" aria-hidden="true">I am<br>She is</span><span><small>中学1年の準備・基礎／学び直し</small><strong>中学英文法へ進む</strong><span>be動詞から過去の文まで、6つのステップ</span></span>'+icon("arrow-right")+'</button>';
+    }
+    function renderJunior(){
+      const s=ui.juniorPractice;
+      const top='<div class="situation-head"><div><p class="learning-kicker">GRAMMAR STATION</p><h2>中学英文法ステーション</h2></div><button type="button" data-go="home">ホームへ</button></div>';
+      const display=body=>renderInto("view-junior",'<section class="situation-shell sentence-lab junior-lab">'+top+body+'</section>');
+      if(ui.pack){display('<p>授業セットを終了してから使えます。</p>');return;}
+      if(!s){
+        const cards=juniorLessons.map((l,i)=>'<button type="button" class="junior-unit" data-junior-unit="'+l.id+'"><span class="junior-step">'+(i+1)+'</span><span><small>'+(i===0?'まずはここから':'基礎ステップ')+' ・ 6問</small><strong>'+escapeHtml(l.title)+'</strong><span lang="en">'+escapeHtml(l.after)+'</span><span>'+escapeHtml(l.goal)+'</span></span>'+icon("arrow-right")+'</button>').join("");
+        display('<p>中学1年の準備・基礎におすすめ。学校の教科書の順番ではなく、このアプリのおすすめ順です。好きな単元からも練習できます。</p><div class="junior-units">'+cards+'</div><div class="sentence-actions"><button type="button" data-go="sentences">小学校の英文から復習する</button><button type="button" data-go="visual-lab">時制・前置詞を動かして学ぶ</button></div><p class="situation-note">この練習の結果は端末に保存しません。小学生向けの学年・星・記録は変わりません。</p>');return;
+      }
+      const l=juniorLesson(s.unit);
+      if(!l){ui.juniorPractice=null;renderJunior();return;}
+      const step=juniorLessons.indexOf(l)+1;
+      if(s.phase==="learn"){
+        display('<p class="situation-note">STEP '+step+' / '+juniorLessons.length+'</p><div class="junior-rule"><h3>'+escapeHtml(l.title)+'</h3><p>'+escapeHtml(l.rule)+'</p><div class="junior-transform"><span lang="en">'+escapeHtml(l.before)+'</span><span aria-hidden="true">→</span><strong lang="en">'+escapeHtml(l.after)+'</strong></div><p>'+escapeHtml(l.example)+'</p><button type="button" data-junior-example>'+icon("volume-2")+' お手本を聞く</button></div><div class="sentence-actions"><button type="button" class="situation-primary" data-junior-start="'+l.id+'">6問の練習をはじめる</button><button type="button" data-junior-menu>単元一覧へ</button></div>');return;
+      }
+      if(s.phase==="done"){
+        const next=juniorLessons[step];
+        display('<div class="situation-finish"><img src="assets/guide.webp" width="94" height="118" alt=""><h3>'+escapeHtml(l.title)+'の練習完了！</h3><p>'+s.ids.length+'文を練習したね。まちがえた文：'+s.missed.length+'文</p><div class="sentence-actions">'+(s.missed.length?'<button type="button" class="situation-primary" data-junior-retry>まちがえた文をもう一度</button>':'')+(next?'<button type="button" class="situation-primary" data-junior-unit="'+next.id+'">次へ：'+escapeHtml(next.title)+'</button>':'')+'<button type="button" data-junior-start="'+l.id+'">同じ単元をもう一度</button><button type="button" data-junior-menu>単元一覧へ</button></div></div>');return;
+      }
+      const e=activeJunior();
+      if(!e){ui.juniorPractice=null;renderJunior();return;}
+      const parts=e.frame.split("|");
+      const blank=s.selected?escapeHtml(s.selected):"？";
+      const options=juniorOptions(e).map(v=>'<button type="button" lang="en" data-junior-answer="'+escapeHtml(v)+'" aria-pressed="'+(s.selected===v)+'" '+(s.correct?"disabled":"")+'>'+escapeHtml(v)+'</button>').join("");
+      display('<p class="situation-note">'+escapeHtml(l.title)+' ・ '+(s.index+1)+' / '+s.ids.length+'</p><div class="phrase-context"><p>'+escapeHtml(e.ja)+'</p><h3 class="junior-sentence" lang="en">'+escapeHtml(parts[0])+'<span class="junior-blank">'+blank+'</span>'+escapeHtml(parts[1])+'</h3></div><div class="junior-choices" role="group" aria-label="文に入れる語句">'+options+'</div><div class="sentence-actions"><button type="button" data-junior-hint aria-pressed="'+s.hint+'" '+(s.correct?"disabled":"")+'>'+(s.hint?"ヒントを閉じる":"ヒントを見る")+'</button><button type="button" class="situation-primary" data-junior-check '+(!s.selected||s.correct?"disabled":"")+'>答え合わせ</button></div>'+(s.hint&&!s.correct?'<p class="sentence-hint">'+escapeHtml(l.rule)+'</p>':"")+'<p role="status" class="situation-result '+(s.correct?"good":"bad")+'">'+escapeHtml(s.message)+'</p>'+(s.correct?'<div class="sentence-explanation"><h3>なぜこの形になる？</h3><p lang="en" class="sentence-reading">'+escapeHtml(juniorSentence(e,e.answer))+'</p><p>'+escapeHtml(e.hint)+'</p><div class="sentence-actions"><button type="button" data-junior-listen>'+icon("volume-2")+' 英文を聞く</button><button type="button" class="situation-primary" data-junior-next>次へ '+icon("arrow-right")+'</button></div></div>':"")+'<button type="button" class="secondary-button" data-junior-menu>単元一覧へ戻る</button>');
+    }
+    function handleJuniorClick(target){
+      const d=target.dataset,has=n=>target.hasAttribute(n);
+      if(d.juniorUnit){openJuniorLesson(d.juniorUnit);return true;}
+      if(d.juniorStart){startJunior(d.juniorStart);return true;}
+      if(has("data-junior-menu")){if(juniorAvailable()){stopAudio();ui.juniorPractice=null;renderJunior();}return true;}
+      if(has("data-junior-example")){const s=ui.juniorPractice,l=juniorLesson(s?.unit);if(juniorAvailable()&&s?.phase==="learn"&&l)speak(l.after);return true;}
+      if(has("data-junior-retry")){const s=ui.juniorPractice;if(juniorAvailable()&&s?.phase==="done"&&s.missed.length)startJunior(s.unit,s.missed);return true;}
+      if(!(d.juniorAnswer!==undefined||has("data-junior-check")||has("data-junior-next")||has("data-junior-listen")||has("data-junior-hint")))return false;
+      const e=activeJunior(),s=ui.juniorPractice;if(!e)return true;
+      if(d.juniorAnswer!==undefined)selectJunior(d.juniorAnswer);
+      else if(has("data-junior-check"))checkJunior();
+      else if(has("data-junior-next"))nextJunior();
+      else if(has("data-junior-listen")&&s.correct)speak(juniorSentence(e,e.answer));
+      else if(has("data-junior-hint")&&!s.correct){s.hint=!s.hint;renderJunior();}
       return true;
     }
 

@@ -47,6 +47,7 @@ try {
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     return result.result?.value;
   };
+  const until = async expression => { for (let index = 0; index < 100; index++) { if (await evaluate(expression)) return; await sleep(50); } const state = await evaluate('({url:location.href,ready:document.readyState,notice:document.getElementById("save-notice")?.textContent,pending:typeof ui!=="undefined"?ui.pendingPack:null})'); throw new Error(`Did not complete: ${expression}\n${JSON.stringify(state)}\n${errors.join("\n")}`); };
   await call('Runtime.enable');
   await call('Page.enable');
   await call('Page.navigate', { url: pathToFileURL(htmlPath).href });
@@ -164,6 +165,26 @@ try {
     await evaluate('setView("home")');
   }
 
+
+  // Junior bridge at all four target widths, including a wrong answer, learning card and completed explanation.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    await evaluate('setView("home");document.querySelector("[data-go=junior]").click()');
+    assert.equal(await evaluate('document.querySelectorAll("[data-junior-unit]").length===6'),true);
+    const before=await evaluate('JSON.stringify(state)');
+    await evaluate('document.querySelector("[data-junior-unit=be]").click();document.querySelector("[data-junior-start=be]").click()');
+    await evaluate('[...document.querySelectorAll("[data-junior-answer]")].find(b=>b.dataset.juniorAnswer==="is").click();document.querySelector("[data-junior-check]").click()');
+    assert.equal(await evaluate('ui.juniorPractice.mistakes===1&&!ui.juniorPractice.correct'),true);
+    await evaluate('[...document.querySelectorAll("[data-junior-answer]")].find(b=>b.dataset.juniorAnswer==="am").click();document.querySelector("[data-junior-check]").click()');
+    assert.equal(await evaluate('ui.juniorPractice.correct && document.querySelector(".sentence-explanation").textContent.includes("I am a student.")'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    const capture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'junior-grammar-'+width+'.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('document.querySelector("[data-junior-next]").click();setView("home")');
+    assert.equal(await evaluate('ui.juniorPractice===null && ui.activeView==="home"'),true);
+    assert.equal(await evaluate('JSON.stringify(state)'),before);
+  }
+
   // Direct phrase practice with no collection prerequisite.
   for (const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
@@ -215,7 +236,6 @@ try {
   }
   assert.notEqual(colors[0], colors[1]);
   const audio = await evaluate('(async()=>{const context=new AudioContext();const results=[];for(const item of phonicsItems){const data=Uint8Array.from(atob(phonicsAudio[item.id]),char=>char.charCodeAt(0));const sample=await context.decodeAudioData(data.buffer);let peak=0;for(const point of sample.getChannelData(0))peak=Math.max(peak,Math.abs(point));if(peak<0.001||sample.duration<0.05)throw new Error("Empty sound "+item.id);results.push({id:item.id,duration:sample.duration})}await context.close();return results})()');
-  const until = async expression => { for (let index = 0; index < 100; index++) { if (await evaluate(expression)) return; await sleep(50); } const state = await evaluate('({url:location.href,ready:document.readyState,notice:document.getElementById("save-notice")?.textContent,pending:typeof ui!=="undefined"?ui.pendingPack:null})'); throw new Error(`Did not complete: ${expression}\n${JSON.stringify(state)}\n${errors.join("\n")}`); };
   await evaluate('window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{cancel(){},getVoices(){return [{name:"Test A",lang:"en-US",localService:true},{name:"Test B",lang:"en-US",localService:true}]},speak(utterance){setTimeout(()=>utterance.onend?.(),0)}}});true');
   await evaluate('setView("smalltalk");resetTalk("can_do");renderSmallTalk();document.querySelector("[data-block-group=answer]").focus();document.querySelector("[data-block-group=answer]").click()');
   assert.equal(await evaluate('document.activeElement.dataset.blockGroup'), 'answer', 'Focus was lost after selecting a block');

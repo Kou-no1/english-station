@@ -946,3 +946,46 @@ test('visual positions allow both sides, correct errors and preserve lesson rest
   assert.equal(f.run('startVisual("time")'),false);
   assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="visual-lab"/);
 });
+
+test('junior bridge has six ordered units with 36 unique fixed-answer items',()=>{
+  const f=fixture();
+  assert.equal(f.run('juniorLessons.length'),6);
+  assert.equal(f.run('juniorItems.length'),36);
+  assert.equal(f.run('new Set(juniorItems.map(e=>e.id)).size'),36);
+  assert.equal(f.run('juniorLessons.every(l=>juniorItems.filter(e=>e.unit===l.id).length===6)'),true);
+  assert.equal(f.run('juniorItems.every(e=>e.frame.split("|").length===2&&new Set(e.options).size===3&&e.options.includes(e.answer)&&!juniorSentence(e,e.answer).includes("|"))'),true);
+});
+test('all 36 junior questions finish without changing elementary progress or grade',()=>{
+  const f=fixture();f.run('selectLearningGrade(3);setView("junior")');const before=f.run('JSON.stringify(state)');
+  for(const id of ['be','verb','third','negative','question','past']){
+    assert.equal(f.run('openJuniorLesson('+JSON.stringify(id)+')'),true);
+    assert.equal(f.run('ui.juniorPractice.phase'),"learn");
+    assert.equal(f.run('startJunior('+JSON.stringify(id)+')'),true);
+    for(let i=0;i<6;i++){
+      assert.equal(f.run('checkJunior()'),false);
+      assert.equal(f.run('nextJunior()'),false);
+      assert.equal(f.run('selectJunior("invalid")'),false);
+      assert.equal(f.run('selectJunior(activeJunior().answer)'),true);
+      assert.equal(f.run('checkJunior()'),true);
+      assert.equal(f.run('checkJunior()'),false);
+      assert.equal(f.run('nextJunior()'),true);
+    }
+    assert.equal(f.run('ui.juniorPractice.phase'),"done");
+  }
+  assert.equal(f.run('JSON.stringify(state)'),before);
+});
+test('junior practice supports mistakes-only review and session isolation',()=>{
+  const f=fixture();assert.match(f.node('view-home').innerHTML,/data-go="junior"/);
+  f.run('setView("junior");openJuniorLesson("be");startJunior("be",["j01"])');
+  f.click({juniorAnswer:'is'});f.click({},['data-junior-check']);
+  assert.equal(f.run('ui.juniorPractice.mistakes'),1);
+  f.click({},['data-junior-hint']);assert.match(f.node('view-junior').innerHTML,/sentence-hint/);
+  f.click({juniorAnswer:'am'});f.click({},['data-junior-check']);f.click({},['data-junior-next']);
+  f.click({},['data-junior-retry']);assert.equal(f.run('ui.juniorPractice.ids.join()'),"j01");
+  f.run('changeGradeMode("5-6")');assert.equal(f.run('ui.juniorPractice'),null);
+  f.run('startJunior("be");setView("home")');assert.equal(f.run('ui.juniorPractice'),null);
+  f.run('setView("junior");startJunior("be");switchProfile(addProfile("別の通信士"))');
+  assert.equal(f.run('ui.juniorPractice'),null);
+  f.run('applyPack(defaultPack("5-6"));setView("junior")');assert.equal(f.run('ui.activeView'),"home");
+  assert.equal(f.run('startJunior("be")'),false);assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="junior"/);
+});

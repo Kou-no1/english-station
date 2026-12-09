@@ -632,3 +632,29 @@ dialog::backdrop { background: #25333e70; backdrop-filter: blur(3px); }
 .visual-time:focus-visible,.visual-zone-grid button:focus-visible{outline:3px solid #1d4f83;outline-offset:3px}
 @media(max-width:600px){.visual-courses{grid-template-columns:1fr}.visual-time{min-height:155px}}
 @media(prefers-reduced-motion:reduce){.visual-ball{transition:none}}
+
+/* Middle school bridge: text-first grammar cards, independently accessible by keyboard. */
+.junior-entry,.junior-unit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;border:1px solid #9cb5d0;background:#eef5ff;color:#18395e;border-radius:14px;padding:12px}
+.junior-entry{margin:10px 0;min-height:68px}
+.junior-entry>span:nth-child(2),.junior-unit>span:nth-child(2){display:grid;gap:4px;min-width:0}
+.junior-entry strong,.junior-unit strong{font-size:1.12rem}
+.junior-entry small,.junior-unit small{font-size:.8rem;font-weight:700;color:#345d88}
+.junior-entry-symbol,.junior-step{border:1px solid #a4bcd6;background:#fff;color:#24486d;border-radius:9px;padding:9px;text-align:center;font-weight:700;font-size:.9rem;line-height:1.25;min-width:36px}
+.junior-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.junior-unit{min-height:104px;background:#fff}
+.junior-unit span[lang=en]{font-weight:700;font-size:1rem;color:#234d77}
+.junior-unit:hover,.junior-entry:hover{background:#e0edfb}
+.junior-rule{border:1px solid #a9c1dd;border-radius:14px;background:#f2f7ff;padding:16px}
+.junior-rule h3{margin-top:0}
+.junior-rule button{min-height:48px;max-width:100%;white-space:normal}
+.junior-transform{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;background:#fff;border:1px solid #b4c8df;padding:12px;border-radius:10px;font-size:clamp(1rem,3vw,1.5rem);color:#173b62}
+.junior-transform>span,.junior-transform>strong{overflow-wrap:anywhere;min-width:0}
+.junior-sentence{font-size:clamp(1.25rem,5vw,2rem);line-height:1.8;overflow-wrap:anywhere;color:#17395f}
+.junior-blank{display:inline-block;padding:0 9px;min-width:48px;text-align:center;border:2px dashed #6994c0;border-radius:8px;background:#fff;line-height:1.5;color:#173b62}
+.junior-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.junior-choices button{min-height:52px;white-space:normal;overflow-wrap:anywhere;font-size:clamp(1rem,3vw,1.3rem);font-weight:700;border:2px solid #8ca8c8;background:#fff;color:#193d62;padding:8px 4px}
+.junior-choices button[aria-pressed=true]{border:3px solid #23588b;background:#dcecff}
+.junior-choices button:disabled{opacity:1}
+.junior-entry:focus-visible,.junior-unit:focus-visible,.junior-choices button:focus-visible{outline:3px solid #184f89;outline-offset:3px}
+@media(max-width:680px){.junior-units{grid-template-columns:1fr}.junior-entry,.junior-unit{gap:8px;padding:10px}}
+@media(prefers-reduced-motion:reduce){.junior-lab *, .junior-entry{animation:none!important;transition:none!important}}
