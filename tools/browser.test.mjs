@@ -167,8 +167,8 @@ try {
 
   const colors = [];
   for (const id of ['color_red', 'color_blue']) {
-    await evaluate(`setView("vocab");ui.vocabCategory="numbers_colors";ui.vocabIndex=vocabCategories[0].words.findIndex(w=>w.id===${JSON.stringify(id)});renderVocab()`);
-    colors.push(await evaluate('getComputedStyle(document.querySelector(".view.active .word-art")).color'));
+    await evaluate(`ui.vocabMode="flash";setView("vocab");ui.vocabCategory="numbers_colors";ui.vocabIndex=vocabCategories[0].words.findIndex(w=>w.id===${JSON.stringify(id)});renderVocab()`);
+    colors.push(await evaluate('getComputedStyle(document.querySelector(".view.active .big-icon .word-art")).color'));
   }
   assert.notEqual(colors[0], colors[1]);
   const audio = await evaluate('(async()=>{const context=new AudioContext();const results=[];for(const item of phonicsItems){const data=Uint8Array.from(atob(phonicsAudio[item.id]),char=>char.charCodeAt(0));const sample=await context.decodeAudioData(data.buffer);let peak=0;for(const point of sample.getChannelData(0))peak=Math.max(peak,Math.abs(point));if(peak<0.001||sample.duration<0.05)throw new Error("Empty sound "+item.id);results.push({id:item.id,duration:sample.duration})}await context.close();return results})()');
