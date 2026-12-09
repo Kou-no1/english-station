@@ -120,6 +120,32 @@ try {
   }
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
 
+
+  // Direct phrase practice with no collection prerequisite.
+  for (const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]) {
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setView("gacha");document.querySelector("[data-phrase-open]").click()');
+    assert.equal(await evaluate('ui.activeView==="phrases" && document.querySelectorAll("[data-phrase-scene]").length===13'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    const snap=await evaluate('JSON.stringify(state)');
+    await evaluate('document.querySelector("[data-phrase-scene=shopping]").click()');
+    assert.equal(await evaluate('ui.phrasePractice.phase==="study" && activePhrase().id==="expr_have"'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('document.querySelector("[data-phrase-quiz]").click()');
+    assert.equal(await evaluate('ui.phrasePractice.phase==="quiz" && ui.phrasePractice.choices.length===3'),true);
+    assert.equal(await evaluate('[...document.querySelectorAll(".view.active button")].every(b=>b.getBoundingClientRect().height>=48&&b.getBoundingClientRect().width>=48)'),true);
+    await evaluate('document.querySelector("[data-phrase-answer="+ui.phrasePractice.choices.find(id=>id!==activePhrase().id)+"]").click()');
+    assert.equal(await evaluate('ui.phrasePractice.mistakes===1&&!ui.phrasePractice.correct'),true);
+    await evaluate('document.querySelector("[data-phrase-answer="+activePhrase().id+"]").click()');
+    assert.equal(await evaluate('ui.phrasePractice.correct'),true);
+    const capture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'phrase-practice-'+width+'.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('document.querySelector("[data-phrase-next]").click();setView("home")');
+    assert.equal(await evaluate('JSON.stringify(state)'),snap);
+    assert.equal(await evaluate('ui.phrasePractice===null'),true);
+  }
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+
   const colors = [];
   for (const id of ['color_red', 'color_blue']) {
     await evaluate(`setView("vocab");ui.vocabCategory="numbers_colors";ui.vocabIndex=vocabCategories[0].words.findIndex(w=>w.id===${JSON.stringify(id)});renderVocab()`);

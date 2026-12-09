@@ -76,6 +76,7 @@
       <section class="view" id="view-mission"></section>
       <section class="view" id="view-pair"></section>
       <section class="view" id="view-situation"></section>
+      <section class="view" id="view-phrases"></section>
       <section class="view" id="view-teacher"></section>
     </main>
 
@@ -767,6 +768,7 @@
       unifiedReview: null,
       mission: null,
       situation: null,
+      phrasePractice: null,
       pair: { topic: "likes", stage: 0, checked: {} },
       teacherTab: "packs",
       pendingPack: null,
@@ -1100,6 +1102,7 @@
       const pack = validatePack(value);
       stopAudio(); cancelWarp();
       ui.situation = null;
+      ui.phrasePractice = null;
       ui.pack = pack;
       ui.packAnswered = 0;
       state.gradeMode = pack.grade;
@@ -1723,7 +1726,7 @@
       container.innerHTML = decorateIcons(markup);
       if (key) {
         const buttons = [...container.querySelectorAll("button, input, select, textarea")];
-        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next")));
+        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next") || button.hasAttribute("data-phrase-next")));
         replacement?.focus({ preventScroll: true });
       }
     }
@@ -1748,7 +1751,8 @@
     }
 
     function setView(view) {
-      if (view === "situation" && ui.pack) view = "home";
+      if (["situation","phrases"].includes(view) && ui.pack) view = "home";
+      if (view !== "phrases" && ui.activeView === "phrases") ui.phrasePractice = null;
       if (view !== "situation" && ui.activeView === "situation") ui.situation = null;
       stopAudio();
       cancelWarp();
@@ -1771,6 +1775,7 @@
       if (ui.activeView === "mission") renderMission();
       if (ui.activeView === "pair") renderPair();
       if (ui.activeView === "situation") renderSituation();
+      if (ui.activeView === "phrases") renderPhrasePractice();
       if (ui.activeView === "teacher") renderTeacher();
       renderSessionBar();
     }
@@ -1778,6 +1783,7 @@
     function changeGradeMode(grade) {
       if (!["3-4", "5-6"].includes(grade)) return;
       ui.situation = null;
+      ui.phrasePractice = null;
       stopAudio();
       cancelWarp();
       ui.pack = null;
@@ -2392,6 +2398,103 @@
       renderVocab();
     }
 
+
+    // Independent practice: reuse expression IDs without changing collection or retention records.
+    const phraseScenes = [
+      {id:"greeting",title:"あいさつ",preview:"Hello!",goal:"友だちに会ったとき"},
+      {id:"thanks",title:"お礼",preview:"Thank you.",goal:"ありがとうを伝える"},
+      {id:"attention",title:"声かけ",preview:"Excuse me.",goal:"声をかける・あやまる"},
+      {id:"farewell",title:"おわかれ",preview:"See you!",goal:"別れるときのことば"},
+      {id:"feelings",title:"気持ち",preview:"How are you?",goal:"相手の調子をたずねる"},
+      {id:"shopping",title:"買い物",preview:"How much is it?",goal:"品物を買う・わたす"},
+      {id:"directions",title:"道案内",preview:"Turn left.",goal:"進む方向を教える"},
+      {id:"school",title:"学校",preview:"Can you help me?",goal:"助けをお願いする"},
+      {id:"question",title:"質問",preview:"What's this?",goal:"知らないものをたずねる"},
+      {id:"invite",title:"おさそい",preview:"Let's play together.",goal:"相手をさそう"},
+      {id:"future",title:"楽しみ",preview:"I'm looking forward to it.",goal:"楽しみな気持ちを伝える"},
+      {id:"offer",title:"おすすめ",preview:"Would you like some tea?",goal:"相手にすすめる"},
+      {id:"opinion",title:"考え",preview:"What do you think about it?",goal:"相手の意見を聞く"}
+    ];
+    function phrasePool() { return ui.pack ? [] : availableExpressions(); }
+    function openPhrasePractice() {
+      if (ui.pack) return false;
+      ui.phrasePractice = null; setView("phrases"); return true;
+    }
+    function startPhrasePractice(scene) {
+      if (ui.pack || ui.activeView !== "phrases") return false;
+      const pool = phrasePool();
+      const items = pool.filter(e => e.scene === scene);
+      if (!items.length) return false;
+      stopAudio();
+      ui.phrasePractice = {scene, ids:items.map(e=>e.id), index:0, phase:"study", hint:false, correct:false, mistakes:0, choices:[], message:""};
+      renderPhrasePractice(); return true;
+    }
+    function activePhrase() {
+      if (ui.pack || ui.activeView !== "phrases") return null;
+      const s = ui.phrasePractice;
+      if (!s || s.phase === "done") return null;
+      return phrasePool().find(e=>e.id===s.ids[s.index]) || null;
+    }
+    function startPhraseQuiz() {
+      const e = activePhrase(), s = ui.phrasePractice;
+      if (!e || s.phase !== "study") return false;
+      stopAudio();
+      // Use different scenes for distractors: near-synonyms within a scene can both be appropriate.
+      s.choices = shuffle([e, ...shuffle(phrasePool().filter(x=>x.scene!==e.scene)).slice(0,2)]).map(x=>x.id);
+      s.phase="quiz"; s.hint=false; s.message=""; s.correct=false;
+      renderPhrasePractice(); return true;
+    }
+    function answerPhrase(id) {
+      const e=activePhrase(),s=ui.phrasePractice;
+      if (!e || s.phase!=="quiz" || s.correct || !s.choices.includes(id)) return false;
+      stopAudio();
+      if (id===e.id) {s.correct=true;s.message="その場面に合う表現だね！";}
+      else {s.mistakes++;s.message="もう一度聞いて、場面に合うことばを選ぼう。";}
+      renderPhrasePractice(); return s.correct;
+    }
+    function nextPhrase() {
+      const e=activePhrase(),s=ui.phrasePractice;
+      if (!e || s.phase!=="quiz" || !s.correct) return false;
+      stopAudio();
+      s.index++;s.phase=s.index===s.ids.length?"done":"study";s.hint=false;s.correct=false;s.choices=[];s.message="";
+      renderPhrasePractice();return true;
+    }
+    function renderPhrasePractice() {
+      const pool=phrasePool(),s=ui.phrasePractice,e=activePhrase();
+      const top='<div class="situation-head"><div><p class="learning-kicker">COMMUNICATION LAB</p><h2>場面で話す練習</h2></div><button type="button" data-go="gacha">表現カードへ</button></div>';
+      if (!s || (!e && s.phase!=="done")) {
+        const cards=phraseScenes.filter(scene=>pool.some(e=>e.scene===scene.id)).map(scene=>'<button type="button" class="phrase-scene" data-phrase-scene="'+scene.id+'"><span class="phrase-bubble" lang="en">'+escapeHtml(scene.preview)+'</span><span><strong>'+escapeHtml(scene.title)+'</strong><small>'+escapeHtml(scene.goal)+' ・ '+pool.filter(e=>e.scene===scene.id).length+'表現</small></span>'+icon("arrow-right")+'</button>').join("");
+        renderInto("view-phrases",'<section class="situation-shell">'+top+'<p>使いたい場面を選ぼう。聞く → 声に出す → 場面に合う表現を選ぶ、の順で練習するよ。</p><div class="phrase-grid">'+cards+'</div><p class="situation-note">今の学年モードに合う表現を表示しています。カードの発見・星・ランクには影響しません。</p></section>');return;
+      }
+      if (s.phase==="done") {
+        renderInto("view-phrases",'<section class="situation-shell">'+top+'<div class="situation-finish"><img src="assets/guide.webp" width="94" height="118" alt=""><h3>練習完了！</h3><p>'+s.ids.length+'表現を練習したね。家族や友だちにも使ってみよう。</p><p>誤った選択：'+s.mistakes+'回（練習中のみの表示）</p><div class="button-row"><button type="button" class="situation-primary" data-phrase-scene="'+s.scene+'">もう一度練習</button><button type="button" data-phrase-open>ほかの場面を選ぶ</button></div></div></section>');return;
+      }
+      const label=sceneLabel(e.scene),position='<p class="situation-note">'+escapeHtml(label)+' ・ '+(s.index+1)+' / '+s.ids.length+'</p>';
+      const prompt='<div class="phrase-context"><p class="learning-kicker">こんなとき、どう言う？</p><h3>'+escapeHtml(e.prompt)+'</h3></div>';
+      let body="";
+      if(s.phase==="study"){
+        body='<div class="phrase-study"><p class="phrase-line" lang="en">'+(state.settings.subtitles||s.hint?escapeHtml(e.en):"Listen!")+'</p><p>'+escapeHtml(e.ja)+'</p><div class="button-row"><button type="button" class="situation-primary" data-phrase-listen>'+icon("volume-2")+' 英語を聞く</button><button type="button" data-phrase-hint aria-pressed="'+s.hint+'">'+(s.hint?"ヒントを閉じる":"英語の文字を見る")+'</button></div><p>お手本のあとに、声に出して言ってみよう。録音や自動採点はしません。</p><button type="button" class="situation-primary" data-phrase-quiz>場面クイズに進む '+icon("arrow-right")+'</button></div>';
+      }else{
+        const choices=s.choices.map((id,i)=>{const opt=pool.find(x=>x.id===id);return '<div class="phrase-option"><button type="button" data-phrase-audio="'+id+'" aria-label="選択肢 '+(i+1)+' の音声を聞く">'+icon("volume-2")+'</button><button type="button" data-phrase-answer="'+id+'" '+(s.correct?"disabled":"")+' class="'+(s.correct&&id===e.id?"phrase-correct":"")+'">'+((state.settings.subtitles||s.hint||s.correct)?escapeHtml(opt.en):"選択肢 "+(i+1))+(s.correct&&id===e.id?" ✓":"")+'</button></div>';}).join("");
+        body='<div class="phrase-study"><h3>場面に合う英語を選ぼう</h3><button type="button" data-phrase-hint aria-pressed="'+s.hint+'">'+(s.hint?"文字を閉じる":"英語の文字を見る")+'</button><div class="phrase-options">'+choices+'</div><p role="status" class="situation-result '+(s.correct?"good":"bad")+'">'+escapeHtml(s.message)+'</p>'+(s.correct?'<p lang="en" class="phrase-line">'+escapeHtml(e.en)+'</p><p>'+escapeHtml(e.ja)+'</p><button type="button" class="situation-primary" data-phrase-next>次へ '+icon("arrow-right")+'</button>':"")+'</div>';
+      }
+      renderInto("view-phrases",'<section class="situation-shell">'+top+position+prompt+body+feedbackHtml()+'<button type="button" class="secondary-button" data-phrase-open>場面一覧へ戻る</button></section>');
+    }
+    function handlePhraseClick(target) {
+      const data=target.dataset,has=name=>target.hasAttribute(name);
+      if(has("data-phrase-open")){openPhrasePractice();return true;}
+      if(data.phraseScene){startPhrasePractice(data.phraseScene);return true;}
+      if(!(data.phraseAnswer||data.phraseAudio||has("data-phrase-listen")||has("data-phrase-hint")||has("data-phrase-quiz")||has("data-phrase-next")))return false;
+      const e=activePhrase(),s=ui.phrasePractice;if(!e)return true;
+      if(data.phraseAnswer)answerPhrase(data.phraseAnswer);
+      else if(data.phraseAudio&&s.phase==="quiz"&&s.choices.includes(data.phraseAudio)){const opt=phrasePool().find(x=>x.id===data.phraseAudio);if(opt)speak(opt.en);}
+      else if(has("data-phrase-listen")&&s.phase==="study")speak(e.en);
+      else if(has("data-phrase-hint")){s.hint=!s.hint;renderPhrasePractice();}
+      else if(has("data-phrase-quiz"))startPhraseQuiz();
+      else if(has("data-phrase-next"))nextPhrase();
+      return true;
+    }
+
     function renderGacha() {
       const collectionDetails = document.querySelector("[data-gacha-collection]");
       if (collectionDetails) ui.gachaCollectionOpen = collectionDetails.open;
@@ -2415,6 +2518,7 @@
           </div>
           <span class="chip">発見 ${collected.length}/${exprs.length}・練習 ${exprs.filter(expr => state.gacha.practiced.includes(expr.id)).length}</span>
         </div>
+        ${!ui.pack ? `<button type="button" class="phrase-entry" data-phrase-open><span class="phrase-bubble" aria-hidden="true">Hello!</span><span><strong>場面をえらんで話す</strong><small>カードを引かなくても、使いたい表現を練習できるよ。</small></span>${icon("arrow-right")}</button>` : ""}
         <div class="layout ${collected.length ? "equal" : "gacha-only"}">
           <section class="panel gacha-stage">
             <div class="warp-dial ${ui.gachaSpinning ? "spin" : ""}" aria-hidden="true"><div class="warp-core">${icon("sparkles")}</div></div>
@@ -2822,6 +2926,7 @@
 
     function replaceProgress(next) {
       ui.situation = null;
+      ui.phrasePractice = null;
       stopAudio();
       cancelWarp();
       Object.assign(state, normalizeState(next));
@@ -2862,6 +2967,7 @@
       const ok = window.confirm("この端末に保存された星間通信局の進捗をリセットします。よろしいですか？");
       if (!ok) return false;
       ui.situation = null;
+      ui.phrasePractice = null;
       stopAudio();
       cancelWarp();
       const next = { ...freshState(), studentId: state.studentId, gradeMode: state.gradeMode, learningNav: { grade: state.learningNav.grade, lastUnit: "" }, settings: { ...state.settings } };
@@ -2898,6 +3004,7 @@
       if (!target) return;
       if (handleExtensionClick(target)) return;
       if (handleSituationClick(target)) return;
+      if (handlePhraseClick(target)) return;
       if (target.dataset.learningGrade) { selectLearningGrade(Number(target.dataset.learningGrade)); return; }
       if (target.dataset.learningUnit) { startLearningUnit(target.dataset.learningUnit); return; }
       if (target.hasAttribute("data-learning-free")) { if (!ui.pack) { state.learningNav = { grade: null, lastUnit: "" }; saveState(); renderHome(); document.getElementById("free-learning")?.scrollIntoView?.({ block: "start" }); document.querySelector("#free-learning .dept-card")?.focus?.({ preventScroll: true }); } return; }

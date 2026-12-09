@@ -726,3 +726,61 @@ test('field missions do not bypass teacher packs and clear transient data on exi
   assert.equal(f.run('ui.situation'),null);
   assert.equal(f.run('state.learningNav.grade'),null);
 });
+
+
+test('direct phrase practice covers all 24 existing expressions in 13 scenes without a collection prerequisite',()=>{
+  const f=fixture();
+  f.run('openPhrasePractice()');
+  assert.equal(f.run('phraseScenes.length'),13);
+  assert.equal(f.run('phrasePool().length'),24);
+  assert.equal(f.run('phrasePool().every(e=>phraseScenes.some(s=>s.id===e.scene))'),true);
+  assert.equal(f.run('state.gacha.collected.length'),0);
+  assert.equal(f.run('startPhrasePractice("shopping")'),true);
+  assert.equal(f.run('ui.phrasePractice.ids.length'),3);
+  assert.equal(f.run('activePhrase().id'),'expr_have');
+});
+test('phrase choices avoid same-scene ambiguity and lock correct answers',()=>{
+  const f=fixture();
+  f.run('openPhrasePractice();startPhrasePractice("greeting")');
+  assert.equal(f.run('startPhraseQuiz()'),true);
+  assert.equal(f.run('ui.phrasePractice.choices.length'),3);
+  assert.equal(f.run('ui.phrasePractice.choices.filter(id=>phrasePool().find(e=>e.id===id).scene==="greeting").length'),1);
+  assert.equal(f.run('nextPhrase()'),false);
+  assert.equal(f.run('answerPhrase(ui.phrasePractice.choices.find(id=>id!==activePhrase().id))'),false);
+  assert.equal(f.run('ui.phrasePractice.mistakes'),1);
+  assert.equal(f.run('answerPhrase(activePhrase().id)'),true);
+  assert.equal(f.run('answerPhrase(activePhrase().id)'),false);
+  assert.equal(f.run('nextPhrase()'),true);
+  assert.equal(f.run('ui.phrasePractice.phase'),'study');
+});
+test('all expressions can be practiced without altering existing state or storage',()=>{
+  const f=fixture();
+  const before=f.run('JSON.stringify(state)'), saved=f.storage.get('interstellar_english_workspace_v1');
+  f.run('openPhrasePractice()');
+  assert.equal(f.run('phraseScenes.every(scene=>{if(!startPhrasePractice(scene.id))return false;return ui.phrasePractice.ids.every(id=>startPhraseQuiz()&&answerPhrase(id)&&nextPhrase())&&ui.phrasePractice.phase==="done";})'),true);
+  assert.equal(f.run('JSON.stringify(state)'),before);
+  assert.equal(f.storage.get('interstellar_english_workspace_v1'),saved);
+});
+test('younger grade has only available scenes and optional text hints',()=>{
+  const f=fixture();
+  f.run('selectLearningGrade(3);openPhrasePractice()');
+  assert.equal(f.run('startPhrasePractice("shopping")'),false);
+  assert.equal(f.run('startPhrasePractice("greeting")'),true);
+  assert.match(f.node('view-phrases').innerHTML,/Listen!/);
+  f.click({},['data-phrase-hint']);
+  assert.match(f.node('view-phrases').innerHTML,/Hello!/);
+  f.click({},['data-phrase-listen']);
+  assert.equal(f.utterances.at(-1).text,'Hello!');
+});
+test('phrase practice is unavailable during teacher packs and clears temporary sessions',()=>{
+  const f=fixture();
+  f.run('openPhrasePractice();startPhrasePractice("school");applyPack(defaultPack("3-4"))');
+  assert.equal(f.run('ui.phrasePractice'),null);
+  assert.equal(f.run('openPhrasePractice()'),false);
+  assert.equal(f.run('startPhrasePractice("greeting")'),false);
+  f.run('setView("phrases")');
+  assert.equal(f.run('ui.activeView'),'home');
+  f.click({},['data-exit-pack']);
+  f.run('openPhrasePractice();startPhrasePractice("greeting");setView("home")');
+  assert.equal(f.run('ui.phrasePractice'),null);
+});

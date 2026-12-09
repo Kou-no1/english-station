@@ -525,3 +525,24 @@ dialog::backdrop { background: #25333e70; backdrop-filter: blur(3px); }
   .situation-map-cell { min-height:92px; }
   .situation-map-cell > span { font-size:14px; }
 }
+
+/* Phase 2B: direct scene practice, independent of the collection game. */
+.phrase-entry,.phrase-scene { display:grid; grid-template-columns:minmax(84px,136px) minmax(0,1fr) 22px; align-items:center; text-align:left; gap:12px; width:100%; padding:12px; border:1px solid #98aabd; border-radius:12px; background:#f7f5fc; color:#333658; min-height:88px; }
+.phrase-entry { margin:0 0 16px; }
+.phrase-entry strong,.phrase-scene strong { display:block; font-size:18px; line-height:1.4; }
+.phrase-entry small,.phrase-scene small { display:block; font-size:14px; margin-top:4px; color:#4b516b; font-weight:500; }
+.phrase-bubble { display:flex; justify-content:center; align-items:center; text-align:center; padding:9px; background:#ede6f8; border:1px solid #c1afd8; border-radius:12px 12px 12px 3px; color:#52377d; min-height:58px; font-size:16px; overflow-wrap:anywhere; font-weight:800; }
+.phrase-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.phrase-context { padding:14px; border:1px solid #c1afd8; border-radius:12px; background:#f5effc; margin:12px 0; }
+.phrase-context h3 { font-size:clamp(20px,2.6vw,27px); margin:4px 0; }
+.phrase-study { padding:clamp(12px,2vw,24px); border:1px solid #bdcdd7; border-radius:12px; margin-bottom:14px; }
+.phrase-line { font-size:clamp(24px,4vw,38px); line-height:1.35; font-weight:800; color:#263e4b; overflow-wrap:anywhere; margin:0 0 8px; }
+.phrase-study .button-row { justify-content:flex-start; flex-wrap:wrap; }
+.phrase-study > button { min-height:52px; }
+.phrase-options { display:grid; gap:10px; margin-top:14px; }
+.phrase-option { display:grid; grid-template-columns:52px minmax(0,1fr); gap:8px; }
+.phrase-option button { min-height:52px; padding:8px; white-space:normal; overflow-wrap:anywhere; }
+.phrase-option button:last-child { justify-content:flex-start; text-align:left; font-size:17px; }
+.phrase-option .phrase-correct { background:#dff3e6; color:#185e3c; border:2px solid #26774d; opacity:1; }
+@media(max-width:760px){.phrase-grid{grid-template-columns:1fr;}}
+@media(max-width:520px){.phrase-entry,.phrase-scene{grid-template-columns:minmax(70px,94px) minmax(0,1fr) 18px;gap:8px;padding:9px;}.phrase-bubble{font-size:13px;padding:6px;}.phrase-entry strong,.phrase-scene strong{font-size:16px;}.phrase-entry small,.phrase-scene small{font-size:13px;}}
