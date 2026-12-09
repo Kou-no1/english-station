@@ -170,17 +170,21 @@ try {
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await evaluate('setView("home");document.querySelector("[data-go=junior]").click()');
-    assert.equal(await evaluate('document.querySelectorAll("[data-junior-unit]").length===6'),true);
+    assert.equal(await evaluate('document.querySelectorAll("#view-junior [data-junior-unit]").length===12'),true);
     const before=await evaluate('JSON.stringify(state)');
     await evaluate('document.querySelector("[data-junior-unit=be]").click();document.querySelector("[data-junior-start=be]").click()');
     await evaluate('[...document.querySelectorAll("[data-junior-answer]")].find(b=>b.dataset.juniorAnswer==="is").click();document.querySelector("[data-junior-check]").click()');
     assert.equal(await evaluate('ui.juniorPractice.mistakes===1&&!ui.juniorPractice.correct'),true);
     await evaluate('[...document.querySelectorAll("[data-junior-answer]")].find(b=>b.dataset.juniorAnswer==="am").click();document.querySelector("[data-junior-check]").click()');
-    assert.equal(await evaluate('ui.juniorPractice.correct && document.querySelector(".sentence-explanation").textContent.includes("I am a student.")'),true);
+    assert.equal(await evaluate('ui.juniorPractice.correct && document.querySelector("#view-junior .sentence-explanation").textContent.includes("I am a student.")'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
     const capture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     fs.writeFileSync(path.join(screenshots,'junior-grammar-'+width+'.png'),Buffer.from(capture.data,'base64'));
-    await evaluate('document.querySelector("[data-junior-next]").click();setView("home")');
+    await evaluate('document.querySelector("[data-junior-next]").click();document.querySelector("[data-junior-menu]").click();document.querySelector("[data-junior-unit=article]").click();document.querySelector("[data-junior-start=article]").click()');
+    await evaluate('[...document.querySelectorAll("#view-junior [data-junior-answer]")].find(b=>b.dataset.juniorAnswer==="an").click();document.querySelector("#view-junior [data-junior-check]").click()');
+    assert.equal(await evaluate('ui.juniorPractice.correct && document.querySelector("#view-junior .sentence-explanation").textContent.includes("I have an apple.")'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('setView("home")');
     assert.equal(await evaluate('ui.juniorPractice===null && ui.activeView==="home"'),true);
     assert.equal(await evaluate('JSON.stringify(state)'),before);
   }

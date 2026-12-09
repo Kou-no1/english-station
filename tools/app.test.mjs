@@ -947,17 +947,17 @@ test('visual positions allow both sides, correct errors and preserve lesson rest
   assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="visual-lab"/);
 });
 
-test('junior bridge has six ordered units with 36 unique fixed-answer items',()=>{
+test('junior bridge has twelve ordered units with 72 unique fixed-answer items',()=>{
   const f=fixture();
-  assert.equal(f.run('juniorLessons.length'),6);
-  assert.equal(f.run('juniorItems.length'),36);
-  assert.equal(f.run('new Set(juniorItems.map(e=>e.id)).size'),36);
+  assert.equal(f.run('juniorLessons.length'),12);
+  assert.equal(f.run('juniorItems.length'),72);
+  assert.equal(f.run('new Set(juniorItems.map(e=>e.id)).size'),72);
   assert.equal(f.run('juniorLessons.every(l=>juniorItems.filter(e=>e.unit===l.id).length===6)'),true);
   assert.equal(f.run('juniorItems.every(e=>e.frame.split("|").length===2&&new Set(e.options).size===3&&e.options.includes(e.answer)&&!juniorSentence(e,e.answer).includes("|"))'),true);
 });
-test('all 36 junior questions finish without changing elementary progress or grade',()=>{
+test('all 72 junior questions finish without changing elementary progress or grade',()=>{
   const f=fixture();f.run('selectLearningGrade(3);setView("junior")');const before=f.run('JSON.stringify(state)');
-  for(const id of ['be','verb','third','negative','question','past']){
+  for(const id of ['be','verb','third','negative','question','past','pronoun','article','plural','progressive','modal','comparison']){
     assert.equal(f.run('openJuniorLesson('+JSON.stringify(id)+')'),true);
     assert.equal(f.run('ui.juniorPractice.phase'),"learn");
     assert.equal(f.run('startJunior('+JSON.stringify(id)+')'),true);
@@ -988,4 +988,13 @@ test('junior practice supports mistakes-only review and session isolation',()=>{
   assert.equal(f.run('ui.juniorPractice'),null);
   f.run('applyPack(defaultPack("5-6"));setView("junior")');assert.equal(f.run('ui.activeView'),"home");
   assert.equal(f.run('startJunior("be")'),false);assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="junior"/);
+});
+
+test('expanded junior catalogue groups all twelve units and preserves original question IDs',()=>{
+  const f=fixture();f.run('setView("junior")');
+  assert.equal((f.node('view-junior').innerHTML.match(/data-junior-unit=/g)||[]).length,12);
+  assert.equal((f.node('view-junior').innerHTML.match(/junior-group-title/g)||[]).length,2);
+  assert.equal(f.run('juniorItems[0].id==="j01"&&juniorItems[35].id==="j36"&&juniorItems[36].id==="j37"&&juniorItems[71].id==="j72"'),true);
+  assert.equal(f.run('juniorItems.find(e=>e.unit==="article"&&e.frame.includes("hour")).answer'),"an");
+  assert.equal(f.run('juniorItems.find(e=>e.unit==="article"&&e.frame.includes("uniform")).answer'),"a");
 });

@@ -658,3 +658,5 @@ dialog::backdrop { background: #25333e70; backdrop-filter: blur(3px); }
 .junior-entry:focus-visible,.junior-unit:focus-visible,.junior-choices button:focus-visible{outline:3px solid #184f89;outline-offset:3px}
 @media(max-width:680px){.junior-units{grid-template-columns:1fr}.junior-entry,.junior-unit{gap:8px;padding:10px}}
 @media(prefers-reduced-motion:reduce){.junior-lab *, .junior-entry{animation:none!important;transition:none!important}}
+
+.junior-group-title{font-size:1.15rem;color:#18395e;border-bottom:2px solid #b8cee5;padding-bottom:6px;margin:24px 0 8px}.junior-group-title + p{margin-top:0;color:#39556b}
