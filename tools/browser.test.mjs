@@ -170,7 +170,7 @@ try {
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
     await evaluate('setView("home");document.querySelector("[data-go=junior]").click()');
-    assert.equal(await evaluate('document.querySelectorAll("#view-junior [data-junior-unit]").length===12'),true);
+    assert.equal(await evaluate('document.querySelectorAll("#view-junior [data-junior-unit]").length===18'),true);
     const before=await evaluate('JSON.stringify(state)');
     await evaluate('document.querySelector("[data-junior-unit=be]").click();document.querySelector("[data-junior-start=be]").click()');
     await evaluate('[...document.querySelectorAll("[data-junior-answer]")].find(b=>b.dataset.juniorAnswer==="is").click();document.querySelector("[data-junior-check]").click()');
@@ -189,6 +189,20 @@ try {
     assert.equal(await evaluate('JSON.stringify(state)'),before);
   }
 
+  // Eiken goal navigation and four-choice practice.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    await evaluate('setView("home");document.querySelector("#view-home [data-go=eiken]").click();document.querySelectorAll("#view-eiken [data-eiken-level]")[2].click()');
+    assert.equal(await evaluate('ui.eikenGoal==="3" && document.querySelectorAll("#view-eiken [data-eiken-unit]").length===8'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    const before=await evaluate('JSON.stringify(state)');
+    await evaluate('document.querySelector("#view-eiken [data-eiken-start]").click()');
+    assert.equal(await evaluate('ui.juniorPractice.unit==="eiken3" && document.querySelectorAll("#view-junior [data-junior-answer]").length===4'),true);
+    await evaluate('[...document.querySelectorAll("#view-junior [data-junior-answer]")].find(b=>b.dataset.juniorAnswer==="built").click();document.querySelector("#view-junior [data-junior-check]").click()');
+    assert.equal(await evaluate('ui.juniorPractice.correct && document.querySelector("#view-junior .sentence-explanation").textContent.includes("関連単元：受動態")'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('setView("home")');assert.equal(await evaluate('JSON.stringify(state)'),before);
+  }
   // Direct phrase practice with no collection prerequisite.
   for (const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});

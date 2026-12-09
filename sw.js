@@ -1,4 +1,4 @@
-const CACHE = 'english-station-v12-junior-expansion';
+const CACHE = 'english-station-v13-eiken-route';
 const scope = new URL('./', self.location.href);
 const assets = ['index.html', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg'].map(path => new URL(path, scope).href);
 

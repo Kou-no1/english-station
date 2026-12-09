@@ -947,17 +947,17 @@ test('visual positions allow both sides, correct errors and preserve lesson rest
   assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="visual-lab"/);
 });
 
-test('junior bridge has twelve ordered units with 72 unique fixed-answer items',()=>{
+test('junior bridge has eighteen ordered units with 108 unique fixed-answer items',()=>{
   const f=fixture();
-  assert.equal(f.run('juniorLessons.length'),12);
-  assert.equal(f.run('juniorItems.length'),72);
-  assert.equal(f.run('new Set(juniorItems.map(e=>e.id)).size'),72);
+  assert.equal(f.run('juniorLessons.length'),18);
+  assert.equal(f.run('juniorItems.length'),108);
+  assert.equal(f.run('new Set(juniorItems.map(e=>e.id)).size'),108);
   assert.equal(f.run('juniorLessons.every(l=>juniorItems.filter(e=>e.unit===l.id).length===6)'),true);
   assert.equal(f.run('juniorItems.every(e=>e.frame.split("|").length===2&&new Set(e.options).size===3&&e.options.includes(e.answer)&&!juniorSentence(e,e.answer).includes("|"))'),true);
 });
-test('all 72 junior questions finish without changing elementary progress or grade',()=>{
+test('all 108 junior questions finish without changing elementary progress or grade',()=>{
   const f=fixture();f.run('selectLearningGrade(3);setView("junior")');const before=f.run('JSON.stringify(state)');
-  for(const id of ['be','verb','third','negative','question','past','pronoun','article','plural','progressive','modal','comparison']){
+  for(const id of ['be','verb','third','negative','question','past','pronoun','article','plural','progressive','modal','comparison','infinitive','gerund','conjunction','passive','perfect','relative']){
     assert.equal(f.run('openJuniorLesson('+JSON.stringify(id)+')'),true);
     assert.equal(f.run('ui.juniorPractice.phase'),"learn");
     assert.equal(f.run('startJunior('+JSON.stringify(id)+')'),true);
@@ -990,11 +990,49 @@ test('junior practice supports mistakes-only review and session isolation',()=>{
   assert.equal(f.run('startJunior("be")'),false);assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="junior"/);
 });
 
-test('expanded junior catalogue groups all twelve units and preserves original question IDs',()=>{
+test('expanded junior catalogue groups all eighteen units and preserves original question IDs',()=>{
   const f=fixture();f.run('setView("junior")');
-  assert.equal((f.node('view-junior').innerHTML.match(/data-junior-unit=/g)||[]).length,12);
-  assert.equal((f.node('view-junior').innerHTML.match(/junior-group-title/g)||[]).length,2);
+  assert.equal((f.node('view-junior').innerHTML.match(/data-junior-unit=/g)||[]).length,18);
+  assert.equal((f.node('view-junior').innerHTML.match(/junior-group-title/g)||[]).length,3);
   assert.equal(f.run('juniorItems[0].id==="j01"&&juniorItems[35].id==="j36"&&juniorItems[36].id==="j37"&&juniorItems[71].id==="j72"'),true);
   assert.equal(f.run('juniorItems.find(e=>e.unit==="article"&&e.frame.includes("hour")).answer'),"an");
   assert.equal(f.run('juniorItems.find(e=>e.unit==="article"&&e.frame.includes("uniform")).answer'),"a");
+});
+
+test('Eiken goal routes use valid existing units and eighteen unique original four-choice questions',()=>{
+ const f=fixture();
+ assert.equal(f.run('eikenRoutes.length'),3);
+ assert.equal(f.run('eikenItems.length'),18);
+ assert.equal(f.run('new Set(allJuniorItems.map(e=>e.id)).size'),126);
+ assert.equal(f.run('eikenRoutes.every(r=>r.units.every(id=>juniorLessons.some(l=>l.id===id))&&eikenItems.filter(e=>e.unit==="eiken"+r.id).length===6)'),true);
+ assert.equal(f.run('eikenItems.every(e=>e.options.length===4&&new Set(e.options).size===4&&juniorOptions(e).includes(e.answer)&&juniorLessons.some(l=>l.id===e.topic))'),true);
+ assert.equal(f.run('juniorItems[72].id==="j73"&&juniorItems[107].id==="j108"'),true);
+});
+test('Eiken mixed practice completes all grades without changing elementary progress',()=>{
+ const f=fixture();f.run('selectLearningGrade(3);setView("eiken")');const before=f.run('JSON.stringify(state)');
+ assert.equal(f.run('selectEiken("2")'),false);
+ for(const level of ["5","4","3"]){
+  f.run('setView("eiken")');assert.equal(f.run('selectEiken('+JSON.stringify(level)+')'),true);
+  f.click({eikenStart:level});assert.equal(f.run('ui.activeView'),"junior");
+  for(let i=0;i<6;i++){
+   assert.equal(f.run('juniorOptions(activeJunior()).length'),4);
+   assert.equal(f.run('selectJunior(activeJunior().answer);checkJunior()'),true);
+   assert.match(f.node('view-junior').innerHTML,/関連単元/);
+   assert.equal(f.run('nextJunior()'),true);
+  }
+  assert.equal(f.run('ui.juniorPractice.phase'),"done");
+  assert.match(f.node('view-junior').innerHTML,/英検ルートへ戻る/);
+ }
+ assert.equal(f.run('JSON.stringify(state)'),before);
+});
+test('Eiken routes reject unrelated units and respect profile and pack isolation',()=>{
+ const f=fixture();f.run('setView("eiken");selectEiken("5")');
+ f.click({eikenStart:"3"});assert.equal(f.run('ui.activeView'),"eiken");
+ f.click({eikenUnit:"relative"});assert.equal(f.run('ui.activeView'),"eiken");
+ f.click({eikenUnit:"be"});assert.equal(f.run('ui.juniorPractice.unit'),"be");
+ f.run('setView("eiken");selectEiken("3");switchProfile(addProfile("別の通信士"))');
+ assert.equal(f.run('ui.eikenGoal'),null);
+ f.run('applyPack(defaultPack("5-6"));setView("eiken")');
+ assert.equal(f.run('ui.activeView'),"home");assert.equal(f.run('selectEiken("5")'),false);
+ assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="eiken"/);
 });
