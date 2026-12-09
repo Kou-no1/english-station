@@ -1,4 +1,4 @@
-const CACHE = 'english-station-v8-vocabulary-atlas';
+const CACHE = 'english-station-v9-sentence-lab';
 const scope = new URL('./', self.location.href);
 const assets = ['index.html', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg'].map(path => new URL(path, scope).href);
 

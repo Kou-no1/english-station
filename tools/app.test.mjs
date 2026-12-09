@@ -840,3 +840,62 @@ test('new listening alternatives avoid known same-sounding words and duplicate m
   assert.equal(f.run('vocabularySoundKey("flower")===vocabularySoundKey("flour")'),true);
   assert.equal(f.run('availableWords().every(w=>{const a=[w,...vocabAlternatives(w)];return a.length===4&&new Set(a.map(x=>vocabularySoundKey(x.en))).size===4&&new Set(a.map(x=>x.ja)).size===4})'),true);
 });
+
+test('sentence lab original corpus and 36 fixed-answer exercises',()=>{
+  const f=fixture();f.run('setView("sentences")');
+  assert.equal(f.run('sentenceItems.length'),18);
+  assert.equal(f.run('new Set(sentenceItems.map(e=>e.id)).size'),18);
+  assert.equal(f.run('sentenceItems.every(e=>e.tokens.length===e.roles.length&&new Set([e.ja,...e.alternatives]).size===3)'),true);
+  const before=f.run('JSON.stringify(state)');
+  for(const level of ['1','2','3'])for(const mode of ['build','read']){
+    assert.equal(f.run('startSentencePractice('+JSON.stringify(level)+','+JSON.stringify(mode)+')'),true);
+    for(let i=0;i<6;i++){
+      if(mode==='build'){
+        assert.equal(f.run('ui.sentencePractice.order.some((v,i)=>v!==i)'),true);
+        assert.equal(f.run('activeSentence().tokens.every((_,i)=>selectSentenceTile(i))'),true);
+        assert.equal(f.run('checkSentence()'),true);
+      }else assert.equal(f.run('checkSentence(0)'),true);
+      assert.equal(f.run('checkSentence(0)'),false);
+      assert.equal(f.run('nextSentence()'),true);
+    }
+    assert.equal(f.run('ui.sentencePractice.done'),true);
+    assert.equal(f.run('ui.sentencePractice.mistakes'),0);
+  }
+  assert.equal(f.run('JSON.stringify(state)'),before);
+});
+test('sentence lab guards incomplete answers, retry, undo and grade changes',()=>{
+  const f=fixture();f.run('setView("sentences");startSentencePractice("1","build")');
+  assert.equal(f.run('checkSentence()'),false);
+  assert.equal(f.run('selectSentenceTile(-1)'),false);
+  assert.equal(f.run('selectSentenceTile(1)'),true);
+  assert.equal(f.run('selectSentenceTile(1)'),false);
+  assert.equal(f.run('undoSentenceTile()'),true);
+  f.run('activeSentence().tokens.map((_,i)=>i).reverse().forEach(selectSentenceTile)');
+  assert.equal(f.run('checkSentence()'),false);
+  assert.equal(f.run('ui.sentencePractice.mistakes'),1);
+  f.click({},['data-sentence-clear']);
+  assert.equal(f.run('ui.sentencePractice.used.length'),0);
+  for(let i=0;i<6;i++)f.run('activeSentence().tokens.forEach((_,i)=>selectSentenceTile(i));checkSentence();nextSentence()');
+  f.click({},['data-sentence-retry']);
+  assert.equal(f.run('ui.sentencePractice.ids.length'),1);
+  assert.equal(f.run('ui.sentencePractice.ids[0]'),"like");
+  f.run('changeGradeMode("3-4")');
+  assert.equal(f.run('ui.sentencePractice'),null);
+  f.run('startSentencePractice("1","build");setView("home")');
+  assert.equal(f.run('ui.sentencePractice'),null);
+});
+test('sentence reading gives hints and never skips wrong answers; teacher pack takes precedence',()=>{
+  const f=fixture();f.run('setView("sentences");startSentencePractice("2","read")');
+  assert.equal(f.run('nextSentence()'),false);
+  assert.equal(f.run('checkSentence(99)'),false);
+  f.click({sentenceChoice:'1'});
+  assert.equal(f.run('ui.sentencePractice.correct'),false);
+  f.click({},['data-sentence-hint']);
+  assert.match(f.node('view-sentences').innerHTML,/sentence-hint/);
+  f.click({sentenceChoice:'0'});
+  assert.match(f.node('view-sentences').innerHTML,/文のしくみ/);
+  f.run('applyPack(defaultPack("5-6"));setView("sentences")');
+  assert.equal(f.run('ui.activeView'),"home");
+  assert.equal(f.run('startSentencePractice("1","build")'),false);
+  assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="sentences"/);
+});

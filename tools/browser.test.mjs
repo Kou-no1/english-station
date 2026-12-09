@@ -121,6 +121,24 @@ try {
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
 
 
+
+  // Sentence lab real controls and 4 viewport widths.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    await evaluate('setView("home");document.querySelector("[data-go=sentences]").click();document.querySelector("[data-sentence-mode=build]").click()');
+    assert.equal(await evaluate('ui.activeView==="sentences" && document.querySelectorAll("[data-sentence-tile]").length===3'),true);
+    const snapshot=await evaluate('JSON.stringify(state)');
+    await evaluate('document.querySelector("[data-sentence-tile]").click();document.querySelector("[data-sentence-undo]").click();activeSentence().tokens.forEach((_,i)=>[...document.querySelectorAll("[data-sentence-tile]")].find(b=>Number(b.dataset.sentenceTile)===i).click());document.querySelector("[data-sentence-check]").click()');
+    assert.equal(await evaluate('ui.sentencePractice.correct&&document.querySelectorAll(".sentence-roles span").length===3'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    const capture=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'sentence-lab-'+width+'.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('document.querySelector("[data-sentence-menu]").click();document.querySelector("[data-sentence-mode=read]").click();[...document.querySelectorAll("[data-sentence-choice]")].find(b=>Number(b.dataset.sentenceChoice)===0).click()');
+    assert.equal(await evaluate('ui.sentencePractice.correct'),true);
+    assert.equal(await evaluate('JSON.stringify(state)'),snapshot);
+    await evaluate('setView("home")');
+  }
+
   // Direct phrase practice with no collection prerequisite.
   for (const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});

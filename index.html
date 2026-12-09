@@ -78,6 +78,7 @@
       <section class="view" id="view-pair"></section>
       <section class="view" id="view-situation"></section>
       <section class="view" id="view-phrases"></section>
+      <section class="view" id="view-sentences"></section>
       <section class="view" id="view-teacher"></section>
     </main>
 
@@ -823,6 +824,7 @@
       mission: null,
       situation: null,
       phrasePractice: null,
+      sentencePractice: null,
       pair: { topic: "likes", stage: 0, checked: {} },
       teacherTab: "packs",
       pendingPack: null,
@@ -1165,6 +1167,7 @@
       stopAudio(); cancelWarp();
       ui.situation = null;
       ui.phrasePractice = null;
+      ui.sentencePractice = null;
       ui.pack = pack;
       ui.packAnswered = 0;
       state.gradeMode = pack.grade;
@@ -1789,7 +1792,7 @@
       container.innerHTML = decorateIcons(markup);
       if (key) {
         const buttons = [...container.querySelectorAll("button, input, select, textarea")];
-        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next") || button.hasAttribute("data-phrase-next")));
+        const replacement = buttons.find(button => !button.disabled && JSON.stringify(button.dataset) === key) || (focused.dataset.tileIndex !== undefined ? buttons.find(button => !button.disabled && button.hasAttribute("data-tile-index")) : null) || buttons.find(button => !button.disabled && (button.hasAttribute("data-vocab-next") || button.hasAttribute("data-phonics-next") || button.hasAttribute("data-situation-next") || button.hasAttribute("data-phrase-next") || button.hasAttribute("data-sentence-next") || button.hasAttribute("data-sentence-check") || button.hasAttribute("data-sentence-tile") || button.hasAttribute("data-sentence-choice")));
         replacement?.focus({ preventScroll: true });
       }
     }
@@ -1814,8 +1817,9 @@
     }
 
     function setView(view) {
-      if (["situation","phrases","word-catalog"].includes(view) && ui.pack) view = "home";
+      if (["situation","phrases","word-catalog","sentences"].includes(view) && ui.pack) view = "home";
       if (view !== "phrases" && ui.activeView === "phrases") ui.phrasePractice = null;
+      if (view !== "sentences" && ui.activeView === "sentences") ui.sentencePractice = null;
       if (view !== "situation" && ui.activeView === "situation") ui.situation = null;
       stopAudio();
       cancelWarp();
@@ -1840,6 +1844,7 @@
       if (ui.activeView === "pair") renderPair();
       if (ui.activeView === "situation") renderSituation();
       if (ui.activeView === "phrases") renderPhrasePractice();
+      if (ui.activeView === "sentences") renderSentences();
       if (ui.activeView === "teacher") renderTeacher();
       renderSessionBar();
     }
@@ -1848,6 +1853,7 @@
       if (!["3-4", "5-6"].includes(grade)) return;
       ui.situation = null;
       ui.phrasePractice = null;
+      ui.sentencePractice = null;
       stopAudio();
       cancelWarp();
       ui.pack = null;
@@ -1970,6 +1976,7 @@
         content = resume + '<div class="learning-recommend"><h3>きょうのおすすめ</h3><p>' + reason + '</p>' + learningCard(rec, true) + '</div>' +
           '<h3 class="learning-other-title">学校で学んでいること・ほかのテーマ</h3><div class="learning-units">' + others.map(unit => learningCard(unit)).join('') + '</div>';
       }
+      if (rec && grade >= 5) content += renderSentenceEntrance();
       return '<section class="learning-nav" aria-label="学年から学ぶ"><div class="learning-heading"><div><p class="learning-kicker">MISSION ROUTE</p><h2>なんねんせい？</h2></div>' +
         '<button type="button" class="learning-free" data-learning-free>' + icon("book-open") + ' 自由にえらぶ</button></div>' +
         '<div class="learning-grades" role="group" aria-label="学年を選ぶ">' + gradeCards + '</div>' + content +
@@ -2209,6 +2216,7 @@
         ${renderLearningNav()}
         <section class="home-learning" id="free-learning">
             ${renderSituationEntrance()}
+            ${!(state.learningNav.grade >= 5) ? renderSentenceEntrance() : ""}
             <div class="welcome-row"><div><h2>自由に学ぶ・今日の学習</h2><p class="rank-inline">${icon("star")} ${rankName(state.rankHighWater)}</p></div><div class="home-progress"><span>通信士の成長</span><div class="meter"><span>進捗</span><span class="meter-track"><span class="meter-fill" style="--value:${progress.overall}%"></span></span><span>${progress.overall}%</span></div></div></div>
             <div class="mission-board">${cards}</div>
             ${!ui.pack ? renderCatalogEntrance() : ""}
@@ -3016,6 +3024,7 @@
     function replaceProgress(next) {
       ui.situation = null;
       ui.phrasePractice = null;
+      ui.sentencePractice = null;
       stopAudio();
       cancelWarp();
       Object.assign(state, normalizeState(next));
@@ -3057,6 +3066,7 @@
       if (!ok) return false;
       ui.situation = null;
       ui.phrasePractice = null;
+      ui.sentencePractice = null;
       stopAudio();
       cancelWarp();
       const next = { ...freshState(), studentId: state.studentId, gradeMode: state.gradeMode, learningNav: { grade: state.learningNav.grade, lastUnit: "" }, settings: { ...state.settings } };
@@ -3094,6 +3104,7 @@
       if (handleExtensionClick(target)) return;
       if (handleSituationClick(target)) return;
       if (handlePhraseClick(target)) return;
+      if (handleSentenceClick(target)) return;
       if (target.dataset.catalogGroup && !ui.pack && ui.activeView==="word-catalog") { ui.catalogGroup=Object.hasOwn(vocabularyGroups,target.dataset.catalogGroup)?target.dataset.catalogGroup:"";renderWordCatalog();return; }
       if (target.dataset.catalogCategory && !ui.pack && ui.activeView==="word-catalog") { startCatalogCategory(target.dataset.catalogCategory);return; }
       if (target.dataset.learningGrade) { selectLearningGrade(Number(target.dataset.learningGrade)); return; }
@@ -3392,6 +3403,489 @@
         stopAudio();
       }
     });
+
+
+    // Sentence Lab: fixed original examples; no persistent student data.
+    const sentenceItems = [
+      {
+        "id": "like",
+        "level": "1",
+        "tokens": [
+          "I",
+          "like",
+          "soccer."
+        ],
+        "roles": [
+          "だれが",
+          "どうする",
+          "何を"
+        ],
+        "ja": "わたしはサッカーが好きです。",
+        "alternatives": [
+          "わたしはサッカーができます。",
+          "わたしは音楽が好きです。"
+        ],
+        "hint": "like のあとに好きなものを置く。"
+      },
+      {
+        "id": "can",
+        "level": "1",
+        "tokens": [
+          "I",
+          "can",
+          "swim."
+        ],
+        "roles": [
+          "だれが",
+          "できる",
+          "すること"
+        ],
+        "ja": "わたしは泳げます。",
+        "alternatives": [
+          "わたしは泳ぐのが好きです。",
+          "わたしは走れます。"
+        ],
+        "hint": "can のあとには動きを表す語を置く。"
+      },
+      {
+        "id": "have",
+        "level": "1",
+        "tokens": [
+          "I",
+          "have",
+          "a dog."
+        ],
+        "roles": [
+          "だれが",
+          "もっている",
+          "何を"
+        ],
+        "ja": "わたしは犬を飼っています。",
+        "alternatives": [
+          "わたしは猫を飼っています。",
+          "わたしは犬が好きです。"
+        ],
+        "hint": "have は持っている、飼っていることを表す。"
+      },
+      {
+        "id": "be",
+        "level": "1",
+        "tokens": [
+          "I",
+          "am",
+          "happy."
+        ],
+        "roles": [
+          "だれが",
+          "be動詞",
+          "ようす"
+        ],
+        "ja": "わたしはうれしいです。",
+        "alternatives": [
+          "わたしはつかれています。",
+          "あなたはうれしいです。"
+        ],
+        "hint": "I am のあとに気持ちやようすを置く。"
+      },
+      {
+        "id": "want",
+        "level": "1",
+        "tokens": [
+          "I",
+          "want",
+          "a book."
+        ],
+        "roles": [
+          "だれが",
+          "ほしい",
+          "何を"
+        ],
+        "ja": "わたしは本がほしいです。",
+        "alternatives": [
+          "わたしは本を持っています。",
+          "わたしはペンがほしいです。"
+        ],
+        "hint": "want のあとにほしいものを置く。"
+      },
+      {
+        "id": "favorite",
+        "level": "1",
+        "tokens": [
+          "My favorite subject",
+          "is",
+          "science."
+        ],
+        "roles": [
+          "何が",
+          "be動詞",
+          "どんなもの"
+        ],
+        "ja": "わたしの好きな教科は理科です。",
+        "alternatives": [
+          "わたしの好きな教科は音楽です。",
+          "わたしは理科を勉強しています。"
+        ],
+        "hint": "My favorite subject は好きな教科。"
+      },
+      {
+        "id": "do",
+        "level": "2",
+        "tokens": [
+          "Do",
+          "you",
+          "like",
+          "music?"
+        ],
+        "roles": [
+          "たずねる",
+          "だれが",
+          "どうする",
+          "何を"
+        ],
+        "ja": "あなたは音楽が好きですか。",
+        "alternatives": [
+          "あなたは音楽が好きです。",
+          "あなたはスポーツが好きですか。"
+        ],
+        "hint": "Do を文のはじめに置いて、好きかどうかをたずねる。"
+      },
+      {
+        "id": "askcan",
+        "level": "2",
+        "tokens": [
+          "Can",
+          "you",
+          "play",
+          "tennis?"
+        ],
+        "roles": [
+          "できる？",
+          "だれが",
+          "すること",
+          "何を"
+        ],
+        "ja": "あなたはテニスができますか。",
+        "alternatives": [
+          "あなたはテニスができます。",
+          "あなたは泳げますか。"
+        ],
+        "hint": "Can をはじめに置くと、できるかどうかをたずねられる。"
+      },
+      {
+        "id": "what",
+        "level": "2",
+        "tokens": [
+          "What",
+          "do",
+          "you",
+          "want?"
+        ],
+        "roles": [
+          "何を",
+          "たずねる",
+          "だれが",
+          "どうする"
+        ],
+        "ja": "あなたは何がほしいですか。",
+        "alternatives": [
+          "あなたは何を持っていますか。",
+          "あなたはどこへ行きたいですか。"
+        ],
+        "hint": "What は何を、という質問の合図。"
+      },
+      {
+        "id": "where",
+        "level": "2",
+        "tokens": [
+          "Where",
+          "is",
+          "the library?"
+        ],
+        "roles": [
+          "どこ",
+          "be動詞",
+          "何が"
+        ],
+        "ja": "図書室はどこですか。",
+        "alternatives": [
+          "図書室は開いていますか。",
+          "体育館はどこですか。"
+        ],
+        "hint": "Where は場所をたずねることば。"
+      },
+      {
+        "id": "negative",
+        "level": "2",
+        "tokens": [
+          "I",
+          "don't",
+          "like",
+          "carrots."
+        ],
+        "roles": [
+          "だれが",
+          "〜しない",
+          "どうする",
+          "何を"
+        ],
+        "ja": "わたしはにんじんが好きではありません。",
+        "alternatives": [
+          "わたしはにんじんが好きです。",
+          "わたしはトマトが好きではありません。"
+        ],
+        "hint": "don't を like の前に置く。"
+      },
+      {
+        "id": "cant",
+        "level": "2",
+        "tokens": [
+          "I",
+          "can't",
+          "ride",
+          "a bike."
+        ],
+        "roles": [
+          "だれが",
+          "できない",
+          "すること",
+          "何を"
+        ],
+        "ja": "わたしは自転車に乗れません。",
+        "alternatives": [
+          "わたしは自転車に乗れます。",
+          "わたしは泳げません。"
+        ],
+        "hint": "can't はできないことを表す。"
+      },
+      {
+        "id": "past",
+        "level": "3",
+        "tokens": [
+          "I",
+          "went",
+          "to the park."
+        ],
+        "roles": [
+          "だれが",
+          "行った",
+          "どこへ"
+        ],
+        "ja": "わたしは公園へ行きました。",
+        "alternatives": [
+          "わたしは公園へ行きます。",
+          "わたしは学校へ行きました。"
+        ],
+        "hint": "went は go の過去の形。"
+      },
+      {
+        "id": "ate",
+        "level": "3",
+        "tokens": [
+          "I",
+          "ate",
+          "an apple."
+        ],
+        "roles": [
+          "だれが",
+          "食べた",
+          "何を"
+        ],
+        "ja": "わたしはりんごを食べました。",
+        "alternatives": [
+          "わたしはりんごを食べます。",
+          "わたしはバナナを食べました。"
+        ],
+        "hint": "ate は eat の過去の形。"
+      },
+      {
+        "id": "future",
+        "level": "3",
+        "tokens": [
+          "I",
+          "will",
+          "visit",
+          "my grandma."
+        ],
+        "roles": [
+          "だれが",
+          "これから",
+          "すること",
+          "だれを"
+        ],
+        "ja": "わたしはおばあちゃんを訪ねるつもりです。",
+        "alternatives": [
+          "わたしはおばあちゃんを訪ねました。",
+          "わたしは友だちを訪ねるつもりです。"
+        ],
+        "hint": "will のあとにこれからすることを置く。"
+      },
+      {
+        "id": "in",
+        "level": "3",
+        "tokens": [
+          "The ball",
+          "is",
+          "in",
+          "the box."
+        ],
+        "roles": [
+          "何が",
+          "be動詞",
+          "位置",
+          "何の"
+        ],
+        "ja": "ボールは箱の中にあります。",
+        "alternatives": [
+          "ボールは箱の上にあります。",
+          "ボールは箱の下にあります。"
+        ],
+        "hint": "in はここでは中に、という位置を表す。"
+      },
+      {
+        "id": "under",
+        "level": "3",
+        "tokens": [
+          "The cat",
+          "is",
+          "under",
+          "the table."
+        ],
+        "roles": [
+          "だれが",
+          "be動詞",
+          "位置",
+          "何の"
+        ],
+        "ja": "猫はテーブルの下にいます。",
+        "alternatives": [
+          "猫はテーブルの上にいます。",
+          "犬はテーブルの下にいます。"
+        ],
+        "hint": "under はここでは下に、という位置を表す。"
+      },
+      {
+        "id": "doing",
+        "level": "3",
+        "tokens": [
+          "She",
+          "is",
+          "reading",
+          "a book."
+        ],
+        "roles": [
+          "だれが",
+          "be動詞",
+          "していること",
+          "何を"
+        ],
+        "ja": "彼女は本を読んでいます。",
+        "alternatives": [
+          "彼女は本を読みました。",
+          "彼女は絵をかいています。"
+        ],
+        "hint": "is reading は今読んでいる、という動作を表す。"
+      }
+    ];
+    const sentenceLevels=[
+      {id:"1",title:"すき・できる・自分のこと",preview:"I / like / soccer.",goal:"だれが、どうする、何を、の順をつかむ"},
+      {id:"2",title:"たずねる・こたえる",preview:"Do / you / like / music?",goal:"質問や「〜しない」の組み立てを知る"},
+      {id:"3",title:"思い出・予定・場所",preview:"The ball / is / in / the box.",goal:"いつ・どこ・何をしているかを読み取る"}
+    ];
+    function sentenceAvailable(){return !ui.pack && ui.activeView==="sentences";}
+    function activeSentence(){
+      const s=ui.sentencePractice;
+      return sentenceAvailable()&&s&&!s.done?sentenceItems.find(e=>e.id===s.ids[s.index])||null:null;
+    }
+    function sentenceOrder(n,offset){return Array.from({length:n},(_,i)=>(i+offset)%n);}
+    function resetSentenceQuestion(s){
+      const e=sentenceItems.find(x=>x.id===s.ids[s.index]);
+      s.used=[];s.correct=false;s.hint=false;s.message="";
+      s.order=sentenceOrder(e.tokens.length,1+sentenceItems.indexOf(e)%(e.tokens.length-1));
+      s.choices=sentenceOrder(3,sentenceItems.indexOf(e)%3);
+    }
+    function startSentencePractice(level,mode,ids=null){
+      if(!sentenceAvailable()||!sentenceLevels.some(x=>x.id===level)||!["build","read"].includes(mode))return false;
+      const selected=sentenceItems.filter(e=>e.level===level&&(!ids||ids.includes(e.id)));
+      if(!selected.length)return false;
+      stopAudio();
+      ui.sentencePractice={level,mode,ids:selected.map(e=>e.id),index:0,done:false,missed:[],mistakes:0};
+      resetSentenceQuestion(ui.sentencePractice);renderSentences();return true;
+    }
+    function selectSentenceTile(i){
+      const e=activeSentence(),s=ui.sentencePractice;
+      if(!e||s.mode!=="build"||s.correct||!Number.isInteger(i)||i<0||i>=e.tokens.length||s.used.includes(i))return false;
+      s.used.push(i);s.message="";renderSentences();return true;
+    }
+    function undoSentenceTile(){
+      const e=activeSentence(),s=ui.sentencePractice;
+      if(!e||s.mode!=="build"||s.correct||!s.used.length)return false;
+      s.used.pop();s.message="";renderSentences();return true;
+    }
+    function checkSentence(choice){
+      const e=activeSentence(),s=ui.sentencePractice;
+      if(!e||s.correct)return false;
+      if(s.mode==="build"&&s.used.length!==e.tokens.length)return false;
+      if(s.mode==="read"&&!s.choices.includes(choice))return false;
+      stopAudio();
+      const ok=s.mode==="read"?choice===0:s.used.map(i=>e.tokens[i]).join(" ")===e.tokens.join(" ");
+      if(ok){s.correct=true;s.message="正解！ 英語のしくみを確かめよう。";}
+      else{s.mistakes++;if(!s.missed.includes(e.id))s.missed.push(e.id);s.message=s.mode==="build"?"ことばの順番を見直そう。やり直しても大丈夫。":"もう一度、英語を読んでみよう。";}
+      renderSentences();return ok;
+    }
+    function nextSentence(){
+      const e=activeSentence(),s=ui.sentencePractice;if(!e||!s.correct)return false;
+      stopAudio();s.index++;s.done=s.index>=s.ids.length;
+      if(!s.done)resetSentenceQuestion(s);renderSentences();return true;
+    }
+    function renderSentenceEntrance(){
+      if(ui.pack)return "";
+      return '<section class="sentence-entrance"><div><p class="learning-kicker">SENTENCE LAB</p><h3>英語の文を組み立てる・読む</h3><p>小5・6向けの発展練習。英語のことばを動かして、文の意味を確かめよう。</p></div><button type="button" data-go="sentences" class="sentence-cta"><span class="sentence-mini" aria-hidden="true"><b>I</b><b>like</b><b>soccer.</b></span><strong>英文ミッションへ</strong>'+icon("arrow-right")+'</button></section>';
+    }
+    function renderSentences(){
+      const s=ui.sentencePractice,e=activeSentence();
+      const top='<div class="situation-head"><div><p class="learning-kicker">SENTENCE LAB</p><h2>英文ミッション</h2></div><button type="button" data-go="home">ホームへ</button></div>';
+      const display=body=>renderInto("view-sentences",'<section class="situation-shell sentence-lab">'+top+body+'</section>');
+      if(ui.pack){display('<p>授業セットを終了してから使えます。</p>');return;}
+      if(!s){
+        const cards=sentenceLevels.map(l=>'<article class="sentence-course"><small>ステップ '+l.id+' ・ 各6問</small><h3>'+escapeHtml(l.title)+'</h3><p lang="en" class="sentence-preview">'+escapeHtml(l.preview)+'</p><p>'+escapeHtml(l.goal)+'</p><div class="sentence-actions"><button type="button" class="situation-primary" data-sentence-level="'+l.id+'" data-sentence-mode="build">ことばを並べる</button><button type="button" data-sentence-level="'+l.id+'" data-sentence-mode="read">英文を読んで選ぶ</button></div></article>').join("");
+        display('<p>小5・6向けのおすすめ順。前のステップにも自由に戻れます。学校の単元や成績を判定するものではありません。</p><div class="sentence-courses">'+cards+'</div><p class="situation-note">練習結果はこの画面だけ。星・ランク・児童別の記録は変わりません。</p>');return;
+      }
+      if(s.done){
+        const retry=s.missed.length?'<button type="button" class="situation-primary" data-sentence-retry>まちがえた文をもう一度（'+s.missed.length+'文）</button>':'';
+        display('<div class="situation-finish"><img src="assets/guide.webp" width="94" height="118" alt=""><h3>ミッション完了！</h3><p>'+s.ids.length+'文を練習できたね。</p><p>まちがえた文：'+s.missed.length+'文 ・ やり直し：'+s.mistakes+'回</p><div class="sentence-actions">'+retry+'<button type="button" data-sentence-level="'+s.level+'" data-sentence-mode="'+s.mode+'">同じステップをもう一度</button><button type="button" data-sentence-menu>ほかのステップへ</button></div></div>');return;
+      }
+      if(!e){ui.sentencePractice=null;renderSentences();return;}
+      const line=e.tokens.join(" "),options=[e.ja,...e.alternatives],level=sentenceLevels.find(x=>x.id===s.level);
+      const progress='<p class="situation-note">'+escapeHtml(level.title)+' ・ '+(s.index+1)+' / '+s.ids.length+'</p>';
+      let activity="";
+      if(s.mode==="build"){
+        const selected=s.used.map(i=>'<span lang="en" class="sentence-placed">'+escapeHtml(e.tokens[i])+'</span>').join("");
+        const tiles=s.order.map(i=>'<button type="button" lang="en" class="sentence-tile" data-sentence-tile="'+i+'" '+(s.correct||s.used.includes(i)?"disabled":"")+'>'+escapeHtml(e.tokens[i])+'</button>').join("");
+        activity='<div class="phrase-context"><p class="learning-kicker">この意味になるように並べよう</p><h3>'+escapeHtml(e.ja)+'</h3></div><div class="sentence-answer" aria-label="並べたことば">'+(selected||'<span class="situation-note">下のことばを押して並べよう</span>')+'</div><div class="sentence-tiles" role="group" aria-label="ことばのカード">'+tiles+'</div><div class="sentence-actions"><button type="button" data-sentence-undo '+(s.correct||!s.used.length?"disabled":"")+'>一つ戻す</button><button type="button" data-sentence-clear '+(s.correct||!s.used.length?"disabled":"")+'>最初から並べる</button><button type="button" class="situation-primary" data-sentence-check '+(s.correct||s.used.length!==e.tokens.length?"disabled":"")+'>答え合わせ</button></div>';
+      }else{
+        activity='<div class="phrase-context"><p class="learning-kicker">英文を読んで意味を選ぼう</p><h3 class="sentence-reading" lang="en">'+escapeHtml(line)+'</h3></div><div class="sentence-options">'+s.choices.map(i=>'<button type="button" data-sentence-choice="'+i+'" '+(s.correct?"disabled":"")+'>'+escapeHtml(options[i])+(s.correct&&i===0?" ✓":"")+'</button>').join("")+'</div>';
+      }
+      const hint=s.hint&&!s.correct?'<p class="sentence-hint">'+(s.mode==="build"?'はじめのことば：<b lang="en">'+escapeHtml(e.tokens[0])+'</b> ・ ':"")+escapeHtml(e.hint)+'</p>':"";
+      const explanation=s.correct?'<div class="sentence-explanation"><h3>文のしくみ</h3><div class="sentence-roles">'+e.tokens.map((word,i)=>'<span><small>'+escapeHtml(e.roles[i])+'</small><b lang="en">'+escapeHtml(word)+'</b></span>').join("")+'</div><p>'+escapeHtml(e.ja)+'</p><p>'+escapeHtml(e.hint)+'</p><p>声に出して言ってみよう。録音・採点はしません。</p><button type="button" class="situation-primary" data-sentence-next>次へ '+icon("arrow-right")+'</button></div>':"";
+      display(progress+activity+'<div class="sentence-actions"><button type="button" data-sentence-listen>'+icon("volume-2")+' お手本を聞く</button><button type="button" data-sentence-hint aria-pressed="'+s.hint+'" '+(s.correct?"disabled":"")+'>'+(s.hint?"ヒントを閉じる":"ヒントを見る")+'</button></div>'+hint+'<p role="status" class="situation-result '+(s.correct?"good":"bad")+'">'+escapeHtml(s.message)+'</p>'+explanation+'<button type="button" class="secondary-button" data-sentence-menu>ステップ一覧へ戻る</button>');
+    }
+    function handleSentenceClick(target){
+      const d=target.dataset,has=n=>target.hasAttribute(n);
+      if(d.sentenceLevel){startSentencePractice(d.sentenceLevel,d.sentenceMode);return true;}
+      if(has("data-sentence-menu")){if(sentenceAvailable()){stopAudio();ui.sentencePractice=null;renderSentences();}return true;}
+      if(has("data-sentence-retry")){const s=ui.sentencePractice;if(sentenceAvailable()&&s?.done)startSentencePractice(s.level,s.mode,s.missed);return true;}
+      if(!(d.sentenceTile!==undefined||d.sentenceChoice!==undefined||has("data-sentence-undo")||has("data-sentence-clear")||has("data-sentence-check")||has("data-sentence-listen")||has("data-sentence-hint")||has("data-sentence-next")))return false;
+      const e=activeSentence(),s=ui.sentencePractice;if(!e)return true;
+      if(d.sentenceTile!==undefined)selectSentenceTile(Number(d.sentenceTile));
+      else if(d.sentenceChoice!==undefined&&s.mode==="read")checkSentence(Number(d.sentenceChoice));
+      else if(has("data-sentence-undo"))undoSentenceTile();
+      else if(has("data-sentence-clear")&&s.mode==="build"&&!s.correct){s.used=[];s.message="";renderSentences();}
+      else if(has("data-sentence-check")&&s.mode==="build")checkSentence();
+      else if(has("data-sentence-listen"))speak(e.tokens.join(" "));
+      else if(has("data-sentence-hint")&&!s.correct){s.hint=!s.hint;renderSentences();}
+      else if(has("data-sentence-next"))nextSentence();
+      return true;
+    }
 
     document.getElementById("brand-icon").innerHTML = icon("rocket");
     document.getElementById("profile-icon").innerHTML = icon("user-round");
