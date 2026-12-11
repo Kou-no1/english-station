@@ -1216,3 +1216,15 @@ test('four fictional conversation creation activities have 89 combinations and c
  assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="sports-team-card");return x.slots.every(s=>s.q.startsWith("Can you ")&&answerActivity(s,0)==="Yes, I can."&&answerActivity(s,1)==="No, I can\\u0027t.");})()'),true);
  assert.equal(run('findActivities({query:"自己紹介",grade:3,mode:"ペア端末"}).some(x=>x.id==="hello-profile")&&findActivities({query:"旅行",grade:6,mode:"ペア端末"}).some(x=>x.id==="travel-ticket")&&findActivities({query:"職業",grade:6,mode:"ペア端末"}).some(x=>x.id==="job-interview-card")'),true);
 });
+
+
+test('eight themes classify every catalog item exactly once and combine with grade, skill, mode and time filters',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('ACTIVITY_THEMES.length'),8);
+ assert.equal(run('ACTIVITY_THEMES.flatMap(t=>t.ids).length===58&&new Set(ACTIVITY_THEMES.flatMap(t=>t.ids)).size===58&&ACTIVITY_CATALOG.every(x=>activityTheme(x.id))'),true);
+ assert.equal(run('libraryActivities({},"child","all").length===38&&libraryActivities({},"child","solo").length===11&&libraryActivities({},"child","pair").length===27&&libraryActivities({},"teacher","all").length===58'),true);
+ assert.equal(run('ACTIVITY_THEMES.every(t=>{const child=libraryActivities({},"child","all",t.id),solo=libraryActivities({},"child","solo",t.id),pair=libraryActivities({},"child","pair",t.id),teacher=libraryActivities({},"teacher","all",t.id);return child.length>0&&teacher.length===t.ids.length&&child.length===solo.length+pair.length&&child.every(x=>x.kind!=="guide")&&solo.every(x=>x.mode==="個人")&&pair.every(x=>x.mode!=="個人");})'),true);
+ assert.equal(run('(()=>{const list=libraryActivities({grade:4,mode:"ペア端末",skill:"聞く",time:10,query:"注文"},"teacher","all","food");return list.some(x=>x.id==="salad")&&list.every(x=>x.grade===4&&x.mode==="ペア端末"&&x.skills.includes("聞く")&&x.minutes<=10&&activityTheme(x.id).id==="food");})()'),true);
+ assert.equal(run('libraryActivities({grade:3},"child","solo","adventure").length===0&&findActivities({theme:"food",query:"ピザ"}).some(x=>x.id==="pizza-shop")&&findActivities({theme:"animals",query:"どうぶつ・しぜん"}).length===4'),true);
+});

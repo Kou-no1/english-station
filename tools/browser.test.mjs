@@ -701,6 +701,28 @@ try {
       await evaluate('back()');
     }
   }
+  // Theme-first navigation: filter counts, empty result recovery, preserved selection and teacher search.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child");resetLibraryFilters()');
+    assert.equal(await evaluate('document.querySelectorAll("#theme-grid [data-theme]").length===8 && !document.getElementById("theme-grid").hidden && [...document.querySelectorAll("#theme-grid button")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48) && document.documentElement.scrollWidth<=innerWidth'),true);
+    if(width===390||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"theme-entry-"+width+".png"),Buffer.from(capture.data,"base64"));}
+    await evaluate('document.querySelector("#theme-grid [data-theme=food]").click()');
+    assert.equal(await evaluate('selectedTheme==="food" && document.getElementById("theme-grid").hidden && !document.getElementById("theme-current").hidden && document.querySelectorAll("#cards [data-open]").length===libraryActivities({},"child","all","food").length && !!document.querySelector("#cards [data-open=pizza-shop]") && !document.querySelector("#cards [data-open=badge]")'),true);
+    await evaluate('document.querySelector("#cards [data-open=pizza-shop]").click();back()');
+    assert.equal(await evaluate('selectedTheme==="food" && document.activeElement.dataset.open==="pizza-shop" && !document.getElementById("library").hidden'),true);
+    await evaluate('document.querySelector("[data-theme-action=expand]").click()');
+    assert.equal(await evaluate('selectedTheme==="" && !document.getElementById("theme-grid").hidden && document.querySelectorAll("#cards [data-open]").length===38'),true);
+    await evaluate('document.querySelector("#theme-grid [data-theme=adventure]").click();document.querySelector("[data-play-type=solo]").click();document.querySelector("#grades [data-val=\\"3\\"]").click()');
+    assert.equal(await evaluate('!!document.querySelector("#cards .activity-empty") && !document.querySelector("#cards [data-open]")'),true);
+    await evaluate('document.querySelector("#cards [data-theme-action=reset]").click()');
+    assert.equal(await evaluate('selectedTheme==="" && playType==="all" && filters.grade==="" && document.querySelectorAll("#cards [data-open]").length===38'),true);
+    await evaluate('setLibraryMode("teacher");document.querySelector("#teacher-themes [data-theme=food]").click();document.querySelector("#grades [data-val=\\"4\\"]").click();document.getElementById("query").value="注文";document.getElementById("query").dispatchEvent(new Event("input"))');
+    assert.equal(await evaluate('document.getElementById("child-themes").hidden && !document.getElementById("teacher-filters").hidden && selectedTheme==="food" && [...document.querySelectorAll("#cards [data-open]")].every(b=>activityTheme(b.dataset.open).id==="food") && !!document.querySelector("#cards [data-open=salad]") && document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('document.getElementById("clear").click()');
+    assert.equal(await evaluate('selectedTheme==="" && filters.grade==="" && filters.query==="" && document.querySelectorAll("#cards [data-open]").length===58'),true);
+    await evaluate('setLibraryMode("child")');
+  }
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');
   assert.equal(await evaluate('document.querySelector("h1").textContent'), '星間通信局');

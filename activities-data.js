@@ -3765,6 +3765,144 @@ const ACTIVITY_CATALOG=[
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
 
 const normalizeActivity=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").trim();
+const ACTIVITY_THEMES=[
+  {
+    "id": "food",
+    "title": "食べもの・お店",
+    "child": "たべもの・おみせ",
+    "description": "つくる・注文する・買いもの",
+    "icon": "🍕",
+    "ids": [
+      "salad",
+      "smoothie",
+      "lunch",
+      "parfait-shop",
+      "pizza-shop",
+      "bento-maker",
+      "fruit-market",
+      "space-shop",
+      "food-listener",
+      "price"
+    ]
+  },
+  {
+    "id": "craft",
+    "title": "ものづくり",
+    "child": "ものづくり",
+    "description": "色・形・服・お部屋",
+    "icon": "🎨",
+    "ids": [
+      "badge",
+      "outfit",
+      "room-designer",
+      "shape-signal"
+    ]
+  },
+  {
+    "id": "adventure",
+    "title": "冒険・旅行",
+    "child": "ぼうけん・りょこう",
+    "description": "地図・道案内・世界へ",
+    "icon": "🚀",
+    "ids": [
+      "travel",
+      "town-guide",
+      "space-treasure",
+      "travel-ticket",
+      "directions",
+      "country",
+      "vehicle-memory"
+    ]
+  },
+  {
+    "id": "friends",
+    "title": "自己紹介・会話",
+    "child": "ともだち・おはなし",
+    "description": "好き・できる・将来の夢",
+    "icon": "💬",
+    "ids": [
+      "likes",
+      "dream",
+      "memory",
+      "greet",
+      "feeling",
+      "can",
+      "memory-show",
+      "future-card",
+      "hello-profile",
+      "sports-team-card",
+      "job-interview-card"
+    ]
+  },
+  {
+    "id": "daily",
+    "title": "毎日の生活・時刻",
+    "child": "まいにちのくらし",
+    "description": "時計・曜日・月・天気",
+    "icon": "📅",
+    "ids": [
+      "clock",
+      "week",
+      "time",
+      "birthday",
+      "clock-listener",
+      "weekday-signal",
+      "month-signal",
+      "weather-signal",
+      "birthday-card-maker",
+      "daily-life-card"
+    ]
+  },
+  {
+    "id": "school",
+    "title": "学校・持ち物",
+    "child": "がっこう・もちもの",
+    "description": "教科・施設・文房具",
+    "icon": "🎒",
+    "ids": [
+      "schedule",
+      "school",
+      "stationery",
+      "place",
+      "reading",
+      "school-next",
+      "school-picture"
+    ]
+  },
+  {
+    "id": "animals",
+    "title": "動物・自然",
+    "child": "どうぶつ・しぜん",
+    "description": "動物の名前・特徴・環境",
+    "icon": "🐾",
+    "ids": [
+      "animal",
+      "ecosystem",
+      "animal-bingo",
+      "animal-clues"
+    ]
+  },
+  {
+    "id": "words",
+    "title": "文字・数・ことば",
+    "child": "もじ・かず・ことば",
+    "description": "ABC・数・物の名前",
+    "icon": "🔤",
+    "ids": [
+      "letter",
+      "count",
+      "guess",
+      "lowercase",
+      "alphabet-finder"
+    ]
+  }
+];
+function activityTheme(id){return ACTIVITY_THEMES.find(t=>t.ids.includes(id))||null;}
+function filterActivityTheme(list,theme){return theme?list.filter(x=>activityTheme(x.id)?.id===theme):list;}
+function libraryActivities(filters={},mode="child",playType="all",theme=""){
+ const list=findActivities(filters).filter(x=>mode==="teacher"||(x.kind!=="guide"&&(playType==="all"||(playType==="solo"?x.mode==="個人":x.mode!=="個人"))));
+ return filterActivityTheme(list,theme);
+}
 function findActivities(filters={}){
  const words=normalizeActivity(filters.query).split(/\s+/).filter(Boolean);
  return ACTIVITY_CATALOG.filter(x=>{
@@ -3772,7 +3910,9 @@ function findActivities(filters={}){
   if(filters.mode&&filters.mode!==x.mode)return false;
   if(filters.skill&&!x.skills.includes(filters.skill))return false;
   if(filters.time&&x.minutes>Number(filters.time))return false;
-  const hay=normalizeActivity([x.title,x.topic,x.goal,x.grade+"年 "+x.grade+"年生 小"+x.grade,x.mode,x.skills.join(" "),x.minutes+"分",x.book,x.phrases?.join(" "),x.slots?.map(s=>[s.label,s.q,s.pattern,s.options.map(o=>o.en+" "+o.ja).join(" ")].join(" ")).join(" ")].join(" "));
+  const theme=activityTheme(x.id);
+  if(filters.theme&&theme?.id!==filters.theme)return false;
+  const hay=normalizeActivity([x.title,x.topic,x.goal,theme?.title,theme?.child,theme?.description,x.grade+"年 "+x.grade+"年生 小"+x.grade,x.mode,x.skills.join(" "),x.minutes+"分",x.book,x.phrases?.join(" "),x.slots?.map(s=>[s.label,s.q,s.pattern,s.options.map(o=>o.en+" "+o.ja).join(" ")].join(" ")).join(" ")].join(" "));
   return words.every(w=>hay.includes(w));
  });
 }

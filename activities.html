@@ -200,19 +200,35 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .creation-compare .conversation-banner{padding:6px;font-size:.72rem;gap:4px}.creation-compare .conversation-banner .conversation-mark{font-size:1rem}
 .card-preview .conversation-value{display:none}.card-preview .conversation-build{box-shadow:none}
 @media(max-width:420px){.conversation-part .visual{width:36px;height:36px;font-size:24px}.conversation-part .conversation-label,.conversation-part .conversation-value{font-size:.65rem}.creation-compare .conversation-part{grid-template-columns:30px minmax(0,1fr)}.creation-compare .conversation-part .visual{width:29px;height:29px;font-size:20px}}
+
+/* Theme-first library. All controls remain native buttons and labels; counts follow current filters. */
+.theme-section{margin:10px 0 12px}.theme-section h3{font-size:1.03rem;margin:0 0 6px}
+.theme-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.theme-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:116px;padding:7px 4px;background:#fff;border:1px solid #b8cddc;border-radius:14px;text-align:center;color:#173d5a}
+.theme-card[aria-pressed=true]{background:#def0ed;border:3px solid #287c73;color:#174d49;padding:5px 2px}
+.theme-card .theme-name{font-size:clamp(.85rem,2.7vw,1.06rem);font-weight:800;line-height:1.25;overflow-wrap:anywhere}.theme-card .theme-count{font-size:.7rem;color:#456176;font-weight:500}.theme-card[aria-pressed=true] .theme-count{color:#244f50}
+.theme-picture{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:48px;max-width:145px;border-radius:9px;background:#edf5fa;overflow:hidden}
+.theme-picture.food{background:#fff0e1}.theme-picture.craft{background:#e8f2f9}.theme-picture.adventure{background:#e7ecf8}.theme-picture.friends{background:#e2f2e9}.theme-picture.daily{background:#fff4db}.theme-picture.school{background:#e9effa}.theme-picture.animals{background:#e7f3e3}.theme-picture.words{background:#f0eafa}
+.theme-picture .food-art,.theme-picture .visual{width:34px;height:34px;font-size:25px}.theme-picture .solo-shape{width:26px;height:26px}.theme-picture .calendar-visual{width:33px;height:38px;border-width:1px}.theme-picture .calendar-visual small{font-size:.48rem;padding:2px 0}.theme-picture .calendar-visual strong{font-size:1rem}.theme-picture .clock-face{width:36px;border-width:1px}.theme-picture .clock-face .clock-num{font-size:5px}.theme-picture .theme-glyph{font-size:27px;line-height:1}.theme-picture .theme-abc{font-weight:800;font-size:1.02rem;color:#553d75;letter-spacing:.03em}
+.theme-picture .badge-shape{width:24px;height:24px;flex:none}
+.theme-current{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e8f2f7;border:1px solid #c5d8e5;border-radius:12px;padding:8px;margin:8px 0}.theme-current strong{font-size:1rem;overflow-wrap:anywhere}.theme-current button{min-height:48px;flex:none;font-size:.86rem;padding:7px 10px}
+.theme-teacher{display:flex;flex-wrap:wrap;gap:7px}.theme-teacher button{min-height:48px;font-size:.86rem}.theme-teacher button[aria-pressed=true]{background:#dcefeb;color:#234d47;border:2px solid #287c73}
+.results-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}.results-top h2{font-size:1.12rem;margin:0}.results-top .reset-result{min-height:48px;font-size:.85rem;padding:7px 10px}
+.activity-empty{padding:14px;border:1px solid #c6d7e2;border-radius:13px;background:#fff;grid-column:1/-1}.activity-empty p{margin:0 0 8px}
+@media(max-width:620px){.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.theme-card{min-height:98px}.theme-picture{height:38px}.theme-picture .food-art,.theme-picture .visual{width:29px;height:29px;font-size:21px}.theme-picture .theme-glyph{font-size:24px}.theme-picture .calendar-visual{width:30px;height:34px}.theme-picture .clock-face{width:31px}.theme-current button{font-size:.8rem}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、ひとりでも友だちとでも英語であそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
-<h2 class="child-intro" id="library-heading">どれであそぶ？</h2><div id="play-types" class="chips" role="group" aria-label="何人で遊ぶ"><button type="button" data-play-type="all" aria-pressed="true">ぜんぶ</button><button type="button" data-play-type="solo" aria-pressed="false">ひとりで</button><button type="button" data-play-type="pair" aria-pressed="false">ふたりで</button></div><div id="grades"></div>
-<div id="teacher-filters" class="teacher-filters" hidden><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7"><div id="modes"></div><div id="skills"></div><div id="times"></div><button id="clear" type="button">条件をリセット</button><p class="muted">学年はおすすめ。教科書別の対応は確認した一部の単元だけを表示します。</p></div><span id="count" role="status"></span>
-</section><div class="catalog" id="cards"></div></section>
+<h2 class="child-intro" id="library-heading">どれであそぶ？</h2><section class="theme-section" id="child-themes" aria-label="テーマをえらぶ"><h3>すきなテーマをえらぼう</h3><div id="theme-current" class="theme-current" hidden></div><div id="theme-grid" class="theme-grid" role="group" aria-label="あそびのテーマ"></div></section><div id="play-types" class="chips" role="group" aria-label="何人で遊ぶ"><button type="button" data-play-type="all" aria-pressed="true">ぜんぶ</button><button type="button" data-play-type="solo" aria-pressed="false">ひとりで</button><button type="button" data-play-type="pair" aria-pressed="false">ふたりで</button></div><div id="grades"></div>
+<div id="teacher-filters" class="teacher-filters" hidden><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7"><section class="theme-section" aria-label="テーマ検索"><h3>テーマ</h3><div id="teacher-themes" class="theme-teacher" role="group" aria-label="テーマで絞り込む"></div></section><div id="modes"></div><div id="skills"></div><div id="times"></div><button id="clear" type="button">条件をリセット</button><p class="muted">学年はおすすめ。教科書別の対応は確認した一部の単元だけを表示します。</p></div><span id="count" role="status"></span>
+</section><div class="results-top"><h2 id="results-heading" tabindex="-1">すべてのあそび</h2><button type="button" class="reset-result" id="reset-results" hidden>しぼりこみをリセット</button></div><div class="catalog" id="cards"></div></section>
 <section id="detail" class="panel" hidden aria-labelledby="detail-title"></section>
 <section class="panel sources"><details><summary>先生・保護者の方へ：参考資料と対応範囲</summary><p>2026-12-11公開資料を調査。学習内容・言語活動の参考資料であり、本文・問題・音声・紙面は転載していません。令和6年度版6社の単元ごとの対応表は今後照合します。表示された学年は独自の目安。活動時間も目安です。</p><ul id="sources"></ul><p>音声は端末の合成音声です。録音・外部送信・児童名入力・進捗保存はこのページでは行いません。対面の会話が主役です。</p></details></section>
 </main><script src="activities-data.js"></script><script>
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", playType="all", current=null, exchange=null, routeGame=null, shopGame=null, soloGame=null, miniGame=null;
+let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", playType="all", selectedTheme="", themeExpanded=true, current=null, exchange=null, routeGame=null, shopGame=null, soloGame=null, miniGame=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function foodArt(id,extra=""){
@@ -311,15 +327,56 @@ function preview(x){
 }
 function chips(){for(const [id,key,label,opts] of defs){$(id).innerHTML='<strong>'+label+'</strong><div class="chips" role="group" aria-label="'+label+'">'+opts.map(([v,t])=>'<button type="button" data-filter="'+key+'" data-val="'+esc(v)+'" aria-pressed="'+(filters[key]===v)+'">'+esc(t)+'</button>').join("")+'</div>';}}
 function tags(x){return '<div class="tags">'+[x.grade+"年おすすめ",x.minutes+"分",x.mode,...x.skills].map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>';}
+
+function themePicture(id){
+ const glyph=s=>'<span class="theme-glyph" aria-hidden="true">'+s+'</span>';
+ const art={
+  food:foodArt("strawberry")+foodArt("riceball")+foodArt("tomato"),
+  craft:'<span class="badge-shape star" style="--ink:#dca735" aria-hidden="true"></span><span class="badge-shape circle" style="--ink:#4986c7" aria-hidden="true"></span><span class="badge-shape triangle" style="--ink:#d65b5b" aria-hidden="true"></span>',
+  adventure:glyph("🚀")+glyph("🧭")+glyph("✈️"),
+  friends:glyph("👋")+glyph("💬")+glyph("🤝"),
+  daily:calendarVisual("month",4)+clockFace(3)+glyph("☀️"),
+  school:glyph("🎒")+glyph("✏️")+glyph("📚"),
+  animals:glyph("🦒")+glyph("🐘")+glyph("🐼"),
+  words:'<span class="theme-abc" aria-hidden="true">ABC</span>'+glyph("🔢")
+ };
+ return '<span class="theme-picture '+id+'" aria-hidden="true">'+(art[id]||"")+'</span>';
+}
+function renderThemes(base){
+ const active=ACTIVITY_THEMES.find(t=>t.id===selectedTheme);
+ const count=t=>base.filter(x=>t.ids.includes(x.id)).length;
+ const teacher=libraryMode==="teacher";
+ $("child-themes").hidden=teacher;
+ $("theme-grid").hidden=!themeExpanded;
+ $("theme-current").hidden=themeExpanded;
+ if(!teacher){
+  $("theme-grid").innerHTML=ACTIVITY_THEMES.map(t=>'<button type="button" class="theme-card" data-theme="'+t.id+'" aria-pressed="'+(selectedTheme===t.id)+'">'+themePicture(t.id)+'<span class="theme-name">'+esc(t.child)+'</span><span class="theme-count">'+count(t)+'こ</span></button>').join("");
+  $("theme-current").innerHTML=active?'<strong>'+esc(active.icon+" "+active.child)+'</strong><button type="button" data-theme-action="expand">ほかのテーマ</button>':'<strong>すべてのあそび</strong><button type="button" data-theme-action="expand">テーマをえらぶ</button>';
+ }
+ if(teacher)$("teacher-themes").innerHTML='<button type="button" data-theme="" aria-pressed="'+(!selectedTheme)+'">すべて（'+base.length+'）</button>'+ACTIVITY_THEMES.map(t=>'<button type="button" data-theme="'+t.id+'" aria-pressed="'+(selectedTheme===t.id)+'">'+esc(t.title)+'（'+count(t)+'）</button>').join("");
+ $("results-heading").textContent=active?(teacher?active.title:active.child)+" の"+(teacher?"活動":"あそび"):(teacher?"検索結果":"すべてのあそび");
+ $("reset-results").hidden=!selectedTheme&&playType==="all"&&!Object.values(filters).some(Boolean);
+}
+function resetLibraryFilters(){
+ filters={query:"",grade:"",mode:"",skill:"",time:""};selectedTheme="";themeExpanded=true;playType="all";$("query").value="";
+ document.querySelectorAll("#play-types button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.playType==="all")));chips();renderCards();
+}
+function selectTheme(id){
+ if(id!==""&&!ACTIVITY_THEMES.some(t=>t.id===id))return;
+ selectedTheme=id;themeExpanded=libraryMode==="teacher"||!id;renderCards();
+ if(libraryMode==="child"&&id)$("results-heading").focus();
+ else if(libraryMode==="teacher")$("teacher-themes").querySelector('[data-theme="'+id+'"]')?.focus();
+}
 function setLibraryMode(mode){
  if(!["child","teacher"].includes(mode))return;
- libraryMode=mode;playType="all";$("play-types").hidden=mode==="teacher";document.querySelectorAll("#play-types button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.playType==="all")));const grade=filters.grade;filters={query:"",grade,mode:"",skill:"",time:""};$("query").value="";
+ libraryMode=mode;playType="all";selectedTheme="";themeExpanded=true;$("play-types").hidden=mode==="teacher";document.querySelectorAll("#play-types button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.playType==="all")));const grade=filters.grade;filters={query:"",grade,mode:"",skill:"",time:""};$("query").value="";
  $("library").dataset.mode=mode;$("teacher-filters").hidden=mode==="child";$("library-heading").textContent=mode==="child"?"どれであそぶ？":"授業に合う活動を探す";
  document.querySelectorAll("#child-modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));chips();renderCards();
 }
 function renderCards(){
- const list=findActivities(filters).filter(x=>libraryMode==="teacher"||(x.kind!=="guide"&&(playType==="all"||(playType==="solo"?x.mode==="個人":x.mode!=="個人"))));
- $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・"+(x.mode==="個人"?"ひとりで":"ふたりで"))+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"||x.kind==="route"||x.kind==="shop"||x.kind==="solo"||x.kind==="mini"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';
+ const base=libraryActivities(filters,libraryMode,playType),list=filterActivityTheme(base,selectedTheme);
+ renderThemes(base);
+ $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・"+(x.mode==="個人"?"ひとりで":"ふたりで"))+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"||x.kind==="route"||x.kind==="shop"||x.kind==="solo"||x.kind==="mini"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<div class="activity-empty"><p>'+ (libraryMode==="child"?"この条件のあそびはまだないよ。ほかのテーマや学年をえらんでね。":"条件に合う活動がありません。テーマ、学年、キーワードなどを変えてください。")+'</p><button type="button" data-theme-action="reset">ぜんぶ見る</button></div>';
 }
 function notice(s){const n=$("audio-notice");if(n)n.textContent=s;}
 function sound(s,onFailure=null){
@@ -337,7 +394,7 @@ function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
 function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
-function back(){cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.querySelector("#child-modes [aria-pressed=true]")?.focus();}
+function back(){const id=current?.id;cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
 
 function routeBoard(map,view,sample=false){
  if(!map)return "";
@@ -625,9 +682,12 @@ function renderDetail(focus=false){
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
  if(b.dataset.mode){setLibraryMode(b.dataset.mode);return;}
+ if(b.dataset.theme!==undefined){selectTheme(b.dataset.theme);return;}
+ if(b.dataset.themeAction==="expand"&&libraryMode==="child"){themeExpanded=true;selectedTheme="";renderCards();$("theme-grid").querySelector("button")?.focus();return;}
+ if(b.dataset.themeAction==="reset"||b.id==="reset-results"){resetLibraryFilters();$("results-heading").focus();return;}
  if(b.dataset.playType&&libraryMode==="child"&&["all","solo","pair"].includes(b.dataset.playType)){playType=b.dataset.playType;document.querySelectorAll("#play-types button").forEach(el=>el.setAttribute("aria-pressed",String(el===b)));renderCards();return;}
  if(b.dataset.filter){filters[b.dataset.filter]=b.dataset.val;const group=b.closest(".chips");group.querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",String(el===b)));renderCards();return;}
- if(b.id==="clear"){filters={query:"",grade:"",mode:"",skill:"",time:""};$("query").value="";chips();renderCards();$("query").focus();return;}
+ if(b.id==="clear"){resetLibraryFilters();$("query").focus();return;}
  if(b.dataset.open){openCard(b.dataset.open);return;}
  if(b.dataset.say){sound(b.dataset.say);return;}
  if(handleMiniButton(b))return;
