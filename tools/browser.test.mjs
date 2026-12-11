@@ -952,6 +952,20 @@ try {
       assert.equal(await evaluate('pizzaStudio===null&&document.activeElement.id==="studio-entry-'+kind+'"'),true);
     }
   }
+  // A25: clothing category restrictions and room placement remain readable at all four widths.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child");document.getElementById("studio-entry-dress").click()');
+    assert.equal(await evaluate('pizzaStudio.kind==="dress"&&document.querySelectorAll("[data-studio-slot]").length===4&&document.querySelectorAll("[data-studio-topping]").length===12&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value=shirt-red]").click();document.querySelector("[data-studio-slot=0]").click()');
+    assert.equal(await evaluate('pizzaStudio.slots.every(x=>x===null)&&document.querySelector("[data-studio-slot=0]").dataset.invalid==="true"'),true);
+    await evaluate('document.querySelector("[data-studio-slot=1]").click();document.querySelector("[data-studio-value=jeans]").click();document.querySelector("[data-studio-slot=2]").click();document.querySelector("[data-studio-value=sneakers]").click();document.querySelector("[data-studio-slot=3]").click();document.querySelector("[data-studio-action=finish]").click()');
+    assert.equal(await evaluate('pizzaStudio.done&&document.querySelector("#detail .studio-summary").textContent.includes("My character is wearing a red T-shirt.")&&document.querySelector("#detail .studio-summary").textContent.includes("My character is wearing jeans.")&&document.querySelectorAll("#detail [data-filled=true]").length===3&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('exitPizzaStudio();document.getElementById("studio-entry-room").click();document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-slot=0]").click();document.querySelector("[data-studio-value=chair]").click();document.querySelector("[data-studio-slot=4]").click();document.querySelector("[data-studio-action=finish]").click()');
+    assert.equal(await evaluate('pizzaStudio.kind==="room"&&pizzaStudio.done&&document.querySelectorAll("[data-studio-slot]").length===9&&document.querySelectorAll("[data-filled=true]").length===2&&document.querySelector("#detail .studio-summary").textContent.includes("There is a bed in the top left corner.")&&document.querySelector("#detail .studio-summary").textContent.includes("There is a chair in the center.")&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('exitPizzaStudio()');
+    assert.equal(await evaluate('pizzaStudio===null&&document.activeElement.id==="studio-entry-room"'),true);
+  }
   // Visible robot motion, blocked moves and shop basket updates at four widths.
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
