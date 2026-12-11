@@ -1052,14 +1052,15 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
 
-test('classroom catalog has 41 unique original guide/link/pair/route/shop entries with useful filters',()=>{
+test('classroom catalog has 44 unique original guide/link/pair/route/shop/solo entries with useful filters',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('ACTIVITY_CATALOG.length'),41);
- assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),41);
+ assert.equal(run('ACTIVITY_CATALOG.length'),44);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),44);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),16);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="route").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="shop").length'),2);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="solo").length'),3);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="guide").length'),20);
  assert.equal(run('findActivities({grade:4,query:"食べ物",mode:"ペア端末",time:10}).some(x=>x.id==="salad")'),true);
  assert.equal(run('findActivities({query:"Ｗｈａｔ do you want"}).some(x=>x.id==="salad")'),true);
@@ -1143,4 +1144,16 @@ test('shop activities use valid prices, guaranteed affordable options, and the s
  assert.equal(run('Object.values(SHOP_MAPS).every(m=>{const g=createShopGame(m),buy=(item,p)=>shopSelect(m,g,item.id)&&shopPassToClerk(g)&&shopEnterClerk(g)&&shopSetPrice(m,g,p)&&shopHidePrice(m,g)&&shopEnterCustomer(g)&&shopGuess(m,g,p)&&shopCheck(g)&&shopBuy(m,g);return !shopFinish(g)&&buy(m.items[0],200)&&!shopSelect(m,g,m.items[0].id)&&buy(m.items[1],200)&&shopSpent(g)===400&&shopRemaining(m,g)===m.budget-400&&shopFinish(g)&&g.stage==="done"&&g.basket.length===2;})'),true);
  assert.equal(run('(()=>{const m=SHOP_MAPS["fruit-market"],g=createShopGame(m);shopSelect(m,g,"apple");shopPassToClerk(g);shopEnterClerk(g);if(shopSetPrice(m,g,999)||!shopSetPrice(m,g,150)||shopView(m,g).price!==150)return false;shopHidePrice(m,g);if(shopView(m,g).price!==null)return false;shopEnterCustomer(g);if(shopView(m,g).price!==null||shopCheck(g)||shopGuess(m,g,999))return false;shopGuess(m,g,100);shopCheck(g);if(shopBuy(m,g)||shopSpent(g)!==0||!shopReview(g)||shopView(m,g).price!==null)return false;shopEnterClerk(g);if(shopView(m,g).price!==150||shopSetPrice(m,g,200))return false;shopHidePrice(m,g);shopEnterCustomer(g);shopGuess(m,g,150);shopCheck(g);return shopBrowse(g)&&shopSelect(m,g,"apple")&&shopPassToClerk(g)&&shopEnterClerk(g)&&!shopSetPrice(m,g,100)&&shopView(m,g).price===150;})()'),true);
  assert.equal(run('(()=>{const m=SHOP_MAPS["fruit-market"],g=createShopGame(m);const buy=(id,p)=>shopSelect(m,g,id)&&shopPassToClerk(g)&&shopEnterClerk(g)&&shopSetPrice(m,g,p)&&shopHidePrice(m,g)&&shopEnterCustomer(g)&&shopGuess(m,g,p)&&shopCheck(g)&&shopBuy(m,g);if(!buy("orange",300)||!buy("apple",200)||shopRemaining(m,g)!==0)return false;return shopSelect(m,g,"peach")&&shopPassToClerk(g)&&shopEnterClerk(g)&&shopSetPrice(m,g,150)&&shopHidePrice(m,g)&&shopEnterCustomer(g)&&shopGuess(m,g,150)&&shopCheck(g)&&!shopBuy(m,g)&&shopSpent(g)===500&&shopBrowse(g)&&shopFinish(g);})()'),true);
+});
+
+
+test('three short solo activities have 36 items, distinct pictures, fair answer choices and complementary six-item rounds',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.values(SOLO_GAMES).reduce((n,s)=>n+s.items.length,0)'),36);
+ assert.equal(run('Object.keys(SOLO_GAMES).every(id=>findActivities({mode:"個人"}).some(x=>x.id===id))'),true);
+ assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const a=createSoloGame(s),b=createSoloGame(s,6);return a.ids.length===6&&b.ids.length===6&&new Set([...a.ids,...b.ids]).size===12&&new Set(s.items.map(o=>JSON.stringify(o.visual))).size===12&&s.items.every(item=>{const g=createSoloGame(s,0,[item.id]);const opts=soloChoices(s,g);return opts.length===4&&new Set(opts.map(o=>o.id)).size===4&&opts.filter(o=>o.id===item.id).length===1;});})'),true);
+ assert.equal(run('(()=>{const s=SOLO_GAMES["shape-signal"];return s.items.every(item=>{const g=createSoloGame(s,0,[item.id]),v=item.visual,others=soloChoices(s,g).filter(x=>x.id!==item.id);return others.some(x=>x.visual.color===v.color&&x.visual.shape!==v.shape)&&others.some(x=>x.visual.color!==v.color&&x.visual.shape===v.shape);});})()'),true);
+ assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const g=createSoloGame(s);for(let i=0;i<g.ids.length;i++){const item=soloCurrent(s,g);if(!g.ready&&selectSolo(s,g,item.id))return false;if(nextSolo(s,g)||!soloReady(g))return false;const wrong=soloChoices(s,g).find(x=>x.id!==item.id);if(selectSolo(s,g,wrong.id)||g.correct||!g.missed.includes(item.id)||selectSolo(s,g,"missing")||!selectSolo(s,g,item.id)||selectSolo(s,g,wrong.id)||!nextSolo(s,g))return false;}return g.stage==="done"&&g.missed.length===6&&createSoloGame(s,0,g.missed).ids.length===6;})'),true);
+ assert.equal(run('(()=>{const s=SOLO_GAMES["food-listener"],g=createSoloGame(s);return !g.ready&&soloHint(g,true)&&g.ready&&g.hint&&g.audioFallback&&selectSolo(s,g,g.ids[0])&&nextSolo(s,g)&&!g.ready&&!g.hint&&!g.audioFallback;})()'),true);
 });

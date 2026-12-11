@@ -2652,6 +2652,112 @@ const ACTIVITY_CATALOG=[
       "買うかどうか決め、予算の中で違う商品を2つ買うことを目指す。役割を交代する。"
     ],
     "support": "値段は架空の教材用。単語だけの返答や聞き直しを認める。計算はアプリで表示し、計算の速さ・発音を採点しない。実際のお金・購入・個人情報・外部送信は不要。学年は独自のおすすめ。"
+  },
+  {
+    "id": "food-listener",
+    "grade": 3,
+    "title": "たべものの音さがし",
+    "topic": "聞く・リスニング・食べ物・果物・野菜・英単語",
+    "goal": "英語の食べ物の名前を聞いて、同じ絵を選ぶ。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "an apple",
+      "a banana",
+      "a strawberry",
+      "a blueberry",
+      "an orange",
+      "a peach",
+      "a tomato",
+      "a mushroom",
+      "an olive",
+      "a carrot",
+      "a cucumber",
+      "broccoli"
+    ],
+    "prep": "1人で端末1台。音を聞ける環境で使う。端末内英語音声がない場合は文字ヒントまたは先生の読み上げで遊ぶ。",
+    "steps": [
+      "「英語を聞く」を押して音を聞く。",
+      "4つの絵から同じものを選ぶ。何度聞いてもよい。",
+      "6問で1回分。もう一度遊ぶと違う6問を練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。採点・制限時間・個人記録なし。聞き違いは何度でもやり直せる。音声は端末内の合成音声。文字ヒント使用時は純粋な聞き取りとは区別する。"
+  },
+  {
+    "id": "shape-signal",
+    "grade": 4,
+    "title": "色と形の信号",
+    "topic": "聞く・リスニング・色・形・red・blue・circle・triangle・star",
+    "goal": "色と形を英語で聞き、ぴったりの図形を探す。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "a red circle",
+      "a red triangle",
+      "a red star",
+      "a blue circle",
+      "a blue triangle",
+      "a blue star",
+      "a yellow circle",
+      "a yellow triangle",
+      "a yellow star",
+      "a green circle",
+      "a green triangle",
+      "a green star"
+    ],
+    "prep": "1人で端末1台。音を聞ける環境で使う。端末内英語音声がない場合は文字ヒントまたは先生の読み上げで遊ぶ。",
+    "steps": [
+      "「英語を聞く」を押して音を聞く。",
+      "4つの絵から同じものを選ぶ。何度聞いてもよい。",
+      "6問で1回分。もう一度遊ぶと違う6問を練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。採点・制限時間・個人記録なし。聞き違いは何度でもやり直せる。音声は端末内の合成音声。文字ヒント使用時は純粋な聞き取りとは区別する。"
+  },
+  {
+    "id": "school-picture",
+    "grade": 5,
+    "title": "学校の英単語絵合わせ",
+    "topic": "読む・聞く・英単語・学校・文房具・持ち物・文字・絵合わせ",
+    "goal": "身近な持ち物の英単語を読んだり聞いたりして絵と結びつける。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "読む",
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "pencil",
+      "ruler",
+      "notebook",
+      "book",
+      "school bag",
+      "scissors",
+      "umbrella",
+      "clock",
+      "key",
+      "hat",
+      "shoes",
+      "glasses"
+    ],
+    "prep": "1人で端末1台。音を聞ける環境で使う。端末内英語音声がない場合は文字ヒントまたは先生の読み上げで遊ぶ。",
+    "steps": [
+      "表示された英単語を見る。分からなければ「英語を聞く」を押す。",
+      "4つの絵から同じものを選ぶ。何度聞いてもよい。",
+      "6問で1回分。もう一度遊ぶと違う6問を練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。採点・制限時間・個人記録なし。聞き違いは何度でもやり直せる。音声は端末内の合成音声。文字ヒント使用時は純粋な聞き取りとは区別する。"
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -2892,4 +2998,399 @@ function shopView(map,g){
  const secret=["clerk","review","checked"].includes(g.stage);
  return {item:shopItem(map,g.itemId),price:secret?g.price:null,guess:["listen","checked"].includes(g.stage)?g.guess:null,
   remaining:shopRemaining(map,g),spent:shopSpent(g),basket:g.basket.map(x=>({item:shopItem(map,x.id),price:x.price})),goal:map.goal};
+}
+
+
+// Short solo sessions. No scores, timing or saved student records.
+const SOLO_GAMES={
+  "food-listener": {
+    "type": "listen",
+    "items": [
+      {
+        "id": "apple",
+        "en": "an apple",
+        "ja": "りんご",
+        "visual": {
+          "kind": "symbol",
+          "value": "🍎"
+        }
+      },
+      {
+        "id": "banana",
+        "en": "a banana",
+        "ja": "バナナ",
+        "visual": {
+          "kind": "food",
+          "value": "banana"
+        }
+      },
+      {
+        "id": "strawberry",
+        "en": "a strawberry",
+        "ja": "いちご",
+        "visual": {
+          "kind": "food",
+          "value": "strawberry"
+        }
+      },
+      {
+        "id": "blueberry",
+        "en": "a blueberry",
+        "ja": "ブルーベリー",
+        "visual": {
+          "kind": "food",
+          "value": "blueberry"
+        }
+      },
+      {
+        "id": "orange",
+        "en": "an orange",
+        "ja": "オレンジ",
+        "visual": {
+          "kind": "symbol",
+          "value": "🍊"
+        }
+      },
+      {
+        "id": "peach",
+        "en": "a peach",
+        "ja": "もも",
+        "visual": {
+          "kind": "symbol",
+          "value": "🍑"
+        }
+      },
+      {
+        "id": "tomato",
+        "en": "a tomato",
+        "ja": "トマト",
+        "visual": {
+          "kind": "food",
+          "value": "tomato"
+        }
+      },
+      {
+        "id": "mushroom",
+        "en": "a mushroom",
+        "ja": "きのこ",
+        "visual": {
+          "kind": "food",
+          "value": "mushroom"
+        }
+      },
+      {
+        "id": "olive",
+        "en": "an olive",
+        "ja": "オリーブ",
+        "visual": {
+          "kind": "food",
+          "value": "olive"
+        }
+      },
+      {
+        "id": "carrot",
+        "en": "a carrot",
+        "ja": "にんじん",
+        "visual": {
+          "kind": "food",
+          "value": "carrot"
+        }
+      },
+      {
+        "id": "cucumber",
+        "en": "a cucumber",
+        "ja": "きゅうり",
+        "visual": {
+          "kind": "food",
+          "value": "cucumber"
+        }
+      },
+      {
+        "id": "broccoli",
+        "en": "broccoli",
+        "ja": "ブロッコリー",
+        "visual": {
+          "kind": "food",
+          "value": "broccoli"
+        }
+      }
+    ]
+  },
+  "shape-signal": {
+    "type": "listen",
+    "items": [
+      {
+        "id": "red-circle",
+        "en": "a red circle",
+        "ja": "赤のまる",
+        "visual": {
+          "kind": "color-shape",
+          "color": "red",
+          "shape": "circle"
+        }
+      },
+      {
+        "id": "red-triangle",
+        "en": "a red triangle",
+        "ja": "赤の三角",
+        "visual": {
+          "kind": "color-shape",
+          "color": "red",
+          "shape": "triangle"
+        }
+      },
+      {
+        "id": "red-star",
+        "en": "a red star",
+        "ja": "赤の星",
+        "visual": {
+          "kind": "color-shape",
+          "color": "red",
+          "shape": "star"
+        }
+      },
+      {
+        "id": "blue-circle",
+        "en": "a blue circle",
+        "ja": "青のまる",
+        "visual": {
+          "kind": "color-shape",
+          "color": "blue",
+          "shape": "circle"
+        }
+      },
+      {
+        "id": "blue-triangle",
+        "en": "a blue triangle",
+        "ja": "青の三角",
+        "visual": {
+          "kind": "color-shape",
+          "color": "blue",
+          "shape": "triangle"
+        }
+      },
+      {
+        "id": "blue-star",
+        "en": "a blue star",
+        "ja": "青の星",
+        "visual": {
+          "kind": "color-shape",
+          "color": "blue",
+          "shape": "star"
+        }
+      },
+      {
+        "id": "yellow-circle",
+        "en": "a yellow circle",
+        "ja": "黄のまる",
+        "visual": {
+          "kind": "color-shape",
+          "color": "yellow",
+          "shape": "circle"
+        }
+      },
+      {
+        "id": "yellow-triangle",
+        "en": "a yellow triangle",
+        "ja": "黄の三角",
+        "visual": {
+          "kind": "color-shape",
+          "color": "yellow",
+          "shape": "triangle"
+        }
+      },
+      {
+        "id": "yellow-star",
+        "en": "a yellow star",
+        "ja": "黄の星",
+        "visual": {
+          "kind": "color-shape",
+          "color": "yellow",
+          "shape": "star"
+        }
+      },
+      {
+        "id": "green-circle",
+        "en": "a green circle",
+        "ja": "緑のまる",
+        "visual": {
+          "kind": "color-shape",
+          "color": "green",
+          "shape": "circle"
+        }
+      },
+      {
+        "id": "green-triangle",
+        "en": "a green triangle",
+        "ja": "緑の三角",
+        "visual": {
+          "kind": "color-shape",
+          "color": "green",
+          "shape": "triangle"
+        }
+      },
+      {
+        "id": "green-star",
+        "en": "a green star",
+        "ja": "緑の星",
+        "visual": {
+          "kind": "color-shape",
+          "color": "green",
+          "shape": "star"
+        }
+      }
+    ]
+  },
+  "school-picture": {
+    "type": "read",
+    "items": [
+      {
+        "id": "pencil",
+        "en": "pencil",
+        "ja": "えんぴつ",
+        "visual": {
+          "kind": "symbol",
+          "value": "✏️"
+        }
+      },
+      {
+        "id": "ruler",
+        "en": "ruler",
+        "ja": "ものさし",
+        "visual": {
+          "kind": "symbol",
+          "value": "📏"
+        }
+      },
+      {
+        "id": "notebook",
+        "en": "notebook",
+        "ja": "ノート",
+        "visual": {
+          "kind": "symbol",
+          "value": "📓"
+        }
+      },
+      {
+        "id": "book",
+        "en": "book",
+        "ja": "本",
+        "visual": {
+          "kind": "symbol",
+          "value": "📕"
+        }
+      },
+      {
+        "id": "bag",
+        "en": "school bag",
+        "ja": "ランドセル・かばん",
+        "visual": {
+          "kind": "symbol",
+          "value": "🎒"
+        }
+      },
+      {
+        "id": "scissors",
+        "en": "scissors",
+        "ja": "はさみ",
+        "visual": {
+          "kind": "symbol",
+          "value": "✂️"
+        }
+      },
+      {
+        "id": "umbrella",
+        "en": "umbrella",
+        "ja": "かさ",
+        "visual": {
+          "kind": "symbol",
+          "value": "☂️"
+        }
+      },
+      {
+        "id": "clock",
+        "en": "clock",
+        "ja": "時計",
+        "visual": {
+          "kind": "symbol",
+          "value": "🕒"
+        }
+      },
+      {
+        "id": "key",
+        "en": "key",
+        "ja": "かぎ",
+        "visual": {
+          "kind": "symbol",
+          "value": "🔑"
+        }
+      },
+      {
+        "id": "hat",
+        "en": "hat",
+        "ja": "ぼうし",
+        "visual": {
+          "kind": "symbol",
+          "value": "🧢"
+        }
+      },
+      {
+        "id": "shoes",
+        "en": "shoes",
+        "ja": "くつ",
+        "visual": {
+          "kind": "symbol",
+          "value": "👟"
+        }
+      },
+      {
+        "id": "glasses",
+        "en": "glasses",
+        "ja": "めがね",
+        "visual": {
+          "kind": "symbol",
+          "value": "👓"
+        }
+      }
+    ]
+  }
+};
+
+const SOLO_ROUND_SIZE=6;
+function soloItem(spec,id){return spec?.items.find(x=>x.id===id)||null;}
+function createSoloGame(spec,offset=0,reviewIds=null){
+ const n=spec.items.length,start=((Number.isInteger(offset)?offset:0)%n+n)%n;
+ const reviewed=Array.isArray(reviewIds)?[...new Set(reviewIds)].filter(id=>soloItem(spec,id)):[];
+ const ids=reviewed.length?reviewed:spec.items.slice(start).concat(spec.items.slice(0,start)).slice(0,SOLO_ROUND_SIZE).map(x=>x.id);
+ return {stage:"play",offset:start,ids,index:0,ready:spec.type==="read",hint:false,audioFallback:false,correct:false,lastChoice:null,missed:[]};
+}
+function soloCurrent(spec,g){return g?.stage==="play"?soloItem(spec,g.ids[g.index]):null;}
+function soloChoices(spec,g){
+ const item=soloCurrent(spec,g);if(!item)return [];
+ const idx=spec.items.indexOf(item);
+ let distractors=[];
+ if(item.visual.kind==="color-shape"){
+  const v=item.visual,others=spec.items.filter(x=>x!==item);
+  distractors=[others.find(x=>x.visual.color===v.color&&x.visual.shape!==v.shape),others.find(x=>x.visual.color!==v.color&&x.visual.shape===v.shape),others.find(x=>x.visual.color!==v.color&&x.visual.shape!==v.shape)];
+ }else{
+  for(const d of [1,4,7])distractors.push(spec.items[(idx+d)%spec.items.length]);
+ }
+ const position=(idx+g.offset+g.index)%4;
+ const options=distractors.filter(Boolean);options.splice(position,0,item);return options;
+}
+function soloReady(g){if(g?.stage!=="play"||g.correct)return false;g.ready=true;return true;}
+function soloHint(g,unavailable=false){if(g?.stage!=="play"||g.correct)return false;g.ready=true;g.hint=true;g.audioFallback=!!unavailable;return true;}
+function selectSolo(spec,g,id){
+ const item=soloCurrent(spec,g);
+ if(!item||!g.ready||g.correct||!soloChoices(spec,g).some(x=>x.id===id))return false;
+ g.lastChoice=id;
+ if(id===item.id){g.correct=true;return true;}
+ if(!g.missed.includes(item.id))g.missed.push(item.id);
+ return false;
+}
+function nextSolo(spec,g){
+ if(g?.stage!=="play"||!g.correct)return false;
+ g.index++;
+ if(g.index>=g.ids.length){g.stage="done";return true;}
+ g.ready=spec.type==="read";g.hint=false;g.audioFallback=false;g.correct=false;g.lastChoice=null;return true;
 }
