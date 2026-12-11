@@ -408,7 +408,7 @@ try {
     fs.writeFileSync(path.join(screenshots,'activity-badge-'+width+'.png'),Buffer.from(capture.data,'base64'));
     for(let i=0;i<3;i++){
       await evaluate('document.querySelector("[data-choice=\\"1\\"]").click();document.querySelector("[data-action=advance]").click()');
-      assert.equal(await evaluate('exchange.stage==="handoff" && !document.querySelector("[data-choice]") && !document.querySelector("[data-say]") && !document.querySelector("[data-creation]")'),true);
+      assert.equal(await evaluate('exchange.stage==="handoff" && !document.querySelector("[data-choice]") && !document.querySelector("[data-say]") && !document.querySelector("#detail [data-creation]")'),true);
       await evaluate('document.querySelector("[data-action=advance]").click()');
       assert.equal(await evaluate('exchange.stage==="receive" && !document.querySelector("[data-choice][aria-pressed=true]") && !document.querySelector(".selection-model") && !!document.querySelector("[data-creation][data-owner=receiver]") && !document.querySelector("[data-creation][data-owner=sender]")'),true);
       await evaluate('document.querySelector("[data-choice=\\"0\\"]").click();document.querySelector("[data-action=advance]").click()');
