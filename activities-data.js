@@ -5895,12 +5895,52 @@ const STUDIO_FURNITURE=Object.freeze([
 ].map(Object.freeze));
 const STUDIO_ROOM_POSITIONS=Object.freeze(["in the top left corner","at the top","in the top right corner","on the left","in the center","on the right","in the bottom left corner","at the bottom","in the bottom right corner"]);
 const STUDIO_CLOTHES_SLOTS=Object.freeze(["あたま","上の服","下の服","くつ"]);
+// A26: countable body parts and colors use a single model for art and English.
+const STUDIO_CHARACTER_COLORS=Object.freeze([
+ ["blue","青","#63a7df"],["green","緑","#72bd89"],["purple","むらさき","#a58bd9"],["orange","オレンジ","#edaa63"]
+].map(([id,ja,color])=>Object.freeze({id:"color-"+id,word:id,ja,slot:0,color})));
+const STUDIO_CHARACTER_SHAPES=Object.freeze([
+ ["circle","丸"],["square","四角"],["oval","だ円"]
+].map(([id,ja])=>Object.freeze({id:"shape-"+id,word:id,ja,slot:1,shape:id})));
+const CHARACTER_NUMBERS=Object.freeze(["zero","one","two","three","four"]);
+function characterPartOptions(part,slot,counts){
+ return counts.map(count=>Object.freeze({id:part+"-"+count,slot,part,count,word:CHARACTER_NUMBERS[count]+" "+(count===1?part:part+"s"),ja:count+"つ"}));
+}
+const CHARACTER_SLOTS=Object.freeze({
+ robot:Object.freeze(["色","体の形","目","腕","足"]),
+ monster:Object.freeze(["色","体の形","目","腕","足"]),
+ pet:Object.freeze(["色","体の形","目","耳","足"])
+});
+function characterOptions(kind){
+ const pet=kind==="pet";
+ return Object.freeze([...STUDIO_CHARACTER_COLORS,...STUDIO_CHARACTER_SHAPES,...characterPartOptions("eye",2,[1,2,3]),...characterPartOptions(pet?"ear":"arm",3,pet?[1,2,3]:[0,2,4]),...characterPartOptions("leg",4,[0,2,4])]);
+}
+function characterModel(s){
+ if(!s||!Object.hasOwn(CHARACTER_SLOTS,s.kind))return null;
+ const parts=s.slots.map(id=>pizzaStudioTopping(id,s.kind));
+ return {kind:s.kind,color:parts[0]?.word??null,ink:parts[0]?.color??"#cbdce7",shape:parts[1]?.shape??null,eyes:parts[2]?.count??null,sidePart:s.kind==="pet"?"ear":"arm",sideCount:parts[3]?.count??null,legs:parts[4]?.count??null};
+}
+function characterSpeech(s){
+ const m=characterModel(s);if(!m)return [];
+ const title=s.kind==="pet"?"pet":s.kind;
+ const lines=["This is my "+title+"."];
+ if(m.color)lines.push("It is "+m.color+".");
+ if(m.shape)lines.push("Its body is "+({circle:"round",square:"square",oval:"oval"}[m.shape])+".");
+ for(const [part,count] of [["eye",m.eyes],[m.sidePart,m.sideCount],["leg",m.legs]]){
+  if(count===null)continue;
+  lines.push("It has "+(count===0?"no":CHARACTER_NUMBERS[count])+" "+part+(count===1?"":"s")+".");
+ }
+ return lines;
+}
 const STUDIO_SPECS=Object.freeze({
  pizza:Object.freeze({id:"pizza",title:"じゆうピザ工房",english:"pizza",board:"ピザ",count:9,toppings:STUDIO_TOPPINGS,sauces:STUDIO_SAUCES}),
  parfait:Object.freeze({id:"parfait",title:"じゆうパフェ工房",english:"parfait",board:"パフェ",count:6,toppings:STUDIO_PARFAIT_TOPPINGS,sauces:STUDIO_PARFAIT_SAUCES}),
  bento:Object.freeze({id:"bento",title:"じゆうお弁当工房",english:"lunch box",board:"お弁当",count:6,toppings:STUDIO_BENTO_TOPPINGS,sauces:Object.freeze([])}),
  dress:Object.freeze({id:"dress",title:"きせかえ工房",english:"outfit",board:"キャラクター",count:4,toppings:STUDIO_CLOTHES,sauces:Object.freeze([])}),
- room:Object.freeze({id:"room",title:"じゆうお部屋工房",english:"room",board:"お部屋",count:9,toppings:STUDIO_FURNITURE,sauces:Object.freeze([])})
+ room:Object.freeze({id:"room",title:"じゆうお部屋工房",english:"room",board:"お部屋",count:9,toppings:STUDIO_FURNITURE,sauces:Object.freeze([])}),
+ robot:Object.freeze({id:"robot",title:"ロボット工房",english:"robot",board:"ロボット",count:5,toppings:characterOptions("robot"),sauces:Object.freeze([])}),
+ monster:Object.freeze({id:"monster",title:"モンスター工房",english:"monster",board:"モンスター",count:5,toppings:characterOptions("monster"),sauces:Object.freeze([])}),
+ pet:Object.freeze({id:"pet",title:"ふしぎペット工房",english:"pet",board:"ペット",count:5,toppings:characterOptions("pet"),sauces:Object.freeze([])})
 });
 function studioSpec(kind="pizza"){return Object.hasOwn(STUDIO_SPECS,kind)?STUDIO_SPECS[kind]:null;}
 function pizzaStudioTopping(id,kind="pizza"){return studioSpec(kind)?.toppings.find(o=>o.id===id)||null;}
@@ -5910,15 +5950,16 @@ function studioCanPlace(s,index,id=s?.selected){
  if(!s||s.done||!Number.isInteger(index)||index<0||index>=s.slots.length)return false;
  if(id===null)return true;
  const item=pizzaStudioTopping(id,s.kind);
- return !!item&&(s.kind!=="dress"||item.slot===index);
+ return !!item&&(!Number.isInteger(item.slot)||item.slot===index);
 }
+function studioReady(s){return !!s&&(Object.hasOwn(CHARACTER_SLOTS,s.kind)?s.slots.every(Boolean):s.slots.some(Boolean));}
 function pizzaStudioEdit(s,action,value){
  if(!s)return false;
  if(action==="voice"){s.voice=!s.voice;return true;}
  if(action==="edit"&&s.done){s.done=false;return true;}
  if(s.done)return false;
  if(action==="select"&&(value===null||pizzaStudioTopping(value,s.kind))){s.selected=value;return true;}
- if(action==="finish"){if(!s.slots.some(Boolean))return false;s.done=true;return true;}
+ if(action==="finish"){if(!studioReady(s))return false;s.done=true;return true;}
  if(action==="undo"){
   const last=s.history.pop();if(!last)return false;s.sauce=last.sauce;s.slots=last.slots;return true;
  }
@@ -5932,6 +5973,7 @@ function pizzaStudioCounts(s){
  return studioSpec(s.kind).toppings.map(o=>({...o,count:s.slots.filter(id=>id===o.id).length})).filter(o=>o.count>0);
 }
 function pizzaStudioSpeech(s){
+ if(Object.hasOwn(CHARACTER_SLOTS,s.kind))return characterSpeech(s);
  if(s.kind==="dress")return ["This is my character.",...s.slots.filter(Boolean).map(id=>"My character is wearing "+pizzaStudioTopping(id,s.kind).phrase+".")];
  if(s.kind==="room")return ["This is my room.",...s.slots.flatMap((id,i)=>id?["There is "+pizzaStudioTopping(id,s.kind).phrase+" "+STUDIO_ROOM_POSITIONS[i]+"."]:[])];
  const spec=studioSpec(s.kind),sauce=pizzaStudioSauce(s.sauce,s.kind),counts=pizzaStudioCounts(s),numbers=["zero","one","two","three","four","five","six","seven","eight","nine"];
