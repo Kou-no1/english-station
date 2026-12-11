@@ -18,6 +18,28 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .exchange-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.exchange-actions .primary{flex:1;min-height:60px;font-size:1.15rem}.exchange-actions button:not(.primary){min-height:48px}
 .handoff{text-align:center;background:#e8f4f7;border-radius:18px;padding:18px 12px;margin:12px 0}.handoff .symbol{font-size:3.5rem;line-height:1.3}.handoff h3{font-size:1.5rem}.handoff p{margin:6px 0}.compare .visual{width:54px;height:54px;font-size:28px}.compare div{display:flex;flex-direction:column;align-items:center;text-align:center}.teacher-detail{margin-top:16px;border-top:1px solid #d0dce6;padding-top:12px}.teacher-detail summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:bold}.help-line{color:#425b70;font-size:.94rem}.selection-model{border-radius:12px;background:#f0f6fb;padding:12px}.selection-model p{margin:0 0 6px}.audio-notice{margin:8px 0;color:#425b70;font-size:.9rem}
 @media(min-width:660px){.options{grid-template-columns:repeat(4,minmax(0,1fr))}.exchange{max-width:740px;margin:auto}.options button{min-height:126px}}@media(max-width:420px){.visual{width:60px;height:60px;font-size:32px}.options button{min-height:104px}.task{padding:10px}.mode-choice{font-size:.98rem}}@media print{.teacher-detail summary{display:none}.teacher-detail[open]>div{display:block}.card-preview,.exchange-actions{display:none}}
+
+/* Small construction models: visual quantities and positions are driven by the same selection data as comparison. */
+.creation{min-width:0;border-radius:16px;border:1px solid #cbdbe7;background:linear-gradient(160deg,#f7fbfd,#edf5fb);padding:10px 12px;margin:10px 0}
+.creation h3,.creation p{margin:0}.creation-title{font-size:.96rem;font-weight:800;color:#204966}.creation-stage{min-height:84px;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 2px}
+.creation-meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}.creation-chip{background:white;border:1px solid #cbdbe7;border-radius:10px;padding:3px 8px;font-size:.82rem;text-align:center;overflow-wrap:anywhere}
+.creation-chip.empty{border-style:dashed;color:#526a7e}.creation-chip strong{font-weight:800}.creation-chip small{display:block;color:#526a7e;font-size:.78rem}
+.badge-base{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;min-height:78px;min-width:min(100%,165px);max-width:100%;padding:10px 13px;border:3px solid #a4b7c8;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 3px #e7eef4}
+.badge-shape{display:inline-block;width:30px;height:30px;background:var(--ink,#cad7e2);filter:drop-shadow(0 2px 0 #56748a)}
+.badge-shape.star{clip-path:polygon(50% 0%,61% 34%,98% 35%,68% 56%,79% 93%,50% 71%,21% 93%,32% 56%,2% 35%,39% 34%)}
+.badge-shape.circle{border-radius:50%}.badge-shape.triangle{clip-path:polygon(50% 0%,100% 100%,0 100%)}
+.badge-swatch{display:block;width:44px;height:44px;background:var(--ink,#dce6ef);border:2px solid #8199ad;border-radius:12px}.unknown-art{font-size:.82rem;color:#526a7e;text-align:center}
+.smoothie-tray{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;width:100%}.fruit-area{min-width:65px;max-width:100%;padding:7px;border:1px solid #bdcedd;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}.fruit-piece{font-size:26px;line-height:1.1}.fruit-count{font-size:1.08rem;font-weight:800;color:#1e4c70}
+.cup{width:62px;height:81px;border:3px solid #6b93ad;border-top-width:5px;border-radius:9px 9px 19px 19px;background:linear-gradient(to top,var(--drink,#f4f7f9) 0 72%,#fff 72%);position:relative;flex:none}
+.cup:before{content:"";position:absolute;left:30px;top:-13px;width:5px;height:26px;background:#bb5261;border-radius:2px;transform:rotate(18deg)}.cup-label{position:absolute;inset:0;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#334e62}
+.outfit-stage{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap}.garment{width:110px;height:88px;background:var(--ink,#d4e0e8);position:relative;flex:none;filter:drop-shadow(0 3px 1px #5b7789)}
+.garment.shirt{clip-path:polygon(0 23%,23% 1%,37% 0%,42% 11%,58% 11%,63% 0%,77% 1%,100% 23%,84% 45%,73% 35%,73% 98%,27% 98%,27% 35%,16% 45%)}
+.garment.jacket,.garment.sweater{clip-path:polygon(0 87%,14% 18%,31% 0%,40% 0%,45% 10%,55% 10%,60% 0%,69% 0%,86% 18%,100% 87%,81% 92%,73% 47%,73% 100%,27% 100%,27% 47%,19% 92%)}
+.garment.jacket:after{content:"";position:absolute;left:49%;height:100%;width:3%;background:#fff8}.accessory{min-width:45px;min-height:54px;display:grid;place-items:center;border-radius:10px;background:#fff;font-size:35px}
+.lunch-tray{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;width:min(100%,300px);padding:7px;border:3px solid #9baeba;border-radius:15px;background:#c4d5df}.meal-part{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:64px;gap:2px;background:white;border-radius:8px;border:1px solid #acbeca;text-align:center}.meal-part .meal-symbol{font-size:32px;line-height:1.15}.meal-part small{font-size:.69rem;color:#405c72}
+.creation-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.creation-compare .creation{margin:0;padding:8px}.creation-compare .creation-stage{min-height:100px}.creation-compare .creation-chip{padding:3px 5px}.creation-compare .creation-title{text-align:center}.creation-compare .garment{width:78px;height:64px}.creation-compare .accessory{font-size:26px}.creation-compare .badge-shape{width:23px;height:23px}.creation-compare .badge-base{min-width:0;gap:4px;padding:7px}.creation-compare .meal-part .meal-symbol{font-size:24px}
+.card-preview .creation{width:100%;margin:0;padding:4px;background:transparent;border:0}.card-preview .creation-title,.card-preview .creation-meta{display:none}.card-preview .creation-stage{padding:2px;min-height:80px}.card-preview .lunch-tray{max-width:220px}
+@media(max-width:420px){.creation{padding:8px}.creation-stage{min-height:72px;gap:5px}.creation-compare .creation{padding:5px}.creation-compare .creation-stage{min-height:86px}.creation-compare .fruit-area{min-width:42px;padding:3px;gap:2px}.creation-compare .fruit-piece{font-size:19px}.creation-compare .cup{width:45px;height:63px}.creation-compare .lunch-tray{gap:3px;padding:3px;border-width:2px}.creation-compare .meal-part{min-height:49px}.creation-compare .meal-part .meal-symbol{font-size:20px}.creation-compare .meal-part small{font-size:.6rem}.creation-compare .creation-chip{font-size:.75rem}.creation-compare .creation-chip small{font-size:.7rem}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、友だちとカードをそろえよう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">2人であそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -39,7 +61,44 @@ function visual(o){
  if(v.kind==="clock"&&Number.isInteger(v.value)&&v.value>=1&&v.value<=12)return '<span class="visual clock" aria-hidden="true" style="--angle:'+(v.value%12*30)+'deg"><i>12</i></span>';
  return '<span class="visual" aria-hidden="true">'+esc(v.value)+'</span>';
 }
-function preview(x){return x.slots?.[0]?.options.slice(0,3).map(visual).join("")||'<span class="phrase" lang="en">'+esc(x.phrases?.[0]||x.slots?.[0]?.q||"")+'</span>';}
+function creationBoard(model,title,role=""){
+ if(!model)return "";
+ const opts=model.parts.map(p=>p.option),ink=colors[opts[model.kind==="outfit"?1:0]?.en]||"#d4e0e8";
+ const placeholder=label=>'<span class="unknown-art">'+esc(label)+'</span>';
+ const symbol=o=>o?.visual?.kind==="symbol"?esc(o.visual.value):o?esc(o.ja):"";
+ let art="";
+ if(model.kind==="badge"){
+  const shape={"a star":"star","a circle":"circle","a triangle":"triangle"}[opts[1]?.en];
+  art='<div class="badge-base" data-badge-color="'+esc(opts[0]?.en||"")+'" data-badge-shape="'+esc(shape||"")+'" data-badge-count="'+esc(model.count??"")+'">';
+  if(shape&&Number.isInteger(model.count))art+=Array.from({length:model.count},()=>'<span class="badge-shape '+shape+'" aria-hidden="true" style="--ink:'+ink+'"></span>').join("");
+  else if(shape)art+='<span class="badge-shape '+shape+'" aria-hidden="true" style="--ink:'+ink+'"></span>'+placeholder("かずはこれから");
+  else if(opts[0])art+='<span class="badge-swatch" aria-hidden="true" style="--ink:'+ink+'"></span>'+placeholder("かたちはこれから");
+  else art+=placeholder("色・形・数をえらぼう");
+  art+='</div>';
+ }else if(model.kind==="smoothie"){
+  const drink={milk:"#f1eee3",water:"#cfe6f7","apple juice":"#edc35e"}[opts[2]?.en]||"#f4f7f9";
+  let fruit=opts[0]?symbol(opts[0]):"";
+  art='<div class="smoothie-tray"><div class="fruit-area" data-fruit-count="'+esc(model.count??"")+'">';
+  if(fruit&&Number.isInteger(model.count))art+=Array.from({length:model.count},()=>'<span class="fruit-piece" aria-hidden="true">'+fruit+'</span>').join("");
+  else if(fruit)art+='<span class="fruit-piece" aria-hidden="true">'+fruit+'</span>'+placeholder("かずはこれから");
+  else art+=placeholder("くだもの");
+  art+='</div><div class="cup" style="--drink:'+drink+'" aria-hidden="true"><span class="cup-label">'+esc(opts[2]?.ja||"")+'</span></div></div>';
+ }else if(model.kind==="outfit"){
+  const garment={"a T-shirt":"shirt","a jacket":"jacket","a sweater":"sweater"}[opts[0]?.en];
+  art='<div class="outfit-stage">';
+  art+=garment?'<span class="garment '+garment+'" data-garment="'+garment+'" data-color="'+esc(opts[1]?.en||"")+'" aria-hidden="true" style="--ink:'+ink+'"></span>':placeholder("服をえらぼう");
+  art+='<span class="accessory" aria-hidden="true">'+(opts[2]?symbol(opts[2]):"＋")+'</span></div>';
+ }else if(model.kind==="lunch"){
+  art='<div class="lunch-tray">'+model.parts.map(p=>'<div class="meal-part"><span class="meal-symbol" aria-hidden="true">'+(p.option?symbol(p.option):"＋")+'</span><small>'+esc(p.label)+'</small></div>').join("")+'</div>';
+ }
+ const labels=model.parts.map(p=>'<span class="creation-chip '+(p.option?"":"empty")+'"><small>'+esc(p.label)+'</small><strong>'+esc(p.option?.ja||"まだ")+'</strong></span>').join("");
+ return '<div class="creation" data-creation="'+model.kind+'" data-owner="'+esc(role)+'"><p class="creation-title">'+esc(title)+'</p><div class="creation-stage">'+art+'</div><div class="creation-meta">'+labels+'</div></div>';
+}
+function preview(x){
+ const sample=CREATION_SAMPLES[x.id];
+ if(sample)return creationBoard(creationModel(x,sample),"できあがりの例","sample");
+ return x.slots?.[0]?.options.slice(0,3).map(visual).join("")||'<span class="phrase" lang="en">'+esc(x.phrases?.[0]||x.slots?.[0]?.q||"")+'</span>';
+}
 function chips(){for(const [id,key,label,opts] of defs){$(id).innerHTML='<strong>'+label+'</strong><div class="chips" role="group" aria-label="'+label+'">'+opts.map(([v,t])=>'<button type="button" data-filter="'+key+'" data-val="'+esc(v)+'" aria-pressed="'+(filters[key]===v)+'">'+esc(t)+'</button>').join("")+'</div>';}}
 function tags(x){return '<div class="tags">'+[x.grade+"年おすすめ",x.minutes+"分",x.mode,...x.skills].map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>';}
 function setLibraryMode(mode){
@@ -78,6 +137,7 @@ function renderDetail(focus=false){
  if(st==="send"||st==="receive"){
  const isSend=st==="send",selected=(isSend?exchange.sent:exchange.received)[i],o=selected===null?null:s.options[selected];
  body=track+'<span class="role-label">'+(isSend?sender:receiver)+'さんの番</span><div class="task"><h3 tabindex="-1" id="task-title">'+(isSend?"ひみつのカードをえらぼう":"英語で聞いてみよう")+'</h3><p>'+esc(s.label)+'：'+esc(s.cue||s.q)+'</p><div class="row"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"質問を聞く")+'</div>'+(isSend?'<p class="help-line">相手にまだ見せないでね。</p>':'<p class="help-line">相手の答えを聞いて、カードをえらぼう。</p>')+'</div><div class="options" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓ えらんだ</span>':'')+'</button>').join("")+'</div>';
+ if(CREATION_KINDS[x.id])body+=creationBoard(activeCreation(x,exchange),isSend?"つくっているカード（ひみつ）":"きいて作ったカード",isSend?"sender":"receiver");
  if(isSend&&o){const answer=answerActivity(s,selected);body+='<div class="selection-model"><p>答え方のお手本</p><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"答えを聞く")+'</div><small>一言だけでもだいじょうぶ。</small></div>';}
  if(!isSend&&o)body+='<div class="selection-model"><div class="row"><span lang="en" class="phrase">'+esc(o.en)+'</span>'+phraseButton(o.en,"えらんだ語を聞く")+'</div></div>';
  if(!isSend)body+='<details><summary>聞き返したいとき</summary><div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><small>もう一度お願いします。</small></details>';
@@ -89,7 +149,7 @@ function renderDetail(focus=false){
  body=track+'<div class="handoff"><h3 id="task-title" tabindex="-1">'+sender+'さんに端末を渡そう</h3><p>受け取った人だけカードを見直せるよ。</p><div class="exchange-actions"><button type="button" class="primary" data-action="review-confirm">送り手だけ見直す</button><button type="button" data-action="review-cancel">もどる</button></div></div>';
  }else if(st==="done"){
  const compared=compareActivity(x,exchange.sent,exchange.received);
- body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">3つのカードがそろったね！</h3><p>英語で伝え合えたかな？ ふたりで見くらべよう。</p></div>'+compared.map((r,j)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small>'+visual(r.sent)+'<strong lang="en">'+esc(r.sent.en)+'</strong><small>'+esc(r.sent.ja)+'</small></div><div><small>聞いたカード</small>'+visual(r.received)+'<strong lang="en">'+esc(r.received.en)+'</strong><small>'+esc(r.received.ja)+'</small></div></div><p>'+ (r.same?"✓ つたわったね！":"もう一度話してみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[j],exchange.sent[j]))+'</span>'+phraseButton(answerActivity(x.slots[j],exchange.sent[j]))+'</div></section>').join("")+'<div class="exchange-actions"><button type="button" class="primary" data-action="swap">こうたいしてあそぶ</button><button type="button" data-action="back">ほかのあそび</button></div>';
+ body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(CREATION_KINDS[x.id]?"作品ができたね！":"3つのカードがそろったね！")+'</h3><p>英語で伝え合えたかな？ ふたりで見くらべよう。</p></div>'+(CREATION_KINDS[x.id]?'<div class="creation-compare">'+creationBoard(creationModel(x,exchange.sent),"伝えた作品","sender")+creationBoard(creationModel(x,exchange.received),"聞いて作った作品","receiver")+'</div>':"")+compared.map((r,j)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small>'+visual(r.sent)+'<strong lang="en">'+esc(r.sent.en)+'</strong><small>'+esc(r.sent.ja)+'</small></div><div><small>聞いたカード</small>'+visual(r.received)+'<strong lang="en">'+esc(r.received.en)+'</strong><small>'+esc(r.received.ja)+'</small></div></div><p>'+ (r.same?"✓ つたわったね！":"もう一度話してみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[j],exchange.sent[j]))+'</span>'+phraseButton(answerActivity(x.slots[j],exchange.sent[j]))+'</div></section>').join("")+'<div class="exchange-actions"><button type="button" class="primary" data-action="swap">こうたいしてあそぶ</button><button type="button" data-action="back">ほかのあそび</button></div>';
  }
  if(st==="send"&&i===0)body+='<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
  }

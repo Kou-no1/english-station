@@ -2082,3 +2082,20 @@ function advanceExchange(x,state){
  return true;
 }
 function reviewExchange(state){if(state?.stage!=="handoff"&&state?.stage!=="receive")return false;state.stage="send";state.received[state.step]=null;return true;}
+
+
+// Construction previews use only the selections of the active role, never the other person's secret.
+const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch"});
+const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1])});
+function creationModel(x,indices){
+ const kind=CREATION_KINDS[x?.id];
+ if(!kind||!Array.isArray(indices)||indices.length!==x.slots.length)return null;
+ const parts=x.slots.map((s,i)=>({label:s.label,option:Number.isInteger(indices[i])?s.options[indices[i]]||null:null}));
+ const num=kind==="badge"?parts[2].option:kind==="smoothie"?parts[1].option:null;
+ return {kind,parts,count:num?Number(num.ja):null,complete:readyActivity(x,indices)};
+}
+function activeCreation(x,st){
+ if(st?.stage==="send")return creationModel(x,st.sent);
+ if(st?.stage==="receive")return creationModel(x,st.received);
+ return null;
+}

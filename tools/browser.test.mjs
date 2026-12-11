@@ -408,16 +408,35 @@ try {
     fs.writeFileSync(path.join(screenshots,'activity-badge-'+width+'.png'),Buffer.from(capture.data,'base64'));
     for(let i=0;i<3;i++){
       await evaluate('document.querySelector("[data-choice=\\"1\\"]").click();document.querySelector("[data-action=advance]").click()');
-      assert.equal(await evaluate('exchange.stage==="handoff" && !document.querySelector("[data-choice]") && !document.querySelector("[data-say]")'),true);
+      assert.equal(await evaluate('exchange.stage==="handoff" && !document.querySelector("[data-choice]") && !document.querySelector("[data-say]") && !document.querySelector("[data-creation]")'),true);
       await evaluate('document.querySelector("[data-action=advance]").click()');
-      assert.equal(await evaluate('exchange.stage==="receive" && !document.querySelector("[data-choice][aria-pressed=true]") && !document.querySelector(".selection-model")'),true);
+      assert.equal(await evaluate('exchange.stage==="receive" && !document.querySelector("[data-choice][aria-pressed=true]") && !document.querySelector(".selection-model") && !!document.querySelector("[data-creation][data-owner=receiver]") && !document.querySelector("[data-creation][data-owner=sender]")'),true);
       await evaluate('document.querySelector("[data-choice=\\"0\\"]").click();document.querySelector("[data-action=advance]").click()');
       if(i<2){assert.equal(await evaluate('exchange.stage==="passback"'),true);await evaluate('document.querySelector("[data-action=advance]").click()');}
     }
-    assert.equal(await evaluate('exchange.stage==="done" && document.querySelectorAll(".compare").length===3'),true);
+    assert.equal(await evaluate('exchange.stage==="done" && document.querySelectorAll(".compare").length===3 && document.querySelectorAll(".creation-compare [data-creation=badge]").length===2 && document.querySelector(".creation-compare [data-owner=sender] .badge-base").dataset.badgeColor==="blue" && document.querySelector(".creation-compare [data-owner=sender] .badge-base").dataset.badgeShape==="circle" && document.querySelectorAll(".creation-compare [data-owner=sender] .badge-shape").length===2 && document.querySelectorAll(".creation-compare [data-owner=receiver] .badge-shape").length===1 && document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('document.querySelector("[data-action=swap]").click()');
     assert.equal(await evaluate('exchange.swapped && exchange.stage==="send" && exchange.sent.every(v=>v===null)'),true);
     await evaluate('document.querySelector("[data-action=back]").click()');
+  }
+  // Check all additional construction previews and the smallest two-result layout.
+  await call('Emulation.setDeviceMetricsOverride',{width:320,height:740,deviceScaleFactor:1,mobile:true});
+  for(const id of ["smoothie","outfit","lunch"]){
+    await evaluate('openCard('+JSON.stringify(id)+')');
+    assert.equal(await evaluate('!!document.querySelector("#detail [data-creation="+current.id+"]") && !document.querySelector("#detail [data-owner=receiver]")'),true);
+    for(let i=0;i<3;i++){
+      await evaluate('document.querySelector("[data-choice=\\"1\\"]").click();document.querySelector("[data-action=advance]").click()');
+      assert.equal(await evaluate('!document.querySelector("#detail [data-creation]")'),true);
+      await evaluate('document.querySelector("[data-action=advance]").click();document.querySelector("[data-choice=\\"0\\"]").click();document.querySelector("[data-action=advance]").click()');
+      if(i<2)await evaluate('document.querySelector("[data-action=advance]").click()');
+    }
+    assert.equal(await evaluate('exchange.stage==="done" && document.querySelectorAll(".creation-compare [data-creation]").length===2 && document.documentElement.scrollWidth<=innerWidth'),true);
+    if(id==="smoothie")assert.equal(await evaluate('document.querySelectorAll(".creation-compare [data-owner=sender] .fruit-piece").length===2 && document.querySelectorAll(".creation-compare [data-owner=receiver] .fruit-piece").length===1'),true);
+    if(id==="outfit")assert.equal(await evaluate('document.querySelector(".creation-compare [data-owner=sender] .garment").dataset.garment==="jacket" && document.querySelector(".creation-compare [data-owner=sender] .garment").dataset.color==="blue"'),true);
+    if(id==="lunch")assert.equal(await evaluate('document.querySelectorAll(".creation-compare .meal-part").length===6'),true);
+    const capture=await call('Page.captureScreenshot',{format:"png",captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'creation-'+id+'-320.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('back()');
   }
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');

@@ -1088,3 +1088,13 @@ test('child exchange moves one secret at a time, blocks incomplete answers, and 
  assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="badge"),st=createExchange(x);selectExchange(x,st,0);advanceExchange(x,st);advanceExchange(x,st);selectExchange(x,st,1);return reviewExchange(st)&&st.stage==="send"&&st.received[0]===null&&st.sent[0]===0;})()'),true);
  const page=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');assert.match(page,/data-mode="child"/);assert.match(page,/id="teacher-filters"[^>]*hidden/);
 });
+
+
+test('construction models use exact selections for all four activities and do not expose the secret in the receiving role',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.keys(CREATION_KINDS).length'),4);
+ assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id);let checked=0;for(let i=0;i<x.slots[0].options.length;i++)for(let j=0;j<x.slots[1].options.length;j++)for(let k=0;k<x.slots[2].options.length;k++){const values=[i,j,k],m=creationModel(x,values);if(!m.complete||m.parts.some((p,n)=>p.option!==x.slots[n].options[values[n]]))return false;if(id==="badge"&&m.count!==Number(x.slots[2].options[k].ja))return false;if(id==="smoothie"&&m.count!==Number(x.slots[1].options[j].ja))return false;checked++;}return checked>0;})'),true);
+ assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id),st=createExchange(x);selectExchange(x,st,1);if(activeCreation(x,st).parts[0].option!==x.slots[0].options[1])return false;advanceExchange(x,st);if(activeCreation(x,st)!==null)return false;advanceExchange(x,st);if(activeCreation(x,st).parts.some(p=>p.option!==null))return false;selectExchange(x,st,0);return activeCreation(x,st).parts[0].option===x.slots[0].options[0]&&st.sent[0]===1;})'),true);
+ assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id);return creationModel(x,CREATION_SAMPLES[id]).complete&&!creationModel(x,[null,null,null]).complete&&creationModel(x,[99,null,null]).parts[0].option===null;})'),true);
+});
