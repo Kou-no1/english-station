@@ -483,6 +483,28 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 @media(min-width:700px){#detail .game-ui .route-playfield{grid-template-columns:minmax(0,1fr) minmax(210px,.75fr);gap:12px;align-items:center}#detail .game-ui .route-playfield .route-controls{grid-template-columns:1fr;gap:7px}#detail .game-ui .route-playfield .route-controls button{min-height:70px;display:grid;grid-template-columns:55px 1fr;align-items:center;text-align:left}#detail .game-ui .route-playfield .route-controls .route-big{grid-row:1/3}#detail .game-ui .route-playfield .route-controls strong,#detail .game-ui .route-playfield .route-controls small{grid-column:2}#detail .game-ui .shop-dashboard{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}}
 @media(max-width:420px){#detail .game-ui .route-controls button{min-height:94px}#detail .game-ui .route-controls button .route-big{font-size:33px}#detail .game-ui .route-feedback{font-size:16px}#detail .game-ui .shop-dashboard .shop-wallet{padding:6px 8px}#detail .game-ui .shop-basket-board{padding:6px 8px}#detail .game-ui .shop-basket-item,#detail .game-ui .basket-empty-slot{min-height:52px;flex-basis:82px}#detail .game-ui .shop-shelf button{min-height:104px}}
 @media(prefers-reduced-motion:reduce){#detail .game-ui .shop-basket-item[data-just-added=true]{animation:none!important}}
+/* A21: visual task sequence and paired memory boards. No answer/state changes. */
+#detail .game-ui .listen-flow{display:flex;justify-content:center;align-items:center;gap:9px;margin:4px 0 8px}
+#detail .game-ui .listen-flow-step{display:flex;align-items:center;gap:5px;padding:5px 10px;border:2px solid #b6c9d8;border-radius:999px;background:#f5f8fa;color:#31546b;font-size:16px;font-weight:800;white-space:nowrap}
+#detail .game-ui .listen-flow-step[data-active=true]{border-color:#175b86;background:#175b86;color:#fff}
+#detail .game-ui .listen-flow-step[data-complete=true]{border-color:#287d69;background:#e4f4eb;color:#205c48}
+#detail .game-ui .listen-flow-step .flow-icon{font-size:20px;line-height:1}
+#detail .game-ui .listen-flow-arrow{color:#476c84;font-size:20px;font-weight:800}
+#detail .game-ui .solo-intro[data-awaiting=true] .solo-listen{box-shadow:0 0 0 4px #d8eaf5;min-height:72px}
+#detail .game-ui .solo-intro[data-awaiting=true] .sound-mark{font-size:30px}
+#detail .game-ui .solo-options.waiting button,#detail .game-ui .bingo-grid.waiting button{opacity:.72}
+#detail .game-ui .memory-area{max-width:900px;display:grid;gap:12px}
+#detail .game-ui .memory-board{min-width:0;padding:9px;border:2px solid #c0d2df;border-radius:14px;background:#f5f9fc}
+#detail .game-ui .memory-board h3{font-size:17px;margin:0 0 7px;display:flex;gap:6px;align-items:center}
+#detail .game-ui .memory-board[data-active=true]{border-color:#175b86;background:#edf6fd}
+#detail .game-ui .memory-board .memory-grid button{min-width:0}
+#detail .game-ui .memory-board .memory-grid small{overflow-wrap:anywhere}
+#detail .game-ui .memory-board .row{margin:6px 0 0}
+#detail .game-ui .memory-pairs{display:flex;justify-content:center;gap:7px;margin:7px 0}
+#detail .game-ui .memory-pairs span{display:grid;place-items:center;width:25px;height:25px;border:2px solid #98b3c5;border-radius:8px;background:#fff;color:#205c48;font-weight:800}
+#detail .game-ui .memory-pairs span[data-matched=true]{background:#e4f4eb;border-color:#287d69}
+@media(min-width:700px){#detail .game-ui .memory-area{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:360px){#detail .game-ui .listen-flow{gap:4px}#detail .game-ui .listen-flow-step{padding:4px 6px;font-size:16px}#detail .game-ui .memory-board{padding:5px}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -900,6 +922,12 @@ function handleShopButton(b){
  cancelSound();renderDetail(true);return true;
 }
 
+// The cue is derived only from public stage flags, never from an unrevealed answer.
+function listenFlow(g,reading=false){
+ const phase=g.correct?2:g.ready?1:0;
+ const labels=[reading?"読む":"聞く","えらぶ","つぎへ"],icons=[reading?"ABC":"🔊","👆","→"];
+ return '<div class="listen-flow" aria-label="'+esc(labels[phase])+'">'+labels.map((label,i)=>'<span class="listen-flow-step" data-active="'+(i===phase)+'" data-complete="'+(i<phase)+'"><span class="flow-icon" aria-hidden="true">'+(i<phase?"✓":icons[i])+'</span>'+label+'</span>').join('<span class="listen-flow-arrow" aria-hidden="true">›</span>')+'</div>';
+}
 function renderSoloActivity(x){
  const spec=SOLO_GAMES[x.id],g=soloGame,item=soloCurrent(spec,g);
  if(g.stage==="done"){
@@ -912,7 +940,7 @@ function renderSoloActivity(x){
  }).join("");
  const title=spec.taskTitle||(reading?"英単語と同じ絵をさがそう":"英語を聞いて絵をさがそう");
  const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small>'+(item.explanation?'<small class="solo-explanation">'+esc(item.explanation)+'</small>':"")+'</div>':g.lastChoice?'<p class="solo-feedback" role="status">もう一度聞こう。</p>':"";
- return '<p class="progress">カード '+(g.index+1)+' / '+g.ids.length+'</p><div class="step-track" aria-hidden="true">'+g.ids.map((_,i)=>'<span class="'+(i<=g.index?"filled":"")+'"></span>').join("")+'</div><div class="solo-intro"><h3 id="task-title" tabindex="-1">'+title+'</h3>'+(reveal?'<span class="solo-word" lang="en">'+esc(soloPrompt(item))+'</span>':'')+'<button type="button" class="solo-listen" data-solo-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!reading&&!g.hint&&!g.correct?'<button type="button" class="solo-hint" data-solo-action="hint">文字のヒント</button>':"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないときは、文字であそぼう。</p>':"")+'</div><div class="solo-options'+(!g.ready?" waiting":"")+'" role="group" aria-label="絵をえらぶ">'+choice+'</div>'+(g.correct?'<div class="play-dock" aria-label="つぎの操作">'+status+'<div class="exchange-actions"><button class="primary" type="button" data-solo-action="next">'+(g.index===g.ids.length-1?"おしまい":"つぎのカード")+'</button></div></div>':status)+(g.index===0?'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>':"");
+ return '<p class="progress">カード '+(g.index+1)+' / '+g.ids.length+'</p><div class="step-track" aria-hidden="true">'+g.ids.map((_,i)=>'<span class="'+(i<=g.index?"filled":"")+'"></span>').join("")+'</div>'+listenFlow(g,reading)+'<div class="solo-intro" data-awaiting="'+(!g.ready&&!reading)+'"><h3 id="task-title" tabindex="-1">'+title+'</h3>'+(reveal?'<span class="solo-word" lang="en">'+esc(soloPrompt(item))+'</span>':'')+'<button type="button" class="solo-listen" data-solo-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!reading&&!g.hint&&!g.correct?'<button type="button" class="solo-hint" data-solo-action="hint">文字のヒント</button>':"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないときは、文字であそぼう。</p>':"")+'</div><div class="solo-options'+(!g.ready?" waiting":"")+'" role="group" aria-label="絵をえらぶ">'+choice+'</div>'+(g.correct?'<div class="play-dock" aria-label="つぎの操作">'+status+'<div class="exchange-actions"><button class="primary" type="button" data-solo-action="next">'+(g.index===g.ids.length-1?"おしまい":"つぎのカード")+'</button></div></div>':status)+(g.index===0?'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>':"");
 }
 function handleSoloButton(b){
  if(!current||!soloGame)return false;
@@ -956,7 +984,7 @@ function renderBingo(spec,g){
  const item=bingoCurrent(spec,g),lines=bingoLines(g);
  if(g.stage==="done")return miniCompletion("BINGO!","英語を聞いて、1列そろったね！")+bingoBoard(spec,g)+miniActions(miniAction("repeat","新しいカードであそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>');
  const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">'+(lines.length?"BINGO!":"Nice!")+'</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small></div>':g.lastChoice!==null?'<p class="solo-feedback" role="status">もう一度聞いてみよう。</p>':"";
- return '<div class="solo-intro"><h3 id="task-title" tabindex="-1">どうぶつをさがそう</h3><p>3つそろえよう！</p>'+(g.hint||g.correct?'<span class="solo-word" lang="en">'+esc(item.en)+'</span>':"")+'<button type="button" class="solo-listen" data-mini-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!g.hint&&!g.correct?miniAction("hint","文字のヒント"):"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないため、文字であそぼう。</p>':"")+'</div>'+bingoBoard(spec,g)+status+(g.correct?miniActions(miniAction("next",lines.length?"ビンゴ！":"つぎの英語",true)):"");
+ return listenFlow(g)+'<div class="solo-intro" data-awaiting="'+!g.ready+'"><h3 id="task-title" tabindex="-1">どうぶつをさがそう</h3><p>3つそろえよう！</p>'+(g.hint||g.correct?'<span class="solo-word" lang="en">'+esc(item.en)+'</span>':"")+'<button type="button" class="solo-listen" data-mini-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!g.hint&&!g.correct?miniAction("hint","文字のヒント"):"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないため、文字であそぼう。</p>':"")+'</div>'+bingoBoard(spec,g)+status+(g.correct?miniActions(miniAction("next",lines.length?"ビンゴ！":"つぎの英語",true)):"");
 }
 function memoryGrid(spec,g,kind){
  const deck=memoryDeck(g,kind),word=kind==="word";
@@ -970,7 +998,10 @@ function renderMemory(spec,g){
  const next=g.stage==="done"?miniActions(miniAction("repeat","新しいカードであそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>'):g.mismatch?miniActions(miniAction("close","カードをとじる",true)):"";
  const intro=g.stage==="done"?miniCompletion("Great job!","6つの英語と絵がそろったね！"):'<div class="solo-intro"><h3 id="task-title" tabindex="-1">同じ乗りものを見つけよう</h3><p>英語と絵を1枚ずつめくろう。</p></div>';
  const status=g.mismatch?'<p class="solo-feedback" role="status">見てから、とじよう。</p>':last?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(last.en)+'</span><small>'+esc(last.ja)+'</small><div>'+phraseButton(last.en,"英語を聞く")+'</div></div>':"";
- return intro+'<p class="mini-progress">みつけたペア '+g.matched.length+' / '+g.words.length+'</p><div class="memory-area"><h3>英語カード</h3>'+memoryGrid(spec,g,"word")+(openWord?'<div class="row">'+phraseButton(openWord.en,"英語を聞く")+'</div>':"")+'<h3>絵カード</h3>'+memoryGrid(spec,g,"picture")+'</div>'+status+next;
+ const canFlip=g.stage==="play"&&!g.mismatch;
+ const pairs='<div class="memory-pairs" aria-hidden="true">'+g.words.map((_,i)=>'<span data-matched="'+(i<g.matched.length)+'">'+(i<g.matched.length?"✓":"")+'</span>').join("")+'</div>';
+ const board=(kind,label,extra="")=>'<section class="memory-board" data-active="'+(canFlip&&(kind==="word"?g.openWord===null:g.openPicture===null))+'"><h3><span aria-hidden="true">'+(kind==="word"?"ABC":"▧")+'</span>'+label+'</h3>'+memoryGrid(spec,g,kind)+extra+'</section>';
+ return intro+'<p class="mini-progress">みつけたペア '+g.matched.length+' / '+g.words.length+'</p>'+pairs+'<div class="memory-area">'+board("word","英語カード",openWord?'<div class="row">'+phraseButton(openWord.en,"英語を聞く")+'</div>':"")+board("picture","絵カード")+'</div>'+status+next;
 }
 function renderMiniActivity(x){
  const spec=MINI_GAMES[x.id];return (spec.type==="bingo"?renderBingo(spec,miniGame):renderMemory(spec,miniGame))+'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
