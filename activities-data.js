@@ -3375,7 +3375,7 @@ function soloChoices(spec,g){
  }else{
   for(const d of [1,4,7])distractors.push(spec.items[(idx+d)%spec.items.length]);
  }
- const position=(idx+g.offset+g.index)%4;
+ const position=(idx+g.offset+2*g.index)%4;
  const options=distractors.filter(Boolean);options.splice(position,0,item);return options;
 }
 function soloReady(g){if(g?.stage!=="play"||g.correct)return false;g.ready=true;return true;}

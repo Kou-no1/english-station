@@ -1157,3 +1157,9 @@ test('three short solo activities have 36 items, distinct pictures, fair answer 
  assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const g=createSoloGame(s);for(let i=0;i<g.ids.length;i++){const item=soloCurrent(s,g);if(!g.ready&&selectSolo(s,g,item.id))return false;if(nextSolo(s,g)||!soloReady(g))return false;const wrong=soloChoices(s,g).find(x=>x.id!==item.id);if(selectSolo(s,g,wrong.id)||g.correct||!g.missed.includes(item.id)||selectSolo(s,g,"missing")||!selectSolo(s,g,item.id)||selectSolo(s,g,wrong.id)||!nextSolo(s,g))return false;}return g.stage==="done"&&g.missed.length===6&&createSoloGame(s,0,g.missed).ids.length===6;})'),true);
  assert.equal(run('(()=>{const s=SOLO_GAMES["food-listener"],g=createSoloGame(s);return !g.ready&&soloHint(g,true)&&g.ready&&g.hint&&g.audioFallback&&selectSolo(s,g,g.ids[0])&&nextSolo(s,g)&&!g.ready&&!g.hint&&!g.audioFallback;})()'),true);
 });
+
+
+test('each six-item solo round distributes correct choices across all four positions',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ assert.equal(vm.runInContext('Object.values(SOLO_GAMES).every(s=>[0,6].every(offset=>{const g=createSoloGame(s,offset),positions=[];for(let i=0;i<6;i++){positions.push(soloChoices(s,g).findIndex(x=>x.id===soloCurrent(s,g).id));soloReady(g);selectSolo(s,g,soloCurrent(s,g).id);nextSolo(s,g);}return new Set(positions).size===4;}))',c),true);
+});
