@@ -67,6 +67,42 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .creation-compare .room-layout{grid-template-columns:1fr;gap:5px;max-width:180px}.creation-compare .room-layout .room-scene{max-width:150px;margin:auto}
 .card-preview .room-layout .room-caption{display:none}
 @media(max-width:420px){.room-layout{gap:4px}.room-caption{font-size:.64rem}.options.room-options button{min-height:115px}.creation-compare .room-layout{max-width:100%}}
+
+/* Original, lightweight construction art; separate from the editable English labels. */
+.food-art{display:inline-block;position:relative;flex:none;width:56px;height:56px;isolation:isolate;vertical-align:middle;filter:drop-shadow(0 2px 1px #34465c24)}
+.food-art:before,.food-art:after,.food-art i{content:"";position:absolute;display:block;box-sizing:border-box}
+.food-art.vanilla:before,.food-art.chocolate:before,.food-art.berry-ice:before{inset:6% 10% 12%;border-radius:49% 49% 43% 43%;background:radial-gradient(circle at 31% 25%,var(--food-hi),var(--food-mid) 58%,var(--food-dark));border:1px solid var(--food-dark)}
+.food-art.vanilla{--food-hi:#fffef3;--food-mid:#f5e4b0;--food-dark:#ceaa63}.food-art.chocolate{--food-hi:#c89875;--food-mid:#92573e;--food-dark:#623322}.food-art.berry-ice{--food-hi:#ffe2df;--food-mid:#f2a0ae;--food-dark:#d06583}
+.food-art.vanilla:after,.food-art.chocolate:after,.food-art.berry-ice:after{left:8%;right:8%;bottom:7%;height:25%;background:var(--food-mid);border-radius:46%;border-bottom:2px solid var(--food-dark)}
+.food-art.banana:before{left:10%;top:12%;width:68%;height:75%;border-right:14px solid #f1c84e;border-bottom:15px solid #f1c84e;border-radius:0 0 74% 61%;transform:rotate(-28deg);filter:drop-shadow(1px 1px 0 #b98a35)}.food-art.banana:after{left:69%;top:7%;width:7%;height:16%;background:#856846;border-radius:3px;transform:rotate(-20deg)}
+.food-art.strawberry:before{inset:18% 12% 4%;border-radius:42% 42% 57% 57%;background:radial-gradient(circle,#ffe9a4 0 5%,transparent 7%) 0 0/9px 9px,#e95265;border:1px solid #a8394a}.food-art.strawberry:after{left:22%;top:6%;width:56%;height:28%;background:#40965b;clip-path:polygon(50% 55%,20% 0%,25% 52%,0 36%,18% 100%,50% 70%,88% 100%,100% 32%,72% 53%,80% 0%)}
+.food-art.blueberry:before{inset:14% 12%;border-radius:50%;background:radial-gradient(circle at 33% 29%,#a8b9f0,#6076bf 55%,#3b4e9c);border:1px solid #40579d}.food-art.blueberry:after{left:35%;top:27%;width:28%;height:26%;background:#405489;clip-path:polygon(50% 0,61% 37%,100% 40%,69% 62%,80% 100%,50% 76%,20% 100%,31% 62%,0 40%,39% 37%)}
+.food-art.choc-sauce,.food-art.caramel-sauce,.food-art.berry-sauce,.food-art.tomato-sauce,.food-art.white-sauce,.food-art.basil-sauce{--sauce:#90543b}
+.food-art.caramel-sauce{--sauce:#c58a39}.food-art.berry-sauce{--sauce:#d85475}.food-art.tomato-sauce{--sauce:#d4523d}.food-art.white-sauce{--sauce:#f3e6c8}.food-art.basil-sauce{--sauce:#649553}
+.food-art.choc-sauce:before,.food-art.caramel-sauce:before,.food-art.berry-sauce:before,.food-art.tomato-sauce:before,.food-art.white-sauce:before,.food-art.basil-sauce:before{left:6%;right:6%;top:20%;bottom:10%;border:2px solid #c1a997;border-radius:50%;background:radial-gradient(ellipse at 35% 31%,#fff6 0 7%,transparent 10%),var(--sauce);box-shadow:inset 0 -6px 0 #0001}
+.food-art.choc-sauce:after,.food-art.caramel-sauce:after,.food-art.berry-sauce:after,.food-art.tomato-sauce:after,.food-art.white-sauce:after,.food-art.basil-sauce:after{left:22%;right:22%;top:25%;height:20%;border-top:2px solid #fff9;border-radius:50%}
+.food-art.tomato:before{inset:12%;background:radial-gradient(circle,#f0dba4 0 8%,transparent 10%),conic-gradient(from 10deg,#f89c81 0 13%,#e35c51 13% 25%,#f89c81 25% 38%,#e35c51 38% 50%,#f89c81 50% 63%,#e35c51 63% 75%,#f89c81 75% 88%,#e35c51 88%);border:2px solid #ab3e3c;border-radius:50%}
+.food-art.mushroom:before{left:38%;top:43%;width:25%;height:44%;border-radius:0 0 20% 20%;background:#e8d0b3;border:1px solid #a7896d}.food-art.mushroom:after{left:13%;right:13%;top:12%;height:44%;border-radius:55% 55% 20% 20%;background:radial-gradient(ellipse at 40% 25%,#e8d2bb,#b18c72);border:1px solid #886b56}
+.food-art.olive:before{left:22%;top:9%;width:55%;height:77%;border:1px solid #374a2b;border-radius:55%;background:radial-gradient(ellipse at 30% 24%,#a7b96e,#617843 60%,#3b5231);transform:rotate(24deg)}.food-art.olive:after{left:53%;top:28%;width:17%;height:18%;border-radius:50%;background:#344630;border:1px solid #bacb84;transform:rotate(24deg)}
+.food-art.riceball:before{inset:10%;background:radial-gradient(ellipse,#dbdad3 0 12%,transparent 18%) 0 0/7px 5px,#fffdf0;border:1px solid #c7c0ab;clip-path:polygon(50% 0,100% 87%,92% 100%,8% 100%,0 87%);border-radius:12px}.food-art.riceball:after{left:34%;right:34%;bottom:11%;height:37%;background:#304f48;border-radius:2px}
+.food-art.rice:before{left:9%;right:9%;top:16%;bottom:23%;border-radius:50%;background:radial-gradient(ellipse,#e4e0d3 0 16%,transparent 21%) 0 0/7px 6px,#fffdf2;border:1px solid #d4c9b3}.food-art.rice:after{left:5%;right:5%;top:55%;bottom:5%;border-radius:10% 10% 45% 45%;background:#87b8c9;border:1px solid #527f91}
+.food-art.roll:before{left:17%;right:17%;top:13%;bottom:11%;border-radius:45%;background:#2f554a;border:2px solid #203c34}.food-art.roll:after{left:21%;right:21%;top:14%;height:48%;border:4px solid #334b42;border-radius:50%;background:radial-gradient(circle,#eb966d 0 18%,#6d9a58 19% 29%,#fff8dc 30% 100%)}
+.food-art.fish:before{left:9%;right:20%;top:23%;bottom:20%;border-radius:65% 46% 47% 66%;background:repeating-linear-gradient(105deg,transparent 0 8px,#b47749 9px 11px),#edb77b;border:1px solid #98683f}.food-art.fish:after{right:6%;top:26%;width:29%;height:50%;clip-path:polygon(0 50%,100% 0,100% 100%);background:#be8b5d}
+.food-art.chicken:before{inset:12% 8%;border-radius:42% 56% 37% 51%;background:radial-gradient(circle,#f6ce77 0 18%,transparent 24%) 0 0/11px 10px,#c4883e;border:2px solid #9a6032}
+.food-art.omelet:before{left:7%;right:7%;top:28%;bottom:17%;border-radius:60% 60% 18% 18%;background:linear-gradient(160deg,#fff0a2,#edc24e 72%);border:1px solid #c28c32}.food-art.omelet:after{left:33%;right:23%;top:36%;height:8%;border-radius:100%;background:#db8d37;transform:rotate(-8deg)}
+.food-art.broccoli:before{left:37%;right:37%;top:47%;bottom:6%;background:#93b66f;border-radius:3px;transform:rotate(10deg)}.food-art.broccoli:after{left:7%;right:7%;top:9%;height:64%;background:radial-gradient(circle at 25% 50%,#568a4d 0 28%,transparent 31%),radial-gradient(circle at 50% 31%,#629b53 0 30%,transparent 33%),radial-gradient(circle at 76% 50%,#397746 0 29%,transparent 32%),radial-gradient(circle at 50% 70%,#4c8848 0 30%,transparent 33%)}
+.food-art.carrot:before{left:20%;right:19%;top:19%;bottom:4%;background:repeating-linear-gradient(165deg,#f3a44e 0 9px,#da843a 10px 12px);clip-path:polygon(5% 0,95% 0,87% 36%,51% 100%,13% 36%);border-radius:12px;transform:rotate(20deg)}.food-art.carrot:after{left:42%;top:4%;width:45%;height:30%;clip-path:polygon(0 100%,14% 0,38% 65%,52% 0,65% 56%,100% 11%,66% 100%);background:#55975b}
+.food-art.cucumber:before{inset:12%;background:radial-gradient(ellipse,#f9f4c8 0 8%,transparent 10%) 0 0/8px 8px,#bddd92;border:5px solid #40875c;border-radius:50%}
+.parfait-build{position:relative;width:106px;height:104px;display:grid;justify-items:center;align-items:center;flex:none}.parfait-glass{position:absolute;left:21%;right:21%;bottom:12%;height:52%;border:2px solid #87a8ba;border-radius:5px 5px 30px 30px;background:linear-gradient(135deg,#ffffffc9,#d4e9f6b0);z-index:0}.parfait-stem{position:absolute;bottom:3%;height:13%;width:8%;background:#8eb0c3;border-radius:4px}.parfait-stem:after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:40px;height:6px;background:#adc5d2;border:1px solid #87a8ba;border-radius:50%}
+.parfait-build .ice{position:absolute;top:5%;left:24%;width:52%;height:53%;z-index:2}.parfait-build .fruit{position:absolute;right:5%;top:30%;width:34%;height:36%;z-index:3}.parfait-build .sauce{position:absolute;left:25%;right:25%;bottom:22%;height:15%;border-radius:30%;z-index:1;background:var(--sauce-color);border:1px solid #a26e6440}
+.pizza-build{position:relative;width:min(100%,120px);aspect-ratio:1;flex:none;border:8px solid #e2ae68;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8,transparent 28%),var(--pizza-sauce,#f1e5ca);box-shadow:inset 0 0 0 2px #c9854540,0 3px 2px #795f402a}
+.pizza-build .topping{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:33%;height:33%;filter:none}
+.pizza-build .empty-topping{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38%;height:38%;filter:none}
+.bento-build{width:min(100%,260px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:#b7835b;padding:6px;border:3px solid #90623f;border-radius:12px;min-height:96px}
+.bento-cell{display:grid;place-items:center;min-width:0;min-height:40px;background:#fff8e5;border-radius:5px;border:1px solid #e0c9a6}.bento-cell:first-child{grid-row:span 2}.bento-cell .food-art{width:45px;height:45px}.bento-cell:first-child .food-art{width:62px;height:62px}
+.options .food-art{width:62px;height:62px}.compare .food-art{width:48px;height:48px}
+.creation-compare .parfait-build{width:94px;height:100px}.creation-compare .pizza-build{width:min(100%,108px);border-width:6px}.creation-compare .bento-build{min-height:90px;padding:4px;gap:3px;border-width:2px}.creation-compare .bento-cell .food-art{width:32px;height:32px}.creation-compare .bento-cell:first-child .food-art{width:42px;height:42px}
+@media(max-width:420px){.options .food-art{width:54px;height:54px}.creation-compare .parfait-build{width:84px;height:90px}.creation-compare .pizza-build{max-width:88px}.creation-compare .bento-cell{min-height:31px}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、友だちとカードをそろえよう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">2人であそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -82,8 +118,12 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", current=null, exchange=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
+function foodArt(id,extra=""){
+ return FOOD_ART_IDS.includes(id)?'<span class="food-art '+id+(extra?" "+extra:"")+'" data-food-art="'+id+'" aria-hidden="true"></span>':"";
+}
 function visual(o){
  const v=o?.visual;if(!v)return "";
+ if(v.kind==="food")return foodArt(v.value);
  if(v.kind==="room"){const p=roomPosition(v.value);return p?'<span class="room-choice-preview" aria-hidden="true">'+roomScene(p.furniture,p)+'</span>':"";}
  if(v.kind==="color"&&colors[v.value])return '<span class="visual color" aria-hidden="true" style="--swatch:'+colors[v.value]+'"></span>';
  if(v.kind==="clock"&&Number.isInteger(v.value)&&v.value>=1&&v.value<=12)return '<span class="visual clock" aria-hidden="true" style="--angle:'+(v.value%12*30)+'deg"><i>12</i></span>';
@@ -122,6 +162,18 @@ function creationBoard(model,title,role=""){
   art='<div class="outfit-stage">';
   art+=garment?'<span class="garment '+garment+'" data-garment="'+garment+'" data-color="'+esc(opts[1]?.en||"")+'" aria-hidden="true" style="--ink:'+ink+'"></span>':placeholder("服をえらぼう");
   art+='<span class="accessory" aria-hidden="true">'+(opts[2]?symbol(opts[2]):"＋")+'</span></div>';
+ }else if(model.kind==="parfait"){
+  const sauceColors={"choc-sauce":"#90543b","caramel-sauce":"#c58a39","berry-sauce":"#d85475"};
+  const ids=opts.map(o=>o?.visual?.value);
+  art='<div class="parfait-build" data-dessert="'+esc(ids[0]||"")+'" data-fruit="'+esc(ids[1]||"")+'" data-sauce="'+esc(ids[2]||"")+'" aria-hidden="true"><span class="parfait-glass"></span><span class="parfait-stem"></span>'+foodArt(ids[0],"ice")+foodArt(ids[1],"fruit")+(sauceColors[ids[2]]?'<span class="sauce" style="--sauce-color:'+sauceColors[ids[2]]+'"></span>':"")+'</div>';
+ }else if(model.kind==="pizza"){
+  const sauceColors={"tomato-sauce":"#dc7356","white-sauce":"#f6e8c5","basil-sauce":"#80a267"};
+  const base=opts[0]?.visual?.value,topping=opts[1]?.visual?.value;
+  const items=pizzaToppings(model);
+  art='<div class="pizza-build" data-sauce="'+esc(base||"")+'" data-topping="'+esc(topping||"")+'" data-count="'+esc(model.count??"")+'" style="--pizza-sauce:'+(sauceColors[base]||"#f1e5ca")+'" aria-hidden="true">'+items.map(p=>'<span class="food-art '+p.item+' topping" data-food-art="'+p.item+'" style="--x:'+p.x+'%;--y:'+p.y+'%"></span>').join("")+(!items.length&&topping&&FOOD_ART_IDS.includes(topping)?foodArt(topping,"empty-topping"):"")+'</div>';
+  if(topping&&model.count===null)art+=placeholder("かずはこれから");
+ }else if(model.kind==="bento"){
+  art='<div class="bento-build" aria-hidden="true">'+model.parts.map((p,i)=>'<div class="bento-cell" data-food-slot="'+i+'">'+(p.option?foodArt(p.option.visual?.value):'<span class="unknown-art">＋</span>')+'</div>').join("")+'</div>';
  }else if(model.kind==="room"){
   art='<div class="room-layout">'+["table","chair","box"].map((f,i)=>'<div class="room-panel">'+roomScene(f,roomPosition(opts[i]?.visual?.value))+'<span class="room-caption">'+esc(model.parts[i].label)+'</span></div>').join("")+'</div>';
  }else if(model.kind==="lunch"){

@@ -394,13 +394,13 @@ try {
   // Offline classroom navigation is separate from the cached main app.
   await call('Page.navigate',{url:siteUrl+'activities.html'});
   await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
-  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),14);
+  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),17);
   assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
-    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<34'),true);
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<37'),true);
     await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
     assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -465,6 +465,32 @@ try {
     await evaluate('document.querySelector("#detail [data-action=swap]").click()');
     assert.equal(await evaluate('exchange.swapped && document.querySelector("#detail .room-layout .room-object")===null'),true);
     await evaluate('back()');
+  }
+  // Three original food construction missions: exact recipe, secrecy and responsive result comparison.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const id of ["parfait-shop","pizza-shop","bento-maker"]){
+      await evaluate('document.querySelector("#cards [data-open="+ '+JSON.stringify(id)+' +"]").click()');
+      assert.equal(await evaluate('!!document.querySelector("#detail [data-owner=sender]") && document.querySelectorAll("#detail [data-choice] .food-art").length===3 && document.documentElement.scrollWidth<=innerWidth'),true);
+      for(let i=0;i<3;i++){
+        const a=id==="pizza-shop"&&i===2?3:1;
+        await evaluate('document.querySelector("#detail [data-choice=\\"'+a+'\\"]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail [data-action=advance]").disabled && document.documentElement.scrollWidth<=innerWidth'),true);
+        if(id==="pizza-shop"&&i===2)assert.equal(await evaluate('document.querySelectorAll("#detail [data-owner=sender] .topping").length===4'),true);
+        await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail [data-creation]")'),true);
+        await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail [data-owner=sender]") && !!document.querySelector("#detail [data-owner=receiver]")'),true);
+        await evaluate('document.querySelector("#detail [data-choice=\\"0\\"]").click();document.querySelector("#detail [data-action=advance]").click()');
+        if(i<2)await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+      }
+      assert.equal(await evaluate('exchange.stage==="done" && document.querySelectorAll(".creation-compare [data-creation]").length===2 && document.documentElement.scrollWidth<=innerWidth'),true);
+      if(id==="pizza-shop")assert.equal(await evaluate('document.querySelectorAll(".creation-compare [data-owner=sender] .topping").length===4 && document.querySelectorAll(".creation-compare [data-owner=receiver] .topping").length===1'),true);
+      if(id==="parfait-shop")assert.equal(await evaluate('document.querySelector(".creation-compare [data-owner=sender] .parfait-build").dataset.fruit==="strawberry" && document.querySelector(".creation-compare [data-owner=receiver] .parfait-build").dataset.fruit==="banana"'),true);
+      if(id==="bento-maker")assert.equal(await evaluate('[...document.querySelectorAll(".creation-compare [data-owner=sender] .bento-cell [data-food-art]")].map(e=>e.dataset.foodArt).join(",")==="rice,chicken,carrot"'),true);
+      if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"food-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
+      await evaluate('back()');
+    }
   }
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');

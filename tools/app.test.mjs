@@ -1052,12 +1052,12 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
 
-test('classroom catalog has 34 unique original guide/link/pair entries with useful filters',()=>{
+test('classroom catalog has 37 unique original guide/link/pair entries with useful filters',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('ACTIVITY_CATALOG.length'),34);
- assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),34);
- assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),13);
+ assert.equal(run('ACTIVITY_CATALOG.length'),37);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),37);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),16);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="guide").length'),20);
  assert.equal(run('findActivities({grade:4,query:"食べ物",mode:"ペア端末",time:10}).some(x=>x.id==="salad")'),true);
  assert.equal(run('findActivities({query:"Ｗｈａｔ do you want"}).some(x=>x.id==="salad")'),true);
@@ -1090,10 +1090,10 @@ test('child exchange moves one secret at a time, blocks incomplete answers, and 
 });
 
 
-test('construction models use exact selections for all five activities and do not expose the secret in the receiving role',()=>{
+test('construction models use exact selections for all eight activities and do not expose the secret in the receiving role',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('Object.keys(CREATION_KINDS).length'),5);
+ assert.equal(run('Object.keys(CREATION_KINDS).length'),8);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id);let checked=0;for(let i=0;i<x.slots[0].options.length;i++)for(let j=0;j<x.slots[1].options.length;j++)for(let k=0;k<x.slots[2].options.length;k++){const values=[i,j,k],m=creationModel(x,values);if(!m.complete||m.parts.some((p,n)=>p.option!==x.slots[n].options[values[n]]))return false;if(id==="badge"&&m.count!==Number(x.slots[2].options[k].ja))return false;if(id==="smoothie"&&m.count!==Number(x.slots[1].options[j].ja))return false;checked++;}return checked>0;})'),true);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id),st=createExchange(x);selectExchange(x,st,1);if(activeCreation(x,st).parts[0].option!==x.slots[0].options[1])return false;advanceExchange(x,st);if(activeCreation(x,st)!==null)return false;advanceExchange(x,st);if(activeCreation(x,st).parts.some(p=>p.option!==null))return false;selectExchange(x,st,0);return activeCreation(x,st).parts[0].option===x.slots[0].options[0]&&st.sent[0]===1;})'),true);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id);return creationModel(x,CREATION_SAMPLES[id]).complete&&!creationModel(x,[null,null,null]).complete&&creationModel(x,[99,null,null]).parts[0].option===null;})'),true);
@@ -1108,4 +1108,14 @@ test('room designer uses nine distinct valid spatial choices with exact coordina
  assert.equal(run('(()=>{const t=roomPosition("table:on"),u=roomPosition("table:under"),n=roomPosition("table:next"),c=roomPosition("chair:on"),d=roomPosition("chair:under"),e=roomPosition("chair:next"),b=roomPosition("box:in"),l=roomPosition("box:left"),r=roomPosition("box:right");return t.y<46&&u.y>53&&n.x>76&&c.y<50&&d.y>56&&e.x>68&&b.x>29&&b.x<71&&b.y>=39&&b.y<58&&l.x<29&&r.x>71;})()'),true);
  assert.equal(run('roomPosition("table:in")===null&&roomPosition("constructor:on")===null&&roomPosition("box:in:extra")===null'),true);
  assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="room-designer");let total=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let c=0;c<3;c++){const m=creationModel(x,[a,b,c]);if(!m.complete||m.parts.some(p=>!roomPosition(p.option.visual.value)))return false;total++;}return total===27;})()'),true);
+});
+
+
+test('three food missions have distinct artwork, 90 valid recipes, and pizza quantity equals rendered topping data',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('new Set(FOOD_ART_IDS).size'),24);
+ assert.equal(run('["parfait-shop","pizza-shop","bento-maker"].every(id=>findActivities({query:"食べ物 注文",skill:"聞く",mode:"ペア端末"}).some(x=>x.id===id))'),true);
+ assert.equal(run('(()=>{let combinations=0;for(const id of ["parfait-shop","pizza-shop","bento-maker"]){const x=ACTIVITY_CATALOG.find(a=>a.id===id);for(const s of x.slots)if(!s.options.every(o=>o.visual.kind==="number"||FOOD_ART_IDS.includes(o.visual.value)))return false;for(let i=0;i<x.slots[0].options.length;i++)for(let j=0;j<x.slots[1].options.length;j++)for(let k=0;k<x.slots[2].options.length;k++){const m=creationModel(x,[i,j,k]);if(!m.complete)return false;if(id==="pizza-shop"){const p=pizzaToppings(m);if(p.length!==k+1||p.some(o=>o.item!==x.slots[1].options[j].visual.value)||new Set(p.map(o=>o.x+","+o.y)).size!==p.length)return false;}combinations++;}}return combinations===90;})()'),true);
+ assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(a=>a.id==="pizza-shop");return pizzaToppings(creationModel(x,[0,1,null])).length===0&&pizzaToppings(creationModel(x,[0,null,2])).length===0&&pizzaToppings(creationModel(x,[0,1,3])).length===4;})()'),true);
 });

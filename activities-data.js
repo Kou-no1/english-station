@@ -2159,6 +2159,377 @@ const ACTIVITY_CATALOG=[
         ]
       }
     ]
+  },
+  {
+    "id": "parfait-shop",
+    "grade": 4,
+    "title": "パフェ屋さん",
+    "topic": "食べ物・果物・アイス・デザート・料理・買い物・注文・パフェ・what do you want",
+    "goal": "好きなアイス・果物・ソースを英語で伝えてパフェを作る。",
+    "slots": [
+      {
+        "label": "アイス",
+        "q": "What ice cream do you want?",
+        "cue": "何のアイスがいい？",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "vanilla ice cream",
+            "ja": "バニラ",
+            "visual": {
+              "kind": "food",
+              "value": "vanilla"
+            }
+          },
+          {
+            "en": "chocolate ice cream",
+            "ja": "チョコ",
+            "visual": {
+              "kind": "food",
+              "value": "chocolate"
+            }
+          },
+          {
+            "en": "strawberry ice cream",
+            "ja": "いちご",
+            "visual": {
+              "kind": "food",
+              "value": "berry-ice"
+            }
+          }
+        ]
+      },
+      {
+        "label": "くだもの",
+        "q": "What fruit do you want?",
+        "cue": "何のくだものがいい？",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "bananas",
+            "ja": "バナナ",
+            "visual": {
+              "kind": "food",
+              "value": "banana"
+            }
+          },
+          {
+            "en": "strawberries",
+            "ja": "いちご",
+            "visual": {
+              "kind": "food",
+              "value": "strawberry"
+            }
+          },
+          {
+            "en": "blueberries",
+            "ja": "ブルーベリー",
+            "visual": {
+              "kind": "food",
+              "value": "blueberry"
+            }
+          }
+        ]
+      },
+      {
+        "label": "ソース",
+        "q": "What sauce do you want?",
+        "cue": "何のソースがいい？",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "chocolate sauce",
+            "ja": "チョコソース",
+            "visual": {
+              "kind": "food",
+              "value": "choc-sauce"
+            }
+          },
+          {
+            "en": "caramel sauce",
+            "ja": "キャラメル",
+            "visual": {
+              "kind": "food",
+              "value": "caramel-sauce"
+            }
+          },
+          {
+            "en": "strawberry sauce",
+            "ja": "いちごソース",
+            "visual": {
+              "kind": "food",
+              "value": "berry-sauce"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。最初に絵と英語を見ながら「質問を聞く」「答えを聞く」で練習。",
+    "steps": [
+      "Aさんがひみつの注文を絵から選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんが英語で質問し、Aさんの答えを聞いて同じものを選ぶ。",
+      "3つ選んだら、二人の料理を並べて見くらべる。",
+      "役割を交代して、違う組み合わせで遊ぶ。"
+    ],
+    "support": "英語で実際に伝えることが目標。単語だけの返答でもよい。聞き直したり身振りで補ったりしてよい。食品は架空の注文で、食物アレルギー等の個人情報入力や実際の調理は不要。学年は独自のおすすめ。"
+  },
+  {
+    "id": "pizza-shop",
+    "grade": 4,
+    "title": "ピザ屋さん",
+    "topic": "食べ物・料理・買い物・注文・ピザ・数・個数・トッピング・how many",
+    "goal": "ソースとトッピングの種類・個数を聞いてピザを作る。",
+    "slots": [
+      {
+        "label": "ソース",
+        "q": "What sauce do you want?",
+        "cue": "何のソースがいい？",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "tomato sauce",
+            "ja": "トマトソース",
+            "visual": {
+              "kind": "food",
+              "value": "tomato-sauce"
+            }
+          },
+          {
+            "en": "white sauce",
+            "ja": "ホワイトソース",
+            "visual": {
+              "kind": "food",
+              "value": "white-sauce"
+            }
+          },
+          {
+            "en": "basil sauce",
+            "ja": "バジルソース",
+            "visual": {
+              "kind": "food",
+              "value": "basil-sauce"
+            }
+          }
+        ]
+      },
+      {
+        "label": "トッピング",
+        "q": "What topping do you want?",
+        "cue": "何をのせたい？",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "tomato slices",
+            "ja": "トマト",
+            "visual": {
+              "kind": "food",
+              "value": "tomato"
+            }
+          },
+          {
+            "en": "mushrooms",
+            "ja": "きのこ",
+            "visual": {
+              "kind": "food",
+              "value": "mushroom"
+            }
+          },
+          {
+            "en": "olives",
+            "ja": "オリーブ",
+            "visual": {
+              "kind": "food",
+              "value": "olive"
+            }
+          }
+        ]
+      },
+      {
+        "label": "トッピングの数",
+        "q": "How many?",
+        "cue": "いくつのせる？",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "one",
+            "ja": "1",
+            "visual": {
+              "kind": "number",
+              "value": "1"
+            }
+          },
+          {
+            "en": "two",
+            "ja": "2",
+            "visual": {
+              "kind": "number",
+              "value": "2"
+            }
+          },
+          {
+            "en": "three",
+            "ja": "3",
+            "visual": {
+              "kind": "number",
+              "value": "3"
+            }
+          },
+          {
+            "en": "four",
+            "ja": "4",
+            "visual": {
+              "kind": "number",
+              "value": "4"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。最初に絵と英語を見ながら「質問を聞く」「答えを聞く」で練習。",
+    "steps": [
+      "Aさんがひみつの注文を絵から選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんが英語で質問し、Aさんの答えを聞いて同じものを選ぶ。",
+      "3つ選んだら、二人の料理を並べて見くらべる。",
+      "役割を交代して、違う組み合わせで遊ぶ。"
+    ],
+    "support": "英語で実際に伝えることが目標。単語だけの返答でもよい。聞き直したり身振りで補ったりしてよい。食品は架空の注文で、食物アレルギー等の個人情報入力や実際の調理は不要。学年は独自のおすすめ。"
+  },
+  {
+    "id": "bento-maker",
+    "grade": 5,
+    "title": "おべんとう屋さん",
+    "topic": "食べ物・料理・食事・買い物・注文・弁当・お弁当・野菜・would you like",
+    "goal": "食事の希望を聞いてお弁当箱に3種類の料理を詰める。",
+    "slots": [
+      {
+        "label": "ごはん",
+        "q": "What would you like?",
+        "cue": "ごはんは何がいい？",
+        "pattern": "I'd like {x}.",
+        "options": [
+          {
+            "en": "rice balls",
+            "ja": "おにぎり",
+            "visual": {
+              "kind": "food",
+              "value": "riceball"
+            }
+          },
+          {
+            "en": "rice",
+            "ja": "ごはん",
+            "visual": {
+              "kind": "food",
+              "value": "rice"
+            }
+          },
+          {
+            "en": "sushi rolls",
+            "ja": "のり巻き",
+            "visual": {
+              "kind": "food",
+              "value": "roll"
+            }
+          }
+        ]
+      },
+      {
+        "label": "おかず",
+        "q": "What would you like for the main dish?",
+        "cue": "おかずは何がいい？",
+        "pattern": "I'd like {x}.",
+        "options": [
+          {
+            "en": "grilled fish",
+            "ja": "焼き魚",
+            "visual": {
+              "kind": "food",
+              "value": "fish"
+            }
+          },
+          {
+            "en": "fried chicken",
+            "ja": "からあげ",
+            "visual": {
+              "kind": "food",
+              "value": "chicken"
+            }
+          },
+          {
+            "en": "an omelet",
+            "ja": "オムレツ",
+            "visual": {
+              "kind": "food",
+              "value": "omelet"
+            }
+          }
+        ]
+      },
+      {
+        "label": "やさい",
+        "q": "What vegetables would you like?",
+        "cue": "何のやさいがいい？",
+        "pattern": "I'd like {x}.",
+        "options": [
+          {
+            "en": "broccoli",
+            "ja": "ブロッコリー",
+            "visual": {
+              "kind": "food",
+              "value": "broccoli"
+            }
+          },
+          {
+            "en": "carrots",
+            "ja": "にんじん",
+            "visual": {
+              "kind": "food",
+              "value": "carrot"
+            }
+          },
+          {
+            "en": "cucumbers",
+            "ja": "きゅうり",
+            "visual": {
+              "kind": "food",
+              "value": "cucumber"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。最初に絵と英語を見ながら「質問を聞く」「答えを聞く」で練習。",
+    "steps": [
+      "Aさんがひみつの注文を絵から選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんが英語で質問し、Aさんの答えを聞いて同じものを選ぶ。",
+      "3つ選んだら、二人の料理を並べて見くらべる。",
+      "役割を交代して、違う組み合わせで遊ぶ。"
+    ],
+    "support": "英語で実際に伝えることが目標。単語だけの返答でもよい。聞き直したり身振りで補ったりしてよい。食品は架空の注文で、食物アレルギー等の個人情報入力や実際の調理は不要。学年は独自のおすすめ。"
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -2206,13 +2577,13 @@ function reviewExchange(state){if(state?.stage!=="handoff"&&state?.stage!=="rece
 
 
 // Construction previews use only the selections of the active role, never the other person's secret.
-const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch","room-designer":"room"});
-const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1]),"room-designer":Object.freeze([0,1,0])});
+const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch","room-designer":"room","parfait-shop":"parfait","pizza-shop":"pizza","bento-maker":"bento"});
+const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1]),"room-designer":Object.freeze([0,1,0]),"parfait-shop":Object.freeze([0,1,2]),"pizza-shop":Object.freeze([0,1,3]),"bento-maker":Object.freeze([0,1,0])});
 function creationModel(x,indices){
  const kind=CREATION_KINDS[x?.id];
  if(!kind||!Array.isArray(indices)||indices.length!==x.slots.length)return null;
  const parts=x.slots.map((s,i)=>({label:s.label,option:Number.isInteger(indices[i])?s.options[indices[i]]||null:null}));
- const num=kind==="badge"?parts[2].option:kind==="smoothie"?parts[1].option:null;
+ const num=kind==="badge"||kind==="pizza"?parts[2].option:kind==="smoothie"?parts[1].option:null;
  return {kind,parts,count:num?Number(num.ja):null,complete:readyActivity(x,indices)};
 }
 function activeCreation(x,st){
@@ -2234,4 +2605,15 @@ function roomPosition(value){
  const [furniture,position,...extra]=value.split(":");
  if(extra.length||!Object.hasOwn(ROOM_SCENES,furniture)||!Object.hasOwn(ROOM_SCENES[furniture].positions,position))return null;
  const scene=ROOM_SCENES[furniture];return {furniture,position,object:scene.object,...scene.positions[position]};
+}
+
+
+// Food artwork keys are a closed vocabulary. Quantity is separate from the selected ingredient.
+const FOOD_ART_IDS=Object.freeze(["vanilla","chocolate","berry-ice","banana","strawberry","blueberry","choc-sauce","caramel-sauce","berry-sauce","tomato-sauce","white-sauce","basil-sauce","tomato","mushroom","olive","riceball","rice","roll","fish","chicken","omelet","broccoli","carrot","cucumber"]);
+const PIZZA_POINTS=Object.freeze({1:[[50,50]],2:[[35,50],[65,50]],3:[[50,30],[32,65],[68,65]],4:[[34,34],[66,34],[34,66],[66,66]]});
+function pizzaToppings(model){
+ if(model?.kind!=="pizza")return [];
+ const item=model.parts[1]?.option?.visual?.value;
+ const points=Number.isInteger(model.count)?PIZZA_POINTS[model.count]:null;
+ return FOOD_ART_IDS.includes(item)&&points?points.map(([x,y])=>({item,x,y})):[];
 }
