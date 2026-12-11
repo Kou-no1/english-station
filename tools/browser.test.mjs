@@ -904,6 +904,31 @@ try {
   await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:dragPoints.tx,y:dragPoints.ty,button:'left',buttons:0,clickCount:1});
   assert.equal(await evaluate('exchange.sent[0]===1&&exchange.stage==="send"&&!document.querySelector(".creation-drag-ghost")'),true);
   await evaluate('back()');
+  // A23: independent free pizza studio; choose, place, replace, undo, finish and return.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child");document.getElementById("studio-entry").click()');
+    assert.equal(await evaluate('pizzaStudio!==null&&current===null&&document.querySelectorAll("#detail [data-studio-slot]").length===9&&document.querySelectorAll("#detail [data-studio-topping]").length===6&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector("[data-studio-action=finish]").disabled'),true);
+    await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value=basil-sauce]").click();document.querySelector("[data-studio-value=tomato]").click();document.querySelector("[data-studio-slot=0]").click();document.querySelector("[data-studio-slot=1]").click();document.querySelector("[data-studio-value=mushroom]").click();document.querySelector("[data-studio-slot=4]").click()');
+    assert.equal(await evaluate('pizzaStudio.slots.filter(Boolean).length===3&&document.querySelectorAll("#detail [data-filled=true]").length===3&&document.querySelector("#detail .studio-pizza").dataset.sauce==="basil-sauce"'),true);
+    await evaluate('document.querySelector("[data-studio-action=erase]").click();document.querySelector("[data-studio-slot=4]").click();document.querySelector("[data-studio-action=undo]").click();document.querySelector("[data-studio-action=finish]").click()');
+    assert.equal(await evaluate('pizzaStudio.done&&document.querySelector("#detail .studio-summary").textContent.includes("two tomato slices and one mushroom")&&document.querySelectorAll("#detail .studio-spot:disabled").length===9&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('document.querySelector("[data-studio-action=edit]").click();document.querySelector("[data-studio-action=clear]").click();document.querySelector("[data-studio-action=undo]").click()');
+    assert.equal(await evaluate('!pizzaStudio.done&&pizzaStudio.slots.filter(Boolean).length===3'),true);
+    if(width===390||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"free-pizza-"+width+".png"),Buffer.from(shot.data,"base64"));}
+    await evaluate('document.querySelector("[data-studio-action=exit]").click()');
+    assert.equal(await evaluate('pizzaStudio===null&&document.activeElement.id==="studio-entry"&&!document.querySelector(".creation-drag-ghost")'),true);
+  }
+  // Real mouse drag onto one exact slot in the free studio.
+  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  await evaluate('openPizzaStudio();document.querySelector("[data-studio-action=voice]").click()');
+  const studioPoints=await evaluate('(()=>{const a=document.querySelector("[data-studio-topping=olive] .studio-grip").getBoundingClientRect(),b=document.querySelector("[data-studio-slot=4]").getBoundingClientRect();return {x:Math.round(a.left+a.width/2),y:Math.round(a.top+a.height/2),tx:Math.round(b.left+b.width/2),ty:Math.round(b.top+b.height/2)};})()');
+  await call('Input.dispatchMouseEvent',{type:'mousePressed',x:studioPoints.x,y:studioPoints.y,button:'left',buttons:1,clickCount:1});
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:studioPoints.tx,y:studioPoints.ty,button:'left',buttons:1});
+  assert.equal(await evaluate('!!document.querySelector(".creation-drag-ghost")&&document.querySelector("[data-studio-slot=4]").dataset.over==="true"'),true);
+  await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:studioPoints.tx,y:studioPoints.ty,button:'left',buttons:0,clickCount:1});
+  assert.equal(await evaluate('pizzaStudio.slots[4]==="olive"&&pizzaStudio.slots.filter(Boolean).length===1&&!document.querySelector(".creation-drag-ghost")'),true);
+  await evaluate('exitPizzaStudio()');
   // Visible robot motion, blocked moves and shop basket updates at four widths.
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
