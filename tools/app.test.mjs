@@ -1342,3 +1342,21 @@ test('visual shopping display uses exact budget, purchases and remaining goal sl
  const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
  assert.match(html,/function animateRouteCommand/);assert.match(html,/function animateShopPurchase/);assert.match(html,/class="wallet-meter"/);assert.match(html,/prefers-reduced-motion: reduce/);
 });
+
+
+test('A21 listening cues follow ready and correct flags and do not reveal the answer',()=>{
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ const src=html.match(/function listenFlow\(g,reading=false\)\{[\s\S]*?\n\}/)?.[0];
+ assert.ok(src);
+ const ctx=vm.createContext({esc:String});
+ vm.runInContext(src,ctx);
+ for(const [ready,correct,phase] of [[false,false,0],[true,false,1],[true,true,2]]){
+  const cue=vm.runInContext('listenFlow({ready:'+ready+',correct:'+correct+',answer:"SECRET"})',ctx);
+  assert.equal((cue.match(/data-active="true"/g)||[]).length,1);
+  assert.equal((cue.match(/data-complete="true"/g)||[]).length,phase);
+  assert.ok(!cue.includes("SECRET"));
+ }
+ assert.match(vm.runInContext('listenFlow({ready:true,correct:false},true)',ctx),/読む/);
+ assert.match(html,/class="memory-board" data-active=/);
+ assert.match(html,/class="memory-pairs"/);
+});
