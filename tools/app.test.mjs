@@ -1052,13 +1052,14 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
 
-test('classroom catalog has 39 unique original guide/link/pair/route entries with useful filters',()=>{
+test('classroom catalog has 41 unique original guide/link/pair/route/shop entries with useful filters',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('ACTIVITY_CATALOG.length'),39);
- assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),39);
+ assert.equal(run('ACTIVITY_CATALOG.length'),41);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),41);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),16);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="route").length'),2);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="shop").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="guide").length'),20);
  assert.equal(run('findActivities({grade:4,query:"食べ物",mode:"ペア端末",time:10}).some(x=>x.id==="salad")'),true);
  assert.equal(run('findActivities({query:"Ｗｈａｔ do you want"}).some(x=>x.id==="salad")'),true);
@@ -1131,4 +1132,15 @@ test('route learning uses the same deterministic movement and shortest safe dire
  assert.equal(run('(()=>{const m=ROUTE_MAPS["town-guide"],p={x:2,y:4,dir:0};return routeStep(m,p,"left").dir===3&&routeStep(m,p,"right").dir===1&&routeStep(m,p,"straight").y===3&&routeStep(m,{x:0,y:0,dir:0},"straight")===null&&routeStep(m,{x:1,y:2,dir:0},"straight")===null&&routeStep(m,p,"up")===null;})()'),true);
  assert.equal(run('Object.values(ROUTE_MAPS).every(map=>map.targets.every(t=>{const g=createRouteGame(map);if(hideRoute(map,g)||driveRoute(map,g,"straight")||!chooseRoute(map,g,t.id)||!hideRoute(map,g)||publicRouteView(map,g).target!==null||!beginRouteDrive(g)||publicRouteView(map,g).plan!==null||finishRoute(map,g))return false;const plan=routePlan(map,g.p,t);for(const cmd of plan.commands)if(!driveRoute(map,g,cmd))return false;return finishRoute(map,g)&&publicRouteView(map,g).target.id===t.id&&routeSame(routeArrival(map,g),t)&&resetRouteDrive(map,g)&&publicRouteView(map,g).target===null&&routeSame(g.p,map.start)&&g.moves.length===0;}))'),true);
  assert.equal(run('(()=>{const m=ROUTE_MAPS["town-guide"],g=createRouteGame(m);chooseRoute(m,g,"school");hideRoute(m,g);beginRouteDrive(g);for(const cmd of routePlan(m,g.p,m.targets[1]).commands)driveRoute(m,g,cmd);return finishRoute(m,g)&&routeArrival(m,g).id==="library"&&publicRouteView(m,g).target.id==="school";})()'),true);
+});
+
+
+test('shop activities use valid prices, guaranteed affordable options, and the same wallet model throughout',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.keys(SHOP_MAPS).every(id=>findActivities({query:"買い物 値段",skill:"聞く",mode:"ペア端末"}).some(x=>x.id===id))'),true);
+ assert.equal(run('Object.values(SHOP_MAPS).every(m=>m.items.length===6&&new Set(m.items.map(x=>x.id)).size===6&&m.items.every(x=>x.prices.length===3&&new Set(x.prices).size===3&&x.prices.every(p=>Number.isInteger(p)&&p>0&&shopPriceText(p)))&&m.items.map(x=>Math.max(...x.prices)).sort((a,b)=>a-b).slice(0,m.goal).reduce((a,b)=>a+b,0)<=m.budget)'),true);
+ assert.equal(run('Object.values(SHOP_MAPS).every(m=>{const g=createShopGame(m),buy=(item,p)=>shopSelect(m,g,item.id)&&shopPassToClerk(g)&&shopEnterClerk(g)&&shopSetPrice(m,g,p)&&shopHidePrice(m,g)&&shopEnterCustomer(g)&&shopGuess(m,g,p)&&shopCheck(g)&&shopBuy(m,g);return !shopFinish(g)&&buy(m.items[0],200)&&!shopSelect(m,g,m.items[0].id)&&buy(m.items[1],200)&&shopSpent(g)===400&&shopRemaining(m,g)===m.budget-400&&shopFinish(g)&&g.stage==="done"&&g.basket.length===2;})'),true);
+ assert.equal(run('(()=>{const m=SHOP_MAPS["fruit-market"],g=createShopGame(m);shopSelect(m,g,"apple");shopPassToClerk(g);shopEnterClerk(g);if(shopSetPrice(m,g,999)||!shopSetPrice(m,g,150)||shopView(m,g).price!==150)return false;shopHidePrice(m,g);if(shopView(m,g).price!==null)return false;shopEnterCustomer(g);if(shopView(m,g).price!==null||shopCheck(g)||shopGuess(m,g,999))return false;shopGuess(m,g,100);shopCheck(g);if(shopBuy(m,g)||shopSpent(g)!==0||!shopReview(g)||shopView(m,g).price!==null)return false;shopEnterClerk(g);if(shopView(m,g).price!==150||shopSetPrice(m,g,200))return false;shopHidePrice(m,g);shopEnterCustomer(g);shopGuess(m,g,150);shopCheck(g);return shopBrowse(g)&&shopSelect(m,g,"apple")&&shopPassToClerk(g)&&shopEnterClerk(g)&&!shopSetPrice(m,g,100)&&shopView(m,g).price===150;})()'),true);
+ assert.equal(run('(()=>{const m=SHOP_MAPS["fruit-market"],g=createShopGame(m);const buy=(id,p)=>shopSelect(m,g,id)&&shopPassToClerk(g)&&shopEnterClerk(g)&&shopSetPrice(m,g,p)&&shopHidePrice(m,g)&&shopEnterCustomer(g)&&shopGuess(m,g,p)&&shopCheck(g)&&shopBuy(m,g);if(!buy("orange",300)||!buy("apple",200)||shopRemaining(m,g)!==0)return false;return shopSelect(m,g,"peach")&&shopPassToClerk(g)&&shopEnterClerk(g)&&shopSetPrice(m,g,150)&&shopHidePrice(m,g)&&shopEnterCustomer(g)&&shopGuess(m,g,150)&&shopCheck(g)&&!shopBuy(m,g)&&shopSpent(g)===500&&shopBrowse(g)&&shopFinish(g);})()'),true);
 });

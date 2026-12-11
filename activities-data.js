@@ -2590,6 +2590,68 @@ const ACTIVITY_CATALOG=[
       "役割を交代して別の目的地をえらぶ。"
     ],
     "support": "前・左・右はキャラクターの向きを基準にする。Turn left/right はその場で90度回転、Go straight は前方へ1マス移動。壁・盤外には進まない。英語の指示を短く繰り返し、身振りや日本語の補助も認める。発音採点なし。小学校向けの独自おすすめ活動。"
+  },
+  {
+    "id": "fruit-market",
+    "grade": 5,
+    "title": "フルーツマーケット",
+    "topic": "食べ物・果物・買い物・値段・数・予算・how much・yen",
+    "goal": "英語で値段を聞いて、予算内で果物を買う。",
+    "kind": "shop",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "book": "",
+    "phrases": [
+      "How much is it?",
+      "It's two hundred yen.",
+      "One more time, please.",
+      "I'd like this one, please.",
+      "Here you are.",
+      "Thank you."
+    ],
+    "prep": "2人で端末1台。架空のお金で遊ぶ。最初に100〜300円の英語を音声で聞いてみる。",
+    "steps": [
+      "お客さんが商品を選び、How much is it? とたずねる。",
+      "店員に端末を渡し、店員がひみつの値段を選ぶ。英語で値段を伝える。",
+      "画面を隠してお客さんに返す。聞いた値段を選び、二人で確認する。",
+      "買うかどうか決め、予算の中で違う商品を2つ買うことを目指す。役割を交代する。"
+    ],
+    "support": "値段は架空の教材用。単語だけの返答や聞き直しを認める。計算はアプリで表示し、計算の速さ・発音を採点しない。実際のお金・購入・個人情報・外部送信は不要。学年は独自のおすすめ。"
+  },
+  {
+    "id": "space-shop",
+    "grade": 6,
+    "title": "宇宙のおみやげ屋さん",
+    "topic": "買い物・値段・お金・数・予算・旅行・おみやげ・how much・yen",
+    "goal": "英語で値段を聞いて、予算内でおみやげを選ぶ。",
+    "kind": "shop",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "book": "",
+    "phrases": [
+      "How much is it?",
+      "It's two hundred yen.",
+      "One more time, please.",
+      "I'd like this one, please.",
+      "Here you are.",
+      "Thank you."
+    ],
+    "prep": "2人で端末1台。架空のお金で遊ぶ。最初に100〜300円の英語を音声で聞いてみる。",
+    "steps": [
+      "お客さんが商品を選び、How much is it? とたずねる。",
+      "店員に端末を渡し、店員がひみつの値段を選ぶ。英語で値段を伝える。",
+      "画面を隠してお客さんに返す。聞いた値段を選び、二人で確認する。",
+      "買うかどうか決め、予算の中で違う商品を2つ買うことを目指す。役割を交代する。"
+    ],
+    "support": "値段は架空の教材用。単語だけの返答や聞き直しを認める。計算はアプリで表示し、計算の速さ・発音を採点しない。実際のお金・購入・個人情報・外部送信は不要。学年は独自のおすすめ。"
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -2762,4 +2824,72 @@ function publicRouteView(map,game){
  const showSecret=["choose","review","done"].includes(game?.stage);
  const target=showSecret?routeTarget(map,game):null;
  return {target,plan:target&&game.stage!=="done"?routePlan(map,game.p,target):null,p:game.p,visited:game.visited};
+}
+
+
+// Shopping: the clerk chooses a price for the selected item; the customer never sees it before checking.
+const SHOP_PRICE_WORDS=Object.freeze({100:"one hundred",150:"one hundred and fifty",200:"two hundred",250:"two hundred and fifty",300:"three hundred"});
+const SHOP_MAPS=Object.freeze({
+ "fruit-market":{budget:500,goal:2,items:[
+ {id:"apple",en:"Apple",ja:"りんご",art:"🍎",prices:[100,150,200]},
+ {id:"banana",en:"Banana",ja:"バナナ",art:"banana",prices:[100,150,200]},
+ {id:"strawberry",en:"Strawberries",ja:"いちご",art:"strawberry",prices:[150,200,250]},
+ {id:"blueberry",en:"Blueberries",ja:"ブルーベリー",art:"blueberry",prices:[150,200,250]},
+ {id:"orange",en:"Orange",ja:"オレンジ",art:"🍊",prices:[100,200,300]},
+ {id:"peach",en:"Peach",ja:"もも",art:"🍑",prices:[150,250,300]}
+ ]},
+ "space-shop":{budget:600,goal:2,items:[
+ {id:"postcard",en:"Postcard",ja:"絵はがき",art:"✉️",prices:[100,150,200]},
+ {id:"sticker",en:"Sticker",ja:"シール",art:"⭐",prices:[100,150,200]},
+ {id:"notebook",en:"Notebook",ja:"ノート",art:"📒",prices:[150,200,250]},
+ {id:"badge",en:"Badge",ja:"バッジ",art:"🏅",prices:[150,200,250]},
+ {id:"robot",en:"Toy robot",ja:"ロボット",art:"🤖",prices:[200,250,300]},
+ {id:"telescope",en:"Toy telescope",ja:"望遠鏡",art:"🔭",prices:[200,250,300]}
+ ]}
+});
+function shopPriceText(n){return Object.hasOwn(SHOP_PRICE_WORDS,n)?"It's "+SHOP_PRICE_WORDS[n]+" yen.":"";}
+function shopItem(map,id){return map?.items.find(x=>x.id===id)||null;}
+function createShopGame(map,swapped=false){return {stage:"browse",itemId:null,price:null,guess:null,basket:[],quotes:{},swapped:!!swapped};}
+function shopSpent(g){return g.basket.reduce((sum,x)=>sum+x.price,0);}
+function shopRemaining(map,g){return map.budget-shopSpent(g);}
+function shopSelect(map,g,id){
+ if(g?.stage!=="browse"||!shopItem(map,id)||g.basket.some(x=>x.id===id))return false;
+ g.itemId=id;g.price=Object.hasOwn(g.quotes,id)?g.quotes[id]:null;g.guess=null;g.stage="ask";return true;
+}
+function shopPassToClerk(g){if(g?.stage!=="ask")return false;g.stage="clerk-handoff";return true;}
+function shopEnterClerk(g){if(g?.stage!=="clerk-handoff"&&g?.stage!=="review-handoff")return false;g.stage=g.stage==="review-handoff"?"review":"clerk";return true;}
+function shopSetPrice(map,g,price){
+ const item=shopItem(map,g?.itemId);
+ if(g?.stage!=="clerk"||!item?.prices.includes(price)||Object.hasOwn(g.quotes,item.id)&&g.quotes[item.id]!==price)return false;
+ g.price=price;return true;
+}
+function shopHidePrice(map,g){
+ const item=shopItem(map,g?.itemId);
+ if(!["clerk","review"].includes(g?.stage)||!item?.prices.includes(g.price))return false;
+ g.quotes[item.id]=g.price;g.stage="customer-handoff";return true;
+}
+function shopEnterCustomer(g){if(g?.stage!=="customer-handoff")return false;g.stage="listen";g.guess=null;return true;}
+function shopGuess(map,g,price){
+ const item=shopItem(map,g?.itemId);if(g?.stage!=="listen"||!item?.prices.includes(price))return false;g.guess=price;return true;
+}
+function shopCheck(g){
+ if(g?.stage!=="listen"||!Number.isInteger(g.guess)||!Number.isInteger(g.price))return false;
+ g.stage="checked";return true;
+}
+function shopReview(g){if(!["listen","checked"].includes(g?.stage))return false;g.stage="review-handoff";g.guess=null;return true;}
+function shopRetry(g){if(g?.stage!=="checked")return false;g.stage="listen";g.guess=null;return true;}
+function shopBuy(map,g){
+ const item=shopItem(map,g?.itemId);
+ if(g?.stage!=="checked"||g.guess!==g.price||!item?.prices.includes(g.price)||g.price>shopRemaining(map,g)||g.basket.some(x=>x.id===item.id))return false;
+ g.basket.push({id:item.id,price:g.price});return shopBrowse(g);
+}
+function shopBrowse(g){
+ if(!["checked","ask"].includes(g?.stage))return false;
+ g.stage="browse";g.itemId=null;g.price=null;g.guess=null;return true;
+}
+function shopFinish(g){if(g?.stage!=="browse"||g.basket.length===0)return false;g.stage="done";return true;}
+function shopView(map,g){
+ const secret=["clerk","review","checked"].includes(g.stage);
+ return {item:shopItem(map,g.itemId),price:secret?g.price:null,guess:["listen","checked"].includes(g.stage)?g.guess:null,
+  remaining:shopRemaining(map,g),spent:shopSpent(g),basket:g.basket.map(x=>({item:shopItem(map,x.id),price:x.price})),goal:map.goal};
 }

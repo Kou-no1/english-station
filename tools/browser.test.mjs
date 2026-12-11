@@ -394,13 +394,13 @@ try {
   // Offline classroom navigation is separate from the cached main app.
   await call('Page.navigate',{url:siteUrl+'activities.html'});
   await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
-  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),19);
+  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),21);
   assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
-    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<39'),true);
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<41'),true);
     await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
     assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -519,6 +519,39 @@ try {
       if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"route-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
       await evaluate('document.querySelector("#detail [data-route-action=swap]").click()');
       assert.equal(await evaluate('routeGame.swapped && routeGame.stage==="choose" && routeGame.targetId===null'),true);
+      await evaluate('back()');
+    }
+  }
+  // Shopping: private clerk prices, retry, exact budget, purchase and role swap.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const id of ["fruit-market","space-shop"]){
+      await evaluate('openCard('+JSON.stringify(id)+')');
+      assert.equal(await evaluate('shopGame.stage==="browse" && document.querySelectorAll("#detail [data-shop-item]").length===6 && document.querySelector("#detail [data-shop-action=finish]").disabled && document.documentElement.scrollWidth<=innerWidth'),true);
+      for(let i=0;i<2;i++){
+        await evaluate('document.querySelector("#detail [data-shop-item]:not(:disabled)").click();document.querySelector("#detail [data-shop-action=to-clerk]").click()');
+        assert.equal(await evaluate('shopGame.stage==="clerk-handoff" && !document.querySelector("#detail [data-shop-price]") && !document.querySelector("#detail [data-secret-price]")'),true);
+        await evaluate('document.querySelector("#detail [data-shop-action=pass]").click();document.querySelector("#detail [data-shop-price=\\"200\\"]").click()');
+        assert.equal(await evaluate('document.querySelector("#detail [data-secret-price]").dataset.secretPrice==="200"'),true);
+        await evaluate('document.querySelector("#detail [data-shop-action=hide]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail [data-secret-price]") && !document.querySelector("#detail [data-shop-price]") && !document.querySelector("#detail [data-say]")'),true);
+        await evaluate('document.querySelector("#detail [data-shop-action=pass]").click()');
+        assert.equal(await evaluate('shopGame.stage==="listen" && !document.querySelector("#detail [data-secret-price]") && !document.querySelector("#detail [data-shop-guess][aria-pressed=true]") && document.querySelector("#detail [data-shop-action=check]").disabled && [...document.querySelectorAll("#detail [data-shop-guess]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
+        if(i===0){
+          await evaluate('document.querySelector("#detail [data-shop-guess=\\"100\\"]").click();document.querySelector("#detail [data-shop-action=check]").click()');
+          assert.equal(await evaluate('shopGame.stage==="checked" && !document.querySelector("#detail [data-shop-action=buy]") && shopSpent(shopGame)===0'),true);
+          await evaluate('document.querySelector("#detail [data-shop-action=review]").click();document.querySelector("#detail [data-shop-action=pass]").click()');
+          assert.equal(await evaluate('shopGame.stage==="review" && !!document.querySelector("#detail [data-secret-price]")'),true);
+          await evaluate('document.querySelector("#detail [data-shop-action=hide]").click();document.querySelector("#detail [data-shop-action=pass]").click()');
+        }
+        await evaluate('document.querySelector("#detail [data-shop-guess=\\"200\\"]").click();document.querySelector("#detail [data-shop-action=check]").click();document.querySelector("#detail [data-shop-action=buy]").click()');
+        assert.equal(await evaluate('shopGame.stage==="browse" && shopSpent(shopGame)==='+((i+1)*200)+' && document.querySelectorAll("#detail [data-basket-item]").length==='+ (i+1)+' && document.documentElement.scrollWidth<=innerWidth'),true);
+      }
+      await evaluate('document.querySelector("#detail [data-shop-action=finish]").click()');
+      assert.equal(await evaluate('shopGame.stage==="done" && document.querySelector("#detail [data-wallet-remaining]").dataset.walletRemaining===String(SHOP_MAPS[current.id].budget-400) && document.documentElement.scrollWidth<=innerWidth'),true);
+      if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"shop-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
+      await evaluate('document.querySelector("#detail [data-shop-action=swap]").click()');
+      assert.equal(await evaluate('shopGame.swapped && shopGame.stage==="browse" && shopGame.basket.length===0 && Object.keys(shopGame.quotes).length===0'),true);
       await evaluate('back()');
     }
   }

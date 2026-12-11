@@ -121,6 +121,20 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .route-result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.route-result>div{padding:12px;background:#f0f6fa;border:1px solid #c4d5e0;border-radius:12px;text-align:center;overflow-wrap:anywhere}.route-result .route-big{font-size:35px;line-height:1.4}.route-result strong{display:block}
 .route-feedback{min-height:1.5em;color:#3b5b72;font-weight:700;margin:5px 0}.route-legend{font-size:.8rem;color:#45647a;margin:6px 0;text-align:center}.route-hints{margin-top:12px}.route-hints summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}.route-hints .row{padding:4px 0}
 @media(max-width:420px){.route-board{gap:2px;padding:3px}.route-targets,.route-controls{gap:5px}.route-controls button,.route-targets button{min-height:68px}.route-result>div{padding:7px}.route-landmark small{font-size:.6rem}.route-big{font-size:25px}}
+
+/* Shopping missions: simple shelf cards, a visible wallet and a private price card. */
+.shop-wallet{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#e2f1e9;border:1px solid #a2c9b3;border-radius:16px;padding:12px 14px;margin:10px 0;color:#234b39}
+.shop-wallet small{display:block;font-size:.83rem;color:#315b49}.shop-wallet strong{font-size:1.55rem;line-height:1.1}.shop-wallet .wallet-label{font-weight:800}
+.shop-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.shop-shelf button{min-width:0;min-height:118px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px 4px}.shop-shelf button strong{font-size:.93rem;line-height:1.2;overflow-wrap:anywhere}.shop-shelf button small{font-size:.83rem;color:inherit}.shop-shelf button:disabled{opacity:.7;background:#e9f2eb;color:#284d39}
+.shop-art{display:inline-flex;align-items:center;justify-content:center;min-width:0;width:56px;height:56px;font-size:40px;line-height:1.1;background:#f0f6fa;border-radius:12px}.shop-art .food-art{width:48px;height:48px}
+.shop-preview{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.shop-preview .shop-art{width:50px;height:50px;font-size:35px}.shop-preview .food-art{width:44px;height:44px}
+.shop-item-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0;background:#eff5fa;padding:12px;border-radius:14px}.shop-item-head strong{font-size:1.3rem}.shop-item-head small{display:block;color:#38556c}
+.shop-price-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.shop-price-options button{min-height:82px;min-width:0;padding:8px 3px;font-size:1.3rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}.shop-price-options button small{font-size:.76rem;line-height:1.2;color:inherit}.shop-price-options button[aria-pressed=true]{background:#d6eef1;color:#143c47;border:3px solid #136870}
+.shop-basket{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.shop-basket-item{display:flex;gap:7px;align-items:center;padding:5px 8px;background:#fff;border:1px solid #cbd9e3;border-radius:11px;font-size:.85rem;max-width:100%}.shop-basket-item .shop-art{width:40px;height:40px;font-size:26px}.shop-basket-item .food-art{width:34px;height:34px}.shop-basket-item strong{display:block}
+.shop-result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.shop-result>div{background:#edf5fa;border-radius:12px;padding:10px;text-align:center}.shop-result strong{display:block;font-size:1.6rem}.shop-result small{font-weight:700}
+.shop-speech{border-radius:14px;background:#e8f4f7;padding:12px;margin:10px 0}.shop-speech p{margin:4px 0}
+@media(max-width:420px){.shop-shelf{gap:5px}.shop-shelf button{min-height:105px}.shop-art{width:46px;height:46px;font-size:34px}.shop-art .food-art{width:42px;height:42px}.shop-price-options{gap:5px}.shop-price-options button{font-size:1.1rem;min-height:76px}.shop-price-options button small{font-size:.7rem}.shop-wallet{padding:10px}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、友だちとカードをそろえよう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">2人であそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -133,7 +147,7 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", current=null, exchange=null, routeGame=null;
+let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", current=null, exchange=null, routeGame=null, shopGame=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function foodArt(id,extra=""){
@@ -201,6 +215,7 @@ function creationBoard(model,title,role=""){
  return '<div class="creation" data-creation="'+model.kind+'" data-owner="'+esc(role)+'"><p class="creation-title">'+esc(title)+'</p><div class="creation-stage">'+art+'</div><div class="creation-meta">'+labels+'</div></div>';
 }
 function preview(x){
+ if(x.kind==="shop")return '<div class="shop-preview">'+SHOP_MAPS[x.id].items.slice(0,3).map(shopArt).join("")+'</div>';
  if(x.kind==="route")return routeBoard(ROUTE_MAPS[x.id],{p:ROUTE_MAPS[x.id].start,visited:[],target:null,plan:null},true);
  const sample=CREATION_SAMPLES[x.id];
  if(sample)return creationBoard(creationModel(x,sample),"できあがりの例","sample");
@@ -216,7 +231,7 @@ function setLibraryMode(mode){
 }
 function renderCards(){
  const list=findActivities(filters).filter(x=>libraryMode==="teacher"||x.kind!=="guide");
- $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・2人で")+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"||x.kind==="route"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';
+ $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・2人で")+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"||x.kind==="route"||x.kind==="shop"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';
 }
 function notice(s){const n=$("audio-notice");if(n)n.textContent=s;}
 function sound(s){
@@ -230,8 +245,8 @@ function sound(s){
 function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
-function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
-function back(){cancelSound();current=null;exchange=null;routeGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.querySelector("#child-modes [aria-pressed=true]")?.focus();}
+function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
+function back(){cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.querySelector("#child-modes [aria-pressed=true]")?.focus();}
 
 function routeBoard(map,view,sample=false){
  if(!map)return "";
@@ -293,11 +308,91 @@ function handleRouteButton(b){
  }
  cancelSound();renderDetail(true);return true;
 }
+
+function shopArt(item){
+ if(!item)return "";
+ return '<span class="shop-art" aria-hidden="true">'+(FOOD_ART_IDS.includes(item.art)?foodArt(item.art):esc(item.art))+'</span>';
+}
+function shopHead(item){
+ return '<div class="shop-item-head">'+shopArt(item)+'<div><strong lang="en">'+esc(item.en)+'</strong><small>'+esc(item.ja)+'</small></div></div>';
+}
+function shopWallet(map,v){
+ return '<div class="shop-wallet"><div><small>のこりのお金</small><strong data-wallet-remaining="'+v.remaining+'">¥'+v.remaining+'</strong></div><div><small>つかったお金</small><strong>¥'+v.spent+'</strong></div><div><small>買ったもの</small><strong>'+v.basket.length+' / '+map.goal+'</strong></div></div>';
+}
+function shopBasket(v){
+ return '<h3>買いものかご</h3><div class="shop-basket">'+(v.basket.length?v.basket.map(({item,price})=>'<div class="shop-basket-item" data-basket-item="'+esc(item.id)+'">'+shopArt(item)+'<div><strong>'+esc(item.ja)+'</strong>¥'+price+'</div></div>').join(""):'<p class="help-line">まだ何も入っていないよ。</p>')+'</div>';
+}
+function shopPriceOptions(item,selected,role){
+ return '<div class="shop-price-options" role="group" aria-label="値段をえらぶ">'+item.prices.map(n=>'<button type="button" data-shop-'+role+'="'+n+'" aria-pressed="'+(selected===n)+'">¥'+n+'<small lang="en">'+esc(SHOP_PRICE_WORDS[n])+'</small></button>').join("")+'</div>';
+}
+function shopSpeech(en,ja){
+ return '<div class="shop-speech"><p class="phrase" lang="en">'+esc(en)+'</p><div class="row"><small>'+esc(ja)+'</small>'+phraseButton(en)+'</div></div>';
+}
+function shopAction(action,label,primary=false,disabled=false){
+ return '<button type="button" '+(primary?'class="primary" ':'')+'data-shop-action="'+action+'" '+(disabled?"disabled":"")+'>'+esc(label)+'</button>';
+}
+function renderShopActivity(x){
+ const map=SHOP_MAPS[x.id],g=shopGame,v=shopView(map,g),buyer=g.swapped?"B":"A",clerk=g.swapped?"A":"B";
+ const role=n=>'<span class="role-label">'+n+'</span>';
+ const task=(title,sub)=>'<div class="task"><h3 id="task-title" tabindex="-1">'+title+'</h3><p>'+sub+'</p></div>';
+ const actions=body=>'<div class="exchange-actions">'+body+'</div>';
+ if(g.stage==="browse"){
+  const complete=v.basket.length>=map.goal;
+  return role(buyer+"さん・お客さん")+task(complete?"もう少し買う？":"何を買おうかな？","予算の中で、ちがう商品を"+map.goal+"つ買ってみよう。")+shopWallet(map,v)+'<div class="shop-shelf">'+map.items.map(item=>{const bought=v.basket.some(b=>b.item.id===item.id);return '<button type="button" data-shop-item="'+esc(item.id)+'" '+(bought?"disabled":"")+'>'+shopArt(item)+'<strong lang="en">'+esc(item.en)+'</strong><small>'+esc(bought?"買ったよ":item.ja)+'</small></button>';}).join("")+'</div>'+shopBasket(v)+actions(shopAction("finish",complete?"買いもの完了！":"ここでおしまい",true,!v.basket.length))+'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
+ }
+ if(g.stage==="ask"){
+  return role(buyer+"さん・お客さん")+task("英語で値段を聞こう","店員さんにたずねてから端末を渡そう。")+shopHead(v.item)+shopSpeech("How much is it?","いくらですか？")+actions(shopAction("to-clerk","店員さんに渡す",true)+shopAction("browse","ほかの商品"));
+ }
+ if(["clerk-handoff","review-handoff","customer-handoff"].includes(g.stage)){
+  const to=g.stage==="customer-handoff"?buyer:clerk;
+  return '<div class="handoff"><div class="symbol" aria-hidden="true">🔒</div><h3 id="task-title" tabindex="-1">画面をかくしたよ！</h3><p>'+to+'さんに端末を渡そう。</p>'+actions(shopAction("pass",to+"さんが見る",true))+'</div>';
+ }
+ if(g.stage==="clerk"||g.stage==="review"){
+  const existing=Object.hasOwn(g.quotes,v.item.id);
+  return role(clerk+"さん・店員だけ")+task(g.stage==="review"?"値段を見直そう":existing?"同じ値段で答えよう":"ひみつの値段をえらぼう","相手に画面を見せずに、英語で値段を伝えよう。")+shopHead(v.item)+(g.stage==="clerk"&&!existing?shopPriceOptions(v.item,v.price,"price"):"")+(v.price!==null?'<div data-secret-price="'+v.price+'">'+shopSpeech(shopPriceText(v.price),v.price+"円です。")+'</div>':"")+actions(shopAction("hide","かくしてお客さんへ",true,v.price===null));
+ }
+ if(g.stage==="listen"){
+  return role(buyer+"さん・お客さん")+task("いくらって言っていた？","英語を聞いて、値段をえらぼう。")+shopHead(v.item)+shopWallet(map,v)+shopPriceOptions(v.item,v.guess,"guess")+actions(shopAction("check","ふたりでたしかめる",true,v.guess===null))+shopSpeech("One more time, please.","もう一度お願いします。")+'<button type="button" data-shop-action="review">店員だけ値段を見直す</button>';
+ }
+ if(g.stage==="checked"){
+  const matched=v.price===v.guess,affordable=v.price<=v.remaining;
+  return task(matched?"つたわったね！":"もう一度聞いてみよう",matched?"ふたりで値段を確認できたよ。":"聞こえた値段と店員の値段を見くらべよう。")+shopHead(v.item)+'<div class="shop-result"><div><small>店員の値段</small><strong data-actual-price="'+v.price+'">¥'+v.price+'</strong></div><div><small>聞いた値段</small><strong>¥'+v.guess+'</strong></div></div>'+shopSpeech(shopPriceText(v.price),v.price+"円です。")+shopWallet(map,v)+(matched?(affordable?shopSpeech("I'd like this one, please.","これをください。")+shopSpeech("Here you are. Thank you.","どうぞ。ありがとう。")+actions(shopAction("buy","これを買う",true)+shopAction("browse","買わずにもどる")):'<p class="note">のこりのお金より高いね。ほかの商品を選んでみよう。</p>'+actions(shopAction("browse","ほかの商品を見に行く",true))):actions(shopAction("retry","もう一度えらぶ",true)+shopAction("review","店員だけ見直す")+shopAction("browse","ほかの商品を見る")));
+ }
+ if(g.stage==="done"){
+  const completed=v.basket.length>=map.goal;
+  return '<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(completed?"買いものミッション完了！":"英語で買いものができたね！")+'</h3><p>英語でたずねて、予算の中で買いものができたね。</p></div>'+shopWallet(map,v)+shopBasket(v)+shopSpeech("Thank you!","ありがとう！")+actions(shopAction("swap","こうたいしてあそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>');
+ }
+ return "";
+}
+function handleShopButton(b){
+ if(!current||!shopGame)return false;
+ const map=SHOP_MAPS[current.id],g=shopGame,d=b.dataset;
+ if(d.shopItem!==undefined){if(shopSelect(map,g,d.shopItem)){cancelSound();renderDetail(true);}return true;}
+ if(d.shopPrice!==undefined||d.shopGuess!==undefined){
+  const price=d.shopPrice!==undefined,attr=price?"shop-price":"shop-guess",value=Number(price?d.shopPrice:d.shopGuess);
+  if((price?shopSetPrice:shopGuess)(map,g,value)){cancelSound();renderDetail();$("detail").querySelector('[data-'+attr+'="'+value+'"]')?.focus();}return true;
+ }
+ if(!d.shopAction)return false;
+ switch(d.shopAction){
+ case "to-clerk":shopPassToClerk(g);break;
+ case "pass":if(g.stage==="customer-handoff")shopEnterCustomer(g);else shopEnterClerk(g);break;
+ case "hide":shopHidePrice(map,g);break;
+ case "check":shopCheck(g);break;
+ case "retry":shopRetry(g);break;
+ case "review":shopReview(g);break;
+ case "buy":shopBuy(map,g);break;
+ case "browse":shopBrowse(g);break;
+ case "finish":shopFinish(g);break;
+ case "swap":if(g.stage==="done")shopGame=createShopGame(map,!g.swapped);break;
+ }
+ cancelSound();renderDetail(true);return true;
+}
 function renderDetail(focus=false){
  const x=current;if(!x)return;
  const head='<div class="exchange-top"><button type="button" data-action="back">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
  let body="";
- if(routeGame){body=renderRouteActivity(x);
+ if(shopGame){body=renderShopActivity(x);
+ }else if(routeGame){body=renderRouteActivity(x);
  }else if(!exchange){
  body=teacherGuide(x)+(x.kind==="external"?'<a class="action" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">SALADであそぶ</a>':'<button type="button" data-action="print">活動ガイドを印刷</button>');
  }else {
@@ -332,6 +427,7 @@ document.addEventListener("click",e=>{
  if(b.id==="clear"){filters={query:"",grade:"",mode:"",skill:"",time:""};$("query").value="";chips();renderCards();$("query").focus();return;}
  if(b.dataset.open){openCard(b.dataset.open);return;}
  if(b.dataset.say){sound(b.dataset.say);return;}
+ if(handleShopButton(b))return;
  if(handleRouteButton(b))return;
  if(b.dataset.choice!==undefined&&current&&exchange){if(selectExchange(current,exchange,Number(b.dataset.choice))){cancelSound();renderDetail();$("detail").querySelector('[data-choice="'+b.dataset.choice+'"]')?.focus();}return;}
  if(!current)return;
