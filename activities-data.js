@@ -2758,6 +2758,77 @@ const ACTIVITY_CATALOG=[
       "6問で1回分。もう一度遊ぶと違う6問を練習できる。"
     ],
     "support": "学年は独自のおすすめ。採点・制限時間・個人記録なし。聞き違いは何度でもやり直せる。音声は端末内の合成音声。文字ヒント使用時は純粋な聞き取りとは区別する。"
+  },
+  {
+    "id": "animal-bingo",
+    "grade": 3,
+    "title": "どうぶつ英語ビンゴ",
+    "topic": "動物・ビンゴ・聞く・リスニング・英単語・animal",
+    "goal": "動物の英語を聞いて、絵のマスをそろえる。",
+    "phrases": [
+      "dog",
+      "cat",
+      "rabbit",
+      "elephant",
+      "lion",
+      "tiger",
+      "panda",
+      "giraffe",
+      "monkey",
+      "penguin",
+      "bear",
+      "koala"
+    ],
+    "steps": [
+      "「英語を聞く」で動物の名前を聞く。",
+      "9つの絵から同じ動物を選ぶ。必要なら文字のヒントを使う。",
+      "たて・よこ・ななめのどれか1列がそろったらビンゴ。新しいカードでまた遊ぶ。"
+    ],
+    "kind": "mini",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "prep": "1人で端末1台。音声が出せない場合も文字で遊べる。",
+    "support": "学年は独自のおすすめ。時間制限・減点・児童の記録なし。音声は端末内の合成音声。絵記号は暫定素材であり、読み上げと日本語の短いラベルで補助する。"
+  },
+  {
+    "id": "vehicle-memory",
+    "grade": 4,
+    "title": "のりもの英語神経衰弱",
+    "topic": "乗り物・英単語・読む・聞く・神経衰弱・絵合わせ・交通",
+    "goal": "英単語と絵をめくって、同じ乗り物のペアを見つける。",
+    "phrases": [
+      "car",
+      "bus",
+      "train",
+      "airplane",
+      "ship",
+      "bicycle",
+      "truck",
+      "taxi",
+      "helicopter",
+      "rocket",
+      "motorcycle",
+      "ambulance"
+    ],
+    "steps": [
+      "英語カードと絵カードから1枚ずつめくる。",
+      "同じ乗り物ならペアが残る。違うときは絵とことばを見てから閉じる。",
+      "6組そろえよう。別のカードでも遊べる。"
+    ],
+    "kind": "mini",
+    "mode": "個人",
+    "skills": [
+      "読む",
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "prep": "1人で端末1台。音声が出せない場合も文字で遊べる。",
+    "support": "学年は独自のおすすめ。時間制限・減点・児童の記録なし。音声は端末内の合成音声。絵記号は暫定素材であり、読み上げと日本語の短いラベルで補助する。"
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -3394,3 +3465,291 @@ function nextSolo(spec,g){
  if(g.index>=g.ids.length){g.stage="done";return true;}
  g.ready=spec.type==="read";g.hint=false;g.audioFallback=false;g.correct=false;g.lastChoice=null;return true;
 }
+
+
+const MINI_GAMES={
+  "animal-bingo": {
+    "type": "bingo",
+    "items": [
+      {
+        "id": "dog",
+        "en": "dog",
+        "ja": "いぬ",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐕"
+        }
+      },
+      {
+        "id": "cat",
+        "en": "cat",
+        "ja": "ねこ",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐈"
+        }
+      },
+      {
+        "id": "rabbit",
+        "en": "rabbit",
+        "ja": "うさぎ",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐇"
+        }
+      },
+      {
+        "id": "elephant",
+        "en": "elephant",
+        "ja": "ぞう",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐘"
+        }
+      },
+      {
+        "id": "lion",
+        "en": "lion",
+        "ja": "ライオン",
+        "visual": {
+          "kind": "symbol",
+          "value": "🦁"
+        }
+      },
+      {
+        "id": "tiger",
+        "en": "tiger",
+        "ja": "とら",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐅"
+        }
+      },
+      {
+        "id": "panda",
+        "en": "panda",
+        "ja": "パンダ",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐼"
+        }
+      },
+      {
+        "id": "giraffe",
+        "en": "giraffe",
+        "ja": "きりん",
+        "visual": {
+          "kind": "symbol",
+          "value": "🦒"
+        }
+      },
+      {
+        "id": "monkey",
+        "en": "monkey",
+        "ja": "さる",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐒"
+        }
+      },
+      {
+        "id": "penguin",
+        "en": "penguin",
+        "ja": "ペンギン",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐧"
+        }
+      },
+      {
+        "id": "bear",
+        "en": "bear",
+        "ja": "くま",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐻"
+        }
+      },
+      {
+        "id": "koala",
+        "en": "koala",
+        "ja": "コアラ",
+        "visual": {
+          "kind": "symbol",
+          "value": "🐨"
+        }
+      }
+    ]
+  },
+  "vehicle-memory": {
+    "type": "memory",
+    "items": [
+      {
+        "id": "car",
+        "en": "car",
+        "ja": "くるま",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚗"
+        }
+      },
+      {
+        "id": "bus",
+        "en": "bus",
+        "ja": "バス",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚌"
+        }
+      },
+      {
+        "id": "train",
+        "en": "train",
+        "ja": "電車",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚆"
+        }
+      },
+      {
+        "id": "airplane",
+        "en": "airplane",
+        "ja": "飛行機",
+        "visual": {
+          "kind": "symbol",
+          "value": "✈️"
+        }
+      },
+      {
+        "id": "ship",
+        "en": "ship",
+        "ja": "船",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚢"
+        }
+      },
+      {
+        "id": "bicycle",
+        "en": "bicycle",
+        "ja": "自転車",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚲"
+        }
+      },
+      {
+        "id": "truck",
+        "en": "truck",
+        "ja": "トラック",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚚"
+        }
+      },
+      {
+        "id": "taxi",
+        "en": "taxi",
+        "ja": "タクシー",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚕"
+        }
+      },
+      {
+        "id": "helicopter",
+        "en": "helicopter",
+        "ja": "ヘリコプター",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚁"
+        }
+      },
+      {
+        "id": "rocket",
+        "en": "rocket",
+        "ja": "ロケット",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚀"
+        }
+      },
+      {
+        "id": "motorcycle",
+        "en": "motorcycle",
+        "ja": "バイク",
+        "visual": {
+          "kind": "symbol",
+          "value": "🏍️"
+        }
+      },
+      {
+        "id": "ambulance",
+        "en": "ambulance",
+        "ja": "救急車",
+        "visual": {
+          "kind": "symbol",
+          "value": "🚑"
+        }
+      }
+    ]
+  }
+};
+
+const BINGO_LINES=Object.freeze([[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]);
+function miniItem(spec,id){return spec?.items.find(x=>x.id===id)||null;}
+function miniShuffle(values,seed){
+ const a=[...values];let n=seed>>>0;
+ for(let i=a.length-1;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0;const j=n%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function miniRound(round){return Number.isSafeInteger(round)&&round>=0?round%1000000:0;}
+function createBingo(spec,round=0){
+ round=miniRound(round);
+ const board=miniShuffle(spec.items.map(x=>x.id),1001+round*7919).slice(0,9);
+ return {stage:"play",round,board,calls:miniShuffle(board,2003+round*3571),index:0,marked:[],ready:false,hint:false,audioFallback:false,correct:false,lastChoice:null};
+}
+function bingoCurrent(spec,g){return g?.stage==="play"?miniItem(spec,g.calls[g.index]):null;}
+function bingoLines(g){return BINGO_LINES.filter(line=>line.every(i=>g.marked.includes(g.board[i])));}
+function bingoReady(g,hint=false,fallback=false){
+ if(g?.stage!=="play"||g.correct)return false;
+ g.ready=true;if(hint)g.hint=true;if(fallback)g.audioFallback=true;return true;
+}
+function bingoMark(spec,g,index){
+ const item=bingoCurrent(spec,g);
+ if(!item||!g.ready||g.correct||!Number.isInteger(index)||!g.board[index]||g.marked.includes(g.board[index]))return false;
+ g.lastChoice=index;
+ if(g.board[index]!==item.id)return false;
+ g.marked.push(item.id);g.correct=true;return true;
+}
+function bingoNext(g){
+ if(g?.stage!=="play"||!g.correct)return false;
+ if(bingoLines(g).length||g.index+1>=g.calls.length){g.stage="done";return true;}
+ g.index++;g.ready=false;g.hint=false;g.audioFallback=false;g.correct=false;g.lastChoice=null;return true;
+}
+function createMemory(spec,round=0){
+ round=miniRound(round);
+ const ids=spec.items.slice((round%2)*6,(round%2)*6+6).map(x=>x.id);
+ const words=miniShuffle(ids,3001+round*7919),pictures=miniShuffle(ids,5011+round*3571);
+ // The two rows must not give away every match by using the same order.
+ if(words.every((id,i)=>id===pictures[i]))pictures.push(pictures.shift());
+ return {stage:"play",round,words,pictures,openWord:null,openPicture:null,matched:[],lastMatch:null,mismatch:false};
+}
+function memoryDeck(g,kind){return kind==="word"?g.words:kind==="picture"?g.pictures:null;}
+function memoryVisible(g,kind,index){
+ const deck=memoryDeck(g,kind);const id=deck?.[index];
+ if(!id)return null;
+ return g.matched.includes(id)||(kind==="word"?g.openWord:g.openPicture)===index?id:null;
+}
+function memoryFlip(g,kind,index){
+ const deck=memoryDeck(g,kind),key=kind==="word"?"openWord":"openPicture";
+ if(g?.stage!=="play"||g.mismatch||!deck||!Number.isInteger(index)||!deck[index]||g.matched.includes(deck[index])||g[key]!==null)return false;
+ g.lastMatch=null;g[key]=index;
+ if(g.openWord!==null&&g.openPicture!==null){
+  const word=g.words[g.openWord],picture=g.pictures[g.openPicture];
+  if(word===picture){g.matched.push(word);g.lastMatch=word;g.openWord=null;g.openPicture=null;if(g.matched.length===g.words.length)g.stage="done";}
+  else g.mismatch=true;
+ }
+ return true;
+}
+function memoryClose(g){if(g?.stage!=="play"||!g.mismatch)return false;g.openWord=null;g.openPicture=null;g.mismatch=false;return true;}

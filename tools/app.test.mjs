@@ -1052,15 +1052,16 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
 
-test('classroom catalog has 44 unique original guide/link/pair/route/shop/solo entries with useful filters',()=>{
+test('classroom catalog has 46 unique original guide/link/pair/route/shop/solo/mini entries with useful filters',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('ACTIVITY_CATALOG.length'),44);
- assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),44);
+ assert.equal(run('ACTIVITY_CATALOG.length'),46);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),46);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),16);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="route").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="shop").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="solo").length'),3);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="mini").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="guide").length'),20);
  assert.equal(run('findActivities({grade:4,query:"食べ物",mode:"ペア端末",time:10}).some(x=>x.id==="salad")'),true);
  assert.equal(run('findActivities({query:"Ｗｈａｔ do you want"}).some(x=>x.id==="salad")'),true);
@@ -1162,4 +1163,21 @@ test('three short solo activities have 36 items, distinct pictures, fair answer 
 test('each six-item solo round distributes correct choices across all four positions',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  assert.equal(vm.runInContext('Object.values(SOLO_GAMES).every(s=>[0,6].every(offset=>{const g=createSoloGame(s,offset),positions=[];for(let i=0;i<6;i++){positions.push(soloChoices(s,g).findIndex(x=>x.id===soloCurrent(s,g).id));soloReady(g);selectSolo(s,g,soloCurrent(s,g).id);nextSolo(s,g);}return new Set(positions).size===4;}))',c),true);
+});
+
+
+test('animal bingo has unique cards/calls, exact eight line rules and no repeated or premature marks',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.values(MINI_GAMES).every(s=>s.items.length===12&&new Set(s.items.map(x=>x.id)).size===12&&new Set(s.items.map(x=>x.visual.value)).size===12)'),true);
+ assert.equal(run('findActivities({query:"動物 ビンゴ",mode:"個人"}).some(x=>x.id==="animal-bingo")'),true);
+ assert.equal(run('(()=>{const s=MINI_GAMES["animal-bingo"];for(let n=0;n<100;n++){const g=createBingo(s,n);if(g.board.length!==9||new Set(g.board).size!==9||new Set(g.calls).size!==9||g.calls.some(id=>!g.board.includes(id)))return false;let count=0;while(g.stage==="play"){const i=g.board.indexOf(bingoCurrent(s,g).id);if(bingoMark(s,g,i)||bingoNext(g)||!bingoReady(g,true)||!bingoMark(s,g,i)||bingoMark(s,g,i)||!bingoNext(g))return false;count++;if(count>9)return false;}if(!bingoLines(g).length||count!==g.marked.length||count<3)return false;}return true;})()'),true);
+ assert.equal(run('(()=>{const s=MINI_GAMES["animal-bingo"],g=createBingo(s);return BINGO_LINES.length===8&&BINGO_LINES.every(line=>{g.marked=line.map(i=>g.board[i]);return bingoLines(g).length===1;})&&(g.marked=[g.board[0],g.board[1]],bingoLines(g).length===0);})()'),true);
+ assert.equal(run('(()=>{const s=MINI_GAMES["animal-bingo"],g=createBingo(s),i=g.board.indexOf(bingoCurrent(s,g).id);bingoReady(g,true,true);return g.audioFallback&&g.hint&& !bingoMark(s,g,(i+1)%9)&&g.marked.length===0&&g.lastChoice===(i+1)%9&&bingoMark(s,g,i)&&bingoNext(g)&&!g.hint&&!g.audioFallback;})()'),true);
+});
+test('vehicle memory hides faces, retains matches, permits mismatch recovery and completes six different pairs',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('findActivities({query:"乗り物 神経衰弱",mode:"個人"}).some(x=>x.id==="vehicle-memory")'),true);
+ assert.equal(run('(()=>{const s=MINI_GAMES["vehicle-memory"];for(let n=0;n<100;n++){const g=createMemory(s,n);if(g.words.length!==6||new Set(g.words).size!==6||new Set(g.pictures).size!==6||g.words.some(id=>!g.pictures.includes(id))||g.words.every((id,i)=>id===g.pictures[i]))return false;for(const kind of ["word","picture"])for(let i=0;i<6;i++)if(memoryVisible(g,kind,i)!==null)return false;const wrong=g.pictures.findIndex(id=>id!==g.words[0]);if(!memoryFlip(g,"word",0)||memoryFlip(g,"word",1)||!memoryFlip(g,"picture",wrong)||!g.mismatch||g.matched.length||memoryFlip(g,"picture",0)||!memoryClose(g)||memoryVisible(g,"word",0)!==null)return false;for(let i=0;i<6;i++){const j=g.pictures.indexOf(g.words[i]);if(!memoryFlip(g,"picture",j)||!memoryFlip(g,"word",i)||memoryVisible(g,"word",i)!==g.words[i]||memoryVisible(g,"picture",j)!==g.words[i])return false;}if(g.stage!=="done"||g.matched.length!==6||memoryFlip(g,"word",0))return false;}return new Set([...createMemory(s,0).words,...createMemory(s,1).words]).size===12;})()'),true);
 });

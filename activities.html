@@ -150,6 +150,21 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .solo-feedback{padding:11px 12px;background:#eff6fa;border:1px solid #c3d7e5;border-radius:14px;text-align:center;color:#254c66;font-weight:700;min-height:48px;margin:12px 0}.solo-feedback.good{background:#e2f4e9;border-color:#9cc9b1;color:#1b5945}
 .solo-feedback .phrase{font-size:1.25rem;display:block}.solo-feedback small{font-weight:500}.solo-hint{min-height:48px;margin:6px auto}.solo-note{font-size:.86rem;color:#45637b}
 @media(min-width:660px){.solo-options{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:420px){.solo-options{gap:8px}.solo-options button{min-height:104px}.solo-options button .visual,.solo-options button .food-art,.solo-options .solo-shape{width:64px;height:64px;font-size:42px}.solo-listen{min-height:60px}}
+
+/* One-screen games, with clear faces/backs and large, keyboard accessible cards. */
+.bingo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:430px;margin:12px auto}
+.bingo-grid button{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;min-width:0;min-height:90px;padding:5px 3px;border-radius:13px}
+.bingo-grid .visual{width:48px;height:48px;font-size:34px}.bingo-grid small{font-size:.8rem;line-height:1.1;color:inherit;overflow-wrap:anywhere}
+.bingo-grid button:disabled{opacity:1;cursor:default}.bingo-grid.waiting button:not(.marked){opacity:.65}.bingo-grid button.marked{background:#dcefe6;border:2px solid #327e63;color:#164e40}.bingo-grid button.line{box-shadow:inset 0 0 0 3px #208166;border:2px solid #156a50}.bingo-grid .tick{position:absolute;right:5px;top:3px;font-size:1rem;color:#155e49}
+.bingo-grid button.try-again{border:2px dashed #6d8294;background:#eff5f9}
+.memory-area{max-width:560px;margin:12px auto}.memory-area h3{margin:8px 0 5px;font-size:1.04rem}.memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.memory-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:90px;min-width:0;padding:6px 4px;position:relative;overflow-wrap:anywhere}
+.memory-grid .memory-back{background:#244e75;color:#fff;border:2px solid #244e75}.memory-grid.picture-grid .memory-back{background:#416e80;border-color:#416e80}
+.memory-grid .memory-back strong{font-size:1.6rem}.memory-grid .memory-front{background:#edf5fa;color:#173e5b;border:2px solid #7096b0}.memory-grid .memory-matched{background:#e0f1e8;color:#205640;border:2px solid #36836c}
+.memory-grid button:disabled{opacity:1;cursor:default}.memory-grid button.memory-back:disabled{opacity:.64}.memory-grid .visual{width:47px;height:47px;font-size:32px}.memory-grid .word-face{font-size:clamp(.95rem,3.2vw,1.2rem);max-width:100%;line-height:1.15}
+.memory-grid small{font-size:.75rem;color:inherit;line-height:1.15}.mini-progress{font-size:1.05rem;font-weight:700;text-align:center;margin:8px 0;color:#244f70}
+.mini-preview{display:flex;justify-content:center;gap:5px;align-items:center}.mini-preview .visual{width:42px;height:42px;font-size:28px}.mini-preview .mini-card-back{padding:8px 12px;border-radius:8px;background:#244e75;color:white;font-size:1.1rem;font-weight:800}
+@media(max-width:420px){.memory-grid,.bingo-grid{gap:5px}.memory-grid button,.bingo-grid button{min-height:78px}.bingo-grid .visual,.memory-grid .visual{width:40px;height:40px;font-size:28px}.bingo-grid small{font-size:.72rem}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、ひとりでも友だちとでも英語であそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -162,7 +177,7 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", playType="all", current=null, exchange=null, routeGame=null, shopGame=null, soloGame=null;
+let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", playType="all", current=null, exchange=null, routeGame=null, shopGame=null, soloGame=null, miniGame=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function foodArt(id,extra=""){
@@ -231,6 +246,7 @@ function creationBoard(model,title,role=""){
  return '<div class="creation" data-creation="'+model.kind+'" data-owner="'+esc(role)+'"><p class="creation-title">'+esc(title)+'</p><div class="creation-stage">'+art+'</div><div class="creation-meta">'+labels+'</div></div>';
 }
 function preview(x){
+ if(x.kind==="mini")return '<div class="mini-preview">'+(MINI_GAMES[x.id].type==="memory"?'<span class="mini-card-back">ABC</span>':"")+MINI_GAMES[x.id].items.slice(0,3).map(visual).join("")+'</div>';
  if(x.kind==="solo")return '<div class="solo-preview">'+SOLO_GAMES[x.id].items.slice(0,3).map(visual).join("")+'</div>';
  if(x.kind==="shop")return '<div class="shop-preview">'+SHOP_MAPS[x.id].items.slice(0,3).map(shopArt).join("")+'</div>';
  if(x.kind==="route")return routeBoard(ROUTE_MAPS[x.id],{p:ROUTE_MAPS[x.id].start,visited:[],target:null,plan:null},true);
@@ -247,8 +263,8 @@ function setLibraryMode(mode){
  document.querySelectorAll("#child-modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));chips();renderCards();
 }
 function renderCards(){
- const list=findActivities(filters).filter(x=>libraryMode==="teacher"||(x.kind!=="guide"&&(playType==="all"||(playType==="solo"?x.kind==="solo":x.kind!=="solo"))));
- $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・"+(x.kind==="solo"?"ひとりで":"ふたりで"))+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"||x.kind==="route"||x.kind==="shop"||x.kind==="solo"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';
+ const list=findActivities(filters).filter(x=>libraryMode==="teacher"||(x.kind!=="guide"&&(playType==="all"||(playType==="solo"?x.mode==="個人":x.mode!=="個人"))));
+ $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・"+(x.mode==="個人"?"ひとりで":"ふたりで"))+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"||x.kind==="route"||x.kind==="shop"||x.kind==="solo"||x.kind==="mini"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';
 }
 function notice(s){const n=$("audio-notice");if(n)n.textContent=s;}
 function sound(s,onFailure=null){
@@ -265,8 +281,8 @@ function sound(s,onFailure=null){
 function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
-function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
-function back(){cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.querySelector("#child-modes [aria-pressed=true]")?.focus();}
+function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
+function back(){cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.querySelector("#child-modes [aria-pressed=true]")?.focus();}
 
 function routeBoard(map,view,sample=false){
  if(!map)return "";
@@ -448,11 +464,80 @@ function handleSoloButton(b){
  }
  cancelSound();renderDetail(true);return true;
 }
+
+function newMiniGame(spec,round=0){return spec.type==="bingo"?createBingo(spec,round):createMemory(spec,round);}
+function miniActions(inner){return '<div class="exchange-actions">'+inner+'</div>';}
+function miniAction(action,label,primary=false){return '<button type="button" '+(primary?'class="primary" ':'')+'data-mini-action="'+action+'">'+esc(label)+'</button>';}
+function miniCompletion(title,sub){return '<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+esc(title)+'</h3><p>'+esc(sub)+'</p></div>';}
+function bingoBoard(spec,g){
+ const lines=new Set(bingoLines(g).flat());
+ return '<div class="bingo-grid'+(!g.ready&&g.stage==="play"?" waiting":"")+'" role="group" aria-label="ビンゴカード">'+g.board.map((id,i)=>{
+  const o=miniItem(spec,id),marked=g.marked.includes(id),classes=[marked?"marked":"",lines.has(i)?"line":"",g.lastChoice===i&&!g.correct?"try-again":""].filter(Boolean).join(" ");
+  return '<button type="button" data-bingo-cell="'+i+'" class="'+classes+'" aria-label="'+esc(o.ja+(marked?"、えらんだ":""))+'" '+(g.stage!=="play"||!g.ready||g.correct||marked?"disabled":"")+'>'+visual(o)+'<small>'+esc(o.ja)+'</small>'+(marked?'<span class="tick" aria-hidden="true">✓</span>':"")+'</button>';
+ }).join("")+'</div>';
+}
+function renderBingo(spec,g){
+ const item=bingoCurrent(spec,g),lines=bingoLines(g);
+ if(g.stage==="done")return miniCompletion("BINGO!","英語を聞いて、1列そろったね！")+bingoBoard(spec,g)+miniActions(miniAction("repeat","新しいカードであそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>');
+ const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">'+(lines.length?"BINGO!":"Nice!")+'</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small></div>':g.lastChoice!==null?'<p class="solo-feedback" role="status">もう一度聞いてみよう。</p>':"";
+ return '<div class="solo-intro"><h3 id="task-title" tabindex="-1">英語を聞いて、どうぶつをさがそう</h3><p>たて・よこ・ななめに3つそろえよう。</p>'+(g.hint||g.correct?'<span class="solo-word" lang="en">'+esc(item.en)+'</span>':"")+'<button type="button" class="solo-listen" data-mini-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!g.hint&&!g.correct?miniAction("hint","文字のヒント"):"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないため、文字であそぼう。</p>':"")+'</div>'+bingoBoard(spec,g)+status+(g.correct?miniActions(miniAction("next",lines.length?"ビンゴ！":"つぎの英語",true)):"");
+}
+function memoryGrid(spec,g,kind){
+ const deck=memoryDeck(g,kind),word=kind==="word";
+ return '<div class="memory-grid '+(word?"word-grid":"picture-grid")+'" role="group" aria-label="'+(word?"英語カード":"絵カード")+'">'+deck.map((id,i)=>{
+  const visible=memoryVisible(g,kind,i),o=visible?miniItem(spec,visible):null,matched=g.matched.includes(id),isOpen=(word?g.openWord:g.openPicture)!==null;
+  return '<button type="button" data-memory-kind="'+kind+'" data-memory-index="'+i+'" class="'+(matched?"memory-matched":o?"memory-front":"memory-back")+'" aria-label="'+esc(o?(word?o.en:o.ja)+(matched?"、ペアになった":""):(word?"英語カード":"絵カード")+(i+1))+'" '+(g.stage==="done"||matched||g.mismatch||isOpen?"disabled":"")+'>'+(o?(word?'<strong class="word-face" lang="en">'+esc(o.en)+'</strong>':visual(o)+'<small>'+esc(o.ja)+'</small>')+(matched?'<small>✓ ペア</small>':""):'<strong aria-hidden="true">'+(word?"ABC":"?")+'</strong><small>'+ (i+1)+'</small>')+'</button>';
+ }).join("")+'</div>';
+}
+function renderMemory(spec,g){
+ const openWord=g.openWord===null?null:miniItem(spec,g.words[g.openWord]),last=miniItem(spec,g.lastMatch);
+ const next=g.stage==="done"?miniActions(miniAction("repeat","新しいカードであそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>'):g.mismatch?miniActions(miniAction("close","カードをとじる",true)):"";
+ const intro=g.stage==="done"?miniCompletion("Great job!","6つの英語と絵がそろったね！"):'<div class="solo-intro"><h3 id="task-title" tabindex="-1">同じ乗りものを見つけよう</h3><p>英語と絵を1枚ずつめくろう。</p></div>';
+ const status=g.mismatch?'<p class="solo-feedback" role="status">ちがう乗りものだったね。カードをよく見てから、とじよう。</p>':last?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(last.en)+'</span><small>'+esc(last.ja)+'</small><div>'+phraseButton(last.en,"英語を聞く")+'</div></div>':"";
+ return intro+'<p class="mini-progress">みつけたペア '+g.matched.length+' / '+g.words.length+'</p><div class="memory-area"><h3>英語カード</h3>'+memoryGrid(spec,g,"word")+(openWord?'<div class="row">'+phraseButton(openWord.en,"英語を聞く")+'</div>':"")+'<h3>絵カード</h3>'+memoryGrid(spec,g,"picture")+'</div>'+status+next;
+}
+function renderMiniActivity(x){
+ const spec=MINI_GAMES[x.id];return (spec.type==="bingo"?renderBingo(spec,miniGame):renderMemory(spec,miniGame))+'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
+}
+function handleMiniButton(b){
+ if(!current||!miniGame)return false;
+ const spec=MINI_GAMES[current.id],g=miniGame,d=b.dataset;
+ if(d.bingoCell!==undefined&&spec.type==="bingo"){
+  const i=Number(d.bingoCell);
+  if(g.stage==="play"&&g.ready&&!g.correct&&!g.marked.includes(g.board[i])&&Number.isInteger(i)&&g.board[i]){
+   bingoMark(spec,g,i);cancelSound();renderDetail();
+   if(g.correct)$("detail").querySelector("[data-mini-action=next]")?.focus();else $("detail").querySelector('[data-bingo-cell="'+i+'"]')?.focus();
+  }return true;
+ }
+ if(d.memoryKind!==undefined&&spec.type==="memory"){
+  const kind=d.memoryKind,i=Number(d.memoryIndex),word=kind==="word"?miniItem(spec,g.words[i]):null;
+  if(memoryFlip(g,kind,i)){
+   cancelSound();renderDetail();
+   const focus=g.stage==="done"?$("detail").querySelector("[data-mini-action=repeat]"):g.mismatch?$("detail").querySelector("[data-mini-action=close]"):$("detail").querySelector("[data-memory-kind="+(kind==="word"?"picture":"word")+"]:not(:disabled)")||$("detail").querySelector("[data-memory-kind]:not(:disabled)");
+   focus?.focus();if(word)sound(word.en);
+  }return true;
+ }
+ if(!d.miniAction)return false;
+ switch(d.miniAction){
+ case "listen":{
+  const item=bingoCurrent(spec,g);if(spec.type!=="bingo"||!item)return true;
+  bingoReady(g);renderDetail();$("detail").querySelector("[data-mini-action=listen]")?.focus();
+  sound(item.en,()=>{if(miniGame===g&&bingoCurrent(spec,g)?.id===item.id){if(!g.correct)bingoReady(g,true,true);else g.audioFallback=true;renderDetail();$("detail").querySelector("[data-mini-action=listen]")?.focus();}});
+  return true;
+ }
+ case "hint":if(spec.type==="bingo")bingoReady(g,true);break;
+ case "next":if(spec.type==="bingo")bingoNext(g);break;
+ case "close":if(spec.type==="memory")memoryClose(g);break;
+ case "repeat":if(g.stage==="done")miniGame=newMiniGame(spec,g.round+1);break;
+ }
+ cancelSound();renderDetail(true);return true;
+}
 function renderDetail(focus=false){
  const x=current;if(!x)return;
  const head='<div class="exchange-top"><button type="button" data-action="back">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
  let body="";
- if(soloGame){body=renderSoloActivity(x);
+ if(miniGame){body=renderMiniActivity(x);
+ }else if(soloGame){body=renderSoloActivity(x);
  }else if(shopGame){body=renderShopActivity(x);
  }else if(routeGame){body=renderRouteActivity(x);
  }else if(!exchange){
@@ -490,6 +575,7 @@ document.addEventListener("click",e=>{
  if(b.id==="clear"){filters={query:"",grade:"",mode:"",skill:"",time:""};$("query").value="";chips();renderCards();$("query").focus();return;}
  if(b.dataset.open){openCard(b.dataset.open);return;}
  if(b.dataset.say){sound(b.dataset.say);return;}
+ if(handleMiniButton(b))return;
  if(handleSoloButton(b))return;
  if(handleShopButton(b))return;
  if(handleRouteButton(b))return;
