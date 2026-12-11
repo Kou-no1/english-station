@@ -1279,3 +1279,21 @@ test('all card-pair options have a visual and role handoff uses only participant
  assert.match(html,/class="turn-badge" data-person=/);
  assert.match(html,/dock-cue">↑ 絵をえらぼう/);
 });
+
+
+test('standalone food illustrations cover every original ingredient and whole produce is distinct from cut toppings',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.keys(FOOD_CARD_DRAWINGS).length'),29);
+ assert.equal(run('FOOD_ART_IDS.every(id=>foodCardSource(id).startsWith("<svg"))'),true);
+ assert.equal(run('Object.keys(FOOD_CARD_DRAWINGS).every(id=>foodCardSource(id).includes("128 128")&&!FOOD_CARD_DRAWINGS[id].includes("<script")&&!FOOD_CARD_DRAWINGS[id].includes("<image")&&!FOOD_CARD_DRAWINGS[id].includes("http"))'),true);
+ assert.equal(run('new Set(Object.values(FOOD_CARD_DRAWINGS)).size===29&&foodCardSource("missing")===""&&foodCardSource("tomato-whole")!==foodCardSource("tomato")&&foodCardSource("cucumber-whole")!==foodCardSource("cucumber")'),true);
+ assert.equal(run('SOLO_GAMES["food-listener"].items.every(o=>!!foodCardSource(o.visual.value))'),true);
+ assert.equal(run('SOLO_GAMES["food-listener"].items.find(o=>o.id==="tomato").visual.value==="tomato-whole"&&SOLO_GAMES["food-listener"].items.find(o=>o.id==="cucumber").visual.value==="cucumber-whole"'),true);
+ assert.equal(run('SHOP_MAPS["fruit-market"].items.every(o=>!!foodCardSource(o.id))'),true);
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/function foodCardArt\(id\)/);
+ assert.match(html,/data:image\/svg\+xml/);
+ assert.match(html,/illustrated-food img/);
+ assert.match(html,/pizzaToppings\(model\)/);
+});

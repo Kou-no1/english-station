@@ -4165,8 +4165,8 @@ const SOLO_GAMES={
         "en": "an apple",
         "ja": "りんご",
         "visual": {
-          "kind": "symbol",
-          "value": "🍎"
+          "kind": "food-card",
+          "value": "apple"
         }
       },
       {
@@ -4201,8 +4201,8 @@ const SOLO_GAMES={
         "en": "an orange",
         "ja": "オレンジ",
         "visual": {
-          "kind": "symbol",
-          "value": "🍊"
+          "kind": "food-card",
+          "value": "orange"
         }
       },
       {
@@ -4210,8 +4210,8 @@ const SOLO_GAMES={
         "en": "a peach",
         "ja": "もも",
         "visual": {
-          "kind": "symbol",
-          "value": "🍑"
+          "kind": "food-card",
+          "value": "peach"
         }
       },
       {
@@ -4219,8 +4219,8 @@ const SOLO_GAMES={
         "en": "a tomato",
         "ja": "トマト",
         "visual": {
-          "kind": "food",
-          "value": "tomato"
+          "kind": "food-card",
+          "value": "tomato-whole"
         }
       },
       {
@@ -4255,8 +4255,8 @@ const SOLO_GAMES={
         "en": "a cucumber",
         "ja": "きゅうり",
         "visual": {
-          "kind": "food",
-          "value": "cucumber"
+          "kind": "food-card",
+          "value": "cucumber-whole"
         }
       },
       {
@@ -5689,3 +5689,48 @@ function memoryFlip(g,kind,index){
  return true;
 }
 function memoryClose(g){if(g?.stage!=="play"||!g.mismatch)return false;g.openWord=null;g.openPicture=null;g.mismatch=false;return true;}
+
+// Standalone educational food pictograms. Independent of the exact-count recipe layer.
+// These are authored SVG source, not generated photographs or GPT Images.
+const FOOD_CARD_DRAWINGS=Object.freeze({
+ apple:'<path d="M64 40C48 24 21 36 22 64c1 25 15 44 33 43 5 0 7-3 10-3s8 3 14 3c19-1 31-23 31-45 0-22-23-37-43-22Z" fill="url(#red)" stroke="#9e393b" stroke-width="2.4"/><path d="M64 40Q60 24 69 17" fill="none" stroke="#67452e" stroke-width="6" stroke-linecap="round"/><path d="M68 28Q86 9 101 21 90 39 68 32Z" fill="url(#green)" stroke="#397344" stroke-width="2"/><path d="M38 50Q30 62 36 74" fill="none" stroke="#fff3e8" stroke-width="5" opacity=".68" stroke-linecap="round"/>',
+ orange:'<circle cx="64" cy="67" r="42" fill="url(#orange)" stroke="#b86b25" stroke-width="2.5"/><path d="M64 25Q62 18 69 15" stroke="#5e5230" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M65 29Q83 8 100 23 85 40 65 33Z" fill="url(#green)" stroke="#397344" stroke-width="2"/><path d="M37 47Q29 58 32 68" stroke="#fff1c7" stroke-width="5" stroke-linecap="round" opacity=".8" fill="none"/><g fill="#c47a35" opacity=".45"><circle cx="78" cy="78" r="1.4"/><circle cx="89" cy="68" r="1.6"/><circle cx="51" cy="92" r="1.5"/><circle cx="83" cy="91" r="1.5"/><circle cx="40" cy="80" r="1.3"/></g>',
+ peach:'<path d="M64 35C38 18 14 40 22 69c7 24 30 39 42 41 17-3 42-22 44-48 2-23-20-40-44-27Z" fill="url(#peach)" stroke="#bd6b5f" stroke-width="2.3"/><path d="M65 38Q78 69 64 100" fill="none" stroke="#c16d6e" stroke-width="2.7" stroke-linecap="round"/><path d="M65 36Q66 23 73 18" fill="none" stroke="#745135" stroke-width="5" stroke-linecap="round"/><path d="M69 29Q86 9 105 22 92 40 69 35Z" fill="url(#green)" stroke="#3b7445" stroke-width="2"/><path d="M37 47Q31 54 33 63" stroke="#fff4e2" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/>',
+ banana:'<path d="M22 30Q14 67 41 95 75 124 108 83L111 70 101 65Q79 91 55 77 37 63 38 30L30 21Z" fill="url(#yellow)" stroke="#b68a29" stroke-width="2.8" stroke-linejoin="round"/><path d="M30 35Q26 71 49 89 74 108 101 79" stroke="#fff3ad" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M23 31L25 19 36 21 38 31Z" fill="#756447" stroke="#544732" stroke-width="2"/><path d="M105 67L113 70 108 83 102 80Z" fill="#86623b"/>',
+ strawberry:'<path d="M64 36C39 18 19 34 23 59c6 28 26 49 41 55 17-7 39-30 43-55 4-25-18-41-43-23Z" fill="url(#red)" stroke="#a13f47" stroke-width="2.5"/><path d="M62 38L43 19 46 38 22 30 38 52 63 46 90 54 105 31 79 38 84 17Z" fill="url(#green)" stroke="#407343" stroke-width="2" stroke-linejoin="round"/><path d="M64 36L67 17" stroke="#3d6b3d" stroke-width="4" stroke-linecap="round"/><g fill="#ffe9a0" stroke="#b96f43" stroke-width=".6"><ellipse cx="40" cy="58" rx="2.2" ry="4" transform="rotate(-25 40 58)"/><ellipse cx="60" cy="56" rx="2.2" ry="4"/><ellipse cx="82" cy="59" rx="2.2" ry="4" transform="rotate(25 82 59)"/><ellipse cx="50" cy="77" rx="2.2" ry="4"/><ellipse cx="70" cy="76" rx="2.2" ry="4"/><ellipse cx="62" cy="96" rx="2.2" ry="4"/></g>',
+ blueberry:'<circle cx="64" cy="69" r="41" fill="url(#blue)" stroke="#425b99" stroke-width="2.5"/><ellipse cx="65" cy="47" rx="24" ry="13" fill="#9baee0" opacity=".7"/><path d="M65 35L70 43 83 39 77 50 87 57 73 57 65 68 58 57 44 58 53 49 48 39 60 43Z" fill="#465a95" stroke="#394d84" stroke-width="2" stroke-linejoin="round"/><path d="M38 59Q31 71 38 84" fill="none" stroke="#d6e1fb" stroke-width="4" opacity=".7" stroke-linecap="round"/>',
+ "tomato-whole":'<path d="M64 39C39 23 17 43 20 69 22 93 39 110 64 110 90 110 109 91 109 65 109 42 87 25 64 39Z" fill="url(#red)" stroke="#a33736" stroke-width="2.5"/><path d="M64 40L42 28 46 44 24 46 52 54 62 68 73 54 101 46 79 43 84 28Z" fill="url(#green)" stroke="#3b713d" stroke-width="2"/><path d="M64 44Q60 29 68 21" stroke="#447144" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M34 57Q29 69 37 83" fill="none" stroke="#ffe9db" stroke-width="5" stroke-linecap="round" opacity=".65"/>',
+ tomato:'<circle cx="64" cy="66" r="44" fill="#e86c5a" stroke="#a8463d" stroke-width="3"/><circle cx="64" cy="66" r="37" fill="#ff9c80" stroke="#f7c5a1" stroke-width="2"/><g fill="#d85048" stroke="#c8433f" stroke-width="1.4"><path d="M61 59Q39 21 35 46 27 62 57 63Z"/><path d="M70 61Q96 30 94 52 102 72 72 68Z"/><path d="M62 73Q35 81 46 94 60 111 65 75Z"/><path d="M73 74Q90 98 96 83 105 72 73 74Z"/></g><g fill="#ffedb4"><ellipse cx="46" cy="48" rx="2" ry="4" transform="rotate(-35 46 48)"/><ellipse cx="83" cy="51" rx="2" ry="4" transform="rotate(35 83 51)"/><ellipse cx="53" cy="88" rx="2" ry="4"/><ellipse cx="85" cy="83" rx="2" ry="4"/></g><circle cx="65" cy="66" r="8" fill="#ffd09c"/>',
+ "cucumber-whole":'<path d="M26 102C16 98 16 85 25 72L83 21C94 12 105 16 110 25 116 36 110 46 101 54L47 105Q35 113 26 102Z" fill="url(#green)" stroke="#39774a" stroke-width="2.8"/><path d="M31 92L95 32M36 99L102 42M24 83L88 26" stroke="#a4d28b" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/><g fill="#2d6c42"><circle cx="40" cy="72" r="1.4"/><circle cx="64" cy="61" r="1.6"/><circle cx="82" cy="42" r="1.4"/><circle cx="51" cy="87" r="1.5"/></g>',
+ cucumber:'<ellipse cx="46" cy="79" rx="29" ry="31" fill="#589758" stroke="#326c43" stroke-width="2.4" transform="rotate(-20 46 79)"/><ellipse cx="46" cy="79" rx="23" ry="25" fill="#c5df9e" stroke="#a5c88a" stroke-width="1.5" transform="rotate(-20 46 79)"/><ellipse cx="81" cy="53" rx="31" ry="33" fill="#438a4f" stroke="#326c43" stroke-width="2.4" transform="rotate(23 81 53)"/><ellipse cx="81" cy="53" rx="25" ry="27" fill="#d2e7aa" stroke="#a9c98f" stroke-width="1.5" transform="rotate(23 81 53)"/><g fill="#fff5ce" stroke="#a4bc83" stroke-width=".7"><ellipse cx="81" cy="45" rx="2.4" ry="6"/><ellipse cx="89" cy="57" rx="2.4" ry="6" transform="rotate(-50 89 57)"/><ellipse cx="73" cy="57" rx="2.4" ry="6" transform="rotate(50 73 57)"/><ellipse cx="44" cy="74" rx="2.1" ry="5"/><ellipse cx="51" cy="84" rx="2" ry="5" transform="rotate(-55 51 84)"/></g>',
+ mushroom:'<path d="M49 58Q46 77 42 100 65 114 85 100L77 58Z" fill="url(#cream)" stroke="#a58b72" stroke-width="2.3"/><path d="M15 66Q14 20 64 19 112 20 114 65 98 78 64 77 31 78 15 66Z" fill="url(#brown)" stroke="#78523c" stroke-width="2.5"/><path d="M25 66Q64 84 105 66" stroke="#76543f" fill="none" stroke-width="2"/><path d="M33 43Q45 31 59 30" stroke="#f9e4cf" stroke-width="4.5" opacity=".7" fill="none" stroke-linecap="round"/>',
+ olive:'<ellipse cx="63" cy="66" rx="31" ry="45" transform="rotate(27 63 66)" fill="url(#olive)" stroke="#405e36" stroke-width="2.8"/><ellipse cx="80" cy="44" rx="10" ry="8" transform="rotate(27 80 44)" fill="#364f32" stroke="#beca8b" stroke-width="2"/><path d="M45 48Q35 64 42 82" stroke="#e1e8ad" stroke-width="4.5" opacity=".7" fill="none" stroke-linecap="round"/>',
+ carrot:'<path d="M44 44Q66 33 88 45 83 72 56 111 50 116 48 106 38 66 44 44Z" transform="rotate(25 64 64)" fill="url(#orange)" stroke="#ad612b" stroke-width="2.4"/><path d="M56 37Q38 15 47 10 59 12 66 32 63 10 75 9 85 21 73 35 93 19 100 28 98 39 77 45Z" fill="url(#green)" stroke="#367044" stroke-width="2" stroke-linejoin="round"/><g stroke="#ad632b" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M56 58L65 61"/><path d="M49 75L57 78"/><path d="M41 90L47 92"/></g>',
+ broccoli:'<path d="M55 59L49 104Q65 113 80 103L72 63Z" fill="#9fc275" stroke="#55834a" stroke-width="2.4"/><path d="M63 73L42 51M69 76L91 51" stroke="#8db968" stroke-width="9" stroke-linecap="round" fill="none"/><g fill="url(#green)" stroke="#3a7043" stroke-width="1.9"><circle cx="31" cy="52" r="19"/><circle cx="41" cy="34" r="22"/><circle cx="65" cy="27" r="24"/><circle cx="89" cy="36" r="22"/><circle cx="100" cy="57" r="18"/><circle cx="65" cy="54" r="24"/><circle cx="43" cy="64" r="17"/><circle cx="85" cy="65" r="17"/></g><g fill="#a4cd8a" opacity=".8"><circle cx="37" cy="29" r="3"/><circle cx="60" cy="20" r="4"/><circle cx="81" cy="31" r="3"/><circle cx="53" cy="49" r="4"/><circle cx="89" cy="52" r="3"/></g>',
+ vanilla:iceCard("#f7efd3","#cdb98c",'<path d="M87 89Q100 77 113 86M87 89Q98 103 113 91" fill="none" stroke="#7b5236" stroke-width="3.5" stroke-linecap="round"/><path d="M94 82Q106 67 114 79 108 89 94 82Z" fill="#f2d782" stroke="#bd9751" stroke-width="1.5"/>'),
+ chocolate:iceCard("#a86f4e","#68412e",'<g transform="rotate(-12 98 91)"><rect x="86" y="80" width="29" height="24" rx="3" fill="#74442f" stroke="#493026" stroke-width="2"/><path d="M100 81V104M87 92H114" stroke="#ab7755" stroke-width="2"/></g>'),
+ "berry-ice":iceCard("#f3a4b5","#b65c79",'<path d="M93 83Q81 75 84 89 89 102 99 106 109 100 113 88 114 78 103 83Z" fill="#e85867" stroke="#a23d47" stroke-width="1.8"/><path d="M99 82L90 75 94 85 83 82 98 90 112 82 104 85 108 75Z" fill="#438c50"/><g fill="#ffe2a1"><circle cx="94" cy="92" r="1.4"/><circle cx="104" cy="94" r="1.4"/><circle cx="98" cy="100" r="1.4"/></g>'),
+ "choc-sauce":sauceCard("#7d4d36",'<rect x="89" y="83" width="28" height="22" rx="3" fill="#67402e" stroke="#492c24" stroke-width="2"/><path d="M103 84V104M90 94H116" stroke="#b48061" stroke-width="2"/>'),
+ "caramel-sauce":sauceCard("#c68739",'<rect x="90" y="84" width="24" height="23" rx="4" fill="#d29b51" stroke="#996125" stroke-width="2"/><path d="M94 90H109" stroke="#f8dc9f" stroke-width="3" stroke-linecap="round"/>'),
+ "berry-sauce":sauceCard("#d95877",'<path d="M100 85Q86 77 88 90 92 104 100 108 111 102 114 90 115 78 100 85Z" fill="#e75966" stroke="#a43e4a" stroke-width="2"/><path d="M101 84L92 76 95 87 85 82 101 92 115 82 107 87 111 76Z" fill="#44874d"/>'),
+ "tomato-sauce":sauceCard("#d55b42",'<circle cx="103" cy="93" r="14" fill="#e46555" stroke="#a83b37" stroke-width="2"/><path d="M103 80L94 76 97 85 88 83 103 90 116 82 109 85 111 76Z" fill="#4d8f50"/>'),
+ "white-sauce":sauceCard("#f2e8cd",'<path d="M89 81H106L112 88V108H88V88Z" fill="#e7eef4" stroke="#6e91af" stroke-width="2"/><path d="M89 81L96 73H107L106 81Z" fill="#fff" stroke="#6e91af" stroke-width="1.5"/><path d="M93 96H107V104H93Z" fill="#9bc3dd"/>'),
+ "basil-sauce":sauceCard("#61914c",'<path d="M89 107Q91 82 116 79 119 104 89 107Z" fill="url(#green)" stroke="#397344" stroke-width="2"/><path d="M91 106L113 84" stroke="#b8d8a1" stroke-width="2" fill="none"/>'),
+ riceball:'<path d="M56 19Q65 13 73 21L108 84Q120 109 93 112H35Q9 109 21 85Z" fill="url(#cream)" stroke="#b7b3a4" stroke-width="2.5"/><g fill="#d9d5c6" opacity=".9"><ellipse cx="47" cy="52" rx="3" ry="1.6" transform="rotate(-25 47 52)"/><ellipse cx="70" cy="46" rx="3" ry="1.6"/><ellipse cx="84" cy="64" rx="3" ry="1.6"/><ellipse cx="37" cy="76" rx="3" ry="1.6"/><ellipse cx="94" cy="93" rx="3" ry="1.6"/></g><rect x="46" y="71" width="37" height="42" rx="3" fill="#354b43" stroke="#25382e" stroke-width="2"/><path d="M53 77V107M74 77V107" stroke="#6e8973" stroke-width="1.5" opacity=".7"/>',
+ rice:'<path d="M20 64Q21 36 43 36 52 24 64 32 81 24 93 38 109 43 108 65Z" fill="url(#cream)" stroke="#b7b3a4" stroke-width="2.3"/><g fill="#d4d0bc"><ellipse cx="38" cy="49" rx="4" ry="1.7" transform="rotate(-20 38 49)"/><ellipse cx="55" cy="43" rx="4" ry="1.7"/><ellipse cx="75" cy="48" rx="4" ry="1.7"/><ellipse cx="92" cy="53" rx="4" ry="1.7"/></g><path d="M12 64H116Q110 97 84 105H44Q19 97 12 64Z" fill="url(#bowl)" stroke="#477a94" stroke-width="2.7"/><path d="M20 73Q65 85 108 73" stroke="#d2ecf4" stroke-width="3" fill="none"/><path d="M43 106H86V111H43Z" fill="#477a94"/>',
+ roll:'<g transform="translate(18 35)"><rect x="0" y="9" width="50" height="59" rx="17" fill="#314d42" stroke="#253d34" stroke-width="2"/><ellipse cx="25" cy="9" rx="25" ry="18" fill="#eae5d3" stroke="#314d42" stroke-width="4"/><circle cx="25" cy="9" r="10" fill="#ed8765"/><path d="M20 4L29 14M26 3L32 9" stroke="#93b56d" stroke-width="3"/></g><g transform="translate(64 48)"><rect x="0" y="9" width="48" height="57" rx="16" fill="#314d42" stroke="#253d34" stroke-width="2"/><ellipse cx="24" cy="9" rx="24" ry="17" fill="#f1ebda" stroke="#314d42" stroke-width="4"/><circle cx="24" cy="9" r="9" fill="#f4cb6d"/><path d="M20 3L28 14" stroke="#7fae65" stroke-width="4"/></g>',
+ fish:'<path d="M13 67Q30 34 67 38 88 39 103 55L118 41 115 71 118 91 101 80Q77 101 52 93 25 88 13 67Z" fill="url(#fish)" stroke="#567784" stroke-width="2.5"/><path d="M40 47Q32 67 40 87" fill="none" stroke="#758c95" stroke-width="2"/><circle cx="29" cy="59" r="4" fill="#263e4b"/><g stroke="#986a4b" stroke-width="4" stroke-linecap="round"><path d="M57 47L48 79"/><path d="M72 48L63 85"/><path d="M86 54L78 85"/></g><path d="M66 39L79 24 89 44" fill="#9aa9aa" stroke="#567784" stroke-width="2"/>',
+ chicken:'<path d="M16 66Q11 52 22 42 27 24 46 28 57 17 72 27 87 25 94 42 110 50 102 70 112 87 93 95 79 112 60 101 38 113 27 94 11 91 16 66Z" fill="url(#fried)" stroke="#a36b33" stroke-width="2.6"/><g fill="#b77936" opacity=".8"><circle cx="36" cy="46" r="4"/><circle cx="65" cy="38" r="3"/><circle cx="83" cy="52" r="4"/><circle cx="29" cy="76" r="4"/><circle cx="55" cy="68" r="4"/><circle cx="79" cy="82" r="4"/><circle cx="49" cy="94" r="3"/></g><path d="M32 38Q42 31 51 34" fill="none" stroke="#f9d991" stroke-width="4" stroke-linecap="round"/>',
+ omelet:'<path d="M14 70Q13 43 53 34 95 26 114 67 108 91 78 100 34 111 14 70Z" fill="url(#yellow)" stroke="#bc8b38" stroke-width="2.7"/><path d="M17 71Q46 91 82 77 98 70 111 66" fill="none" stroke="#c58e36" stroke-width="2.6"/><path d="M31 58Q55 44 85 46" fill="none" stroke="#fff1b1" stroke-width="5" stroke-linecap="round"/><path d="M53 58Q67 48 80 58" stroke="#c84e40" stroke-width="5" stroke-linecap="round" fill="none"/>'
+});
+function iceCard(fill,stroke,ingredient){
+ return '<path d="M30 79H99L83 112H47Z" fill="#b9d7e4" stroke="#638ca3" stroke-width="2.4"/><path d="M41 82L53 105M89 82L77 105" stroke="#e3f4f7" stroke-width="3" fill="none"/><path d="M22 65Q19 48 32 39 32 21 50 17 65 10 80 22 100 23 105 41 115 52 105 68 110 81 92 85H35Q20 83 22 65Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.5"/><path d="M40 42Q46 28 62 27" stroke="#fff" stroke-opacity=".65" stroke-width="4.5" stroke-linecap="round" fill="none"/>'+ingredient;
+}
+function sauceCard(fill,ingredient){
+ return '<ellipse cx="63" cy="66" rx="49" ry="33" fill="#e1edf1" stroke="#7897a6" stroke-width="2.2"/><path d="M14 66Q22 99 48 107H78Q105 99 112 66Z" fill="url(#bowl)" stroke="#63899c" stroke-width="2.4"/><ellipse cx="63" cy="65" rx="44" ry="26" fill="'+fill+'" stroke="#8d7968" stroke-width="2"/><path d="M32 59Q52 43 79 51" stroke="#fff" stroke-opacity=".62" stroke-width="4" stroke-linecap="round" fill="none"/>'+ingredient;
+}
+const FOOD_CARD_GRADIENTS='<defs><linearGradient id="red" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ff8e7c"/><stop offset=".52" stop-color="#e65558"/><stop offset="1" stop-color="#bd3d48"/></linearGradient><linearGradient id="green" x2=".8" y2="1"><stop stop-color="#a7c97a"/><stop offset=".55" stop-color="#649f5a"/><stop offset="1" stop-color="#367b49"/></linearGradient><linearGradient id="orange" x2=".8" y2="1"><stop stop-color="#ffd087"/><stop offset=".55" stop-color="#f5a14a"/><stop offset="1" stop-color="#df783a"/></linearGradient><linearGradient id="peach" x2=".85" y2="1"><stop stop-color="#ffe1af"/><stop offset=".5" stop-color="#f8ae99"/><stop offset="1" stop-color="#e68288"/></linearGradient><linearGradient id="yellow" x2=".8" y2="1"><stop stop-color="#fff0a0"/><stop offset=".6" stop-color="#f2cd57"/><stop offset="1" stop-color="#e1a83b"/></linearGradient><linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#adbfed"/><stop offset=".55" stop-color="#7189c7"/><stop offset="1" stop-color="#465c9b"/></linearGradient><linearGradient id="cream" x2=".8" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#e2dac5"/></linearGradient><linearGradient id="brown" x2=".8" y2="1"><stop stop-color="#f2dec4"/><stop offset=".6" stop-color="#bc9578"/><stop offset="1" stop-color="#936b50"/></linearGradient><linearGradient id="olive" x2=".8" y2="1"><stop stop-color="#c2d18c"/><stop offset=".6" stop-color="#819850"/><stop offset="1" stop-color="#48663c"/></linearGradient><linearGradient id="bowl" x2="0" y2="1"><stop stop-color="#ecf7fa"/><stop offset="1" stop-color="#86b8cd"/></linearGradient><linearGradient id="fish" x2=".8" y2="1"><stop stop-color="#deebed"/><stop offset=".5" stop-color="#a5bdc5"/><stop offset="1" stop-color="#7c9ba5"/></linearGradient><linearGradient id="fried" x2=".8" y2="1"><stop stop-color="#fbd78c"/><stop offset=".55" stop-color="#d99a48"/><stop offset="1" stop-color="#ba7533"/></linearGradient></defs>';
+function foodCardSource(id){
+ if(!Object.hasOwn(FOOD_CARD_DRAWINGS,id))return "";
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">'+FOOD_CARD_GRADIENTS+'<ellipse cx="64" cy="116" rx="43" ry="6" fill="#243a50" opacity=".12"/>'+FOOD_CARD_DRAWINGS[id]+'</svg>';
+}

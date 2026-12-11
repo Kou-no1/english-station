@@ -381,6 +381,16 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 #detail .game-ui .play-dock .dock-cue[hidden]{display:none}
 @media(max-width:420px){.handoff-person .turn-letter{width:58px;height:58px;font-size:37px}.handoff-visual{gap:8px}.handoff-person{font-size:16px;min-width:58px}#detail .game-ui .turn-badge{font-size:17px}.turn-letter{width:34px;height:34px;font-size:23px}#detail .game-ui .turn-task .turn-cue{font-size:25px}#detail .game-ui .play-dock .dock-cue{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.handoff-visual *{animation:none!important;transition:none!important}}
+
+/* Illustrated choice cards are separate from the exact-count miniature recipe artwork. */
+.food-art.illustrated-food:before,.food-art.illustrated-food:after{display:none;content:none}
+.food-art.illustrated-food{display:inline-flex;align-items:center;justify-content:center;filter:none;isolation:auto}
+.food-art.illustrated-food img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#detail .game-ui .options .food-art.illustrated-food,#detail .game-ui .solo-options .food-art.illustrated-food{width:96px;height:96px}
+#detail .game-ui .shop-art:has(.illustrated-food){background:transparent}
+#detail .game-ui .shop-shelf .illustrated-food{width:66px;height:66px}
+#detail .game-ui .compare .illustrated-food{width:62px;height:62px}
+@media(max-width:420px){#detail .game-ui .options .food-art.illustrated-food,#detail .game-ui .solo-options .food-art.illustrated-food{width:83px;height:83px}#detail .game-ui .shop-shelf .illustrated-food{width:52px;height:52px}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -397,6 +407,12 @@ let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", p
 let playDockObserver=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
+function foodCardArt(id){
+ const source=foodCardSource(id);if(!source)return "";
+ // Self-contained source, no external network or missing asset request.
+ const uri="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(source);
+ return '<span class="food-art illustrated-food" data-food-art="'+esc(id)+'" data-food-card="'+esc(id)+'" aria-hidden="true"><img src="'+esc(uri)+'" alt="" width="128" height="128" decoding="async"></span>';
+}
 function foodArt(id,extra=""){
  return FOOD_ART_IDS.includes(id)?'<span class="food-art '+id+(extra?" "+extra:"")+'" data-food-art="'+id+'" aria-hidden="true"></span>':"";
 }
@@ -416,7 +432,7 @@ function visual(o){
  if(["weekday","month","day-date"].includes(v.kind))return calendarVisual(v.kind,v.value);
  if(v.kind==="clock-face")return clockFace(v.value);
  if(v.kind==="color-shape"&&colors[v.color]&&["circle","triangle","star"].includes(v.shape))return '<span class="solo-shape '+v.shape+'" style="--ink:'+colors[v.color]+'" aria-hidden="true"></span>';
- if(v.kind==="food")return foodArt(v.value);
+ if(v.kind==="food"||v.kind==="food-card")return foodCardArt(v.value)||foodArt(v.value);
  if(v.kind==="room"){const p=roomPosition(v.value);return p?'<span class="room-choice-preview" aria-hidden="true">'+roomScene(p.furniture,p)+'</span>':"";}
  if(v.kind==="color"&&colors[v.value])return '<span class="visual color" aria-hidden="true" style="--swatch:'+colors[v.value]+'"></span>';
  if(v.kind==="clock"&&Number.isInteger(v.value)&&v.value>=1&&v.value<=12)return '<span class="visual clock" aria-hidden="true" style="--angle:'+(v.value%12*30)+'deg"><i>12</i></span>';
@@ -497,7 +513,7 @@ function tags(x){return '<div class="tags">'+[x.grade+"年おすすめ",x.minute
 function themePicture(id){
  const glyph=s=>'<span class="theme-glyph" aria-hidden="true">'+s+'</span>';
  const art={
-  food:foodArt("strawberry")+foodArt("riceball")+foodArt("tomato"),
+  food:foodCardArt("strawberry")+foodCardArt("riceball")+foodCardArt("tomato-whole"),
   craft:'<span class="badge-shape star" style="--ink:#dca735" aria-hidden="true"></span><span class="badge-shape circle" style="--ink:#4986c7" aria-hidden="true"></span><span class="badge-shape triangle" style="--ink:#d65b5b" aria-hidden="true"></span>',
   adventure:glyph("🚀")+glyph("🧭")+glyph("✈️"),
   friends:glyph("👋")+glyph("💬")+glyph("🤝"),
@@ -552,7 +568,7 @@ function childTilePreview(x){
  else if(kind==="ABC")art='<span class="hero-letters">ABC</span>';
  else if(kind==="clock")art=clockFace(v[1]);
  else if(kind==="room")art='<span class="room-choice-preview">'+roomScene("table",roomPosition("table:on"))+'</span>';
- else if(kind==="food")art=foodArt(v[1]);
+ else if(kind==="food")art=foodCardArt(v[1]);
  else if(kind==="weekday"||kind==="month")art=calendarVisual(kind,v[1]);
  else art=v.map(s=>'<span class="hero-glyph'+(v.length>1?" pair":"")+'">'+esc(s)+'</span>').join("");
  return '<span class="tile-hero" aria-hidden="true">'+art+'</span>';
@@ -649,7 +665,7 @@ function handleRouteButton(b){
 
 function shopArt(item){
  if(!item)return "";
- return '<span class="shop-art" aria-hidden="true">'+(FOOD_ART_IDS.includes(item.art)?foodArt(item.art):esc(item.art))+'</span>';
+ return '<span class="shop-art" aria-hidden="true">'+(foodCardArt(item.id)||foodCardArt(item.art)||esc(item.art))+'</span>';
 }
 function shopHead(item){
  return '<div class="shop-item-head">'+shopArt(item)+'<div><strong lang="en">'+esc(item.en)+'</strong><small>'+esc(item.ja)+'</small></div></div>';

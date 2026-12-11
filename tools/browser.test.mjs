@@ -798,6 +798,24 @@ try {
     assert.equal(await evaluate('shopGame.stage==="clerk-handoff"&&document.querySelector("#detail .handoff-visual").dataset.handoffTo==="B"&&!document.querySelector("#detail [data-secret-price]")'),true);
     await evaluate('back()');
   }
+  // Ingredient illustrations decode offline, preserve the exact topping model, and are large enough to identify.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child");openCard("food-listener")');
+    await until('[...document.querySelectorAll("#detail .solo-options .illustrated-food img")].length===4&&[...document.querySelectorAll("#detail .solo-options .illustrated-food img")].every(i=>i.complete&&i.naturalWidth===128)');
+    assert.equal(await evaluate('[...document.querySelectorAll("#detail .solo-options .illustrated-food")].every(e=>e.getBoundingClientRect().width>=80)&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('soloGame=createSoloGame(SOLO_GAMES[current.id],6,["tomato","cucumber"]);renderDetail()');
+    await until('document.querySelector("#detail [data-food-card=tomato-whole] img")?.naturalWidth===128');
+    assert.equal(await evaluate('!!document.querySelector("#detail [data-food-card=tomato-whole]")&&!document.querySelector("#detail [data-food-card=tomato]")'),true);
+    if(width===390||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"food-cards-"+width+".png"),Buffer.from(shot.data,"base64"));}
+    await evaluate('back();openCard("fruit-market")');
+    await until('document.querySelectorAll("#detail .shop-shelf .illustrated-food img").length===6&&[...document.querySelectorAll("#detail .shop-shelf .illustrated-food img")].every(i=>i.complete&&i.naturalWidth===128)');
+    assert.equal(await evaluate('new Set([...document.querySelectorAll("#detail .shop-shelf [data-food-card]")].map(e=>e.dataset.foodCard)).size===6&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('back();openCard("pizza-shop");document.querySelector("#detail [data-choice=\\"0\\"]").click();document.querySelector("#detail [data-action=advance]").click();document.querySelector("#detail [data-action=advance]").click();document.querySelector("#detail [data-choice=\\"0\\"]").click();document.querySelector("#detail [data-action=advance]").click();document.querySelector("#detail [data-action=advance]").click()');
+    await until('document.querySelector("#detail [data-food-card=tomato] img")?.naturalWidth===128');
+    assert.equal(await evaluate('!!document.querySelector("#detail [data-food-card=tomato]")&&!document.querySelector("#detail [data-food-card=tomato-whole]")'),true);
+    await evaluate('back()');
+  }
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');
   assert.equal(await evaluate('document.querySelector("h1").textContent'), '星間通信局');
