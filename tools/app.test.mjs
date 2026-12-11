@@ -1373,3 +1373,15 @@ test('A22 drop bounds reject outside, empty, and non-finite coordinates',()=>{
  assert.match(html,/exchange\?\.stage===drag.stage&&exchange\?\.step===drag.step/);
  assert.match(html,/document.addEventListener\("pointercancel"/);
 });
+
+
+test('A23 free pizza studio supports nine independent spots, counts, undo and natural English',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('STUDIO_TOPPINGS.length===6&&STUDIO_SAUCES.length===3&&[...STUDIO_TOPPINGS,...STUDIO_SAUCES].every(o=>!!foodCardSource(o.id))'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio();if(pizzaStudioEdit(s,"finish")||pizzaStudioEdit(s,"place",-1)||pizzaStudioEdit(s,"place",9)||pizzaStudioEdit(s,"select","unknown"))return false;pizzaStudioEdit(s,"place",0);pizzaStudioEdit(s,"place",1);pizzaStudioEdit(s,"select","mushroom");pizzaStudioEdit(s,"place",4);pizzaStudioEdit(s,"sauce","basil-sauce");return s.slots[0]==="tomato"&&s.slots[1]==="tomato"&&s.slots[4]==="mushroom"&&pizzaStudioSpeech(s).join(" ")==="This is my pizza. It has basil sauce. It has two tomato slices and one mushroom."&&pizzaStudioCounts(s).reduce((n,o)=>n+o.count,0)===3;})()'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio();for(let i=0;i<9;i++)pizzaStudioEdit(s,"place",i);if(pizzaStudioCounts(s)[0].count!==9)return false;pizzaStudioEdit(s,"select",null);pizzaStudioEdit(s,"place",4);if(s.slots[4]!==null||pizzaStudioCounts(s)[0].count!==8)return false;pizzaStudioEdit(s,"undo");if(s.slots[4]!=="tomato")return false;pizzaStudioEdit(s,"clear");if(s.slots.some(Boolean))return false;pizzaStudioEdit(s,"undo");if(!s.slots.every(x=>x==="tomato"))return false;pizzaStudioEdit(s,"finish");if(!s.done||pizzaStudioEdit(s,"place",0))return false;pizzaStudioEdit(s,"edit");return !s.done&&s.slots.every(x=>x==="tomato");})()'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio(),t=createPizzaStudio();pizzaStudioEdit(s,"place",0);return t.slots.every(v=>v===null)&&t.history.length===0&&ACTIVITY_CATALOG.length===58;})()'),true);
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/function openPizzaStudio/);assert.match(html,/function studioSlotAt/);assert.match(html,/if\(handleStudioButton\(b\)\)return/);
+});
