@@ -351,6 +351,36 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
  #detail .game-ui .pair-preview{margin-top:8px}
 }
 @media (max-height:519px){#detail .game-ui .play-dock{position:static}}
+
+/* A16: large role badges, visual handoffs, and one obvious next interaction. */
+#detail .game-ui .turn-badge{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 9px 4px 4px;border:1px solid #abc4d9;border-radius:14px;background:#e6f0f8;color:#244f73;font-size:18px;font-weight:800;line-height:1.2}
+#detail .game-ui .turn-badge[data-person=B]{background:#fff0df;border-color:#d8b88d;color:#75461c}
+.turn-letter{display:inline-grid;place-items:center;flex:none;width:39px;height:39px;background:#285f8b;color:#fff;border-radius:12px;font-size:26px;line-height:1;font-weight:900}
+[data-person=B] .turn-letter,.handoff-person[data-person=B] .turn-letter{background:#94602b;color:white}
+.turn-label{overflow-wrap:anywhere}
+#detail .game-ui .pair-progress{margin:4px 0}
+#detail .game-ui .turn-task{display:flex;align-items:center;gap:8px}
+#detail .game-ui .turn-task .turn-cue{flex:none;font-size:27px;line-height:1}
+#detail .game-ui .handoff-visual{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 18px;max-width:360px}
+.handoff-person{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;font-weight:800;font-size:18px}
+.handoff-person .turn-letter{width:68px;height:68px;font-size:43px;border-radius:20px}
+.handoff-person .handoff-person-name{color:#294b68}
+.handoff-person[data-person=B] .handoff-person-name{color:#75461c}
+.handoff-motion{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:65px;color:#365a78}
+.handoff-device{display:grid;place-items:center;width:42px;height:58px;border:3px solid #426a8c;border-radius:10px;background:#fff;font-size:23px;line-height:1}
+.handoff-arrow{font-size:36px;font-weight:900;line-height:1}
+#detail .game-ui .handoff .primary{min-height:64px}
+#detail .game-ui .handoff .handoff-note{font-size:17px}
+#detail .game-ui .options button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #18675f}
+#detail .game-ui .options button .picked{background:#216c60;color:white;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;line-height:1;position:absolute;right:6px;top:6px}
+#detail .game-ui .options button{position:relative}
+#detail .game-ui .options button strong{padding-inline:2px}
+#detail .game-ui .pair-question .listen{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#detail .game-ui .audio-prompt{font-weight:800}
+#detail .game-ui .play-dock .dock-cue{font-size:18px;text-align:center;margin:0 0 4px;color:#395c76;font-weight:700}
+#detail .game-ui .play-dock .dock-cue[hidden]{display:none}
+@media(max-width:420px){.handoff-person .turn-letter{width:58px;height:58px;font-size:37px}.handoff-visual{gap:8px}.handoff-person{font-size:16px;min-width:58px}#detail .game-ui .turn-badge{font-size:17px}.turn-letter{width:34px;height:34px;font-size:23px}#detail .game-ui .turn-task .turn-cue{font-size:25px}#detail .game-ui .play-dock .dock-cue{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.handoff-visual *{animation:none!important;transition:none!important}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -582,15 +612,15 @@ function renderRouteActivity(x){
  const map=ROUTE_MAPS[x.id],g=routeGame,view=publicRouteView(map,g),guide=g.swapped?"B":"A",driver=g.swapped?"A":"B";
  let body="";
  if(g.stage==="choose"){
- body='<span class="role-label">'+guide+'さん・案内役</span><div class="task"><h3 id="task-title" tabindex="-1">ひみつの場所をえらぼう</h3><p>相手にはひみつ！</p></div><div class="route-targets" role="group" aria-label="ひみつの目的地">'+map.targets.map(t=>'<button type="button" data-route-target="'+esc(t.id)+'" aria-pressed="'+(g.targetId===t.id)+'">'+routeTargetLabel(t)+'</button>').join("")+'</div>'+routeBoard(map,view)+(view.target?'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div>':"")+'<div class="exchange-actions"><button type="button" class="primary" data-route-action="hide" '+(!view.target?"disabled":"")+'>かくして渡す</button></div><details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
+ body=turnBadge(guide,"案内役")+'<div class="task"><h3 id="task-title" tabindex="-1">ひみつの場所をえらぼう</h3><p>相手にはひみつ！</p></div><div class="route-targets" role="group" aria-label="ひみつの目的地">'+map.targets.map(t=>'<button type="button" data-route-target="'+esc(t.id)+'" aria-pressed="'+(g.targetId===t.id)+'">'+routeTargetLabel(t)+'</button>').join("")+'</div>'+routeBoard(map,view)+(view.target?'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div>':"")+'<div class="exchange-actions"><button type="button" class="primary" data-route-action="hide" '+(!view.target?"disabled":"")+'>かくして渡す</button></div><details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
  }else if(["handoff","reviewhandoff","reviewreturn"].includes(g.stage)){
  const to=g.stage==="reviewhandoff"?guide:driver;
- body='<div class="handoff"><div class="symbol" aria-hidden="true">🔒</div><h3 id="task-title" tabindex="-1">地図をかくしたよ！</h3><p>'+to+'さんに端末を渡そう。</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="pass">'+(g.stage==="reviewhandoff"?guide+"さんだけ見る":driver+"さんが動かす")+'</button></div>'+(g.stage==="handoff"?'<button type="button" data-route-action="choose-back">案内役だけ見直す</button>':g.stage==="reviewhandoff"?'<button type="button" data-route-action="cancel-review">もどる</button>':"")+'</div>';
+ body='<div class="handoff"><h3 id="task-title" tabindex="-1">'+to+'さんに渡そう</h3>'+handoffVisual(to)+'<div class="exchange-actions"><button type="button" class="primary" data-route-action="pass">'+(g.stage==="reviewhandoff"?guide+"さんだけ見る":driver+"さんが動かす")+'</button></div>'+(g.stage==="handoff"?'<button type="button" data-route-action="choose-back">案内役だけ見直す</button>':g.stage==="reviewhandoff"?'<button type="button" data-route-action="cancel-review">もどる</button>':"")+'</div>';
  }else if(g.stage==="review"){
- body='<span class="role-label">'+guide+'さん・案内役だけ</span><div class="task"><h3 id="task-title" tabindex="-1">道順を見直そう</h3></div>'+routeBoard(map,view)+'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div><div class="exchange-actions"><button type="button" class="primary" data-route-action="review-hide">かくして渡す</button></div>';
+ body=turnBadge(guide,"案内役だけ")+'<div class="task"><h3 id="task-title" tabindex="-1">道順を見直そう</h3></div>'+routeBoard(map,view)+'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div><div class="exchange-actions"><button type="button" class="primary" data-route-action="review-hide">かくして渡す</button></div>';
  }else if(g.stage==="drive"){
  const arrival=routeArrival(map,g);
- body='<span class="role-label">'+driver+'さん・運転役</span><div class="task"><h3 id="task-title" tabindex="-1">英語でロボットを動かそう</h3></div>'+routeBoard(map,view)+'<p class="route-legend">矢印がロボットの前。しましまは通れない場所。</p><div class="route-controls" role="group" aria-label="ロボットを動かす">'+ROUTE_COMMANDS.map(c=>'<button type="button" data-route-command="'+c.id+'"><span class="route-big" aria-hidden="true">'+esc(c.icon)+'</span><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small></button>').join("")+'</div><p class="route-feedback" role="status">'+esc(g.message||("いまの向き："+["上","右","下","左"][g.p.dir]))+'</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="finish" '+(!arrival?"disabled":"")+'>ここについた！</button></div>'+(arrival?'<p class="help-line">いまいる場所：'+esc(arrival.ja)+'</p>':"")+routeSpeechHints()+'<div class="row"><button type="button" data-route-action="review-request">案内役だけ見直す</button><button type="button" data-route-action="reset">出発からやり直す</button></div>';
+ body=turnBadge(driver,"運転役")+'<div class="task"><h3 id="task-title" tabindex="-1">英語でロボットを動かそう</h3></div>'+routeBoard(map,view)+'<p class="route-legend">矢印がロボットの前。しましまは通れない場所。</p><div class="route-controls" role="group" aria-label="ロボットを動かす">'+ROUTE_COMMANDS.map(c=>'<button type="button" data-route-command="'+c.id+'"><span class="route-big" aria-hidden="true">'+esc(c.icon)+'</span><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small></button>').join("")+'</div><p class="route-feedback" role="status">'+esc(g.message||("いまの向き："+["上","右","下","左"][g.p.dir]))+'</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="finish" '+(!arrival?"disabled":"")+'>ここについた！</button></div>'+(arrival?'<p class="help-line">いまいる場所：'+esc(arrival.ja)+'</p>':"")+routeSpeechHints()+'<div class="row"><button type="button" data-route-action="review-request">案内役だけ見直す</button><button type="button" data-route-action="reset">出発からやり直す</button></div>';
  }else if(g.stage==="done"){
  const arrived=routeArrival(map,g),matched=routeSame(view.target,arrived);
  body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(matched?"つたわったね！":"ふたりで見くらべよう")+'</h3><p>'+(matched?"英語で案内できたね。":"目的地と着いた場所を確かめて、もう一度案内してもいいよ。")+'</p></div>'+routeBoard(map,view)+'<div class="route-result"><div><small>ひみつの目的地</small>'+routeTargetLabel(view.target)+'</div><div><small>着いた場所</small>'+routeTargetLabel(arrived)+'</div></div><div class="exchange-actions"><button type="button" class="primary" data-route-action="swap">こうたいしてあそぶ</button><button type="button" data-route-action="reset">同じ場所を目指す</button><button type="button" data-action="back">ほかのあそび</button></div>';
@@ -641,7 +671,7 @@ function shopAction(action,label,primary=false,disabled=false){
 }
 function renderShopActivity(x){
  const map=SHOP_MAPS[x.id],g=shopGame,v=shopView(map,g),buyer=g.swapped?"B":"A",clerk=g.swapped?"A":"B";
- const role=n=>'<span class="role-label">'+n+'</span>';
+ const role=n=>turnBadge(n.slice(0,1),n.split("・")[1]||"えらぶ");
  const task=(title,sub)=>'<div class="task"><h3 id="task-title" tabindex="-1">'+title+'</h3><p>'+sub+'</p></div>';
  const actions=body=>'<div class="exchange-actions">'+body+'</div>';
  if(g.stage==="browse"){
@@ -653,7 +683,7 @@ function renderShopActivity(x){
  }
  if(["clerk-handoff","review-handoff","customer-handoff"].includes(g.stage)){
   const to=g.stage==="customer-handoff"?buyer:clerk;
-  return '<div class="handoff"><div class="symbol" aria-hidden="true">🔒</div><h3 id="task-title" tabindex="-1">画面をかくしたよ！</h3><p>'+to+'さんに端末を渡そう。</p>'+actions(shopAction("pass",to+"さんが見る",true))+'</div>';
+  return '<div class="handoff"><h3 id="task-title" tabindex="-1">'+to+'さんに渡そう</h3>'+handoffVisual(to)+actions(shopAction("pass",to+"さんが見る",true))+'</div>';
  }
  if(g.stage==="clerk"||g.stage==="review"){
   const existing=Object.hasOwn(g.quotes,v.item.id);
@@ -839,6 +869,15 @@ function configurePlayDock(){
  if(typeof ResizeObserver==="function"){playDockObserver=new ResizeObserver(syncPlayDock);playDockObserver.observe(dock);}
 }
 window.addEventListener("resize",syncPlayDock);
+// The visual transfer screen contains only role labels, not a secret or answer.
+function turnBadge(person,label){
+ return '<span class="turn-badge" data-person="'+esc(person)+'"><span class="turn-letter" aria-hidden="true">'+esc(person)+'</span><span class="turn-label">'+esc(person+"さん・"+label)+'</span></span>';
+}
+function handoffVisual(to){
+ const from=to==="A"?"B":"A";
+ const person=(name)=>'<div class="handoff-person" data-person="'+name+'"><span class="turn-letter">'+name+'</span><span class="handoff-person-name">'+name+'さん</span></div>';
+ return '<div class="handoff-visual" data-handoff-to="'+esc(to)+'" aria-label="'+esc(from+"さんから"+to+"さんに端末を渡す")+'">'+person(from)+'<div class="handoff-motion" aria-hidden="true"><span class="handoff-device">🔒</span><span class="handoff-arrow">→</span></div>'+person(to)+'</div>';
+}
 function renderDetail(focus=false){
  const x=current;if(!x)return;
  const head='<div class="exchange-top"><button type="button" data-action="back" aria-label="もどる">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
@@ -854,17 +893,18 @@ function renderDetail(focus=false){
  const track='<p class="progress">'+(i+1)+' / '+x.slots.length+'</p>';
  if(st==="send"||st==="receive"){
  const isSend=st==="send",selected=(isSend?exchange.sent:exchange.received)[i],o=selected===null?null:s.options[selected];
- body='<div class="pair-progress"><span class="role-label">'+(isSend?sender+"さん・ひみつ":receiver+"さん・聞く")+'</span>'+track+'</div><div class="task"><h3 tabindex="-1" id="task-title">'+esc(s.cue||s.label)+'</h3><div class="pair-question"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"聞く")+'</div></div><div class="options'+(x.id==="room-designer"?" room-options":"")+'" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓</span>':'')+'</button>').join("")+'</div>';
+ body='<div class="pair-progress">'+turnBadge(isSend?sender:receiver,isSend?"えらぶ":"聞く")+track+'</div><div class="task"><div class="turn-task"><span class="turn-cue" aria-hidden="true">'+(isSend?"🤫":"👂")+'</span><h3 tabindex="-1" id="task-title">'+esc(s.cue||s.label)+'</h3></div><div class="pair-question"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"聞く")+'</div></div><div class="options'+(x.id==="room-designer"?" room-options":"")+'" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓</span>':'')+'</button>').join("")+'</div>';
  let answerModel="";
  if(isSend&&o){const answer=answerActivity(s,selected);answerModel+='<div class="selection-model"><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"聞く")+'</div></div>';}
  if(!isSend&&o)answerModel+='<div class="selection-model"><div class="row"><span lang="en" class="phrase">'+esc(o.en)+'</span>'+phraseButton(o.en,"聞く")+'</div></div>';
- body+='<div class="play-dock" aria-label="つぎの操作">'+answerModel+'<div class="exchange-actions"><button type="button" class="primary" data-action="advance" '+(o===null?"disabled":"")+'>'+(isSend?"かくして渡す":i===x.slots.length-1?"ふたりで見くらべる":"つぎのカードへ")+'</button></div></div>';
+ body+='<div class="play-dock" aria-label="つぎの操作">'+(o===null?'<p class="dock-cue">↑ 絵をえらぼう</p>':"")+answerModel+'<div class="exchange-actions"><button type="button" class="primary" data-action="advance" '+(o===null?"disabled":"")+'>'+(isSend?"かくして渡す":i===x.slots.length-1?"ふたりで見くらべる":"つぎのカードへ")+'</button></div></div>';
  if(CREATION_KINDS[x.id])body+='<div class="pair-preview">'+creationBoard(activeCreation(x,exchange),isSend?"ひみつの作品":"きいて作った作品",isSend?"sender":"receiver")+'</div>';
  if(!isSend)body+='<details class="play-help"><summary>もう一度聞きたいとき</summary><div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><p>もう一度お願いします。</p><button type="button" data-action="review-pass">送り手だけ見直す</button></details>';
  }else if(st==="handoff"||st==="passback"){
- const handing=st==="handoff";body=track+'<div class="handoff"><div class="symbol" aria-hidden="true">'+(handing?"🔒":"↔")+'</div><h3 id="task-title" tabindex="-1">'+(handing?"カードをかくしたよ！":"つぎのカードだよ！")+'</h3><p>'+ (handing?receiver:sender)+'さんに端末を渡そう。</p><div class="exchange-actions"><button type="button" class="primary" data-action="advance">'+(handing?receiver+"さんが聞く":sender+"さんがえらぶ")+'</button></div>'+(handing?'<button type="button" data-action="review">送り手だけ見直す</button>':'')+'</div>';
+ const handing=st==="handoff",to=handing?receiver:sender;
+ body=track+'<div class="handoff"><h3 id="task-title" tabindex="-1">'+to+'さんに渡そう</h3>'+handoffVisual(to)+'<div class="exchange-actions"><button type="button" class="primary" data-action="advance">'+to+'さん '+(handing?"聞く":"えらぶ")+' →</button></div>'+(handing?'<button type="button" data-action="review">送り手だけ見直す</button>':'')+'</div>';
  }else if(st==="reviewpass"){
- body=track+'<div class="handoff"><h3 id="task-title" tabindex="-1">'+sender+'さんに端末を渡そう</h3><p>受け取った人だけカードを見直せるよ。</p><div class="exchange-actions"><button type="button" class="primary" data-action="review-confirm">送り手だけ見直す</button><button type="button" data-action="review-cancel">もどる</button></div></div>';
+ body=track+'<div class="handoff"><h3 id="task-title" tabindex="-1">'+sender+'さんに渡そう</h3>'+handoffVisual(sender)+'<div class="exchange-actions"><button type="button" class="primary" data-action="review-confirm">送り手だけ見直す</button><button type="button" data-action="review-cancel">もどる</button></div></div>';
  }else if(st==="done"){
  const compared=compareActivity(x,exchange.sent,exchange.received),hasCreation=!!CREATION_KINDS[x.id];
  const comparison=compared.map((r,j)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small>'+visual(r.sent)+'<strong lang="en">'+esc(r.sent.en)+'</strong><small>'+esc(r.sent.ja)+'</small></div><div><small>聞いたカード</small>'+visual(r.received)+'<strong lang="en">'+esc(r.received.en)+'</strong><small>'+esc(r.received.ja)+'</small></div></div><p>'+(r.same?"✓ つたわったね！":"もう一度話してみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[j],exchange.sent[j]))+'</span>'+phraseButton(answerActivity(x.slots[j],exchange.sent[j]))+'</div></section>').join("");

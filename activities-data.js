@@ -1171,15 +1171,27 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "Australia",
-            "ja": "オーストラリア"
+            "ja": "オーストラリア",
+            "visual": {
+              "kind": "symbol",
+              "value": "🇦🇺"
+            }
           },
           {
             "en": "Canada",
-            "ja": "カナダ"
+            "ja": "カナダ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🇨🇦"
+            }
           },
           {
             "en": "Italy",
-            "ja": "イタリア"
+            "ja": "イタリア",
+            "visual": {
+              "kind": "symbol",
+              "value": "🇮🇹"
+            }
           }
         ],
         "cue": "どこへ行きたい？"

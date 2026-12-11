@@ -778,6 +778,26 @@ try {
     await evaluate('back()');
     assert.equal(await evaluate('document.documentElement.dataset.playDock==="false"&&document.documentElement.style.getPropertyValue("--play-dock-height")==="0px"&&!document.querySelector("#detail .play-dock")'),true);
   }
+  // Every pair choice has a real visual; role and transfer graphics change consistently when swapped.
+  for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child");openCard("travel")');
+    assert.equal(await evaluate('document.querySelector("#detail .turn-badge").dataset.person==="A"&&document.querySelector("#detail .dock-cue").textContent.includes("絵")&&[...document.querySelectorAll("#detail [data-choice]")].every(b=>!!b.querySelector(".visual")&&b.querySelector(".visual").textContent.length>0)&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click();document.querySelector("#detail [data-action=advance]").click()');
+    assert.equal(await evaluate('exchange.stage==="handoff"&&document.querySelector("#detail .handoff-visual").dataset.handoffTo==="B"&&document.querySelectorAll("#detail .handoff-person").length===2&&!document.querySelector("#detail [data-say]")&&!document.querySelector("#detail [data-choice]")&&!document.querySelector("#detail [data-owner=sender]")&&document.documentElement.scrollWidth<=innerWidth'),true);
+    if(width===390||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"role-handoff-"+width+".png"),Buffer.from(shot.data,"base64"));}
+    await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+    assert.equal(await evaluate('exchange.stage==="receive"&&document.querySelector("#detail .turn-badge").dataset.person==="B"&&!document.querySelector("#detail .selection-model")'),true);
+    await evaluate('document.querySelector("#detail .play-help").open=true;document.querySelector("#detail [data-action=review-pass]").click()');
+    assert.equal(await evaluate('exchange.stage==="reviewpass"&&document.querySelector("#detail .handoff-visual").dataset.handoffTo==="A"&&!document.querySelector("#detail [data-choice]")'),true);
+    await evaluate('document.querySelector("#detail [data-action=review-confirm]").click()');
+    assert.equal(await evaluate('exchange.stage==="send"&&document.querySelector("#detail .turn-badge").dataset.person==="A"&&document.querySelector("#detail [data-choice=\\"1\\"]").getAttribute("aria-pressed")==="true"'),true);
+    await evaluate('back();openCard("town-guide");document.querySelector("#detail [data-route-target]").click();document.querySelector("#detail [data-route-action=hide]").click()');
+    assert.equal(await evaluate('routeGame.stage==="handoff"&&document.querySelector("#detail .handoff-visual").dataset.handoffTo==="B"&&!document.querySelector("#detail .route-board")'),true);
+    await evaluate('back();openCard("fruit-market");document.querySelector("#detail [data-shop-item]").click();document.querySelector("#detail [data-shop-action=to-clerk]").click()');
+    assert.equal(await evaluate('shopGame.stage==="clerk-handoff"&&document.querySelector("#detail .handoff-visual").dataset.handoffTo==="B"&&!document.querySelector("#detail [data-secret-price]")'),true);
+    await evaluate('back()');
+  }
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');
   assert.equal(await evaluate('document.querySelector("h1").textContent'), '星間通信局');

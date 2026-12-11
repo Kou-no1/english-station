@@ -1263,6 +1263,19 @@ test('mobile play dock reserves measured space, keeps English model and next tog
  assert.match(html,/position:fixed;z-index:10;bottom:0/);
  assert.match(html,/new ResizeObserver\(syncPlayDock\)/);
  assert.match(html,/function back\(\)\{const id=current\?\.id;clearPlayDock\(\)/);
- assert.match(html,/class="play-dock" aria-label="つぎの操作">'\+answerModel/);
+ assert.match(html,/class="play-dock" aria-label="つぎの操作">/);
  assert.match(html,/window\.scrollTo\(0,0\)/);
+});
+
+
+test('all card-pair options have a visual and role handoff uses only participant labels',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").flatMap(x=>x.slots.flatMap(s=>s.options)).length'),203);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").every(x=>x.slots.every(s=>s.options.every(o=>o.visual&&o.visual.kind)))'),true);
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/function handoffVisual\(to\)/);
+ assert.match(html,/data-handoff-to=/);
+ assert.match(html,/class="turn-badge" data-person=/);
+ assert.match(html,/dock-cue">↑ 絵をえらぼう/);
 });
