@@ -516,10 +516,48 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 .creation-drag-ghost .visual,.creation-drag-ghost .food-art,.creation-drag-ghost .picture-art{flex-shrink:0;max-width:96px;max-height:96px}
 #detail .game-ui .drop-hint{font-size:16px;font-weight:700;line-height:1.3;text-align:center;color:#31546b;margin:4px 0 0}
 @media(prefers-reduced-motion:reduce){.creation-drag-ghost{box-shadow:none}}
+/* A23: free pizza studio, independent of the secret-order exchange. */
+.studio-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:76px;margin:10px 0;padding:10px 16px;border:2px solid #bf8b50;border-radius:16px;background:#fff5dc;color:#6a3c1d}
+.studio-entry>span:first-child{font-size:39px;line-height:1}.studio-entry strong{display:block;font-size:21px;line-height:1.25}.studio-entry small{font-size:16px}.studio-entry .studio-arrow{margin-left:auto;font-size:28px}
+#library[data-mode=teacher] .studio-entry{display:none}
+#detail .game-ui .pizza-studio{max-width:930px;margin:auto}
+#detail .game-ui .studio-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+#detail .game-ui .studio-board-panel{display:grid;justify-items:center;gap:4px;padding:8px;background:#fcf5e8;border:1px solid #d5bea0;border-radius:16px;min-width:0}
+#detail .game-ui .studio-pizza{position:relative;width:min(100%,310px);aspect-ratio:1;border:10px solid #c78a49;border-radius:50%;background:var(--studio-sauce);box-shadow:inset 0 0 0 7px #f7ca78,0 4px 0 #a9754355;box-sizing:border-box}
+#detail .game-ui .studio-spots{position:absolute;inset:12%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:2px}
+#detail .game-ui .studio-spot{display:grid;place-items:center;min-width:0;min-height:0;border:2px dashed #81533799;border-radius:50%;background:#fff6;color:#714522;font-size:23px;padding:0;line-height:1;touch-action:manipulation}
+#detail .game-ui .studio-spot[data-filled=true]{border:2px solid transparent;background:none}
+#detail .game-ui .studio-spot .food-art{width:90%;height:auto;aspect-ratio:1;max-width:64px}
+#detail .game-ui .studio-spot[data-over=true]{border:3px solid #196d58;background:#dff1d4}
+#detail .game-ui .studio-pizza[data-finished=true] .studio-spot{border-color:transparent;background:none}
+#detail .game-ui .studio-pizza[data-finished=true] .studio-spot:disabled{opacity:1}
+#detail .game-ui .studio-count{font-size:18px;font-weight:800;color:#65431e;margin:3px 0}
+#detail .game-ui .studio-palette{min-width:0}
+#detail .game-ui .studio-label{margin:8px 0 5px;color:#4d3825;font-size:18px}
+#detail .game-ui .studio-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#detail .game-ui .studio-options button{min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;font-size:16px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;background:#fff;color:#4e3929;border:2px solid #bda88f}
+#detail .game-ui .studio-options button[aria-pressed=true]{border:3px solid #226d5c;background:#e8f4e9}
+#detail .game-ui .studio-options button .food-art{width:48px;height:48px}
+#detail .game-ui .studio-options button .studio-grip{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;touch-action:none;user-select:none;cursor:grab}
+#detail .game-ui .studio-grip img{pointer-events:none;-webkit-user-drag:none}
+#detail .game-ui .studio-options button strong{font-size:16px}
+#detail .game-ui .studio-sauces button{min-height:64px}
+#detail .game-ui .studio-sauces button .food-art{width:37px;height:37px}
+#detail .game-ui .studio-tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#detail .game-ui .studio-tools button{flex:1 1 auto;min-height:48px;font-size:16px;padding:5px 8px}
+#detail .game-ui .studio-tools button[aria-pressed=true]{background:#e6f3e9;border-color:#267d69}
+#detail .game-ui .studio-finish{display:grid;gap:9px;margin:12px 0}
+#detail .game-ui .studio-finish .primary{min-height:60px;font-size:21px}
+#detail .game-ui .studio-sentence{font-size:21px;line-height:1.45;color:#173e5b;font-weight:700;overflow-wrap:anywhere}
+#detail .game-ui .studio-summary{background:#eef6fa;border:2px solid #a9c6d8;border-radius:14px;padding:10px;margin:10px 0}
+#detail .game-ui .studio-summary .row{justify-content:space-between;align-items:center;gap:5px;margin:5px 0}
+#detail .game-ui .studio-summary .listen{min-height:48px}
+@media(min-width:700px){#detail .game-ui .studio-layout{grid-template-columns:minmax(235px,.95fr) minmax(0,1.05fr);gap:14px}}
+@media(max-width:420px){#detail .game-ui .studio-pizza{width:min(100%,240px);border-width:8px}#detail .game-ui .studio-options button{min-height:80px;padding:4px 2px}#detail .game-ui .studio-options button strong{font-size:16px}#detail .game-ui .studio-options button .food-art{width:44px;height:44px}#detail .game-ui .studio-sauces button{min-height:60px}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
-<h2 class="child-intro" id="library-heading">なにしてあそぶ？</h2><section class="theme-section" id="child-themes" aria-label="テーマをえらぶ"><div id="theme-current" class="theme-current" hidden></div><div id="theme-grid" class="theme-grid" role="group" aria-label="あそびのテーマ"></div></section><div id="play-types" class="chips" role="group" aria-label="何人で遊ぶ"><button type="button" data-play-type="all" aria-pressed="true">ぜんぶ見る</button><button type="button" data-play-type="solo" aria-pressed="false">ひとりで</button><button type="button" data-play-type="pair" aria-pressed="false">ふたりで</button></div><details class="grade-filter" id="grade-filter" hidden><summary>学年でしぼる</summary><div id="grades"></div></details>
+<h2 class="child-intro" id="library-heading">なにしてあそぶ？</h2><section class="theme-section" id="child-themes" aria-label="テーマをえらぶ"><div id="theme-current" class="theme-current" hidden></div><div id="theme-grid" class="theme-grid" role="group" aria-label="あそびのテーマ"></div></section><div id="play-types" class="chips" role="group" aria-label="何人で遊ぶ"><button type="button" data-play-type="all" aria-pressed="true">ぜんぶ見る</button><button type="button" data-play-type="solo" aria-pressed="false">ひとりで</button><button type="button" data-play-type="pair" aria-pressed="false">ふたりで</button></div><button type="button" id="studio-entry" class="studio-entry" data-studio-action="open"><span aria-hidden="true">🍕</span><span><strong>じゆうピザ工房</strong><small>つくって、英語で紹介しよう</small></span><span class="studio-arrow" aria-hidden="true">›</span></button><details class="grade-filter" id="grade-filter" hidden><summary>学年でしぼる</summary><div id="grades"></div></details>
 <div id="teacher-filters" class="teacher-filters" hidden><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7"><section class="theme-section" aria-label="テーマ検索"><h3>テーマ</h3><div id="teacher-themes" class="theme-teacher" role="group" aria-label="テーマで絞り込む"></div></section><div id="modes"></div><div id="skills"></div><div id="times"></div><button id="clear" type="button">条件をリセット</button><p class="muted">学年はおすすめ。教科書別の対応は確認した一部の単元だけを表示します。</p></div>
 </section><section id="activity-results" hidden aria-labelledby="results-heading"><div class="results-top"><h2 id="results-heading" tabindex="-1">すべてのあそび</h2><span id="count" role="status"></span><button type="button" class="reset-result" id="reset-results" hidden>リセット</button></div><div class="catalog" id="cards"></div></section></section>
 <section id="detail" class="panel" hidden aria-labelledby="detail-title"></section>
@@ -530,6 +568,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", playType="all", selectedTheme="", themeExpanded=true, current=null, exchange=null, routeGame=null, shopGame=null, soloGame=null, miniGame=null;
 let playDockObserver=null;
+let pizzaStudio=null,studioDrag=null,studioSuppressClick=false;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function pictureCardArt(id){
@@ -759,8 +798,8 @@ function sound(s,onFailure=null){
 function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
-function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
-function back(){const id=current?.id;clearCreationDrag();clearPlayDock();cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
+function openCard(id){clearStudioDrag();pizzaStudio=null;current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
+function back(){const id=current?.id;clearPlayDock();clearCreationDrag();if(pizzaStudio){exitPizzaStudio();return;}cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
 
 function routeBoard(map,view,sample=false){
  if(!map)return "";
@@ -1139,6 +1178,87 @@ function renderDetail(focus=false){
  configurePlayDock();
  if(focus){($("task-title")||$("detail-title")).focus({preventScroll:true});window.scrollTo(0,0);}
 }
+// Free studio: no secret orders, scoring, identity or persisted records.
+function openPizzaStudio(){
+ clearCreationDrag();clearStudioDrag();clearPlayDock();cancelSound();
+ current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;
+ pizzaStudio=createPizzaStudio();$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing="true";
+ renderPizzaStudio(true);
+}
+function exitPizzaStudio(){
+ clearStudioDrag();cancelSound();clearPlayDock();pizzaStudio=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";$("studio-entry").focus();
+}
+function renderPizzaStudio(focus=false){
+ clearStudioDrag();const s=pizzaStudio;if(!s)return;
+ const sauce=pizzaStudioSauce(s.sauce),count=s.slots.filter(Boolean).length;
+ const slots=s.slots.map((id,i)=>'<button type="button" class="studio-spot" data-studio-action="place" data-studio-slot="'+i+'" data-filled="'+!!id+'" aria-label="'+esc((i+1)+"の場所："+(pizzaStudioTopping(id)?.ja||"空き"))+'" '+(s.done?"disabled":"")+'>'+(id?foodCardArt(id):s.done?"":"+")+'</button>').join("");
+ const board='<section class="studio-board-panel"><div class="studio-pizza" data-finished="'+s.done+'" data-sauce="'+esc(s.sauce)+'" style="--studio-sauce:'+sauce.color+'"><div class="studio-spots" role="group" aria-label="ピザの9つの場所">'+slots+'</div></div><p class="studio-count" role="status">'+count+' / 9</p></section>';
+ const top='<div class="exchange-top"><button type="button" data-studio-action="exit">← もどる</button><h2 id="detail-title" tabindex="-1">じゆうピザ工房</h2></div>';
+ const palettes='<div class="studio-palette"><h3 class="studio-label">ソース</h3><div class="studio-options studio-sauces" role="group" aria-label="ソース">'+STUDIO_SAUCES.map(o=>'<button type="button" data-studio-action="sauce" data-studio-value="'+o.id+'" aria-pressed="'+(s.sauce===o.id)+'" aria-label="'+esc(o.ja)+'">'+foodCardArt(o.id)+'<strong lang="en">'+esc(o.en)+'</strong></button>').join("")+'</div><h3 class="studio-label">具材をえらぶ → ピザへ</h3><div class="studio-options" role="group" aria-label="具材">'+STUDIO_TOPPINGS.map(o=>'<button type="button" data-studio-action="select" data-studio-value="'+o.id+'" data-studio-topping="'+o.id+'" aria-pressed="'+(s.selected===o.id)+'" aria-label="'+esc(o.ja)+'"><span class="studio-grip">'+foodCardArt(o.id)+'</span><strong lang="en">'+esc(o.word)+'</strong></button>').join("")+'</div><div class="studio-tools"><button type="button" data-studio-action="erase" aria-pressed="'+(s.selected===null)+'">消しゴム</button><button type="button" data-studio-action="undo" '+(!s.history.length?"disabled":"")+'>↶ もどす</button><button type="button" data-studio-action="clear" '+(!count?"disabled":"")+'>ぜんぶ消す</button><button type="button" data-studio-action="voice" aria-pressed="'+s.voice+'">'+(s.voice?"🔊 音声":"🔇 音声")+'</button></div><div class="studio-finish"><button type="button" class="primary" data-studio-action="finish" '+(!count?"disabled":"")+'>できた！</button></div></div>';
+ const summary='<div class="studio-summary"><h3 id="task-title" tabindex="-1">英語で紹介しよう！</h3>'+pizzaStudioSpeech(s).map(line=>'<div class="row"><span class="studio-sentence" lang="en">'+esc(line)+'</span>'+phraseButton(line)+'</div>').join("")+'<div class="studio-finish"><button type="button" class="primary" data-say="'+esc(pizzaStudioSpeech(s).join(" "))+'">🔊 ぜんぶ聞く</button><button type="button" data-studio-action="edit">つづきをつくる</button><button type="button" data-studio-action="new">新しいピザ</button></div></div>';
+ $("detail").innerHTML='<div class="exchange game-ui"><section class="pizza-studio">'+top+'<div class="studio-layout">'+board+(s.done?summary:palettes)+'</div><p id="audio-notice" class="audio-notice" role="status"></p></section></div>';
+ if(focus){($("task-title")||$("detail-title")).focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function handleStudioButton(b){
+ const a=b.dataset.studioAction;if(!a)return false;
+ if(a==="open"){if(libraryMode==="child")openPizzaStudio();return true;}
+ const s=pizzaStudio;if(!s)return true;
+ if(a==="exit"){exitPizzaStudio();return true;}
+ if(a==="new"){cancelSound();pizzaStudio=createPizzaStudio();pizzaStudio.voice=s.voice;renderPizzaStudio(true);return true;}
+ const value=a==="place"?Number(b.dataset.studioSlot):a==="erase"?null:b.dataset.studioValue;
+ const edit=a==="erase"?"select":a;
+ if(!pizzaStudioEdit(s,edit,value))return true;
+ cancelSound();renderPizzaStudio(a==="finish");
+ let next;
+ if(a==="place")next=$("detail").querySelector('[data-studio-slot="'+value+'"]');
+ else if(a==="select"||a==="sauce")next=$("detail").querySelector('[data-studio-action="'+a+'"][data-studio-value="'+value+'"]');
+ else next=$("detail").querySelector('[data-studio-action="'+a+'"]');
+ if(!s.done)next?.focus({preventScroll:true});
+ if(s.voice&&a==="select")sound(pizzaStudioTopping(value).word);
+ if(s.voice&&a==="sauce")sound(pizzaStudioSauce(value).en);
+ return true;
+}
+function clearStudioDrag(){
+ const d=studioDrag;studioDrag=null;if(!d)return;
+ if(d.moved)studioSuppressClick=true;
+ d.ghost?.remove();$("detail").querySelectorAll("[data-over]").forEach(el=>delete el.dataset.over);
+ try{if(d.button.hasPointerCapture(d.pointerId))d.button.releasePointerCapture(d.pointerId);}catch{}
+}
+function studioSlotAt(x,y){
+ const target=document.elementFromPoint(x,y)?.closest("#detail [data-studio-slot]");
+ return target&&!target.disabled?target:null;
+}
+document.addEventListener("pointerdown",e=>{
+ if(!pizzaStudio||pizzaStudio.done||studioDrag||!e.isPrimary||e.button!==0)return;
+ studioSuppressClick=false;
+ const grip=e.target.closest(".studio-grip"),button=grip?.closest("[data-studio-topping]");
+ if(!button)return;
+ studioDrag={state:pizzaStudio,button,grip,pointerId:e.pointerId,id:button.dataset.studioTopping,x:e.clientX,y:e.clientY,moved:false,ghost:null};
+ try{button.setPointerCapture(e.pointerId);}catch{}
+});
+document.addEventListener("pointermove",e=>{
+ const d=studioDrag;if(!d||d.pointerId!==e.pointerId)return;
+ if(d.state!==pizzaStudio||pizzaStudio.done||!d.button.isConnected){clearStudioDrag();return;}
+ if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return;
+ if(!d.moved){d.moved=true;d.ghost=document.createElement("div");d.ghost.className="creation-drag-ghost";d.ghost.setAttribute("aria-hidden","true");d.ghost.append(...[...d.grip.children].map(n=>n.cloneNode(true)));document.body.append(d.ghost);}
+ if(e.cancelable)e.preventDefault();d.ghost.style.left=e.clientX+"px";d.ghost.style.top=e.clientY+"px";
+ $("detail").querySelectorAll("[data-over]").forEach(el=>delete el.dataset.over);
+ const slot=studioSlotAt(e.clientX,e.clientY);if(slot)slot.dataset.over="true";
+},{passive:false});
+document.addEventListener("pointerup",e=>{
+ const d=studioDrag;if(!d||d.pointerId!==e.pointerId)return;
+ const slot=d.moved&&d.state===pizzaStudio&&!pizzaStudio.done?studioSlotAt(e.clientX,e.clientY):null;
+ if(d.moved&&e.cancelable)e.preventDefault();
+ clearStudioDrag();if(!slot)return;
+ const s=pizzaStudio,i=Number(slot.dataset.studioSlot);
+ pizzaStudioEdit(s,"select",d.id);pizzaStudioEdit(s,"place",i);cancelSound();renderPizzaStudio();
+ $("detail").querySelector('[data-studio-slot="'+i+'"]')?.focus({preventScroll:true});if(s.voice)sound(pizzaStudioTopping(d.id).word);
+});
+document.addEventListener("pointercancel",e=>{if(studioDrag?.pointerId===e.pointerId)clearStudioDrag();});
+document.addEventListener("lostpointercapture",e=>{if(studioDrag?.pointerId===e.pointerId)clearStudioDrag();});
+window.addEventListener("blur",clearStudioDrag);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&studioDrag)clearStudioDrag();});
+document.addEventListener("dragstart",e=>{if(e.target.closest(".studio-grip"))e.preventDefault();});
 // One selection path for tap, keyboard and a completed drag. Never advances the role.
 function chooseActivityOption(choice){
  if(!current||!exchange||!["send","receive"].includes(exchange.stage))return false;
@@ -1201,6 +1321,8 @@ window.addEventListener("blur",clearCreationDrag);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&creationDrag)clearCreationDrag();});
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(studioSuppressClick&&e.detail>0&&b.dataset.studioAction){studioSuppressClick=false;e.preventDefault();return;}
+ if(handleStudioButton(b))return;
  if(suppressChoiceClick&&e.detail>0&&b.dataset.choice!==undefined){suppressChoiceClick=false;e.preventDefault();return;}
  if(b.dataset.mode){setLibraryMode(b.dataset.mode);return;}
  if(b.dataset.theme!==undefined){selectTheme(b.dataset.theme);return;}
