@@ -999,12 +999,12 @@ test('expanded junior catalogue groups all eighteen units and preserves original
   assert.equal(f.run('juniorItems.find(e=>e.unit==="article"&&e.frame.includes("uniform")).answer'),"a");
 });
 
-test('Eiken goal routes use valid existing units and eighteen unique original four-choice questions',()=>{
+test('Eiken goal routes use valid existing units and 36 unique original four-choice questions',()=>{
  const f=fixture();
  assert.equal(f.run('eikenRoutes.length'),3);
- assert.equal(f.run('eikenItems.length'),18);
- assert.equal(f.run('new Set(allJuniorItems.map(e=>e.id)).size'),126);
- assert.equal(f.run('eikenRoutes.every(r=>r.units.every(id=>juniorLessons.some(l=>l.id===id))&&eikenItems.filter(e=>e.unit==="eiken"+r.id).length===6)'),true);
+ assert.equal(f.run('eikenItems.length'),36);
+ assert.equal(f.run('new Set(allJuniorItems.map(e=>e.id)).size'),144);
+ assert.equal(f.run('eikenRoutes.every(r=>r.units.every(id=>juniorLessons.some(l=>l.id===id))&&eikenItems.filter(e=>e.unit==="eiken"+r.id).length===12)'),true);
  assert.equal(f.run('eikenItems.every(e=>e.options.length===4&&new Set(e.options).size===4&&juniorOptions(e).includes(e.answer)&&juniorLessons.some(l=>l.id===e.topic))'),true);
  assert.equal(f.run('juniorItems[72].id==="j73"&&juniorItems[107].id==="j108"'),true);
 });
@@ -1014,7 +1014,7 @@ test('Eiken mixed practice completes all grades without changing elementary prog
  for(const level of ["5","4","3"]){
   f.run('setView("eiken")');assert.equal(f.run('selectEiken('+JSON.stringify(level)+')'),true);
   f.click({eikenStart:level});assert.equal(f.run('ui.activeView'),"junior");
-  for(let i=0;i<6;i++){
+  for(let i=0;i<12;i++){
    assert.equal(f.run('juniorOptions(activeJunior()).length'),4);
    assert.equal(f.run('selectJunior(activeJunior().answer);checkJunior()'),true);
    assert.match(f.node('view-junior').innerHTML,/関連単元/);
@@ -1035,4 +1035,19 @@ test('Eiken routes reject unrelated units and respect profile and pack isolation
  f.run('applyPack(defaultPack("5-6"));setView("eiken")');
  assert.equal(f.run('ui.activeView'),"home");assert.equal(f.run('selectEiken("5")'),false);
  assert.doesNotMatch(f.node('view-home').innerHTML,/data-go="eiken"/);
+});
+
+
+test('Eiken dialogue additions retain original IDs and use contextual hints with mistakes-only retry',()=>{
+ const f=fixture();
+ assert.equal(f.run('eikenItems.slice(0,18).every((e,i)=>e.id==="e"+String(i+1).padStart(2,"0"))'),true);
+ assert.equal(f.run('eikenItems.slice(18).every((e,i)=>e.id==="e"+(i+19)&&e.kind==="dialogue"&&e.cue&&e.frame.split("|").length===2)'),true);
+ assert.equal(f.run('eikenRoutes.every(r=>eikenItems.filter(e=>e.unit==="eiken"+r.id&&e.kind==="dialogue").length===6)'),true);
+ f.run('setView("eiken");selectEiken("5")');assert.match(f.node('view-eiken').innerHTML,/12問/);
+ f.run('setView("junior");startJunior("eiken5",["e19"])');const before=f.run('JSON.stringify(state)');
+ f.run('selectJunior(activeJunior().options[1]);checkJunior()');assert.match(f.node('view-junior').innerHTML,/相手の質問と答え/);
+ f.click({},['data-junior-hint']);assert.match(f.node('view-junior').innerHTML,/人、曜日、時刻/);
+ f.run('selectJunior(activeJunior().answer);checkJunior()');assert.match(f.node('view-junior').innerHTML,/なぜこの答えになる/);
+ f.run('nextJunior()');f.click({},['data-junior-retry']);assert.equal(f.run('ui.juniorPractice.ids.join()'),"e19");
+ assert.equal(f.run('JSON.stringify(state)'),before);
 });
