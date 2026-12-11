@@ -738,7 +738,7 @@ try {
     await evaluate('document.querySelector("#cards [data-open=pizza-shop]").click()');
     assert.equal(await evaluate('getComputedStyle(document.querySelector("main>header")).display==="none" && document.body.dataset.playing==="true" && !document.querySelector("#detail .task .help-line") && parseFloat(getComputedStyle(document.querySelector("#detail .pair-question .phrase")).fontSize)>=20 && [...document.querySelectorAll("#detail [data-choice]")].every(b=>b.getBoundingClientRect().height>=100&&parseFloat(getComputedStyle(b.querySelector("strong")).fontSize)>=18&&parseFloat(getComputedStyle(b.querySelector("small")).fontSize)>=16) && document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click()');
-    assert.equal(await evaluate('document.querySelector("#detail [data-action=advance]").getBoundingClientRect().height>=60 && !document.querySelector("#detail [data-action=advance]").disabled && document.querySelector("#detail .selection-model").getBoundingClientRect().top<document.querySelector("#detail [data-owner=sender]").getBoundingClientRect().top'),true);
+    assert.equal(await evaluate('document.querySelector("#detail [data-action=advance]").getBoundingClientRect().height>=60 && !document.querySelector("#detail [data-action=advance]").disabled && !!(document.querySelector("#detail .selection-model").compareDocumentPosition(document.querySelector("#detail [data-owner=sender]")) & Node.DOCUMENT_POSITION_FOLLOWING)'),true);
     if(width===320||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"child-visual-"+width+".png"),Buffer.from(shot.data,"base64"));}
     await evaluate('back()');
     assert.equal(await evaluate('document.body.dataset.playing==="false"&&selectedTheme==="food"&&document.activeElement.dataset.open==="pizza-shop"'),true);
@@ -747,6 +747,36 @@ try {
     await evaluate('back();setLibraryMode("teacher")');
     assert.equal(await evaluate('!document.getElementById("activity-results").hidden && document.getElementById("grade-filter").open && !document.getElementById("teacher-filters").hidden && document.querySelectorAll("#cards [data-open]").length===58'),true);
     await evaluate('setLibraryMode("child")');
+  }
+  // Play docks: keep the next button and speaking model visible, preserve secrets and allow scrolling to all content.
+  for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900],[390,480]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    const fixed=width<=620&&height>=520;
+    await evaluate('setLibraryMode("child");openCard("job-interview-card")');
+    assert.equal(await evaluate('document.querySelector("#detail .play-dock [data-action=advance]").disabled && (getComputedStyle(document.querySelector("#detail .play-dock")).position==="fixed")==='+fixed),true);
+    await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click()');
+    assert.equal(await evaluate('!!document.querySelector("#detail .play-dock .selection-model [data-say]")&&!document.querySelector("#detail .play-dock [data-action=advance]").disabled&&document.documentElement.scrollWidth<=innerWidth'),true);
+    if(fixed){
+      assert.equal(await evaluate('(()=>{const d=document.querySelector("#detail .play-dock"),r=d.getBoundingClientRect(),b=d.querySelector("[data-action=advance]").getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+2&&b.height>=60&&b.bottom<=innerHeight+2&&document.documentElement.dataset.playDock==="true"&&parseFloat(document.documentElement.style.getPropertyValue("--play-dock-height"))>=r.height-1;})()'),true);
+      await evaluate('window.scrollTo(0,document.documentElement.scrollHeight)');
+      assert.equal(await evaluate('(()=>{const d=document.querySelector("#detail .play-dock").getBoundingClientRect(),last=document.querySelector("#detail .teacher-detail").getBoundingClientRect();return last.bottom<=d.top+2;})()'),true);
+      const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"play-dock-"+width+".png"),Buffer.from(shot.data,"base64"));
+    }else assert.equal(await evaluate('document.documentElement.dataset.playDock==="false"'),true);
+    await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+    assert.equal(await evaluate('exchange.stage==="handoff"&&!document.querySelector("#detail .play-dock")&&!document.querySelector("#detail .selection-model")&&!document.querySelector("#detail [data-owner=sender]")&&document.documentElement.dataset.playDock==="false"'),true);
+    await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+    assert.equal(await evaluate('exchange.stage==="receive"&&!document.querySelector("#detail .selection-model")&&document.querySelector("#detail .play-dock [data-action=advance]").disabled'),true);
+    await evaluate('back();openCard("food-listener");document.querySelector("#detail [data-solo-action=hint]").click();[...document.querySelectorAll("#detail [data-solo-choice]")].find(b=>b.dataset.soloChoice===soloCurrent(SOLO_GAMES[current.id],soloGame).id).click()');
+    assert.equal(await evaluate('!!document.querySelector("#detail .play-dock .solo-feedback")&&!!document.querySelector("#detail .play-dock [data-solo-action=next]")&&document.documentElement.scrollWidth<=innerWidth'),true);
+    if(fixed)assert.equal(await evaluate('document.querySelector("#detail .play-dock [data-solo-action=next]").getBoundingClientRect().bottom<=innerHeight+2'),true);
+    await evaluate('document.querySelector("#detail [data-solo-action=next]").click()');
+    assert.equal(await evaluate('soloGame.index===1&&!document.querySelector("#detail .play-dock")&&document.documentElement.dataset.playDock==="false"'),true);
+    await evaluate('back();openCard("town-guide");document.querySelector("#detail [data-route-target]").click();document.querySelector("#detail [data-route-action=hide]").click();document.querySelector("#detail [data-route-action=pass]").click()');
+    assert.equal(await evaluate('routeGame.stage==="drive"&&!!document.querySelector("#detail .play-dock [data-route-action=finish]")&&!document.querySelector("#detail .destination")'),true);
+    await evaluate('back();openCard("fruit-market")');
+    assert.equal(await evaluate('!!document.querySelector("#detail .play-dock [data-shop-action=finish]")&&document.querySelector("#detail [data-shop-action=finish]").disabled'),true);
+    await evaluate('back()');
+    assert.equal(await evaluate('document.documentElement.dataset.playDock==="false"&&document.documentElement.style.getPropertyValue("--play-dock-height")==="0px"&&!document.querySelector("#detail .play-dock")'),true);
   }
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');

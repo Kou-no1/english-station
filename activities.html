@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf3f9"><title>星間通信局｜英語アクティビティ・ライブラリー</title><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#edf3f9"><title>星間通信局｜英語アクティビティ・ライブラリー</title><style>
 *{box-sizing:border-box}body{margin:0;background:#edf3f9;color:#142d47;font-family:"BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif;line-height:1.65}main{max-width:1100px;margin:auto;padding:18px}a{color:#174f82}button,input{font:inherit}button,a.action{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #9eafc1;background:white;color:#142d47;cursor:pointer;font-weight:700;overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #9c5600;outline-offset:3px}button[aria-pressed=true]{background:#1b4b76;color:#fff;border-color:#1b4b76}button:disabled{cursor:not-allowed;opacity:.55}button.primary,a.action{background:#164d73;color:white;border-color:#164d73;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}header{background:#183955;color:white;padding:22px;border-radius:22px;position:relative;overflow:hidden}header a{color:white}header p{margin:.4em 0}h1{font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.35;margin:8px 0}h2{line-height:1.4}h3{margin:.3em 0}small,.muted{color:#425b70}.kicker{letter-spacing:.12em;font-weight:bold;color:#b4e5ee;font-size:.8rem}.panel{background:white;border:1px solid #c5d3df;border-radius:18px;padding:16px;margin:16px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.filters label{display:block;font-weight:bold;margin-bottom:4px}.filters input{width:100%;padding:12px;border:1px solid #879eb3;border-radius:10px;min-height:52px}.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}.card{background:#fff;border:1px solid #c5d3df;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.card .inside{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}.card h3{font-size:1.2rem}.card p{margin:0}.signal{background:#dfeaf5;padding:14px 16px;border-bottom:1px solid #c5d3df;min-height:106px}.signal strong{display:block;font-size:1.03rem;line-height:1.4}.signal span{display:block;font-size:.8rem;color:#274b6a}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:.78rem;border:1px solid #d0dce6;border-radius:999px;padding:2px 8px;background:#f4f8fb}.card button{margin-top:auto;width:100%}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.slot{padding:12px;border:1px solid #c5d3df;border-radius:14px;margin:10px 0}.slot h3{font-size:1rem}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:8px;margin-top:8px}.options button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:70px}.options button small{color:inherit}.phrase{font-weight:700;font-size:1.1rem;overflow-wrap:anywhere}.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.compare div{background:#f3f7fa;padding:10px;border-radius:12px;overflow-wrap:anywhere}.compare p{margin:4px 0}.progress{color:#174f82;font-weight:700}.note{border-left:4px solid #1e6e89;padding:8px 12px;background:#e8f4f7}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}[hidden]{display:none!important}@media(max-width:420px){main{padding:10px}header,.panel{padding:12px}.chips button{padding:8px 11px}}@media print{header,.filters,.row,button,#library,.sources{display:none!important}body{background:white}main{padding:0}.panel{border:0}.slot{break-inside:avoid}}
 
 body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header h1{margin:.25em 0}header .kicker{font-size:.75rem}
@@ -318,6 +318,39 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 #detail .game-ui .result-short{font-weight:700;text-align:center;font-size:19px;margin:8px 0}
 @media(max-width:620px){#library[data-mode=child] .activity-tile .tile-preview{min-height:100px;padding:6px}.tile-hero .hero-glyph{font-size:65px}.tile-hero .hero-glyph.pair{font-size:36px}.tile-hero .badge-shape{width:29px;height:29px}.tile-hero .food-art,.tile-hero .visual,.tile-hero .clock-face{width:74px!important;height:74px!important}.tile-hero .calendar-visual{width:66px!important;height:74px!important}.tile-hero .room-choice-preview{width:100%}}
 @media(max-width:350px){#library[data-mode=child] .theme-picture .theme-glyph{font-size:26px}#library[data-mode=child] .theme-picture .food-art,#library[data-mode=child] .theme-picture .visual{width:33px;height:33px}#library[data-mode=child] .catalog{grid-template-columns:1fr}#library[data-mode=child] .activity-tile{flex-direction:row;min-height:144px}#library[data-mode=child] .activity-tile .tile-preview{flex:0 0 40%;min-height:100%;align-self:stretch}#library[data-mode=child] .activity-tile .tile-label{flex:1;min-width:0}}
+
+/* A15: keep the next action and the selected English model in reach on phones.
+   A measured reserve allows all content to scroll above the fixed controls.
+   Short landscape/zoomed viewports fall back to normal document flow. */
+#detail .game-ui .play-dock{min-width:0}
+#detail .game-ui .play-dock .exchange-actions{margin:6px 0}
+#detail .game-ui .play-dock .selection-model{margin:4px 0;padding:8px 10px}
+#detail .game-ui .play-dock .selection-model .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#detail .game-ui .play-dock .selection-model .row>strong,#detail .game-ui .play-dock .selection-model .row>.phrase{flex:1;min-width:0;font-size:clamp(20px,4.2vw,27px);overflow-wrap:anywhere}
+#detail .game-ui .play-dock .selection-model .listen{flex:none}
+#detail .game-ui .play-dock .exchange-actions .primary{width:100%}
+#detail .game-ui .pair-preview{margin:10px 0 4px}
+#detail .game-ui .pair-preview .creation-title{font-size:18px}
+#detail .game-ui .pair-preview .creation-chip small,#detail .game-ui .pair-preview .creation-chip{font-size:16px}
+#detail .game-ui .pair-progress .role-label{font-size:18px}
+#detail .game-ui .pair-question .phrase{font-size:clamp(22px,4.4vw,29px)}
+#detail .game-ui .solo-options .picked,#detail .game-ui .options .picked{font-size:16px}
+#detail .game-ui .play-dock .solo-feedback{margin:4px 0;padding:6px 8px}
+#detail .game-ui .play-dock .solo-feedback .phrase{display:inline;margin:0 8px;font-size:22px}
+#detail .game-ui .play-dock .solo-feedback small{font-size:16px}
+@media (max-width:620px) and (min-height:520px){
+ html[data-play-dock="true"]{scroll-padding-bottom:calc(var(--play-dock-height,0px) + 12px)}
+ html[data-play-dock="true"] #detail{padding-bottom:calc(var(--play-dock-height,0px) + 16px)}
+ #detail .game-ui .play-dock{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:620px;padding:6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#f6fbff;border-top:1px solid #aac3d5;box-shadow:0 -4px 18px #1e45661a}
+ #detail .game-ui .play-dock .selection-model{background:#e5f0f7;padding:5px 8px;margin:0}
+ #detail .game-ui .play-dock .exchange-actions{margin:5px 0 0}
+ #detail .game-ui .play-dock .selection-model .listen{min-width:65px;padding:5px 8px}
+ #detail .game-ui .play-dock .selection-model strong,#detail .game-ui .play-dock .selection-model .phrase{font-size:20px}
+ #detail .game-ui .play-dock .solo-feedback .solo-explanation{font-size:16px}
+ #detail .game-ui .play-dock .solo-feedback .phrase{font-size:20px}
+ #detail .game-ui .pair-preview{margin-top:8px}
+}
+@media (max-height:519px){#detail .game-ui .play-dock{position:static}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -331,6 +364,7 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", playType="all", selectedTheme="", themeExpanded=true, current=null, exchange=null, routeGame=null, shopGame=null, soloGame=null, miniGame=null;
+let playDockObserver=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function foodArt(id,extra=""){
@@ -520,7 +554,7 @@ function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
 function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
-function back(){const id=current?.id;cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
+function back(){const id=current?.id;clearPlayDock();cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
 
 function routeBoard(map,view,sample=false){
  if(!map)return "";
@@ -567,7 +601,7 @@ function handleRouteButton(b){
  if(!current||!routeGame)return false;
  const map=ROUTE_MAPS[current.id],g=routeGame,d=b.dataset;
  if(d.routeTarget!==undefined){if(chooseRoute(map,g,d.routeTarget)){cancelSound();renderDetail();$("detail").querySelector('[data-route-target="'+d.routeTarget+'"]')?.focus();}return true;}
- if(d.routeCommand!==undefined){if(g.stage==="drive"){driveRoute(map,g,d.routeCommand);cancelSound();renderDetail();$("detail").querySelector('[data-route-command="'+d.routeCommand+'"]')?.focus();}return true;}
+ if(d.routeCommand!==undefined){if(g.stage==="drive"){driveRoute(map,g,d.routeCommand);cancelSound();renderDetail();$("detail").querySelector('[data-route-command="'+d.routeCommand+'"]')?.focus({preventScroll:true});}return true;}
  if(!d.routeAction)return false;
  switch(d.routeAction){
  case "hide":hideRoute(map,g);break;
@@ -674,7 +708,7 @@ function renderSoloActivity(x){
  }).join("");
  const title=spec.taskTitle||(reading?"英単語と同じ絵をさがそう":"英語を聞いて絵をさがそう");
  const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small>'+(item.explanation?'<small class="solo-explanation">'+esc(item.explanation)+'</small>':"")+'</div>':g.lastChoice?'<p class="solo-feedback" role="status">もう一度聞こう。</p>':"";
- return '<p class="progress">カード '+(g.index+1)+' / '+g.ids.length+'</p><div class="step-track" aria-hidden="true">'+g.ids.map((_,i)=>'<span class="'+(i<=g.index?"filled":"")+'"></span>').join("")+'</div><div class="solo-intro"><h3 id="task-title" tabindex="-1">'+title+'</h3>'+(reveal?'<span class="solo-word" lang="en">'+esc(soloPrompt(item))+'</span>':'')+'<button type="button" class="solo-listen" data-solo-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!reading&&!g.hint&&!g.correct?'<button type="button" class="solo-hint" data-solo-action="hint">文字のヒント</button>':"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないときは、文字であそぼう。</p>':"")+'</div><div class="solo-options'+(!g.ready?" waiting":"")+'" role="group" aria-label="絵をえらぶ">'+choice+'</div>'+status+(g.correct?'<div class="exchange-actions"><button class="primary" type="button" data-solo-action="next">'+(g.index===g.ids.length-1?"おしまい":"つぎのカード")+'</button></div>':"")+(g.index===0?'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>':"");
+ return '<p class="progress">カード '+(g.index+1)+' / '+g.ids.length+'</p><div class="step-track" aria-hidden="true">'+g.ids.map((_,i)=>'<span class="'+(i<=g.index?"filled":"")+'"></span>').join("")+'</div><div class="solo-intro"><h3 id="task-title" tabindex="-1">'+title+'</h3>'+(reveal?'<span class="solo-word" lang="en">'+esc(soloPrompt(item))+'</span>':'')+'<button type="button" class="solo-listen" data-solo-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!reading&&!g.hint&&!g.correct?'<button type="button" class="solo-hint" data-solo-action="hint">文字のヒント</button>':"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないときは、文字であそぼう。</p>':"")+'</div><div class="solo-options'+(!g.ready?" waiting":"")+'" role="group" aria-label="絵をえらぶ">'+choice+'</div>'+(g.correct?'<div class="play-dock" aria-label="つぎの操作">'+status+'<div class="exchange-actions"><button class="primary" type="button" data-solo-action="next">'+(g.index===g.ids.length-1?"おしまい":"つぎのカード")+'</button></div></div>':status)+(g.index===0?'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>':"");
 }
 function handleSoloButton(b){
  if(!current||!soloGame)return false;
@@ -682,8 +716,8 @@ function handleSoloButton(b){
  if(d.soloChoice!==undefined){
   if(g.stage==="play"&&g.ready&&!g.correct&&soloChoices(spec,g).some(o=>o.id===d.soloChoice)){
    selectSolo(spec,g,d.soloChoice);cancelSound();renderDetail();
-   if(g.correct)$("detail").querySelector('[data-solo-action="next"]')?.focus();
-   else $("detail").querySelector('[data-solo-choice="'+d.soloChoice+'"]')?.focus();
+   if(g.correct)$("detail").querySelector('[data-solo-action="next"]')?.focus({preventScroll:true});
+   else $("detail").querySelector('[data-solo-choice="'+d.soloChoice+'"]')?.focus({preventScroll:true});
   }
   return true;
  }
@@ -770,6 +804,41 @@ function handleMiniButton(b){
  }
  cancelSound();renderDetail(true);return true;
 }
+// Measure the dock instead of guessing a fixed height for English phrases.
+function syncPlayDock(){
+ const dock=$("detail")?.querySelector(".play-dock");
+ const fixed=!!dock&&!$("detail").hidden&&getComputedStyle(dock).position==="fixed";
+ const h=fixed?Math.ceil(dock.getBoundingClientRect().height):0;
+ document.documentElement.dataset.playDock=String(fixed);
+ document.documentElement.style.setProperty("--play-dock-height",h+"px");
+}
+function clearPlayDock(){
+ playDockObserver?.disconnect();playDockObserver=null;
+ document.documentElement.dataset.playDock="false";
+ document.documentElement.style.setProperty("--play-dock-height","0px");
+}
+function configurePlayDock(){
+ clearPlayDock();
+ const detail=$("detail"),game=detail.querySelector(".game-ui");
+ if(!game)return;
+ // Pair and solo supply a dock in the HTML. Other single-action stages reuse their existing action group.
+ if(!game.querySelector(".play-dock")){
+  let target=null;
+  if(miniGame?.stage==="play")target=game.querySelector("[data-mini-action=next],[data-mini-action=close]");
+  else if(routeGame?.stage==="drive")target=game.querySelector("[data-route-action=finish]");
+  else if(shopGame?.stage==="browse")target=game.querySelector("[data-shop-action=finish]");
+  else if(shopGame?.stage==="listen")target=game.querySelector("[data-shop-action=check]");
+  if(target){
+   const actions=target.closest(".exchange-actions");
+   if(actions&&actions.querySelectorAll("button").length===1)actions.classList.add("play-dock");
+  }
+ }
+ const dock=game.querySelector(".play-dock");
+ if(!dock)return;
+ syncPlayDock();
+ if(typeof ResizeObserver==="function"){playDockObserver=new ResizeObserver(syncPlayDock);playDockObserver.observe(dock);}
+}
+window.addEventListener("resize",syncPlayDock);
 function renderDetail(focus=false){
  const x=current;if(!x)return;
  const head='<div class="exchange-top"><button type="button" data-action="back" aria-label="もどる">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
@@ -786,10 +855,11 @@ function renderDetail(focus=false){
  if(st==="send"||st==="receive"){
  const isSend=st==="send",selected=(isSend?exchange.sent:exchange.received)[i],o=selected===null?null:s.options[selected];
  body='<div class="pair-progress"><span class="role-label">'+(isSend?sender+"さん・ひみつ":receiver+"さん・聞く")+'</span>'+track+'</div><div class="task"><h3 tabindex="-1" id="task-title">'+esc(s.cue||s.label)+'</h3><div class="pair-question"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"聞く")+'</div></div><div class="options'+(x.id==="room-designer"?" room-options":"")+'" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓</span>':'')+'</button>').join("")+'</div>';
- if(isSend&&o){const answer=answerActivity(s,selected);body+='<div class="selection-model"><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"聞く")+'</div></div>';}
- if(!isSend&&o)body+='<div class="selection-model"><div class="row"><span lang="en" class="phrase">'+esc(o.en)+'</span>'+phraseButton(o.en,"聞く")+'</div></div>';
- body+='<div class="exchange-actions"><button type="button" class="primary" data-action="advance" '+(o===null?"disabled":"")+'>'+(isSend?"かくして渡す":i===x.slots.length-1?"ふたりで見くらべる":"つぎのカードへ")+'</button></div>';
- if(CREATION_KINDS[x.id])body+=creationBoard(activeCreation(x,exchange),isSend?"ひみつの作品":"きいて作った作品",isSend?"sender":"receiver");
+ let answerModel="";
+ if(isSend&&o){const answer=answerActivity(s,selected);answerModel+='<div class="selection-model"><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"聞く")+'</div></div>';}
+ if(!isSend&&o)answerModel+='<div class="selection-model"><div class="row"><span lang="en" class="phrase">'+esc(o.en)+'</span>'+phraseButton(o.en,"聞く")+'</div></div>';
+ body+='<div class="play-dock" aria-label="つぎの操作">'+answerModel+'<div class="exchange-actions"><button type="button" class="primary" data-action="advance" '+(o===null?"disabled":"")+'>'+(isSend?"かくして渡す":i===x.slots.length-1?"ふたりで見くらべる":"つぎのカードへ")+'</button></div></div>';
+ if(CREATION_KINDS[x.id])body+='<div class="pair-preview">'+creationBoard(activeCreation(x,exchange),isSend?"ひみつの作品":"きいて作った作品",isSend?"sender":"receiver")+'</div>';
  if(!isSend)body+='<details class="play-help"><summary>もう一度聞きたいとき</summary><div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><p>もう一度お願いします。</p><button type="button" data-action="review-pass">送り手だけ見直す</button></details>';
  }else if(st==="handoff"||st==="passback"){
  const handing=st==="handoff";body=track+'<div class="handoff"><div class="symbol" aria-hidden="true">'+(handing?"🔒":"↔")+'</div><h3 id="task-title" tabindex="-1">'+(handing?"カードをかくしたよ！":"つぎのカードだよ！")+'</h3><p>'+ (handing?receiver:sender)+'さんに端末を渡そう。</p><div class="exchange-actions"><button type="button" class="primary" data-action="advance">'+(handing?receiver+"さんが聞く":sender+"さんがえらぶ")+'</button></div>'+(handing?'<button type="button" data-action="review">送り手だけ見直す</button>':'')+'</div>';
@@ -807,7 +877,8 @@ function renderDetail(focus=false){
  if(st==="send"&&i===0)body+='<details class="teacher-detail"><summary>あそび方・先生用</summary>'+teacherGuide(x)+'</details>';
  }
  $("detail").innerHTML='<div class="exchange'+(x.kind==="guide"?"":" game-ui")+'">'+head+body+'<p id="audio-notice" class="audio-notice" role="status"></p></div>';
- if(focus)($("task-title")||$("detail-title")).focus();
+ configurePlayDock();
+ if(focus){($("task-title")||$("detail-title")).focus({preventScroll:true});window.scrollTo(0,0);}
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
@@ -824,7 +895,7 @@ document.addEventListener("click",e=>{
  if(handleSoloButton(b))return;
  if(handleShopButton(b))return;
  if(handleRouteButton(b))return;
- if(b.dataset.choice!==undefined&&current&&exchange){if(selectExchange(current,exchange,Number(b.dataset.choice))){cancelSound();renderDetail();$("detail").querySelector('[data-choice="'+b.dataset.choice+'"]')?.focus();}return;}
+ if(b.dataset.choice!==undefined&&current&&exchange){if(selectExchange(current,exchange,Number(b.dataset.choice))){cancelSound();renderDetail();$("detail").querySelector('[data-choice="'+b.dataset.choice+'"]')?.focus({preventScroll:true});}return;}
  if(!current)return;
  switch(b.dataset.action){
  case "back":back();break;

@@ -1253,3 +1253,16 @@ test('child hero tiles map every playable activity and creation comparison is op
  assert.ok(ids.every(id=>Object.hasOwn(heroes,id)));
  assert.match(html,/class="result-detail"><summary>こまかく見くらべる/);
 });
+
+
+test('mobile play dock reserves measured space, keeps English model and next together and cleans up on exit',()=>{
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/function syncPlayDock\(\)/);
+ assert.match(html,/getBoundingClientRect\(\)\.height/);
+ assert.match(html,/scroll-padding-bottom:calc\(var\(--play-dock-height/);
+ assert.match(html,/position:fixed;z-index:10;bottom:0/);
+ assert.match(html,/new ResizeObserver\(syncPlayDock\)/);
+ assert.match(html,/function back\(\)\{const id=current\?\.id;clearPlayDock\(\)/);
+ assert.match(html,/class="play-dock" aria-label="つぎの操作">'\+answerModel/);
+ assert.match(html,/window\.scrollTo\(0,0\)/);
+});
