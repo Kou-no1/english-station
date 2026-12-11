@@ -5846,31 +5846,61 @@ const STUDIO_SAUCES=Object.freeze([
  {id:"white-sauce",en:"white sauce",ja:"ホワイトソース",color:"#f6e9bd"},
  {id:"basil-sauce",en:"basil sauce",ja:"バジルソース",color:"#9ebc78"}
 ].map(Object.freeze));
-function pizzaStudioTopping(id){return STUDIO_TOPPINGS.find(o=>o.id===id)||null;}
-function pizzaStudioSauce(id){return STUDIO_SAUCES.find(o=>o.id===id)||null;}
-function createPizzaStudio(){return {sauce:"tomato-sauce",slots:Array(9).fill(null),selected:"tomato",history:[],done:false,voice:true};}
+const STUDIO_PARFAIT_TOPPINGS=Object.freeze([
+ {id:"vanilla",ja:"バニラアイス",word:"vanilla ice cream",one:"scoop of vanilla ice cream",many:"scoops of vanilla ice cream"},
+ {id:"chocolate",ja:"チョコアイス",word:"chocolate ice cream",one:"scoop of chocolate ice cream",many:"scoops of chocolate ice cream"},
+ {id:"berry-ice",ja:"ベリーアイス",word:"berry ice cream",one:"scoop of berry ice cream",many:"scoops of berry ice cream"},
+ {id:"banana",ja:"バナナ",word:"banana",one:"piece of banana",many:"pieces of banana"},
+ {id:"strawberry",ja:"いちご",word:"strawberry",one:"strawberry",many:"strawberries"},
+ {id:"blueberry",ja:"ブルーベリー",word:"blueberry",one:"blueberry",many:"blueberries"}
+].map(Object.freeze));
+const STUDIO_PARFAIT_SAUCES=Object.freeze([
+ {id:"choc-sauce",en:"chocolate sauce",ja:"チョコソース",color:"#a56a48"},
+ {id:"caramel-sauce",en:"caramel sauce",ja:"キャラメルソース",color:"#e6ae55"},
+ {id:"berry-sauce",en:"berry sauce",ja:"ベリーソース",color:"#e78caa"}
+].map(Object.freeze));
+const STUDIO_BENTO_TOPPINGS=Object.freeze([
+ {id:"riceball",ja:"おにぎり",word:"rice ball",one:"rice ball",many:"rice balls"},
+ {id:"rice",ja:"ごはん",word:"rice",one:"portion of rice",many:"portions of rice"},
+ {id:"roll",ja:"巻きずし",word:"sushi roll",one:"piece of sushi roll",many:"pieces of sushi roll"},
+ {id:"fish",ja:"魚",word:"fish",one:"piece of fish",many:"pieces of fish"},
+ {id:"chicken",ja:"チキン",word:"chicken",one:"piece of chicken",many:"pieces of chicken"},
+ {id:"omelet",ja:"卵焼き",word:"omelet",one:"piece of omelet",many:"pieces of omelet"},
+ {id:"broccoli",ja:"ブロッコリー",word:"broccoli",one:"broccoli floret",many:"broccoli florets"},
+ {id:"carrot",ja:"にんじん",word:"carrot",one:"carrot slice",many:"carrot slices"},
+ {id:"cucumber",ja:"きゅうり",word:"cucumber",one:"portion of cucumber",many:"portions of cucumber"}
+].map(Object.freeze));
+const STUDIO_SPECS=Object.freeze({
+ pizza:Object.freeze({id:"pizza",title:"じゆうピザ工房",english:"pizza",board:"ピザ",count:9,toppings:STUDIO_TOPPINGS,sauces:STUDIO_SAUCES}),
+ parfait:Object.freeze({id:"parfait",title:"じゆうパフェ工房",english:"parfait",board:"パフェ",count:6,toppings:STUDIO_PARFAIT_TOPPINGS,sauces:STUDIO_PARFAIT_SAUCES}),
+ bento:Object.freeze({id:"bento",title:"じゆうお弁当工房",english:"lunch box",board:"お弁当",count:6,toppings:STUDIO_BENTO_TOPPINGS,sauces:Object.freeze([])})
+});
+function studioSpec(kind="pizza"){return Object.hasOwn(STUDIO_SPECS,kind)?STUDIO_SPECS[kind]:null;}
+function pizzaStudioTopping(id,kind="pizza"){return studioSpec(kind)?.toppings.find(o=>o.id===id)||null;}
+function pizzaStudioSauce(id,kind="pizza"){return studioSpec(kind)?.sauces.find(o=>o.id===id)||null;}
+function createPizzaStudio(kind="pizza"){const spec=studioSpec(kind);if(!spec)return null;return {kind:spec.id,sauce:spec.sauces[0]?.id??null,slots:Array(spec.count).fill(null),selected:spec.toppings[0].id,history:[],done:false,voice:true};}
 function pizzaStudioEdit(s,action,value){
  if(!s)return false;
  if(action==="voice"){s.voice=!s.voice;return true;}
  if(action==="edit"&&s.done){s.done=false;return true;}
  if(s.done)return false;
- if(action==="select"&&(value===null||pizzaStudioTopping(value))){s.selected=value;return true;}
+ if(action==="select"&&(value===null||pizzaStudioTopping(value,s.kind))){s.selected=value;return true;}
  if(action==="finish"){if(!s.slots.some(Boolean))return false;s.done=true;return true;}
  if(action==="undo"){
   const last=s.history.pop();if(!last)return false;s.sauce=last.sauce;s.slots=last.slots;return true;
  }
  const remember=()=>{s.history.push({sauce:s.sauce,slots:s.slots.slice()});if(s.history.length>40)s.history.shift();};
- if(action==="sauce"&&pizzaStudioSauce(value)&&s.sauce!==value){remember();s.sauce=value;return true;}
+ if(action==="sauce"&&pizzaStudioSauce(value,s.kind)&&s.sauce!==value){remember();s.sauce=value;return true;}
  if(action==="place"&&Number.isInteger(value)&&value>=0&&value<s.slots.length&&s.slots[value]!==s.selected){remember();s.slots[value]=s.selected;return true;}
  if(action==="clear"&&s.slots.some(Boolean)){remember();s.slots.fill(null);return true;}
  return false;
 }
 function pizzaStudioCounts(s){
- return STUDIO_TOPPINGS.map(o=>({...o,count:s.slots.filter(id=>id===o.id).length})).filter(o=>o.count>0);
+ return studioSpec(s.kind).toppings.map(o=>({...o,count:s.slots.filter(id=>id===o.id).length})).filter(o=>o.count>0);
 }
 function pizzaStudioSpeech(s){
- const sauce=pizzaStudioSauce(s.sauce),counts=pizzaStudioCounts(s),numbers=["zero","one","two","three","four","five","six","seven","eight","nine"];
+ const spec=studioSpec(s.kind),sauce=pizzaStudioSauce(s.sauce,s.kind),counts=pizzaStudioCounts(s),numbers=["zero","one","two","three","four","five","six","seven","eight","nine"];
  const pieces=counts.map(o=>numbers[o.count]+" "+(o.count===1?o.one:o.many));
  const list=pieces.length>2?pieces.slice(0,-1).join(", ")+", and "+pieces.at(-1):pieces.join(" and ");
- return ["This is my pizza.","It has "+sauce.en+".",...(list?["It has "+list+"."]:[])];
+ return ["This is my "+spec.english+".",...(sauce?["It has "+sauce.en+"."]:[]),...(list?["It has "+list+"."]:[])];
 }
