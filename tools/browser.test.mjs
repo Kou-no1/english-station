@@ -873,6 +873,37 @@ try {
   assert.equal(await evaluate('getComputedStyle(document.querySelector("#detail [data-new-part=true]")).animationName==="none"'),true);
   await evaluate('back()');
   await call("Emulation.setEmulatedMedia",{features:[]});
+  // A22: drag and tap share exactly one selection model; rejected drags and handoff leave no residue.
+  for(const [width,height] of [[320,844],[390,844],[768,1024],[1280,900]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    for(const id of ["pizza-shop","parfait-shop","bento-maker","outfit","room-designer"]){
+      await evaluate('setLibraryMode("child");openCard('+JSON.stringify(id)+')');
+      assert.equal(await evaluate('!!document.querySelector("#detail [data-creation-grip]")&&getComputedStyle(document.querySelector("#detail [data-creation-grip]")).touchAction==="none"&&document.documentElement.scrollWidth<=innerWidth'),true);
+      // Synthetic pointer events cover cancellation and the non-advancing choice semantics at all widths.
+      const perform=(mode,kind="mouse")=>evaluate('(()=>{const b=document.querySelector("#detail [data-choice=\\\"1\\\"]"),grip=b.querySelector("[data-creation-grip]"),p=document.querySelector("#detail .pair-preview"),a=grip.getBoundingClientRect(),r=p.getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2,send=(el,type,px,py)=>el.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:97,isPrimary:true,pointerType:'+JSON.stringify(kind)+',button:0,clientX:px,clientY:py}));send(grip,"pointerdown",x,y);send(b,"pointermove",r.left+r.width/2,r.top+r.height/2);const visual=!!document.querySelector(".creation-drag-ghost")&&p.dataset.dropOver==="true";const mode='+JSON.stringify(mode)+';if(mode==="cancel")send(b,"pointercancel",x,y);else if(mode==="outside"){send(b,"pointerup",r.right+20,r.bottom+20);b.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,detail:1}));}else send(b,"pointerup",r.left+r.width/2,r.top+r.height/2);return visual&&!document.querySelector(".creation-drag-ghost")&&!document.querySelector("[data-drop-ready]");})()');
+      assert.equal(await perform("cancel"),true);
+      assert.equal(await evaluate('exchange.sent[0]===null&&exchange.step===0&&exchange.stage==="send"'),true);
+      assert.equal(await perform("outside"),true);
+      assert.equal(await evaluate('exchange.sent[0]===null'),true);
+      assert.equal(await perform("accept",width<620?"touch":"mouse"),true);
+      assert.equal(await evaluate('exchange.sent[0]===1&&exchange.step===0&&exchange.stage==="send"&&document.querySelector("#detail .pair-preview").dataset.liveParts==="1"'),true);
+      await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+      assert.equal(await evaluate('exchange.stage==="handoff"&&!document.querySelector("[data-creation-grip]")&&!document.querySelector(".creation-drag-ghost")&&!document.querySelector("[data-owner=sender]")'),true);
+      await evaluate('document.querySelector("#detail [data-action=advance]").click();document.querySelectorAll("#detail [data-choice]")[0].click()');
+      assert.equal(await evaluate('exchange.received[0]===0&&exchange.sent[0]===1&&!!document.querySelector("[data-owner=receiver]")&&!document.querySelector("[data-owner=sender]")'),true);
+      await evaluate('back()');
+    }
+  }
+  // Real browser mouse input exercises pointer capture rather than only synthetic events.
+  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  await evaluate('openCard("pizza-shop")');
+  const dragPoints=await evaluate('(()=>{const a=document.querySelector("#detail [data-choice=\\\"1\\\"] [data-creation-grip]").getBoundingClientRect(),b=document.querySelector("#detail .pair-preview").getBoundingClientRect();return {x:Math.round(a.left+a.width/2),y:Math.round(a.top+a.height/2),tx:Math.round(b.left+b.width/2),ty:Math.round(b.top+b.height/2)};})()');
+  await call('Input.dispatchMouseEvent',{type:'mousePressed',x:dragPoints.x,y:dragPoints.y,button:'left',buttons:1,clickCount:1});
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:dragPoints.tx,y:dragPoints.ty,button:'left',buttons:1});
+  assert.equal(await evaluate('!!document.querySelector(".creation-drag-ghost")&&document.querySelector("#detail .pair-preview").dataset.dropOver==="true"'),true);
+  await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:dragPoints.tx,y:dragPoints.ty,button:'left',buttons:0,clickCount:1});
+  assert.equal(await evaluate('exchange.sent[0]===1&&exchange.stage==="send"&&!document.querySelector(".creation-drag-ghost")'),true);
+  await evaluate('back()');
   // Visible robot motion, blocked moves and shop basket updates at four widths.
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
