@@ -1385,3 +1385,13 @@ test('A23 free pizza studio supports nine independent spots, counts, undo and na
  const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
  assert.match(html,/function openPizzaStudio/);assert.match(html,/function studioSlotAt/);assert.match(html,/if\(handleStudioButton\(b\)\)return/);
 });
+
+
+test('A24 three studio specifications keep ingredient, sauce, slot and speech states isolated',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.values(STUDIO_SPECS).every(p=>[...p.toppings,...p.sauces].every(o=>!!foodCardSource(o.id)))&&studioSpec("constructor")===null&&createPizzaStudio("unknown")===null'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio("parfait");if(s.slots.length!==6||pizzaStudioEdit(s,"select","tomato")||pizzaStudioEdit(s,"sauce","basil-sauce"))return false;pizzaStudioEdit(s,"sauce","berry-sauce");pizzaStudioEdit(s,"place",0);pizzaStudioEdit(s,"place",1);pizzaStudioEdit(s,"select","strawberry");pizzaStudioEdit(s,"place",5);return pizzaStudioSpeech(s).join(" ")==="This is my parfait. It has berry sauce. It has two scoops of vanilla ice cream and one strawberry."&&pizzaStudioCounts(s).reduce((n,o)=>n+o.count,0)===3;})()'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio("bento"),p=createPizzaStudio("pizza");if(s.slots.length!==6||s.sauce!==null||pizzaStudioEdit(s,"sauce","tomato-sauce")||pizzaStudioEdit(s,"select","vanilla"))return false;pizzaStudioEdit(s,"place",0);pizzaStudioEdit(s,"select","chicken");pizzaStudioEdit(s,"place",1);pizzaStudioEdit(s,"place",2);pizzaStudioEdit(s,"select","broccoli");pizzaStudioEdit(s,"place",5);if(pizzaStudioSpeech(s).join(" ")!=="This is my lunch box. It has one rice ball, two pieces of chicken, and one broccoli floret.")return false;pizzaStudioEdit(s,"undo");pizzaStudioEdit(s,"finish");return s.done&&s.slots[5]===null&&p.slots.every(x=>x===null)&&p.sauce==="tomato-sauce";})()'),true);
+ assert.equal(run('Object.values(STUDIO_SPECS).every(spec=>{const s=createPizzaStudio(spec.id);for(let i=0;i<spec.count;i++){pizzaStudioEdit(s,"select",spec.toppings[i%spec.toppings.length].id);pizzaStudioEdit(s,"place",i);}return pizzaStudioCounts(s).reduce((n,o)=>n+o.count,0)===spec.count&&pizzaStudioEdit(s,"finish")&&pizzaStudioEdit(s,"edit")&&pizzaStudioEdit(s,"clear")&&pizzaStudioEdit(s,"undo")&&s.slots.every(Boolean);})'),true);
+});
