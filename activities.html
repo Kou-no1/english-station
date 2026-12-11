@@ -505,6 +505,17 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 #detail .game-ui .memory-pairs span[data-matched=true]{background:#e4f4eb;border-color:#287d69}
 @media(min-width:700px){#detail .game-ui .memory-area{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media(max-width:360px){#detail .game-ui .listen-flow{gap:4px}#detail .game-ui .listen-flow-step{padding:4px 6px;font-size:16px}#detail .game-ui .memory-board{padding:5px}}
+/* A22: move the current option onto the active workbench. Tap/keyboard still work. */
+#detail .game-ui .creation-workbench [data-creation-grip]{display:flex;align-items:center;justify-content:center;min-width:0;min-height:52px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#detail .game-ui .creation-workbench [data-creation-grip] img{pointer-events:none;-webkit-user-drag:none}
+#detail .game-ui .creation-workbench .pair-preview[data-drop-ready=true]{outline:3px dashed #5689ac;outline-offset:-3px}
+#detail .game-ui .creation-workbench .pair-preview[data-drop-over=true]{outline:4px solid #267d69;outline-offset:-4px;background:#e4f4eb}
+#detail .game-ui .creation-workbench .options button[data-drag-source=true]{opacity:.5}
+.creation-drag-ghost{position:fixed;z-index:50;pointer-events:none;display:flex;align-items:center;justify-content:center;min-width:76px;min-height:76px;max-width:124px;max-height:124px;padding:7px;border:3px solid #175b86;border-radius:18px;background:#fff;box-shadow:0 6px 16px #183e5b44;transform:translate(-50%,-50%);overflow:hidden}
+.creation-drag-ghost img{max-width:96px;max-height:96px}
+.creation-drag-ghost .visual,.creation-drag-ghost .food-art,.creation-drag-ghost .picture-art{flex-shrink:0;max-width:96px;max-height:96px}
+#detail .game-ui .drop-hint{font-size:16px;font-weight:700;line-height:1.3;text-align:center;color:#31546b;margin:4px 0 0}
+@media(prefers-reduced-motion:reduce){.creation-drag-ghost{box-shadow:none}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -624,7 +635,7 @@ function renderCreationWorkbench(x,st,choices){
  if(!model)return choices;
  const role=st.stage==="send"?"sender":"receiver";
  const dots=progress.filled.map(f=>'<span class="'+(f?"filled":"")+'" aria-hidden="true">'+(f?"✓":"")+'</span>').join("");
- return '<div class="creation-workbench" data-workbench-kind="'+esc(model.kind)+'"><div class="pair-preview" data-live-parts="'+progress.picked+'" data-live-complete="'+progress.complete+'"><div class="live-progress"><span class="live-progress-label">作品</span><span class="live-progress-dots" role="img" aria-label="'+progress.total+'こ中'+progress.picked+'こ選んだ">'+dots+'</span></div>'+creationBoard(model,"作品",role)+'</div>'+choices+'</div>';
+ return '<div class="creation-workbench" data-workbench-kind="'+esc(model.kind)+'"><div class="pair-preview" data-live-parts="'+progress.picked+'" data-live-complete="'+progress.complete+'"><div class="live-progress"><span class="live-progress-label">作品</span><span class="live-progress-dots" role="img" aria-label="'+progress.total+'こ中'+progress.picked+'こ選んだ">'+dots+'</span></div>'+creationBoard(model,"作品",role)+'<p class="drop-hint"><span aria-hidden="true">👆 ↔ </span>タップ・はこぶ</p></div>'+choices+'</div>';
 }
 // Only animate a newly selected element. The state itself is never altered by motion.
 function animateCreationChoice(x,st){
@@ -749,7 +760,7 @@ function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
 function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
-function back(){const id=current?.id;clearPlayDock();cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
+function back(){const id=current?.id;clearCreationDrag();clearPlayDock();cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
 
 function routeBoard(map,view,sample=false){
  if(!map)return "";
@@ -1084,6 +1095,7 @@ function handoffVisual(to){
  return '<div class="handoff-visual" data-handoff-to="'+esc(to)+'" aria-label="'+esc(from+"さんから"+to+"さんに端末を渡す")+'">'+person(from)+'<div class="handoff-motion" aria-hidden="true"><span class="handoff-device">🔒</span><span class="handoff-arrow">→</span></div>'+person(to)+'</div>';
 }
 function renderDetail(focus=false){
+ clearCreationDrag();
  const x=current;if(!x)return;
  const head='<div class="exchange-top"><button type="button" data-action="back" aria-label="もどる">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
  let body="";
@@ -1099,7 +1111,7 @@ function renderDetail(focus=false){
  if(st==="send"||st==="receive"){
  const isSend=st==="send",selected=(isSend?exchange.sent:exchange.received)[i],o=selected===null?null:s.options[selected];
  body='<div class="pair-progress">'+turnBadge(isSend?sender:receiver,isSend?"えらぶ":"聞く")+track+'</div><div class="task"><div class="turn-task"><span class="turn-cue" aria-hidden="true">'+(isSend?"🤫":"👂")+'</span><h3 tabindex="-1" id="task-title">'+esc(s.cue||s.label)+'</h3></div><div class="pair-question"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"聞く")+'</div></div>';
- const choices='<div class="options'+(x.id==="room-designer"?" room-options":"")+'" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓</span>':'')+'</button>').join("")+'</div>';
+ const choices='<div class="options'+(x.id==="room-designer"?" room-options":"")+'" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+(CREATION_KINDS[x.id]?'<span data-creation-grip>'+visual(v)+'</span>':visual(v))+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓</span>':'')+'</button>').join("")+'</div>';
  body+=CREATION_KINDS[x.id]?renderCreationWorkbench(x,exchange,choices):choices;
  let answerModel="";
  if(isSend&&o){const answer=answerActivity(s,selected);answerModel+='<div class="selection-model"><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"聞く")+'</div></div>';}
@@ -1127,8 +1139,69 @@ function renderDetail(focus=false){
  configurePlayDock();
  if(focus){($("task-title")||$("detail-title")).focus({preventScroll:true});window.scrollTo(0,0);}
 }
+// One selection path for tap, keyboard and a completed drag. Never advances the role.
+function chooseActivityOption(choice){
+ if(!current||!exchange||!["send","receive"].includes(exchange.stage))return false;
+ const before=exchange[exchange.stage==="send"?"sent":"received"]?.[exchange.step];
+ if(!selectExchange(current,exchange,choice))return false;
+ cancelSound();renderDetail();
+ if(before!==choice&&CREATION_KINDS[current.id])animateCreationChoice(current,exchange);
+ $("detail").querySelector('[data-choice="'+choice+'"]')?.focus({preventScroll:true});
+ return true;
+}
+let creationDrag=null,suppressChoiceClick=false;
+function creationDropHit(rect,x,y){
+ return Number.isFinite(x)&&Number.isFinite(y)&&rect.width>0&&rect.height>0&&x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom;
+}
+function clearCreationDrag(){
+ const drag=creationDrag;creationDrag=null;
+ if(!drag)return;
+ if(drag.moved)suppressChoiceClick=true;
+ drag.ghost?.remove();
+ delete drag.button.dataset.dragSource;
+ delete drag.target.dataset.dropReady;delete drag.target.dataset.dropOver;
+ try{if(drag.button.hasPointerCapture(drag.pointerId))drag.button.releasePointerCapture(drag.pointerId);}catch{}
+}
+function currentCreationDrag(drag){
+ return !!drag&&current===drag.activity&&exchange===drag.exchange&&exchange?.stage===drag.stage&&exchange?.step===drag.step&&drag.button.isConnected&&drag.target.isConnected;
+}
+document.addEventListener("pointerdown",e=>{
+ if(creationDrag||!e.isPrimary||e.button!==0)return;
+ suppressChoiceClick=false;
+ const button=e.target.closest(".creation-workbench button[data-choice]");
+ if(!button||button.disabled||!current||!exchange||!CREATION_KINDS[current.id]||!["send","receive"].includes(exchange.stage))return;
+ const grip=button.querySelector("[data-creation-grip]"),target=button.closest(".creation-workbench")?.querySelector(".pair-preview");
+ if(!grip||!target||(e.pointerType==="touch"&&!grip.contains(e.target)))return;
+ creationDrag={pointerId:e.pointerId,button,grip,target,activity:current,exchange,stage:exchange.stage,step:exchange.step,choice:Number(button.dataset.choice),x:e.clientX,y:e.clientY,moved:false,ghost:null};
+ try{button.setPointerCapture(e.pointerId);}catch{}
+});
+document.addEventListener("pointermove",e=>{
+ const d=creationDrag;if(!d||e.pointerId!==d.pointerId)return;
+ if(!currentCreationDrag(d)){clearCreationDrag();return;}
+ if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return;
+ if(!d.moved){
+  d.moved=true;d.button.dataset.dragSource="true";d.target.dataset.dropReady="true";
+  d.ghost=document.createElement("div");d.ghost.className="creation-drag-ghost";d.ghost.setAttribute("aria-hidden","true");d.ghost.append(...[...d.grip.children].map(n=>n.cloneNode(true)));document.body.append(d.ghost);
+ }
+ if(e.cancelable)e.preventDefault();
+ d.ghost.style.left=e.clientX+"px";d.ghost.style.top=e.clientY+"px";
+ d.target.dataset.dropOver=String(creationDropHit(d.target.getBoundingClientRect(),e.clientX,e.clientY));
+},{passive:false});
+document.addEventListener("pointerup",e=>{
+ const d=creationDrag;if(!d||e.pointerId!==d.pointerId)return;
+ const accept=d.moved&&currentCreationDrag(d)&&creationDropHit(d.target.getBoundingClientRect(),e.clientX,e.clientY);
+ if(d.moved&&e.cancelable)e.preventDefault();
+ clearCreationDrag();
+ if(accept)chooseActivityOption(d.choice);
+});
+document.addEventListener("pointercancel",e=>{if(creationDrag?.pointerId===e.pointerId)clearCreationDrag();});
+document.addEventListener("lostpointercapture",e=>{if(creationDrag?.pointerId===e.pointerId)clearCreationDrag();});
+document.addEventListener("dragstart",e=>{if(e.target.closest(".creation-workbench [data-creation-grip]"))e.preventDefault();});
+window.addEventListener("blur",clearCreationDrag);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&creationDrag)clearCreationDrag();});
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(suppressChoiceClick&&e.detail>0&&b.dataset.choice!==undefined){suppressChoiceClick=false;e.preventDefault();return;}
  if(b.dataset.mode){setLibraryMode(b.dataset.mode);return;}
  if(b.dataset.theme!==undefined){selectTheme(b.dataset.theme);return;}
  if(b.dataset.themeAction==="expand"&&libraryMode==="child"){themeExpanded=true;selectedTheme="";playType="all";filters.grade="";$("grade-filter").open=false;document.querySelectorAll("#play-types button").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.playType==="all")));chips();renderCards();$("theme-grid").querySelector("button")?.focus();return;}
@@ -1142,7 +1215,7 @@ document.addEventListener("click",e=>{
  if(handleSoloButton(b))return;
  if(handleShopButton(b))return;
  if(handleRouteButton(b))return;
- if(b.dataset.choice!==undefined&&current&&exchange){const before=exchange[exchange.stage==="send"?"sent":"received"]?.[exchange.step],choice=Number(b.dataset.choice);if(selectExchange(current,exchange,choice)){cancelSound();renderDetail();if(before!==choice&&CREATION_KINDS[current.id])animateCreationChoice(current,exchange);$("detail").querySelector('[data-choice="'+b.dataset.choice+'"]')?.focus({preventScroll:true});}return;}
+ if(b.dataset.choice!==undefined&&current&&exchange){chooseActivityOption(Number(b.dataset.choice));return;}
  if(!current)return;
  switch(b.dataset.action){
  case "back":back();break;
