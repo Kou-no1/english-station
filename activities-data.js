@@ -2225,7 +2225,7 @@ function activeCreation(x,st){
 // Fixed, front-facing spatial scenes. Percent coordinates use the same reference frame for choices and creations.
 // Each panel has one object; panels are separate, so no placements can overlap other objects.
 const ROOM_SCENES=Object.freeze({
- table:{label:"つくえとボール",object:"ball",positions:{on:{x:50,y:39},under:{x:50,y:72},next:{x:87,y:72}}},
+ table:{label:"つくえとボール",object:"ball",positions:{on:{x:50,y:35},under:{x:50,y:71},next:{x:87,y:71}}},
  chair:{label:"いすと本",object:"book",positions:{on:{x:50,y:44},under:{x:50,y:74},next:{x:86,y:74}}},
  box:{label:"箱とロボット",object:"robot",positions:{in:{x:50,y:49},left:{x:13,y:68},right:{x:87,y:68}}}
 });

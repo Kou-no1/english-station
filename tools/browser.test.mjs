@@ -446,6 +446,7 @@ try {
     await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=room-designer]").click()');
     assert.equal(await evaluate('document.querySelectorAll("#detail [data-choice] .room-scene").length===3 && document.querySelector("#detail .room-layout .room-object")===null && document.documentElement.scrollWidth<=innerWidth'),true);
     assert.equal(await evaluate('[...document.querySelectorAll("#detail [data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
+    assert.equal(await evaluate('(()=>{const scenes=[...document.querySelectorAll("#detail [data-choice] .room-scene")];const rect=e=>e.getBoundingClientRect();if(!scenes.every(s=>rect(s).width>20&&rect(s).height>15&&rect(s.querySelector(".room-object")).height>2))return false;const [on,under,next]=scenes;return rect(on.querySelector(".room-object")).bottom<=rect(on.querySelector(".room-table-top")).top+2&&rect(under.querySelector(".room-object")).top>=rect(under.querySelector(".room-table-top")).bottom-2&&rect(next.querySelector(".room-object")).left>rect(next.querySelector(".room-table-top")).right;})()'),true);
     for(let i=0;i<3;i++){
       await evaluate('document.querySelector("#detail [data-choice=\\"0\\"]").click()');
       assert.equal(await evaluate('document.querySelectorAll("#detail [data-owner=sender] .room-object").length===exchange.step+1'),true);

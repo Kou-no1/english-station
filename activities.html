@@ -43,7 +43,7 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 
 /* Spatial language: the same front-view mini-scene is used in selection, live work and comparison. */
 .room-panel{width:100%;min-width:0}
-.room-scene{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border:1px solid #aabfce;border-radius:11px;background:linear-gradient(to bottom,#eaf2fa 0 82%,#d7e5ec 82% 100%);isolation:isolate}
+.room-scene{display:block;position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border:1px solid #aabfce;border-radius:11px;background:linear-gradient(to bottom,#eaf2fa 0 82%,#d7e5ec 82% 100%);isolation:isolate}
 .room-furniture,.room-object,.room-scene span{position:absolute;display:block;box-sizing:border-box}
 .room-table-top{left:24%;top:46%;width:52%;height:7%;background:#c28c59;border:1px solid #825b36;border-radius:3px;z-index:2}
 .room-table-leg{top:53%;height:29%;width:5%;background:#a7754c;border:1px solid #825b36;z-index:1}.room-table-leg.a{left:28%}.room-table-leg.b{left:67%}
@@ -62,7 +62,7 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .room-layout{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
 .room-caption{display:block;text-align:center;font-size:.74rem;font-weight:700;color:#385a71;margin-top:2px;overflow-wrap:anywhere}
 .options.room-options button{min-width:0;min-height:112px;gap:6px}.options.room-options .room-scene{width:min(100%,175px)}.options.room-options button strong{font-size:.94rem}.options.room-options button small{font-size:.9rem}
-.room-choice-preview{width:100%;max-width:150px}.compare .room-choice-preview{width:100%;max-width:130px}.compare .room-choice-preview .room-scene{width:100%}
+.room-choice-preview{display:block;width:100%;max-width:150px}.compare .room-choice-preview{width:100%;max-width:130px}.compare .room-choice-preview .room-scene{width:100%}
 .creation[data-creation=room] .creation-stage{padding:4px 0;min-height:0}
 .creation-compare .room-layout{grid-template-columns:1fr;gap:5px;max-width:180px}.creation-compare .room-layout .room-scene{max-width:150px;margin:auto}
 .card-preview .room-layout .room-caption{display:none}
