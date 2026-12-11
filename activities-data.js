@@ -5830,3 +5830,47 @@ function pictureCardSource(id){
  if(extra.length||!Object.hasOwn(PICTURE_CARD_GROUPS,group)||!Object.hasOwn(PICTURE_CARD_GROUPS[group],key))return "";
  return '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><ellipse cx="64" cy="118" rx="46" ry="5" fill="#243a50" opacity=".10"/>'+PICTURE_CARD_GROUPS[group][key]+'</svg>';
 }
+
+
+// A23: independent free pizza studio. No profile, pair exchange or persistent data.
+const STUDIO_TOPPINGS=Object.freeze([
+ {id:"tomato",ja:"トマト",word:"tomato",one:"tomato slice",many:"tomato slices"},
+ {id:"mushroom",ja:"マッシュルーム",word:"mushroom",one:"mushroom",many:"mushrooms"},
+ {id:"olive",ja:"オリーブ",word:"olive",one:"olive",many:"olives"},
+ {id:"chicken",ja:"チキン",word:"chicken",one:"piece of chicken",many:"pieces of chicken"},
+ {id:"broccoli",ja:"ブロッコリー",word:"broccoli",one:"broccoli floret",many:"broccoli florets"},
+ {id:"carrot",ja:"にんじん",word:"carrot",one:"carrot slice",many:"carrot slices"}
+].map(Object.freeze));
+const STUDIO_SAUCES=Object.freeze([
+ {id:"tomato-sauce",en:"tomato sauce",ja:"トマトソース",color:"#df8060"},
+ {id:"white-sauce",en:"white sauce",ja:"ホワイトソース",color:"#f6e9bd"},
+ {id:"basil-sauce",en:"basil sauce",ja:"バジルソース",color:"#9ebc78"}
+].map(Object.freeze));
+function pizzaStudioTopping(id){return STUDIO_TOPPINGS.find(o=>o.id===id)||null;}
+function pizzaStudioSauce(id){return STUDIO_SAUCES.find(o=>o.id===id)||null;}
+function createPizzaStudio(){return {sauce:"tomato-sauce",slots:Array(9).fill(null),selected:"tomato",history:[],done:false,voice:true};}
+function pizzaStudioEdit(s,action,value){
+ if(!s)return false;
+ if(action==="voice"){s.voice=!s.voice;return true;}
+ if(action==="edit"&&s.done){s.done=false;return true;}
+ if(s.done)return false;
+ if(action==="select"&&(value===null||pizzaStudioTopping(value))){s.selected=value;return true;}
+ if(action==="finish"){if(!s.slots.some(Boolean))return false;s.done=true;return true;}
+ if(action==="undo"){
+  const last=s.history.pop();if(!last)return false;s.sauce=last.sauce;s.slots=last.slots;return true;
+ }
+ const remember=()=>{s.history.push({sauce:s.sauce,slots:s.slots.slice()});if(s.history.length>40)s.history.shift();};
+ if(action==="sauce"&&pizzaStudioSauce(value)&&s.sauce!==value){remember();s.sauce=value;return true;}
+ if(action==="place"&&Number.isInteger(value)&&value>=0&&value<s.slots.length&&s.slots[value]!==s.selected){remember();s.slots[value]=s.selected;return true;}
+ if(action==="clear"&&s.slots.some(Boolean)){remember();s.slots.fill(null);return true;}
+ return false;
+}
+function pizzaStudioCounts(s){
+ return STUDIO_TOPPINGS.map(o=>({...o,count:s.slots.filter(id=>id===o.id).length})).filter(o=>o.count>0);
+}
+function pizzaStudioSpeech(s){
+ const sauce=pizzaStudioSauce(s.sauce),counts=pizzaStudioCounts(s),numbers=["zero","one","two","three","four","five","six","seven","eight","nine"];
+ const pieces=counts.map(o=>numbers[o.count]+" "+(o.count===1?o.one:o.many));
+ const list=pieces.length>2?pieces.slice(0,-1).join(", ")+", and "+pieces.at(-1):pieces.join(" and ");
+ return ["This is my pizza.","It has "+sauce.en+".",...(list?["It has "+list+"."]:[])];
+}
