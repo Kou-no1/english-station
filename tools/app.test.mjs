@@ -1052,15 +1052,15 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
 
-test('classroom catalog has 49 unique original guide/link/pair/route/shop/solo/mini entries with useful filters',()=>{
+test('classroom catalog has 54 unique original guide/link/pair/route/shop/solo/mini entries with useful filters',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('ACTIVITY_CATALOG.length'),49);
- assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),49);
- assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),16);
+ assert.equal(run('ACTIVITY_CATALOG.length'),54);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),54);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),18);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="route").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="shop").length'),2);
- assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="solo").length'),6);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="solo").length'),9);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="mini").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="guide").length'),20);
  assert.equal(run('findActivities({grade:4,query:"食べ物",mode:"ペア端末",time:10}).some(x=>x.id==="salad")'),true);
@@ -1097,7 +1097,7 @@ test('child exchange moves one secret at a time, blocks incomplete answers, and 
 test('construction models use exact selections for all eight activities and do not expose the secret in the receiving role',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('Object.keys(CREATION_KINDS).length'),8);
+ assert.equal(run('Object.keys(CREATION_KINDS).length'),10);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id);let checked=0;for(let i=0;i<x.slots[0].options.length;i++)for(let j=0;j<x.slots[1].options.length;j++)for(let k=0;k<x.slots[2].options.length;k++){const values=[i,j,k],m=creationModel(x,values);if(!m.complete||m.parts.some((p,n)=>p.option!==x.slots[n].options[values[n]]))return false;if(id==="badge"&&m.count!==Number(x.slots[2].options[k].ja))return false;if(id==="smoothie"&&m.count!==Number(x.slots[1].options[j].ja))return false;checked++;}return checked>0;})'),true);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id),st=createExchange(x);selectExchange(x,st,1);if(activeCreation(x,st).parts[0].option!==x.slots[0].options[1])return false;advanceExchange(x,st);if(activeCreation(x,st)!==null)return false;advanceExchange(x,st);if(activeCreation(x,st).parts.some(p=>p.option!==null))return false;selectExchange(x,st,0);return activeCreation(x,st).parts[0].option===x.slots[0].options[0]&&st.sent[0]===1;})'),true);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id);return creationModel(x,CREATION_SAMPLES[id]).complete&&!creationModel(x,[null,null,null]).complete&&creationModel(x,[99,null,null]).parts[0].option===null;})'),true);
@@ -1148,12 +1148,12 @@ test('shop activities use valid prices, guaranteed affordable options, and the s
 });
 
 
-test('six short solo activities have 86 items, distinct pictures, fair answer choices and complementary six-item rounds',()=>{
+test('nine short solo activities have 111 items, distinct pictures, fair answer choices and complementary six-item rounds',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('Object.values(SOLO_GAMES).reduce((n,s)=>n+s.items.length,0)'),86);
+ assert.equal(run('Object.values(SOLO_GAMES).reduce((n,s)=>n+s.items.length,0)'),111);
  assert.equal(run('Object.keys(SOLO_GAMES).every(id=>findActivities({mode:"個人"}).some(x=>x.id===id))'),true);
- assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const a=createSoloGame(s),b=createSoloGame(s,6);return a.ids.length===6&&b.ids.length===6&&new Set([...a.ids,...b.ids]).size===12&&new Set(s.items.map(o=>JSON.stringify(o.visual))).size===s.items.length&&s.items.every(item=>{const g=createSoloGame(s,0,[item.id]);const opts=soloChoices(s,g);return opts.length===4&&new Set(opts.map(o=>o.id)).size===4&&opts.filter(o=>o.id===item.id).length===1;});})'),true);
+ assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const a=createSoloGame(s),b=createSoloGame(s,soloNextOffset(s,a));return a.ids.length===Math.min(6,s.items.length)&&b.ids.length===(s.items.length<=6?s.items.length:Math.min(6,s.items.length-6))&&new Set([...a.ids,...b.ids]).size===Math.min(12,s.items.length)&&new Set(s.items.map(o=>JSON.stringify(o.visual))).size===s.items.length&&s.items.every(item=>{const g=createSoloGame(s,0,[item.id]);const opts=soloChoices(s,g);return opts.length===4&&new Set(opts.map(o=>o.id)).size===4&&opts.filter(o=>o.id===item.id).length===1;});})'),true);
  assert.equal(run('(()=>{const s=SOLO_GAMES["shape-signal"];return s.items.every(item=>{const g=createSoloGame(s,0,[item.id]),v=item.visual,others=soloChoices(s,g).filter(x=>x.id!==item.id);return others.some(x=>x.visual.color===v.color&&x.visual.shape!==v.shape)&&others.some(x=>x.visual.color!==v.color&&x.visual.shape===v.shape);});})()'),true);
  assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const g=createSoloGame(s);for(let i=0;i<g.ids.length;i++){const item=soloCurrent(s,g);if(!g.ready&&selectSolo(s,g,item.id))return false;if(nextSolo(s,g)||!soloReady(g))return false;const wrong=soloChoices(s,g).find(x=>x.id!==item.id);if(selectSolo(s,g,wrong.id)||g.correct||!g.missed.includes(item.id)||selectSolo(s,g,"missing")||!selectSolo(s,g,item.id)||selectSolo(s,g,wrong.id)||!nextSolo(s,g))return false;}return g.stage==="done"&&g.missed.length===6&&createSoloGame(s,0,g.missed).ids.length===6;})'),true);
  assert.equal(run('(()=>{const s=SOLO_GAMES["food-listener"],g=createSoloGame(s);return !g.ready&&soloHint(g,true)&&g.ready&&g.hint&&g.audioFallback&&selectSolo(s,g,g.ids[0])&&nextSolo(s,g)&&!g.ready&&!g.hint&&!g.audioFallback;})()'),true);
@@ -1162,7 +1162,7 @@ test('six short solo activities have 86 items, distinct pictures, fair answer ch
 
 test('each six-item solo round distributes correct choices across all four positions',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
- assert.equal(vm.runInContext('Object.values(SOLO_GAMES).every(s=>[0,6].every(offset=>{const g=createSoloGame(s,offset),positions=[];for(let i=0;i<6;i++){positions.push(soloChoices(s,g).findIndex(x=>x.id===soloCurrent(s,g).id));soloReady(g);selectSolo(s,g,soloCurrent(s,g).id);nextSolo(s,g);}return new Set(positions).size===4;}))',c),true);
+ assert.equal(vm.runInContext('Object.values(SOLO_GAMES).every(s=>[0,6].filter(offset=>offset<s.items.length).every(offset=>{const g=createSoloGame(s,offset),positions=[];for(let i=0;i<g.ids.length;i++){positions.push(soloChoices(s,g).findIndex(x=>x.id===soloCurrent(s,g).id));soloReady(g);selectSolo(s,g,soloCurrent(s,g).id);nextSolo(s,g);}return new Set(positions).size===Math.min(4,g.ids.length);}))',c),true);
 });
 
 
@@ -1191,4 +1191,19 @@ test('clock, alphabet and animal-clue games cover 50 items with unique options a
  assert.equal(run('(()=>{const s=SOLO_GAMES["alphabet-finder"];let offset=0,all=[];const sizes=[];for(let i=0;i<5;i++){const g=createSoloGame(s,offset);all.push(...g.ids);sizes.push(g.ids.length);offset=soloNextOffset(s,g);}return sizes.join(",")==="6,6,6,6,2"&&offset===0&&new Set(all).size===26&&s.items.map(o=>o.en).join("")==="ABCDEFGHIJKLMNOPQRSTUVWXYZ"&&s.items.every(o=>soloPrompt(o)==="Find the letter "+o.en+".");})()'),true);
  assert.equal(run('(()=>{const s=SOLO_GAMES["animal-clues"];return s.items.every(item=>{const g=createSoloGame(s,0,[item.id]),choices=soloChoices(s,g);return choices.length===4&&new Set(choices.map(o=>o.id)).size===4&&choices.some(o=>o.id===item.id)&&item.distractors.every(id=>id!==item.id&&choices.some(o=>o.id===id))&&soloPrompt(item)===item.prompt&&item.explanation.length>0;});})()'),true);
  assert.equal(run('["clock-listener","alphabet-finder","animal-clues"].every(id=>findActivities({mode:"個人",skill:"聞く",time:5}).some(x=>x.id===id))'),true);
+});
+
+
+test('calendar and weather activities cover all seven days, twelve months and six weather states without repeated distractors',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('["weekday-signal","month-signal","weather-signal"].every(id=>{const s=SOLO_GAMES[id];let off=0;const seen=[];do{const g=createSoloGame(s,off);seen.push(...g.ids);off=soloNextOffset(s,g);}while(off!==0);return seen.length===s.items.length&&new Set(seen).size===s.items.length&&s.items.every(item=>{const g=createSoloGame(s,0,[item.id]),options=soloChoices(s,g);return options.length===4&&new Set(options.map(x=>x.id)).size===4&&options.some(x=>x.id===item.id);});})'),true);
+ assert.equal(run('SOLO_GAMES["weekday-signal"].items.map(x=>x.en).join(",")==="Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday" && SOLO_GAMES["month-signal"].items.map(x=>x.visual.value).join(",")==="1,2,3,4,5,6,7,8,9,10,11,12" && SOLO_GAMES["weather-signal"].items.length===6'),true);
+ assert.equal(run('(()=>{const s=SOLO_GAMES["weekday-signal"],g=createSoloGame(s,6);return g.ids.length===1&&g.ids[0]==="weekday-6"&&soloNextOffset(s,g)===0;})()'),true);
+});
+test('birthday and routine creation data support every combination without invalid dates or sharing personal records',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="birthday-card-maker");let n=0;for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let d=0;d<3;d++){const m=creationModel(x,[a,b,d]);if(!m.complete||m.parts[0].option.visual.value<1||m.parts[0].option.visual.value>12||m.parts[1].option.visual.value<1||m.parts[1].option.visual.value>28)return false;n++;}return n===48;})()'),true);
+ assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="daily-life-card");return x.slots.length===3&&x.slots.every(s=>s.options.length===3&&s.options.every((o,i)=>answerActivity(s,i)==="I "+o.en+"."));})()'),true);
 });

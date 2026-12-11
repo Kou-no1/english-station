@@ -394,13 +394,13 @@ try {
   // Offline classroom navigation is separate from the cached main app.
   await call('Page.navigate',{url:siteUrl+'activities.html'});
   await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
-  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),29);
+  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),34);
   assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
-    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<49'),true);
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<54'),true);
     await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
     assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -559,7 +559,7 @@ try {
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
     await evaluate('document.querySelector("[data-play-type=solo]").click()');
-    assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length===8 && !!document.querySelector("#cards [data-open=food-listener]")'),true);
+    assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length===11 && !!document.querySelector("#cards [data-open=food-listener]")'),true);
     for(const id of ["food-listener","shape-signal","school-picture"]){
       await evaluate('openCard('+JSON.stringify(id)+')');
       assert.equal(await evaluate('soloGame.stage==="play" && document.querySelectorAll("#detail [data-solo-choice]").length===4 && document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("#detail [data-solo-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -586,7 +586,7 @@ try {
       await evaluate('back()');
     }
     await evaluate('document.querySelector("[data-play-type=pair]").click()');
-    assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length===21 && !document.querySelector("#cards [data-open=food-listener]")'),true);
+    assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length===23 && !document.querySelector("#cards [data-open=food-listener]")'),true);
     await evaluate('document.querySelector("[data-play-type=all]").click()');
   }
   // New mini-games: full bingo and all six memory pairs at each supported width.
@@ -645,6 +645,38 @@ try {
         await evaluate('document.querySelector("#detail [data-solo-action=repeat]").click()');
         assert.equal(await evaluate('soloGame.offset===0 && soloGame.ids[0]==="letter-a"'),true);
       }
+      await evaluate('back()');
+    }
+  }
+  // Calendar/weather games and the two new information-gap creation activities.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const id of ["weekday-signal","month-signal","weather-signal"]){
+      await evaluate('openCard('+JSON.stringify(id)+')');
+      assert.equal(await evaluate('soloGame.stage==="play" && document.querySelectorAll("#detail [data-solo-choice]").length===4 && document.documentElement.scrollWidth<=innerWidth'),true);
+      for(let i=0;i<6;i++){
+        await evaluate('document.querySelector("#detail [data-solo-action=hint]").click();[...document.querySelectorAll("#detail [data-solo-choice]")].find(b=>b.dataset.soloChoice===soloCurrent(SOLO_GAMES[current.id],soloGame).id).click();document.querySelector("#detail [data-solo-action=next]").click()');
+      }
+      assert.equal(await evaluate('soloGame.stage==="done"'),true);
+      await evaluate('document.querySelector("#detail [data-solo-action=repeat]").click()');
+      assert.equal(await evaluate('soloGame.ids.length==='+ (id==="weekday-signal"?1:6)+' && document.documentElement.scrollWidth<=innerWidth'),true);
+      await evaluate('back()');
+    }
+    for(const id of ["birthday-card-maker","daily-life-card"]){
+      await evaluate('openCard('+JSON.stringify(id)+')');
+      assert.equal(await evaluate('!!document.querySelector("#detail [data-owner=sender]") && document.documentElement.scrollWidth<=innerWidth'),true);
+      for(let i=0;i<3;i++){
+        await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click();document.querySelector("#detail [data-action=advance]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail [data-creation]")'),true);
+        await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail [data-owner=sender]") && !!document.querySelector("#detail [data-owner=receiver]")'),true);
+        await evaluate('document.querySelector("#detail [data-choice=\\"0\\"]").click();document.querySelector("#detail [data-action=advance]").click()');
+        if(i<2)await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+      }
+      assert.equal(await evaluate('exchange.stage==="done" && document.querySelectorAll(".creation-compare [data-creation]").length===2 && document.documentElement.scrollWidth<=innerWidth'),true);
+      if(id==="birthday-card-maker")assert.equal(await evaluate('document.querySelector(".creation-compare [data-owner=sender] .birthday-build").dataset.month==="4" && document.querySelector(".creation-compare [data-owner=sender] .birthday-build").dataset.day==="8" && document.querySelector(".creation-compare [data-owner=receiver] .birthday-build").dataset.month==="1"'),true);
+      if(id==="daily-life-card")assert.equal(await evaluate('[...document.querySelectorAll(".creation-compare [data-owner=sender] .routine-panel")].map(e=>e.dataset.activity).join(",")==="brush my teeth,do my homework,take a bath"'),true);
+      if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"calendar-pair-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
       await evaluate('back()');
     }
   }

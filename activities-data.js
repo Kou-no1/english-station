@@ -2948,6 +2948,358 @@ const ACTIVITY_CATALOG=[
       "最大6問で1回分。次のセットや聞き違えた問題だけでも練習できる。"
     ],
     "support": "学年は独自のおすすめ。時間制限・減点なし。文字ヒント利用時は聞き取りだけの練習とは区別する。絵の候補で一つに絞れる特徴を用いる。専門家校閲は未実施。"
+  },
+  {
+    "id": "weekday-signal",
+    "grade": 4,
+    "title": "曜日のえいご信号",
+    "topic": "曜日・日付・聞く・リスニング・Monday・day",
+    "goal": "英語で聞いた曜日と同じ曜日カードを選ぶ。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "It's Monday.",
+      "It's Tuesday.",
+      "It's Wednesday.",
+      "It's Thursday.",
+      "It's Friday.",
+      "It's Saturday.",
+      "It's Sunday."
+    ],
+    "prep": "1人で端末1台。音声を聞けないときは文字ヒントを使う。",
+    "steps": [
+      "「英語を聞く」を押して英語を聞こう。",
+      "4つのカードから同じ曜日・月・天気を選ぼう。何度でも聞き直せる。",
+      "最大6問で1回。次のセットや聞き違えたカードだけも練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。時間制限や減点なし。天気は架空の場面であり、実際の予報や現在地を取得しない。曜日・月は短い日本語とカレンダー表示で補助。"
+  },
+  {
+    "id": "month-signal",
+    "grade": 5,
+    "title": "月のカレンダー探検",
+    "topic": "月・日付・誕生日・聞く・リスニング・January・month",
+    "goal": "英語で聞いた月をカレンダーの絵から探す。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "It's January.",
+      "It's February.",
+      "It's March.",
+      "It's April.",
+      "It's May.",
+      "It's June.",
+      "It's July.",
+      "It's August.",
+      "It's September.",
+      "It's October.",
+      "It's November.",
+      "It's December."
+    ],
+    "prep": "1人で端末1台。音声を聞けないときは文字ヒントを使う。",
+    "steps": [
+      "「英語を聞く」を押して英語を聞こう。",
+      "4つのカードから同じ曜日・月・天気を選ぼう。何度でも聞き直せる。",
+      "最大6問で1回。次のセットや聞き違えたカードだけも練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。時間制限や減点なし。天気は架空の場面であり、実際の予報や現在地を取得しない。曜日・月は短い日本語とカレンダー表示で補助。"
+  },
+  {
+    "id": "weather-signal",
+    "grade": 4,
+    "title": "お天気キャスター",
+    "topic": "天気・聞く・リスニング・weather・sunny・rainy",
+    "goal": "英語の天気を聞いて同じ天気の絵を探す。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "It's sunny.",
+      "It's cloudy.",
+      "It's rainy.",
+      "It's snowy.",
+      "It's windy.",
+      "It's foggy."
+    ],
+    "prep": "1人で端末1台。音声を聞けないときは文字ヒントを使う。",
+    "steps": [
+      "「英語を聞く」を押して英語を聞こう。",
+      "4つのカードから同じ曜日・月・天気を選ぼう。何度でも聞き直せる。",
+      "最大6問で1回。次のセットや聞き違えたカードだけも練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。時間制限や減点なし。天気は架空の場面であり、実際の予報や現在地を取得しない。曜日・月は短い日本語とカレンダー表示で補助。"
+  },
+  {
+    "id": "birthday-card-maker",
+    "grade": 5,
+    "title": "たんじょうびカード工房",
+    "topic": "誕生日・月・日付・序数・プレゼント・birthday",
+    "goal": "英語で架空の誕生日とプレゼントを聞き、カードを完成させる。",
+    "slots": [
+      {
+        "label": "誕生月",
+        "q": "What month is your birthday?",
+        "cue": "たんじょうびは何月？",
+        "pattern": "It's in {x}.",
+        "options": [
+          {
+            "en": "January",
+            "ja": "1月",
+            "visual": {
+              "kind": "month",
+              "value": 1
+            }
+          },
+          {
+            "en": "April",
+            "ja": "4月",
+            "visual": {
+              "kind": "month",
+              "value": 4
+            }
+          },
+          {
+            "en": "July",
+            "ja": "7月",
+            "visual": {
+              "kind": "month",
+              "value": 7
+            }
+          },
+          {
+            "en": "October",
+            "ja": "10月",
+            "visual": {
+              "kind": "month",
+              "value": 10
+            }
+          }
+        ]
+      },
+      {
+        "label": "日にち",
+        "q": "What day of the month is your birthday?",
+        "cue": "何日かな？",
+        "pattern": "It's on the {x}.",
+        "options": [
+          {
+            "en": "first",
+            "ja": "1日",
+            "visual": {
+              "kind": "day-date",
+              "value": 1
+            }
+          },
+          {
+            "en": "eighth",
+            "ja": "8日",
+            "visual": {
+              "kind": "day-date",
+              "value": 8
+            }
+          },
+          {
+            "en": "fifteenth",
+            "ja": "15日",
+            "visual": {
+              "kind": "day-date",
+              "value": 15
+            }
+          },
+          {
+            "en": "twenty-second",
+            "ja": "22日",
+            "visual": {
+              "kind": "day-date",
+              "value": 22
+            }
+          }
+        ]
+      },
+      {
+        "label": "プレゼント",
+        "q": "What do you want for your birthday?",
+        "cue": "どんなプレゼントがいい？",
+        "pattern": "I want {x}.",
+        "options": [
+          {
+            "en": "a book",
+            "ja": "本",
+            "visual": {
+              "kind": "symbol",
+              "value": "📘"
+            }
+          },
+          {
+            "en": "a ball",
+            "ja": "ボール",
+            "visual": {
+              "kind": "symbol",
+              "value": "⚽"
+            }
+          },
+          {
+            "en": "a toy car",
+            "ja": "おもちゃの車",
+            "visual": {
+              "kind": "symbol",
+              "value": "🚗"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。質問と答えのお手本を先に聞いてみる。",
+    "steps": [
+      "Aさんがひみつのカードを1つ選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんは英語で質問し、Aさんの答えを聞いてカードを選ぶ。",
+      "3枚そろえたら二人で完成したカードを見くらべる。",
+      "役割を交代して遊ぶ。"
+    ],
+    "support": "英語を使って相手に伝えることが目標。短い返答や聞き直しも認める。架空の人物の誕生日・生活を使い、実際の誕生日・生活習慣・個人情報は入力しない。学年は独自のおすすめ。"
+  },
+  {
+    "id": "daily-life-card",
+    "grade": 5,
+    "title": "一日の生活カード",
+    "topic": "日常生活・一日・朝・放課後・夜・daily routine",
+    "goal": "架空の一日の行動を英語で聞き、生活カードをそろえる。",
+    "slots": [
+      {
+        "label": "朝",
+        "q": "What do you do in the morning?",
+        "cue": "朝は何をする？",
+        "pattern": "I {x}.",
+        "options": [
+          {
+            "en": "eat breakfast",
+            "ja": "朝ごはんを食べる",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍞"
+            }
+          },
+          {
+            "en": "brush my teeth",
+            "ja": "歯をみがく",
+            "visual": {
+              "kind": "symbol",
+              "value": "🪥"
+            }
+          },
+          {
+            "en": "read a book",
+            "ja": "本を読む",
+            "visual": {
+              "kind": "symbol",
+              "value": "📖"
+            }
+          }
+        ]
+      },
+      {
+        "label": "放課後",
+        "q": "What do you do after school?",
+        "cue": "放課後は何をする？",
+        "pattern": "I {x}.",
+        "options": [
+          {
+            "en": "play soccer",
+            "ja": "サッカーをする",
+            "visual": {
+              "kind": "symbol",
+              "value": "⚽"
+            }
+          },
+          {
+            "en": "do my homework",
+            "ja": "宿題をする",
+            "visual": {
+              "kind": "symbol",
+              "value": "✏️"
+            }
+          },
+          {
+            "en": "draw pictures",
+            "ja": "絵をかく",
+            "visual": {
+              "kind": "symbol",
+              "value": "🎨"
+            }
+          }
+        ]
+      },
+      {
+        "label": "夜",
+        "q": "What do you do in the evening?",
+        "cue": "夜は何をする？",
+        "pattern": "I {x}.",
+        "options": [
+          {
+            "en": "eat dinner",
+            "ja": "夕ごはんを食べる",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍚"
+            }
+          },
+          {
+            "en": "take a bath",
+            "ja": "おふろに入る",
+            "visual": {
+              "kind": "symbol",
+              "value": "🛁"
+            }
+          },
+          {
+            "en": "listen to music",
+            "ja": "音楽を聞く",
+            "visual": {
+              "kind": "symbol",
+              "value": "🎵"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。質問と答えのお手本を先に聞いてみる。",
+    "steps": [
+      "Aさんがひみつのカードを1つ選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんは英語で質問し、Aさんの答えを聞いてカードを選ぶ。",
+      "3枚そろえたら二人で完成したカードを見くらべる。",
+      "役割を交代して遊ぶ。"
+    ],
+    "support": "英語を使って相手に伝えることが目標。短い返答や聞き直しも認める。架空の人物の誕生日・生活を使い、実際の誕生日・生活習慣・個人情報は入力しない。学年は独自のおすすめ。"
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -2995,8 +3347,8 @@ function reviewExchange(state){if(state?.stage!=="handoff"&&state?.stage!=="rece
 
 
 // Construction previews use only the selections of the active role, never the other person's secret.
-const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch","room-designer":"room","parfait-shop":"parfait","pizza-shop":"pizza","bento-maker":"bento"});
-const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1]),"room-designer":Object.freeze([0,1,0]),"parfait-shop":Object.freeze([0,1,2]),"pizza-shop":Object.freeze([0,1,3]),"bento-maker":Object.freeze([0,1,0])});
+const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch","room-designer":"room","parfait-shop":"parfait","pizza-shop":"pizza","bento-maker":"bento","birthday-card-maker":"birthday","daily-life-card":"routine"});
+const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1]),"room-designer":Object.freeze([0,1,0]),"parfait-shop":Object.freeze([0,1,2]),"pizza-shop":Object.freeze([0,1,3]),"bento-maker":Object.freeze([0,1,0]),"birthday-card-maker":Object.freeze([1,2,0]),"daily-life-card":Object.freeze([0,1,2])});
 function creationModel(x,indices){
  const kind=CREATION_KINDS[x?.id];
  if(!kind||!Array.isArray(indices)||indices.length!==x.slots.length)return null;
@@ -4124,6 +4476,274 @@ const SOLO_GAMES={
         }
       }
     ]
+  },
+  "weekday-signal": {
+    "type": "listen",
+    "taskTitle": "今日は何曜日かな？",
+    "items": [
+      {
+        "id": "weekday-0",
+        "en": "Monday",
+        "prompt": "It's Monday.",
+        "ja": "月曜日",
+        "visual": {
+          "kind": "weekday",
+          "value": "月"
+        }
+      },
+      {
+        "id": "weekday-1",
+        "en": "Tuesday",
+        "prompt": "It's Tuesday.",
+        "ja": "火曜日",
+        "visual": {
+          "kind": "weekday",
+          "value": "火"
+        }
+      },
+      {
+        "id": "weekday-2",
+        "en": "Wednesday",
+        "prompt": "It's Wednesday.",
+        "ja": "水曜日",
+        "visual": {
+          "kind": "weekday",
+          "value": "水"
+        }
+      },
+      {
+        "id": "weekday-3",
+        "en": "Thursday",
+        "prompt": "It's Thursday.",
+        "ja": "木曜日",
+        "visual": {
+          "kind": "weekday",
+          "value": "木"
+        }
+      },
+      {
+        "id": "weekday-4",
+        "en": "Friday",
+        "prompt": "It's Friday.",
+        "ja": "金曜日",
+        "visual": {
+          "kind": "weekday",
+          "value": "金"
+        }
+      },
+      {
+        "id": "weekday-5",
+        "en": "Saturday",
+        "prompt": "It's Saturday.",
+        "ja": "土曜日",
+        "visual": {
+          "kind": "weekday",
+          "value": "土"
+        }
+      },
+      {
+        "id": "weekday-6",
+        "en": "Sunday",
+        "prompt": "It's Sunday.",
+        "ja": "日曜日",
+        "visual": {
+          "kind": "weekday",
+          "value": "日"
+        }
+      }
+    ]
+  },
+  "month-signal": {
+    "type": "listen",
+    "taskTitle": "何月かな？",
+    "items": [
+      {
+        "id": "month-1",
+        "en": "January",
+        "prompt": "It's January.",
+        "ja": "1月",
+        "visual": {
+          "kind": "month",
+          "value": 1
+        }
+      },
+      {
+        "id": "month-2",
+        "en": "February",
+        "prompt": "It's February.",
+        "ja": "2月",
+        "visual": {
+          "kind": "month",
+          "value": 2
+        }
+      },
+      {
+        "id": "month-3",
+        "en": "March",
+        "prompt": "It's March.",
+        "ja": "3月",
+        "visual": {
+          "kind": "month",
+          "value": 3
+        }
+      },
+      {
+        "id": "month-4",
+        "en": "April",
+        "prompt": "It's April.",
+        "ja": "4月",
+        "visual": {
+          "kind": "month",
+          "value": 4
+        }
+      },
+      {
+        "id": "month-5",
+        "en": "May",
+        "prompt": "It's May.",
+        "ja": "5月",
+        "visual": {
+          "kind": "month",
+          "value": 5
+        }
+      },
+      {
+        "id": "month-6",
+        "en": "June",
+        "prompt": "It's June.",
+        "ja": "6月",
+        "visual": {
+          "kind": "month",
+          "value": 6
+        }
+      },
+      {
+        "id": "month-7",
+        "en": "July",
+        "prompt": "It's July.",
+        "ja": "7月",
+        "visual": {
+          "kind": "month",
+          "value": 7
+        }
+      },
+      {
+        "id": "month-8",
+        "en": "August",
+        "prompt": "It's August.",
+        "ja": "8月",
+        "visual": {
+          "kind": "month",
+          "value": 8
+        }
+      },
+      {
+        "id": "month-9",
+        "en": "September",
+        "prompt": "It's September.",
+        "ja": "9月",
+        "visual": {
+          "kind": "month",
+          "value": 9
+        }
+      },
+      {
+        "id": "month-10",
+        "en": "October",
+        "prompt": "It's October.",
+        "ja": "10月",
+        "visual": {
+          "kind": "month",
+          "value": 10
+        }
+      },
+      {
+        "id": "month-11",
+        "en": "November",
+        "prompt": "It's November.",
+        "ja": "11月",
+        "visual": {
+          "kind": "month",
+          "value": 11
+        }
+      },
+      {
+        "id": "month-12",
+        "en": "December",
+        "prompt": "It's December.",
+        "ja": "12月",
+        "visual": {
+          "kind": "month",
+          "value": 12
+        }
+      }
+    ]
+  },
+  "weather-signal": {
+    "type": "listen",
+    "taskTitle": "どんな天気かな？",
+    "items": [
+      {
+        "id": "sunny",
+        "en": "sunny",
+        "prompt": "It's sunny.",
+        "ja": "晴れ",
+        "visual": {
+          "kind": "symbol",
+          "value": "☀️"
+        }
+      },
+      {
+        "id": "cloudy",
+        "en": "cloudy",
+        "prompt": "It's cloudy.",
+        "ja": "くもり",
+        "visual": {
+          "kind": "symbol",
+          "value": "☁️"
+        }
+      },
+      {
+        "id": "rainy",
+        "en": "rainy",
+        "prompt": "It's rainy.",
+        "ja": "雨",
+        "visual": {
+          "kind": "symbol",
+          "value": "🌧️"
+        }
+      },
+      {
+        "id": "snowy",
+        "en": "snowy",
+        "prompt": "It's snowy.",
+        "ja": "雪",
+        "visual": {
+          "kind": "symbol",
+          "value": "❄️"
+        }
+      },
+      {
+        "id": "windy",
+        "en": "windy",
+        "prompt": "It's windy.",
+        "ja": "風が強い",
+        "visual": {
+          "kind": "symbol",
+          "value": "💨"
+        }
+      },
+      {
+        "id": "foggy",
+        "en": "foggy",
+        "prompt": "It's foggy.",
+        "ja": "きり",
+        "visual": {
+          "kind": "symbol",
+          "value": "🌫️"
+        }
+      }
+    ]
   }
 };
 
@@ -4148,7 +4768,7 @@ function soloChoices(spec,g){
   const v=item.visual,others=spec.items.filter(x=>x!==item);
   distractors=[others.find(x=>x.visual.color===v.color&&x.visual.shape!==v.shape),others.find(x=>x.visual.color!==v.color&&x.visual.shape===v.shape),others.find(x=>x.visual.color!==v.color&&x.visual.shape!==v.shape)];
  }else{
-  for(const d of [1,4,7])distractors.push(spec.items[(idx+d)%spec.items.length]);
+  for(const d of [1,4,7,...Array.from({length:spec.items.length-1},(_,i)=>i+1)]){const candidate=spec.items[(idx+d)%spec.items.length];if(candidate!==item&&!distractors.includes(candidate))distractors.push(candidate);if(distractors.length===3)break;}
  }
  const position=(idx+g.offset+2*g.index)%4;
  const options=distractors.filter(Boolean);options.splice(position,0,item);return options;

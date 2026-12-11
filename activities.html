@@ -174,6 +174,20 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .solo-preview .clock-face{width:52px;border-width:1px}.solo-preview .clock-face .clock-num{font-size:6px}
 .solo-feedback .solo-explanation{display:block;margin-top:5px;color:#305a50}
 @media(max-width:420px){.clock-face{width:86px}.clock-face .clock-num{font-size:9px}}
+
+.calendar-visual{width:76px;height:76px;border-radius:10px;border:2px solid #7396b1;background:#fff;display:inline-flex;flex-direction:column;overflow:hidden;align-items:center;justify-content:flex-start;flex:none;color:#214a68}
+.calendar-visual small{display:block;width:100%;background:#32698e;color:white;font-weight:700;font-size:.72rem;text-align:center;padding:3px 0;line-height:1.2}
+.calendar-visual strong{flex:1;display:grid;place-items:center;font-size:1.8rem;line-height:1;font-weight:800}.calendar-visual.weekday strong{font-size:2rem}
+.solo-preview .calendar-visual{width:49px;height:49px}.solo-preview .calendar-visual small{font-size:.55rem}.solo-preview .calendar-visual strong{font-size:1.1rem}
+.birthday-build{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff7e7;border:1px solid #e3c9a0;border-radius:15px;width:min(100%,250px);padding:10px 6px;color:#77502b}
+.birthday-banner{font-weight:800;text-align:center;font-size:.98rem;letter-spacing:.03em}.birthday-date{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}.birthday-date .calendar-visual{width:49px;height:56px}.birthday-date .calendar-visual strong{font-size:1.4rem}.birthday-date .calendar-visual small{font-size:.57rem}
+.birthday-gift{min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px}.birthday-gift .visual{width:44px;height:44px;font-size:29px}
+.routine-build{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch}
+.routine-panel{min-width:0;background:#fff;border:1px solid #c2d7e1;border-radius:11px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:4px}.routine-panel .routine-time{font-weight:700;font-size:.76rem;color:#2c5972}.routine-panel .visual{width:42px;height:42px;font-size:28px}.routine-panel small{font-size:.68rem;line-height:1.2;overflow-wrap:anywhere}
+.creation-compare .routine-build{grid-template-columns:1fr}.creation-compare .routine-panel{display:grid;grid-template-columns:1fr 1fr;gap:3px}.creation-compare .routine-panel small{grid-column:1/-1}
+.creation-compare .birthday-date .calendar-visual{width:43px;height:48px}.creation-compare .birthday-date .calendar-visual strong{font-size:1.15rem}
+.card-preview .routine-panel small{display:none}
+@media(max-width:420px){.calendar-visual{width:68px;height:68px}.birthday-banner{font-size:.8rem}.creation-compare .birthday-build{padding:5px 2px}.creation-compare .birthday-date{gap:2px}.creation-compare .routine-panel .visual{width:35px;height:35px;font-size:24px}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、ひとりでも友だちとでも英語であそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -196,8 +210,16 @@ function clockFace(hour){
  const m=clockFaceModel(hour);if(!m)return "";
  return '<span class="clock-face" data-clock-hour="'+m.hour+'" aria-hidden="true">'+m.numbers.map(n=>'<span class="clock-num" style="left:'+n.x.toFixed(3)+'%;top:'+n.y.toFixed(3)+'%">'+n.n+'</span>').join("")+'<span class="clock-hand clock-minute" data-angle="'+m.minuteAngle+'" style="--angle:'+m.minuteAngle+'deg"></span><span class="clock-hand clock-hour" data-angle="'+m.hourAngle+'" style="--angle:'+m.hourAngle+'deg"></span><span class="clock-center"></span></span>';
 }
+function calendarVisual(kind,value){
+ const labels={weekday:"曜日",month:"月", "day-date":"日"};
+ if(!Object.hasOwn(labels,kind))return "";
+ if(kind==="weekday"&&!["月","火","水","木","金","土","日"].includes(value))return "";
+ if(kind!=="weekday"&&(!Number.isInteger(value)||value<1||value>(kind==="month"?12:31)))return "";
+ return '<span class="calendar-visual '+kind+'" data-calendar-kind="'+kind+'" data-calendar-value="'+esc(value)+'" aria-hidden="true"><small>'+labels[kind]+'</small><strong>'+esc(value)+'</strong></span>';
+}
 function visual(o){
  const v=o?.visual;if(!v)return "";
+ if(["weekday","month","day-date"].includes(v.kind))return calendarVisual(v.kind,v.value);
  if(v.kind==="clock-face")return clockFace(v.value);
  if(v.kind==="color-shape"&&colors[v.color]&&["circle","triangle","star"].includes(v.shape))return '<span class="solo-shape '+v.shape+'" style="--ink:'+colors[v.color]+'" aria-hidden="true"></span>';
  if(v.kind==="food")return foodArt(v.value);
@@ -251,6 +273,10 @@ function creationBoard(model,title,role=""){
   if(topping&&model.count===null)art+=placeholder("かずはこれから");
  }else if(model.kind==="bento"){
   art='<div class="bento-build" aria-hidden="true">'+model.parts.map((p,i)=>'<div class="bento-cell" data-food-slot="'+i+'">'+(p.option?foodArt(p.option.visual?.value):'<span class="unknown-art">＋</span>')+'</div>').join("")+'</div>';
+ }else if(model.kind==="birthday"){
+  art='<div class="birthday-build" data-month="'+esc(opts[0]?.visual?.value??"")+'" data-day="'+esc(opts[1]?.visual?.value??"")+'"><span class="birthday-banner" lang="en">Happy Birthday!</span><div class="birthday-date">'+(opts[0]?visual(opts[0]):placeholder("何月？"))+(opts[1]?visual(opts[1]):placeholder("何日？"))+'</div><div class="birthday-gift">'+(opts[2]?visual(opts[2]):placeholder("プレゼント"))+'</div></div>';
+ }else if(model.kind==="routine"){
+  art='<div class="routine-build">'+model.parts.map((p,i)=>'<div class="routine-panel" data-routine-part="'+i+'" data-activity="'+esc(p.option?.en||"")+'"><span class="routine-time">'+["☀ 朝","🎒 放課後","🌙 夜"][i]+'</span>'+(p.option?visual(p.option)+ '<small>'+esc(p.option.ja)+'</small>':placeholder("まだ"))+'</div>').join("")+'</div>';
  }else if(model.kind==="room"){
   art='<div class="room-layout">'+["table","chair","box"].map((f,i)=>'<div class="room-panel">'+roomScene(f,roomPosition(opts[i]?.visual?.value))+'<span class="room-caption">'+esc(model.parts[i].label)+'</span></div>').join("")+'</div>';
  }else if(model.kind==="lunch"){
@@ -441,7 +467,7 @@ function handleShopButton(b){
 function renderSoloActivity(x){
  const spec=SOLO_GAMES[x.id],g=soloGame,item=soloCurrent(spec,g);
  if(g.stage==="done"){
-  return '<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">Great job!</h3><p>'+g.ids.length+'つの英語に出会えたね！</p></div><div class="exchange-actions"><button class="primary" type="button" data-solo-action="repeat">ほかの英語であそぶ</button>'+(g.missed.length?'<button type="button" data-solo-action="review">もう一度たしかめる</button>':"")+'<button type="button" data-action="back">ほかのあそび</button></div>';
+  return '<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">Great job!</h3><p>'+g.ids.length+'つの英語に出会えたね！</p></div><div class="exchange-actions"><button class="primary" type="button" data-solo-action="repeat">'+(soloNextOffset(spec,g)===g.offset?"もう一度あそぶ":"ほかの英語であそぶ")+'</button>'+(g.missed.length?'<button type="button" data-solo-action="review">もう一度たしかめる</button>':"")+'<button type="button" data-action="back">ほかのあそび</button></div>';
  }
  const reading=spec.type==="read",reveal=reading||g.hint||g.correct;
  const choice=soloChoices(spec,g).map(o=>{
