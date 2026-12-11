@@ -364,7 +364,7 @@ try {
   await until('audioOverrides.has("ph_a")');
   assert.equal(await evaluate('JSON.stringify({profiles:Object.keys(workspace.profiles),snapshots:workspace.snapshots.length,packs:workspace.packs.length,checks:workspace.audioChecks})'), advancedPersistence);
   const directory = path.dirname(htmlPath);
-  const allowedAssets = new Set(['index.html', 'sw.js', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg']);
+  const allowedAssets = new Set(['index.html', 'activities.html', 'activities-data.js', 'sw.js', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg']);
   server = http.createServer((request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     const filename = pathname === '/english-station/' ? 'index.html' : pathname.slice('/english-station/'.length);
@@ -391,7 +391,37 @@ try {
   assert.equal(await evaluate('vocabCategories.flatMap(category=>category.words).length'), 600);
   assert.equal(await evaluate('getComputedStyle(document.body).backgroundColor'), 'rgb(247, 249, 251)');
   assert.equal(await evaluate('document.querySelector(".guide-header img").complete && document.querySelector(".guide-header img").naturalWidth>0'), true);
+  // Offline classroom navigation is separate from the cached main app.
+  await call('Page.navigate',{url:siteUrl+'activities.html'});
+  await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
+  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),13);
+  assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<33'),true);
+    await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
+    assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
+    const capture=await call('Page.captureScreenshot',{format:"png",captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'activity-badge-'+width+'.png'),Buffer.from(capture.data,'base64'));
+    for(let i=0;i<3;i++){
+      await evaluate('document.querySelector("[data-choice=\\"1\\"]").click();document.querySelector("[data-action=advance]").click()');
+      assert.equal(await evaluate('exchange.stage==="handoff" && !document.querySelector("[data-choice]") && !document.querySelector("[data-say]")'),true);
+      await evaluate('document.querySelector("[data-action=advance]").click()');
+      assert.equal(await evaluate('exchange.stage==="receive" && !document.querySelector("[data-choice][aria-pressed=true]") && !document.querySelector(".selection-model")'),true);
+      await evaluate('document.querySelector("[data-choice=\\"0\\"]").click();document.querySelector("[data-action=advance]").click()');
+      if(i<2){assert.equal(await evaluate('exchange.stage==="passback"'),true);await evaluate('document.querySelector("[data-action=advance]").click()');}
+    }
+    assert.equal(await evaluate('exchange.stage==="done" && document.querySelectorAll(".compare").length===3'),true);
+    await evaluate('document.querySelector("[data-action=swap]").click()');
+    assert.equal(await evaluate('exchange.swapped && exchange.stage==="send" && exchange.sent.every(v=>v===null)'),true);
+    await evaluate('document.querySelector("[data-action=back]").click()');
+  }
+  await call('Page.navigate',{url:siteUrl});
+  await until('document.readyState==="complete" && typeof ui!=="undefined"');
+  assert.equal(await evaluate('document.querySelector("h1").textContent'), '星間通信局');
   assert.equal(errors.length, 0, errors.join('\n'));
   console.log(JSON.stringify({ passed: true, layouts, decodedAudio: audio.length, flows: ['keyboard focus', 'shopping conversation', 'star dialog', 'teacher settings', 'import preview and validation', 'single-flight gacha', 'scene mastery', 'reload persistence', 'younger grade', 'four-department mission', 'personal pair conversation', 'unified review', 'lesson pack save and share', 'profile switching', 'classroom batch import', 'print cards', 'audio replacement and persistence', 'shared lesson confirmation', 'offline reload'], screenshots }, null, 2));
 } finally {

@@ -1078,3 +1078,13 @@ test('classroom page parses and cache separates catalog from main navigation',()
  const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
  assert.match(sw,/activities\.html/);assert.match(sw,/activities-data\.js/);assert.match(sw,/cache\.put\(entry/);assert.match(sw,/caches\.match\(entry/);
 });
+
+
+test('child exchange moves one secret at a time, blocks incomplete answers, and swaps without persistence',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").every(x=>x.slots.every(s=>typeof s.cue==="string"&&s.cue.length>0))'),true);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").every(x=>{const st=createExchange(x);for(let i=0;i<x.slots.length;i++){if(st.step!==i||advanceExchange(x,st)||selectExchange(x,st,-1)||!selectExchange(x,st,0)||!advanceExchange(x,st)||st.stage!=="handoff"||selectExchange(x,st,1)||!advanceExchange(x,st)||st.stage!=="receive"||advanceExchange(x,st)||!selectExchange(x,st,1)||!advanceExchange(x,st))return false;if(i<x.slots.length-1&&(!advanceExchange(x,st)||st.stage!=="send"))return false;}return st.stage==="done"&&compareActivity(x,st.sent,st.received).every(r=>!r.same)&&createExchange(x,true).sent.every(v=>v===null);})'),true);
+ assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="badge"),st=createExchange(x);selectExchange(x,st,0);advanceExchange(x,st);advanceExchange(x,st);selectExchange(x,st,1);return reviewExchange(st)&&st.stage==="send"&&st.received[0]===null&&st.sent[0]===0;})()'),true);
+ const page=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');assert.match(page,/data-mode="child"/);assert.match(page,/id="teacher-filters"[^>]*hidden/);
+});

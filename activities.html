@@ -1,64 +1,123 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf3f9"><title>星間通信局｜英語アクティビティ・ライブラリー</title><style>
 *{box-sizing:border-box}body{margin:0;background:#edf3f9;color:#142d47;font-family:"BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif;line-height:1.65}main{max-width:1100px;margin:auto;padding:18px}a{color:#174f82}button,input{font:inherit}button,a.action{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #9eafc1;background:white;color:#142d47;cursor:pointer;font-weight:700;overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #9c5600;outline-offset:3px}button[aria-pressed=true]{background:#1b4b76;color:#fff;border-color:#1b4b76}button:disabled{cursor:not-allowed;opacity:.55}button.primary,a.action{background:#164d73;color:white;border-color:#164d73;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}header{background:#183955;color:white;padding:22px;border-radius:22px;position:relative;overflow:hidden}header a{color:white}header p{margin:.4em 0}h1{font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.35;margin:8px 0}h2{line-height:1.4}h3{margin:.3em 0}small,.muted{color:#425b70}.kicker{letter-spacing:.12em;font-weight:bold;color:#b4e5ee;font-size:.8rem}.panel{background:white;border:1px solid #c5d3df;border-radius:18px;padding:16px;margin:16px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.filters label{display:block;font-weight:bold;margin-bottom:4px}.filters input{width:100%;padding:12px;border:1px solid #879eb3;border-radius:10px;min-height:52px}.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}.card{background:#fff;border:1px solid #c5d3df;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.card .inside{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}.card h3{font-size:1.2rem}.card p{margin:0}.signal{background:#dfeaf5;padding:14px 16px;border-bottom:1px solid #c5d3df;min-height:106px}.signal strong{display:block;font-size:1.03rem;line-height:1.4}.signal span{display:block;font-size:.8rem;color:#274b6a}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:.78rem;border:1px solid #d0dce6;border-radius:999px;padding:2px 8px;background:#f4f8fb}.card button{margin-top:auto;width:100%}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.slot{padding:12px;border:1px solid #c5d3df;border-radius:14px;margin:10px 0}.slot h3{font-size:1rem}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:8px;margin-top:8px}.options button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:70px}.options button small{color:inherit}.phrase{font-weight:700;font-size:1.1rem;overflow-wrap:anywhere}.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.compare div{background:#f3f7fa;padding:10px;border-radius:12px;overflow-wrap:anywhere}.compare p{margin:4px 0}.progress{color:#174f82;font-weight:700}.note{border-left:4px solid #1e6e89;padding:8px 12px;background:#e8f4f7}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}[hidden]{display:none!important}@media(max-width:420px){main{padding:10px}header,.panel{padding:12px}.chips button{padding:8px 11px}}@media print{header,.filters,.row,button,#library,.sources{display:none!important}body{background:white}main{padding:0}.panel{border:0}.slot{break-inside:avoid}}
+
+body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header h1{margin:.25em 0}header .kicker{font-size:.75rem}
+#child-modes{display:flex;gap:10px;margin:14px 0}.mode-choice{flex:1;font-size:1.05rem;min-height:58px}
+.child-intro{margin:0 0 8px;font-size:1.15rem}.filters{padding:12px}.filters input{font-size:16px}.filters .chips{margin-bottom:8px}.teacher-filters{border-top:1px solid #d0dce6;margin-top:12px;padding-top:8px}
+#library[data-mode="child"] .card .inside{gap:6px}#library[data-mode="child"] .card h3{font-size:1.27rem}#library[data-mode="child"] .card .signal{min-height:86px;padding:12px}#library[data-mode="child"] .card .primary{min-height:58px;font-size:1.05rem}
+.card-preview{display:flex;justify-content:center;gap:8px;align-items:center}.card-preview .visual{width:64px;height:64px;font-size:34px}
+.visual{width:72px;height:72px;display:grid;place-items:center;border-radius:14px;background:#f0f6fb;color:#142d47;font-size:38px;font-weight:800;line-height:1;flex:none;position:relative;border:1px solid #c7d5e2}
+.visual.color{background:var(--swatch);border:2px solid #233b52}.visual.clock{border:3px solid #244c70;border-radius:50%;background:#fff;position:relative}
+.visual.clock:before,.visual.clock:after{content:"";position:absolute;left:50%;bottom:50%;width:4px;height:29%;border-radius:4px;background:#244c70;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--angle))}
+.visual.clock:after{height:38%;width:3px;transform:translateX(-50%);background:#657b8d}.visual.clock i{position:absolute;font-size:10px;top:3px;font-style:normal}
+.exchange-top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.exchange-top h2{margin:4px 0}.role-label{display:inline-block;background:#dbeaf5;color:#173b59;border-radius:999px;padding:5px 12px;font-weight:800}
+.step-track{display:flex;gap:6px;margin:12px 0}.step-track span{flex:1;border-radius:999px;background:#e0e8ef;height:9px}.step-track .filled{background:#177a80}
+.task{padding:14px;border-radius:18px;background:#e8f4f7;margin:12px 0}.task h3{font-size:clamp(1.35rem,5vw,1.8rem);margin:0 0 4px}.task p{margin:4px 0}.task .phrase{font-size:clamp(1.15rem,4vw,1.45rem)}
+.task .listen{min-height:52px;font-size:1.05rem}.options{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.options button{min-height:112px;padding:8px;gap:5px;position:relative}.options button strong{font-size:1.02rem;max-width:100%}.options button small{font-size:.95rem}.options button[aria-pressed=true]{background:#d6eef1;color:#143c47;border:3px solid #136870;padding:6px}.picked{font-size:.8rem;font-weight:bold}
+.exchange-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.exchange-actions .primary{flex:1;min-height:60px;font-size:1.15rem}.exchange-actions button:not(.primary){min-height:48px}
+.handoff{text-align:center;background:#e8f4f7;border-radius:18px;padding:18px 12px;margin:12px 0}.handoff .symbol{font-size:3.5rem;line-height:1.3}.handoff h3{font-size:1.5rem}.handoff p{margin:6px 0}.compare .visual{width:54px;height:54px;font-size:28px}.compare div{display:flex;flex-direction:column;align-items:center;text-align:center}.teacher-detail{margin-top:16px;border-top:1px solid #d0dce6;padding-top:12px}.teacher-detail summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:bold}.help-line{color:#425b70;font-size:.94rem}.selection-model{border-radius:12px;background:#f0f6fb;padding:12px}.selection-model p{margin:0 0 6px}.audio-notice{margin:8px 0;color:#425b70;font-size:.9rem}
+@media(min-width:660px){.options{grid-template-columns:repeat(4,minmax(0,1fr))}.exchange{max-width:740px;margin:auto}.options button{min-height:126px}}@media(max-width:420px){.visual{width:60px;height:60px;font-size:32px}.options button{min-height:104px}.task{padding:10px}.mode-choice{font-size:.98rem}}@media print{.teacher-detail summary{display:none}.teacher-detail[open]>div{display:block}.card-preview,.exchange-actions{display:none}}
 </style></head><body><main>
-<header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語でつたえる<br>アクティビティ・ライブラリー</h1><p>聞く・たずねる・伝える。友達といっしょにミッションを完成させよう。</p></header>
-<section id="library"><section class="panel filters" aria-label="活動検索">
-<h2>授業に合う活動を探す</h2><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7">
-<div id="grades"></div><div id="modes"></div><div id="skills"></div><div id="times"></div>
-<div class="row"><button id="clear" type="button">条件をリセット</button><span id="count" role="status"></span></div>
-<p class="muted">学年はおすすめ。教科書別の対応は確認した一部の単元だけを表示します。</p></section><div class="catalog" id="cards"></div></section>
+<header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、友だちとカードをそろえよう。</p></header>
+<section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">2人であそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
+<h2 class="child-intro" id="library-heading">どれであそぶ？</h2><div id="grades"></div>
+<div id="teacher-filters" class="teacher-filters" hidden><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7"><div id="modes"></div><div id="skills"></div><div id="times"></div><button id="clear" type="button">条件をリセット</button><p class="muted">学年はおすすめ。教科書別の対応は確認した一部の単元だけを表示します。</p></div><span id="count" role="status"></span>
+</section><div class="catalog" id="cards"></div></section>
 <section id="detail" class="panel" hidden aria-labelledby="detail-title"></section>
 <section class="panel sources"><details><summary>先生・保護者の方へ：参考資料と対応範囲</summary><p>2026-12-11公開資料を調査。学習内容・言語活動の参考資料であり、本文・問題・音声・紙面は転載していません。令和6年度版6社の単元ごとの対応表は今後照合します。表示された学年は独自の目安。活動時間も目安です。</p><ul id="sources"></ul><p>音声は端末の合成音声です。録音・外部送信・児童名入力・進捗保存はこのページでは行いません。対面の会話が主役です。</p></details></section>
 </main><script src="activities-data.js"></script><script>
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let filters={query:"",grade:"",mode:"",skill:"",time:""}, current=null, stage="guide", sent=[], received=[], swapped=false;
-const defs=[["grades","grade","学年",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
+let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", current=null, exchange=null;
+const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
+const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
+function visual(o){
+ const v=o?.visual;if(!v)return "";
+ if(v.kind==="color"&&colors[v.value])return '<span class="visual color" aria-hidden="true" style="--swatch:'+colors[v.value]+'"></span>';
+ if(v.kind==="clock"&&Number.isInteger(v.value)&&v.value>=1&&v.value<=12)return '<span class="visual clock" aria-hidden="true" style="--angle:'+(v.value%12*30)+'deg"><i>12</i></span>';
+ return '<span class="visual" aria-hidden="true">'+esc(v.value)+'</span>';
+}
+function preview(x){return x.slots?.[0]?.options.slice(0,3).map(visual).join("")||'<span class="phrase" lang="en">'+esc(x.phrases?.[0]||x.slots?.[0]?.q||"")+'</span>';}
 function chips(){for(const [id,key,label,opts] of defs){$(id).innerHTML='<strong>'+label+'</strong><div class="chips" role="group" aria-label="'+label+'">'+opts.map(([v,t])=>'<button type="button" data-filter="'+key+'" data-val="'+esc(v)+'" aria-pressed="'+(filters[key]===v)+'">'+esc(t)+'</button>').join("")+'</div>';}}
 function tags(x){return '<div class="tags">'+[x.grade+"年おすすめ",x.minutes+"分",x.mode,...x.skills].map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>';}
-function preview(x){return x.slots?x.slots[0].q:x.phrases?.[0]||"";}
-function renderCards(){const list=findActivities(filters);$("count").textContent=list.length+"件 / "+ACTIVITY_CATALOG.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><span>'+esc(x.kind==="pair"?"秘密通信ミッション":x.kind==="external"?"外部の操作教材":"授業活動ガイド")+'</span><strong lang="en">'+esc(preview(x))+'</strong></div><div class="inside">'+tags(x)+'<h3>'+esc(x.title)+'</h3><p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small><button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"?"2人で遊ぶ":x.kind==="external"?"遊び方・リンク":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';}
-function sound(s){if(!("speechSynthesis" in window)){alert("この端末は読み上げに対応していません。文字と対面の会話で練習してください。");return;}const u=new SpeechSynthesisUtterance(s);u.lang="en-US";u.rate=.85;const voice=speechSynthesis.getVoices().find(v=>v.localService&&/^en[-_]/i.test(v.lang));if(!voice){alert("端末内の英語音声がありません。文字を見て対面で練習してください。");return;}u.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function setLibraryMode(mode){
+ if(!["child","teacher"].includes(mode))return;
+ libraryMode=mode;const grade=filters.grade;filters={query:"",grade,mode:"",skill:"",time:""};$("query").value="";
+ $("library").dataset.mode=mode;$("teacher-filters").hidden=mode==="child";$("library-heading").textContent=mode==="child"?"どれであそぶ？":"授業に合う活動を探す";
+ document.querySelectorAll("#child-modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));chips();renderCards();
+}
+function renderCards(){
+ const list=findActivities(filters).filter(x=>libraryMode==="teacher"||x.kind!=="guide");
+ $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・2人で")+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';
+}
+function notice(s){const n=$("audio-notice");if(n)n.textContent=s;}
+function sound(s){
+ if(!("speechSynthesis" in window)){notice("この端末では音声が聞けません。先生や友だちと話そう。");return;}
+ const voice=speechSynthesis.getVoices().find(v=>v.localService&&/^en([-_]|$)/i.test(v.lang));
+ if(!voice){notice("端末内の英語音声が見つかりません。文字を見て話そう。");return;}
+ const u=new SpeechSynthesisUtterance(s);u.lang=voice.lang;u.rate=.85;u.voice=voice;
+ u.onerror=()=>notice("音声を再生できませんでした。文字を見て話そう。");
+ notice("");speechSynthesis.cancel();speechSynthesis.speak(u);
+}
 function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
-function phraseButton(s){return '<button type="button" data-say="'+esc(s)+'" aria-label="英語を聞く：'+esc(s)+'">🔊 聞く</button>';}
-function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();stage="guide";swapped=false;sent=[];received=[];$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
-function back(){cancelSound();current=null;sent=[];received=[];$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;$("query").focus();}
-function restart(){cancelSound();stage="send";sent=current.slots.map(()=>null);received=current.slots.map(()=>null);renderDetail(true);}
+function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
+function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
+function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
+function back(){cancelSound();current=null;exchange=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.querySelector("#child-modes [aria-pressed=true]")?.focus();}
 function renderDetail(focus=false){
  const x=current;if(!x)return;
- const head='<div class="row"><button type="button" data-action="back">← 活動一覧</button></div><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2>'+tags(x);
+ const head='<div class="exchange-top"><button type="button" data-action="back">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
  let body="";
- if(stage==="guide"){
- const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];
- body='<p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+(x.kind==="pair"?'<button type="button" class="primary" data-action="start">秘密カードをつくる</button>':x.kind==="external"?'<a class="action" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">SALADを開く（外部サイト）</a>':'<button type="button" data-action="print">活動ガイドを印刷</button>');
- }else if(stage==="send"||stage==="receive"){
- const sender=stage==="send", selected=sender?sent:received;
- body='<p class="progress">'+(sender?"1 / 3 秘密カードを作る":"2 / 3 相手に聞いて受信する")+'</p><p>'+ (sender?(swapped?"B":"A")+'さんが選んでね。相手にはまだ見せないよ。':(swapped?"A":"B")+'さんが質問して、相手が答えた内容を選ぼう。分からなければもう一度聞こう。')+'</p>';
- body+=x.slots.map((s,i)=>'<section class="slot"><h3>'+esc(s.label)+'</h3><div class="row"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q)+'</div><div class="options" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((o,j)=>'<button type="button" data-slot="'+i+'" data-index="'+j+'" aria-pressed="'+(selected[i]===j)+'"><strong lang="en">'+esc(o.en)+'</strong><small>'+esc(o.ja)+'</small></button>').join("")+'</div>'+(sender&&selected[i]!==null?'<p lang="en" class="phrase">'+esc(answerActivity(s,selected[i]))+'</p>':"")+'</section>').join("");
- body+='<div class="row"><button type="button" class="primary" data-action="'+(sender?"hide":"reveal")+'" '+(!readyActivity(x,selected)?"disabled":"")+'>'+(sender?"カードを隠して相手へ":"二人でカードを比べる")+'</button><button type="button" data-action="guide">やめる</button></div>';
- }else if(stage==="handoff"){
- body='<p class="progress">カードを隠しました</p><h3>端末を相手に渡そう</h3><p>覚えている内容を英語で伝えよう。忘れたら、相手に端末をいったん戻し、カードを見直せます。</p><div class="row"><button type="button" class="primary" data-action="receive">受信をはじめる</button><button type="button" data-action="return">送り手が見直す</button></div>';
- }else if(stage==="done"){
- const compared=compareActivity(x,sent,received);body='<p class="progress">3 / 3 いっしょに確かめる</p><p>伝えたカードと、聞いて作ったカードを見比べよう。自分たちで確かめ、違ったら英語でもう一度伝えよう。発音や会話の点数はつけません。</p>'+compared.map((r,i)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small><p lang="en">'+esc(r.sent.en)+'</p><p>'+esc(r.sent.ja)+'</p></div><div><small>受信したカード</small><p lang="en">'+esc(r.received.en)+'</p><p>'+esc(r.received.ja)+'</p></div></div><p>'+ (r.same?"同じカード":"もう一度聞いてみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[i],sent[i]))+'</span>'+phraseButton(answerActivity(x.slots[i],sent[i]))+'</div></section>').join("")+'<div class="row"><button type="button" class="primary" data-action="swap">役割を交代してもう一度</button><button type="button" data-action="guide">活動ガイドへ</button></div>';
+ if(!exchange){
+ body=teacherGuide(x)+(x.kind==="external"?'<a class="action" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">SALADであそぶ</a>':'<button type="button" data-action="print">活動ガイドを印刷</button>');
+ }else {
+ const st=exchange.stage,i=exchange.step,s=x.slots[i],sender=exchange.swapped?"B":"A",receiver=exchange.swapped?"A":"B";
+ const track='<p class="progress">カード '+(i+1)+' / '+x.slots.length+'</p><div class="step-track" aria-hidden="true">'+x.slots.map((_,j)=>'<span class="'+(j<=i?'filled':'')+'"></span>').join("")+'</div>';
+ if(st==="send"||st==="receive"){
+ const isSend=st==="send",selected=(isSend?exchange.sent:exchange.received)[i],o=selected===null?null:s.options[selected];
+ body=track+'<span class="role-label">'+(isSend?sender:receiver)+'さんの番</span><div class="task"><h3 tabindex="-1" id="task-title">'+(isSend?"ひみつのカードをえらぼう":"英語で聞いてみよう")+'</h3><p>'+esc(s.label)+'：'+esc(s.cue||s.q)+'</p><div class="row"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"質問を聞く")+'</div>'+(isSend?'<p class="help-line">相手にまだ見せないでね。</p>':'<p class="help-line">相手の答えを聞いて、カードをえらぼう。</p>')+'</div><div class="options" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓ えらんだ</span>':'')+'</button>').join("")+'</div>';
+ if(isSend&&o){const answer=answerActivity(s,selected);body+='<div class="selection-model"><p>答え方のお手本</p><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"答えを聞く")+'</div><small>一言だけでもだいじょうぶ。</small></div>';}
+ if(!isSend&&o)body+='<div class="selection-model"><div class="row"><span lang="en" class="phrase">'+esc(o.en)+'</span>'+phraseButton(o.en,"えらんだ語を聞く")+'</div></div>';
+ if(!isSend)body+='<details><summary>聞き返したいとき</summary><div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><small>もう一度お願いします。</small></details>';
+ body+='<div class="exchange-actions"><button type="button" class="primary" data-action="advance" '+(o===null?"disabled":"")+'>'+(isSend?"かくして渡す":i===x.slots.length-1?"ふたりで見くらべる":"つぎのカードへ")+'</button></div>';
+ if(!isSend)body+='<button type="button" data-action="review-pass">送り手がわすれたとき</button>';
+ }else if(st==="handoff"||st==="passback"){
+ const handing=st==="handoff";body=track+'<div class="handoff"><div class="symbol" aria-hidden="true">'+(handing?"🔒":"↔")+'</div><h3 id="task-title" tabindex="-1">'+(handing?"カードをかくしたよ！":"つぎのカードだよ！")+'</h3><p>'+ (handing?receiver:sender)+'さんに端末を渡そう。</p><div class="exchange-actions"><button type="button" class="primary" data-action="advance">'+(handing?receiver+"さんが聞く":sender+"さんがえらぶ")+'</button></div>'+(handing?'<button type="button" data-action="review">送り手だけ見直す</button>':'')+'</div>';
+ }else if(st==="reviewpass"){
+ body=track+'<div class="handoff"><h3 id="task-title" tabindex="-1">'+sender+'さんに端末を渡そう</h3><p>受け取った人だけカードを見直せるよ。</p><div class="exchange-actions"><button type="button" class="primary" data-action="review-confirm">送り手だけ見直す</button><button type="button" data-action="review-cancel">もどる</button></div></div>';
+ }else if(st==="done"){
+ const compared=compareActivity(x,exchange.sent,exchange.received);
+ body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">3つのカードがそろったね！</h3><p>英語で伝え合えたかな？ ふたりで見くらべよう。</p></div>'+compared.map((r,j)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small>'+visual(r.sent)+'<strong lang="en">'+esc(r.sent.en)+'</strong><small>'+esc(r.sent.ja)+'</small></div><div><small>聞いたカード</small>'+visual(r.received)+'<strong lang="en">'+esc(r.received.en)+'</strong><small>'+esc(r.received.ja)+'</small></div></div><p>'+ (r.same?"✓ つたわったね！":"もう一度話してみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[j],exchange.sent[j]))+'</span>'+phraseButton(answerActivity(x.slots[j],exchange.sent[j]))+'</div></section>').join("")+'<div class="exchange-actions"><button type="button" class="primary" data-action="swap">こうたいしてあそぶ</button><button type="button" data-action="back">ほかのあそび</button></div>';
  }
- $("detail").innerHTML=head+body;if(focus)$("detail-title").focus();
+ if(st==="send"&&i===0)body+='<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
+ }
+ $("detail").innerHTML='<div class="exchange">'+head+body+'<p id="audio-notice" class="audio-notice" role="status"></p></div>';
+ if(focus)($("task-title")||$("detail-title")).focus();
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(b.dataset.mode){setLibraryMode(b.dataset.mode);return;}
  if(b.dataset.filter){filters[b.dataset.filter]=b.dataset.val;const group=b.closest(".chips");group.querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",String(el===b)));renderCards();return;}
  if(b.id==="clear"){filters={query:"",grade:"",mode:"",skill:"",time:""};$("query").value="";chips();renderCards();$("query").focus();return;}
  if(b.dataset.open){openCard(b.dataset.open);return;}
  if(b.dataset.say){sound(b.dataset.say);return;}
- if(b.dataset.slot!==undefined&&current&&(stage==="send"||stage==="receive")){
- const i=Number(b.dataset.slot),j=Number(b.dataset.index);if(!current.slots[i]?.options[j])return;
- (stage==="send"?sent:received)[i]=j;renderDetail();$("detail").querySelector('[data-slot="'+i+'"][data-index="'+j+'"]')?.focus();return;
- }
+ if(b.dataset.choice!==undefined&&current&&exchange){if(selectExchange(current,exchange,Number(b.dataset.choice))){cancelSound();renderDetail();$("detail").querySelector('[data-choice="'+b.dataset.choice+'"]')?.focus();}return;}
  if(!current)return;
- switch(b.dataset.action){case "back":back();break;case "start":restart();break;case "hide":if(stage==="send"&&readyActivity(current,sent)){cancelSound();stage="handoff";renderDetail(true);}break;case "receive":if(stage==="handoff"){stage="receive";renderDetail(true);}break;case "return":if(stage==="handoff"){stage="send";renderDetail(true);}break;case "reveal":if(stage==="receive"&&readyActivity(current,received)){cancelSound();stage="done";renderDetail(true);}break;case "swap":if(stage==="done"){swapped=!swapped;restart();}break;case "guide":cancelSound();sent=[];received=[];stage="guide";renderDetail(true);break;case "print":window.print();break;}
+ switch(b.dataset.action){
+ case "back":back();break;
+ case "advance":if(exchange&&advanceExchange(current,exchange)){cancelSound();renderDetail(true);}break;
+ case "review":if(exchange?.stage==="handoff"&&reviewExchange(exchange)){cancelSound();renderDetail(true);}break;
+ case "review-pass":if(exchange?.stage==="receive"){cancelSound();exchange.stage="reviewpass";renderDetail(true);}break;
+ case "review-confirm":if(exchange?.stage==="reviewpass"){exchange.stage="receive";reviewExchange(exchange);renderDetail(true);}break;
+ case "review-cancel":if(exchange?.stage==="reviewpass"){exchange.stage="receive";renderDetail(true);}break;
+ case "swap":if(exchange?.stage==="done"){cancelSound();exchange=createExchange(current,!exchange.swapped);renderDetail(true);}break;
+ case "print":window.print();break;
+ }
 });
 $("query").addEventListener("input",e=>{filters.query=e.target.value;renderCards();});
 $("sources").innerHTML=ACTIVITY_SOURCES.map(([t,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a></li>').join("");
 chips();renderCards();
+if(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"){if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script></body></html>

@@ -42,21 +42,38 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "red",
-            "ja": "赤"
+            "ja": "赤",
+            "visual": {
+              "kind": "color",
+              "value": "red"
+            }
           },
           {
             "en": "blue",
-            "ja": "青"
+            "ja": "青",
+            "visual": {
+              "kind": "color",
+              "value": "blue"
+            }
           },
           {
             "en": "yellow",
-            "ja": "黄"
+            "ja": "黄",
+            "visual": {
+              "kind": "color",
+              "value": "yellow"
+            }
           },
           {
             "en": "green",
-            "ja": "緑"
+            "ja": "緑",
+            "visual": {
+              "kind": "color",
+              "value": "green"
+            }
           }
-        ]
+        ],
+        "cue": "何色がいい？"
       },
       {
         "label": "形",
@@ -65,17 +82,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "a star",
-            "ja": "星"
+            "ja": "星",
+            "visual": {
+              "kind": "symbol",
+              "value": "★"
+            }
           },
           {
             "en": "a circle",
-            "ja": "丸"
+            "ja": "丸",
+            "visual": {
+              "kind": "symbol",
+              "value": "●"
+            }
           },
           {
             "en": "a triangle",
-            "ja": "三角"
+            "ja": "三角",
+            "visual": {
+              "kind": "symbol",
+              "value": "▲"
+            }
           }
-        ]
+        ],
+        "cue": "どんな形がいい？"
       },
       {
         "label": "数",
@@ -84,21 +114,38 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "one",
-            "ja": "1"
+            "ja": "1",
+            "visual": {
+              "kind": "number",
+              "value": "1"
+            }
           },
           {
             "en": "two",
-            "ja": "2"
+            "ja": "2",
+            "visual": {
+              "kind": "number",
+              "value": "2"
+            }
           },
           {
             "en": "three",
-            "ja": "3"
+            "ja": "3",
+            "visual": {
+              "kind": "number",
+              "value": "3"
+            }
           },
           {
             "en": "four",
-            "ja": "4"
+            "ja": "4",
+            "visual": {
+              "kind": "number",
+              "value": "4"
+            }
           }
-        ]
+        ],
+        "cue": "いくつ？"
       }
     ],
     "book": "Let's Try! 1 Unit 7（要求表現）・Unit 3（数）",
@@ -109,12 +156,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -132,21 +179,38 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "red",
-            "ja": "赤"
+            "ja": "赤",
+            "visual": {
+              "kind": "color",
+              "value": "red"
+            }
           },
           {
             "en": "blue",
-            "ja": "青"
+            "ja": "青",
+            "visual": {
+              "kind": "color",
+              "value": "blue"
+            }
           },
           {
             "en": "yellow",
-            "ja": "黄"
+            "ja": "黄",
+            "visual": {
+              "kind": "color",
+              "value": "yellow"
+            }
           },
           {
             "en": "green",
-            "ja": "緑"
+            "ja": "緑",
+            "visual": {
+              "kind": "color",
+              "value": "green"
+            }
           }
-        ]
+        ],
+        "cue": "何色が好き？"
       },
       {
         "label": "動物",
@@ -155,17 +219,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "cats",
-            "ja": "ネコ"
+            "ja": "ネコ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🐈"
+            }
           },
           {
             "en": "dogs",
-            "ja": "イヌ"
+            "ja": "イヌ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🐕"
+            }
           },
           {
             "en": "rabbits",
-            "ja": "ウサギ"
+            "ja": "ウサギ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🐇"
+            }
           }
-        ]
+        ],
+        "cue": "何の動物が好き？"
       },
       {
         "label": "スポーツ",
@@ -174,17 +251,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "soccer",
-            "ja": "サッカー"
+            "ja": "サッカー",
+            "visual": {
+              "kind": "symbol",
+              "value": "⚽"
+            }
           },
           {
             "en": "tennis",
-            "ja": "テニス"
+            "ja": "テニス",
+            "visual": {
+              "kind": "symbol",
+              "value": "🎾"
+            }
           },
           {
             "en": "basketball",
-            "ja": "バスケットボール"
+            "ja": "バスケットボール",
+            "visual": {
+              "kind": "symbol",
+              "value": "🏀"
+            }
           }
-        ]
+        ],
+        "cue": "何のスポーツが好き？"
       }
     ],
     "book": "Let's Try! 1 Unit 4・5",
@@ -195,12 +285,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -218,17 +308,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "A",
-            "ja": "エイ"
+            "ja": "エイ",
+            "visual": {
+              "kind": "symbol",
+              "value": "A"
+            }
           },
           {
             "en": "B",
-            "ja": "ビー"
+            "ja": "ビー",
+            "visual": {
+              "kind": "symbol",
+              "value": "B"
+            }
           },
           {
             "en": "C",
-            "ja": "スィー"
+            "ja": "スィー",
+            "visual": {
+              "kind": "symbol",
+              "value": "C"
+            }
           }
-        ]
+        ],
+        "cue": "どの文字？"
       },
       {
         "label": "2文字目",
@@ -237,17 +340,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "D",
-            "ja": "ディー"
+            "ja": "ディー",
+            "visual": {
+              "kind": "symbol",
+              "value": "D"
+            }
           },
           {
             "en": "E",
-            "ja": "イー"
+            "ja": "イー",
+            "visual": {
+              "kind": "symbol",
+              "value": "E"
+            }
           },
           {
             "en": "F",
-            "ja": "エフ"
+            "ja": "エフ",
+            "visual": {
+              "kind": "symbol",
+              "value": "F"
+            }
           }
-        ]
+        ],
+        "cue": "どの文字？"
       },
       {
         "label": "3文字目",
@@ -256,17 +372,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "G",
-            "ja": "ジー"
+            "ja": "ジー",
+            "visual": {
+              "kind": "symbol",
+              "value": "G"
+            }
           },
           {
             "en": "H",
-            "ja": "エイチ"
+            "ja": "エイチ",
+            "visual": {
+              "kind": "symbol",
+              "value": "H"
+            }
           },
           {
             "en": "I",
-            "ja": "アイ"
+            "ja": "アイ",
+            "visual": {
+              "kind": "symbol",
+              "value": "I"
+            }
           }
-        ]
+        ],
+        "cue": "どの文字？"
       }
     ],
     "book": "Let's Try! 1 Unit 6（文字カードのやり取り）",
@@ -277,12 +406,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -300,17 +429,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "bananas",
-            "ja": "バナナ"
+            "ja": "バナナ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍌"
+            }
           },
           {
             "en": "strawberries",
-            "ja": "イチゴ"
+            "ja": "イチゴ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍓"
+            }
           },
           {
             "en": "peaches",
-            "ja": "モモ"
+            "ja": "モモ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍑"
+            }
           }
-        ]
+        ],
+        "cue": "何のくだものがいい？"
       },
       {
         "label": "個数",
@@ -319,21 +461,38 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "one",
-            "ja": "1"
+            "ja": "1",
+            "visual": {
+              "kind": "number",
+              "value": "1"
+            }
           },
           {
             "en": "two",
-            "ja": "2"
+            "ja": "2",
+            "visual": {
+              "kind": "number",
+              "value": "2"
+            }
           },
           {
             "en": "three",
-            "ja": "3"
+            "ja": "3",
+            "visual": {
+              "kind": "number",
+              "value": "3"
+            }
           },
           {
             "en": "four",
-            "ja": "4"
+            "ja": "4",
+            "visual": {
+              "kind": "number",
+              "value": "4"
+            }
           }
-        ]
+        ],
+        "cue": "いくつ？"
       },
       {
         "label": "飲み物",
@@ -342,17 +501,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "milk",
-            "ja": "牛乳"
+            "ja": "牛乳",
+            "visual": {
+              "kind": "symbol",
+              "value": "🥛"
+            }
           },
           {
             "en": "water",
-            "ja": "水"
+            "ja": "水",
+            "visual": {
+              "kind": "symbol",
+              "value": "💧"
+            }
           },
           {
             "en": "apple juice",
-            "ja": "リンゴジュース"
+            "ja": "リンゴジュース",
+            "visual": {
+              "kind": "symbol",
+              "value": "🧃"
+            }
           }
-        ]
+        ],
+        "cue": "ほかに何を入れる？"
       }
     ],
     "book": "Let's Try! 2 Unit 7",
@@ -363,12 +535,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -386,17 +558,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "a T-shirt",
-            "ja": "Tシャツ"
+            "ja": "Tシャツ",
+            "visual": {
+              "kind": "symbol",
+              "value": "👕"
+            }
           },
           {
             "en": "a jacket",
-            "ja": "上着"
+            "ja": "上着",
+            "visual": {
+              "kind": "symbol",
+              "value": "🧥"
+            }
           },
           {
             "en": "a sweater",
-            "ja": "セーター"
+            "ja": "セーター",
+            "visual": {
+              "kind": "symbol",
+              "value": "🧶"
+            }
           }
-        ]
+        ],
+        "cue": "どんな服がいい？"
       },
       {
         "label": "色",
@@ -405,21 +590,38 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "red",
-            "ja": "赤"
+            "ja": "赤",
+            "visual": {
+              "kind": "color",
+              "value": "red"
+            }
           },
           {
             "en": "blue",
-            "ja": "青"
+            "ja": "青",
+            "visual": {
+              "kind": "color",
+              "value": "blue"
+            }
           },
           {
             "en": "yellow",
-            "ja": "黄"
+            "ja": "黄",
+            "visual": {
+              "kind": "color",
+              "value": "yellow"
+            }
           },
           {
             "en": "green",
-            "ja": "緑"
+            "ja": "緑",
+            "visual": {
+              "kind": "color",
+              "value": "green"
+            }
           }
-        ]
+        ],
+        "cue": "何色がいい？"
       },
       {
         "label": "小物",
@@ -428,17 +630,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "a cap",
-            "ja": "帽子"
+            "ja": "帽子",
+            "visual": {
+              "kind": "symbol",
+              "value": "🧢"
+            }
           },
           {
             "en": "a scarf",
-            "ja": "マフラー"
+            "ja": "マフラー",
+            "visual": {
+              "kind": "symbol",
+              "value": "🧣"
+            }
           },
           {
             "en": "a bag",
-            "ja": "バッグ"
+            "ja": "バッグ",
+            "visual": {
+              "kind": "symbol",
+              "value": "👜"
+            }
           }
-        ]
+        ],
+        "cue": "ほかに何がいい？"
       }
     ],
     "book": "Let's Try! 2 Unit 7（表現を服装に応用）",
@@ -449,12 +664,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -472,17 +687,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "six",
-            "ja": "6時"
+            "ja": "6時",
+            "visual": {
+              "kind": "clock",
+              "value": 6
+            }
           },
           {
             "en": "seven",
-            "ja": "7時"
+            "ja": "7時",
+            "visual": {
+              "kind": "clock",
+              "value": 7
+            }
           },
           {
             "en": "eight",
-            "ja": "8時"
+            "ja": "8時",
+            "visual": {
+              "kind": "clock",
+              "value": 8
+            }
           }
-        ]
+        ],
+        "cue": "何時に起きる？"
       },
       {
         "label": "夕食",
@@ -491,17 +719,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "five",
-            "ja": "5時"
+            "ja": "5時",
+            "visual": {
+              "kind": "clock",
+              "value": 5
+            }
           },
           {
             "en": "six",
-            "ja": "6時"
+            "ja": "6時",
+            "visual": {
+              "kind": "clock",
+              "value": 6
+            }
           },
           {
             "en": "seven",
-            "ja": "7時"
+            "ja": "7時",
+            "visual": {
+              "kind": "clock",
+              "value": 7
+            }
           }
-        ]
+        ],
+        "cue": "何時に夕ごはんを食べる？"
       },
       {
         "label": "寝る時刻",
@@ -510,17 +751,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "eight",
-            "ja": "8時"
+            "ja": "8時",
+            "visual": {
+              "kind": "clock",
+              "value": 8
+            }
           },
           {
             "en": "nine",
-            "ja": "9時"
+            "ja": "9時",
+            "visual": {
+              "kind": "clock",
+              "value": 9
+            }
           },
           {
             "en": "ten",
-            "ja": "10時"
+            "ja": "10時",
+            "visual": {
+              "kind": "clock",
+              "value": 10
+            }
           }
-        ]
+        ],
+        "cue": "何時にねる？"
       }
     ],
     "book": "",
@@ -531,12 +785,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -554,17 +808,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "Monday",
-            "ja": "月曜日"
+            "ja": "月曜日",
+            "visual": {
+              "kind": "symbol",
+              "value": "月"
+            }
           },
           {
             "en": "Wednesday",
-            "ja": "水曜日"
+            "ja": "水曜日",
+            "visual": {
+              "kind": "symbol",
+              "value": "水"
+            }
           },
           {
             "en": "Friday",
-            "ja": "金曜日"
+            "ja": "金曜日",
+            "visual": {
+              "kind": "symbol",
+              "value": "金"
+            }
           }
-        ]
+        ],
+        "cue": "何曜日？"
       },
       {
         "label": "教科",
@@ -573,17 +840,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "math",
-            "ja": "算数"
+            "ja": "算数",
+            "visual": {
+              "kind": "symbol",
+              "value": "123"
+            }
           },
           {
             "en": "science",
-            "ja": "理科"
+            "ja": "理科",
+            "visual": {
+              "kind": "symbol",
+              "value": "🔬"
+            }
           },
           {
             "en": "English",
-            "ja": "英語"
+            "ja": "英語",
+            "visual": {
+              "kind": "symbol",
+              "value": "ABC"
+            }
           }
-        ]
+        ],
+        "cue": "何の教科を勉強したい？"
       },
       {
         "label": "昼休み",
@@ -592,17 +872,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "read",
-            "ja": "読書する"
+            "ja": "読書する",
+            "visual": {
+              "kind": "symbol",
+              "value": "📖"
+            }
           },
           {
             "en": "play soccer",
-            "ja": "サッカーをする"
+            "ja": "サッカーをする",
+            "visual": {
+              "kind": "symbol",
+              "value": "⚽"
+            }
           },
           {
             "en": "draw",
-            "ja": "絵を描く"
+            "ja": "絵を描く",
+            "visual": {
+              "kind": "symbol",
+              "value": "🖍"
+            }
           }
-        ]
+        ],
+        "cue": "昼休みは何をしたい？"
       }
     ],
     "book": "",
@@ -613,12 +906,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -636,17 +929,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "rice",
-            "ja": "ごはん"
+            "ja": "ごはん",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍚"
+            }
           },
           {
             "en": "pasta",
-            "ja": "パスタ"
+            "ja": "パスタ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍝"
+            }
           },
           {
             "en": "a sandwich",
-            "ja": "サンドイッチ"
+            "ja": "サンドイッチ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🥪"
+            }
           }
-        ]
+        ],
+        "cue": "何を食べたい？"
       },
       {
         "label": "飲み物",
@@ -655,17 +961,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "water",
-            "ja": "水"
+            "ja": "水",
+            "visual": {
+              "kind": "symbol",
+              "value": "💧"
+            }
           },
           {
             "en": "tea",
-            "ja": "お茶"
+            "ja": "お茶",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍵"
+            }
           },
           {
             "en": "orange juice",
-            "ja": "オレンジジュース"
+            "ja": "オレンジジュース",
+            "visual": {
+              "kind": "symbol",
+              "value": "🧃"
+            }
           }
-        ]
+        ],
+        "cue": "何を飲みたい？"
       },
       {
         "label": "デザート",
@@ -674,17 +993,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "an apple",
-            "ja": "リンゴ"
+            "ja": "リンゴ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍎"
+            }
           },
           {
             "en": "ice cream",
-            "ja": "アイス"
+            "ja": "アイス",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍨"
+            }
           },
           {
             "en": "yogurt",
-            "ja": "ヨーグルト"
+            "ja": "ヨーグルト",
+            "visual": {
+              "kind": "symbol",
+              "value": "🥣"
+            }
           }
-        ]
+        ],
+        "cue": "デザートは何がいい？"
       }
     ],
     "book": "",
@@ -695,12 +1027,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -718,17 +1050,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "library",
-            "ja": "図書室"
+            "ja": "図書室",
+            "visual": {
+              "kind": "symbol",
+              "value": "📚"
+            }
           },
           {
             "en": "gym",
-            "ja": "体育館"
+            "ja": "体育館",
+            "visual": {
+              "kind": "symbol",
+              "value": "🏀"
+            }
           },
           {
             "en": "entrance",
-            "ja": "入口"
+            "ja": "入口",
+            "visual": {
+              "kind": "symbol",
+              "value": "🚪"
+            }
           }
-        ]
+        ],
+        "cue": "どこで会う？"
       },
       {
         "label": "曜日",
@@ -737,17 +1082,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "Monday",
-            "ja": "月曜日"
+            "ja": "月曜日",
+            "visual": {
+              "kind": "symbol",
+              "value": "月"
+            }
           },
           {
             "en": "Wednesday",
-            "ja": "水曜日"
+            "ja": "水曜日",
+            "visual": {
+              "kind": "symbol",
+              "value": "水"
+            }
           },
           {
             "en": "Friday",
-            "ja": "金曜日"
+            "ja": "金曜日",
+            "visual": {
+              "kind": "symbol",
+              "value": "金"
+            }
           }
-        ]
+        ],
+        "cue": "何曜日？"
       },
       {
         "label": "時刻",
@@ -756,17 +1114,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "one",
-            "ja": "1時"
+            "ja": "1時",
+            "visual": {
+              "kind": "clock",
+              "value": 1
+            }
           },
           {
             "en": "two",
-            "ja": "2時"
+            "ja": "2時",
+            "visual": {
+              "kind": "clock",
+              "value": 2
+            }
           },
           {
             "en": "three",
-            "ja": "3時"
+            "ja": "3時",
+            "visual": {
+              "kind": "clock",
+              "value": 3
+            }
           }
-        ]
+        ],
+        "cue": "何時？"
       }
     ],
     "book": "",
@@ -777,12 +1148,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -810,7 +1181,8 @@ const ACTIVITY_CATALOG=[
             "en": "Italy",
             "ja": "イタリア"
           }
-        ]
+        ],
+        "cue": "どこへ行きたい？"
       },
       {
         "label": "活動",
@@ -819,17 +1191,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "visit a museum",
-            "ja": "博物館へ行く"
+            "ja": "博物館へ行く",
+            "visual": {
+              "kind": "symbol",
+              "value": "🏛"
+            }
           },
           {
             "en": "see animals",
-            "ja": "動物を見る"
+            "ja": "動物を見る",
+            "visual": {
+              "kind": "symbol",
+              "value": "🐘"
+            }
           },
           {
             "en": "try local food",
-            "ja": "地元の食べ物を味わう"
+            "ja": "地元の食べ物を味わう",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍽"
+            }
           }
-        ]
+        ],
+        "cue": "そこで何をしたい？"
       },
       {
         "label": "おみやげ",
@@ -838,17 +1223,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "a postcard",
-            "ja": "絵はがき"
+            "ja": "絵はがき",
+            "visual": {
+              "kind": "symbol",
+              "value": "✉"
+            }
           },
           {
             "en": "a book",
-            "ja": "本"
+            "ja": "本",
+            "visual": {
+              "kind": "symbol",
+              "value": "📕"
+            }
           },
           {
             "en": "a souvenir",
-            "ja": "おみやげ"
+            "ja": "おみやげ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🎁"
+            }
           }
-        ]
+        ],
+        "cue": "何を買いたい？"
       }
     ],
     "book": "",
@@ -859,12 +1257,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -882,17 +1280,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "a teacher",
-            "ja": "先生"
+            "ja": "先生",
+            "visual": {
+              "kind": "symbol",
+              "value": "📚"
+            }
           },
           {
             "en": "a chef",
-            "ja": "料理人"
+            "ja": "料理人",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍳"
+            }
           },
           {
             "en": "a scientist",
-            "ja": "科学者"
+            "ja": "科学者",
+            "visual": {
+              "kind": "symbol",
+              "value": "🔬"
+            }
           }
-        ]
+        ],
+        "cue": "何になりたい？"
       },
       {
         "label": "好きなこと",
@@ -901,17 +1312,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "reading",
-            "ja": "読書"
+            "ja": "読書",
+            "visual": {
+              "kind": "symbol",
+              "value": "📖"
+            }
           },
           {
             "en": "cooking",
-            "ja": "料理"
+            "ja": "料理",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍳"
+            }
           },
           {
             "en": "science",
-            "ja": "科学"
+            "ja": "科学",
+            "visual": {
+              "kind": "symbol",
+              "value": "🔬"
+            }
           }
-        ]
+        ],
+        "cue": "何が好き？"
       },
       {
         "label": "得意なこと",
@@ -920,17 +1344,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "drawing",
-            "ja": "絵を描くこと"
+            "ja": "絵を描くこと",
+            "visual": {
+              "kind": "symbol",
+              "value": "🖍"
+            }
           },
           {
             "en": "listening",
-            "ja": "話を聞くこと"
+            "ja": "話を聞くこと",
+            "visual": {
+              "kind": "symbol",
+              "value": "👂"
+            }
           },
           {
             "en": "making things",
-            "ja": "物を作ること"
+            "ja": "物を作ること",
+            "visual": {
+              "kind": "symbol",
+              "value": "🛠"
+            }
           }
-        ]
+        ],
+        "cue": "何がとくい？"
       }
     ],
     "book": "",
@@ -941,12 +1378,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -964,17 +1401,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "the park",
-            "ja": "公園"
+            "ja": "公園",
+            "visual": {
+              "kind": "symbol",
+              "value": "🌳"
+            }
           },
           {
             "en": "the zoo",
-            "ja": "動物園"
+            "ja": "動物園",
+            "visual": {
+              "kind": "symbol",
+              "value": "🦒"
+            }
           },
           {
             "en": "the library",
-            "ja": "図書館"
+            "ja": "図書館",
+            "visual": {
+              "kind": "symbol",
+              "value": "📚"
+            }
           }
-        ]
+        ],
+        "cue": "どこへ行った？"
       },
       {
         "label": "したこと",
@@ -983,17 +1433,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "took pictures",
-            "ja": "写真を撮った"
+            "ja": "写真を撮った",
+            "visual": {
+              "kind": "symbol",
+              "value": "📷"
+            }
           },
           {
             "en": "read a book",
-            "ja": "本を読んだ"
+            "ja": "本を読んだ",
+            "visual": {
+              "kind": "symbol",
+              "value": "📖"
+            }
           },
           {
             "en": "walked around",
-            "ja": "歩き回った"
+            "ja": "歩き回った",
+            "visual": {
+              "kind": "symbol",
+              "value": "👣"
+            }
           }
-        ]
+        ],
+        "cue": "何をした？"
       },
       {
         "label": "感想",
@@ -1002,17 +1465,30 @@ const ACTIVITY_CATALOG=[
         "options": [
           {
             "en": "fun",
-            "ja": "楽しかった"
+            "ja": "楽しかった",
+            "visual": {
+              "kind": "symbol",
+              "value": "😄"
+            }
           },
           {
             "en": "great",
-            "ja": "すばらしかった"
+            "ja": "すばらしかった",
+            "visual": {
+              "kind": "symbol",
+              "value": "👍"
+            }
           },
           {
             "en": "interesting",
-            "ja": "おもしろかった"
+            "ja": "おもしろかった",
+            "visual": {
+              "kind": "symbol",
+              "value": "💡"
+            }
           }
-        ]
+        ],
+        "cue": "どうだった？"
       }
     ],
     "book": "",
@@ -1023,12 +1499,12 @@ const ACTIVITY_CATALOG=[
     ],
     "minutes": 10,
     "kind": "pair",
-    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "prep": "2人で端末1台。答えを選ぶ前に、必要なら「聞く」で英語を確認。",
     "steps": [
-      "Aが秘密カードを選ぶ。",
-      "カードを隠してBに端末を渡す。",
-      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
-      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+      "Aさんが、ひみつのカードを1つ選ぶ。",
+      "画面を隠してBさんに渡す。Bさんは英語で聞き、Aさんの答えを聞いて選ぶ。",
+      "同じ流れで3つのカードをそろえる。",
+      "二人のカードを見比べ、役割を交代する。"
     ],
     "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
   },
@@ -1586,3 +2062,23 @@ function compareActivity(x,sent,received){
  if(!readyActivity(x,sent)||!readyActivity(x,received))return null;
  return x.slots.map((s,i)=>({label:s.label,sent:s.options[sent[i]],received:s.options[received[i]],same:sent[i]===received[i]}));
 }
+
+
+// The child flow holds one secret at a time; the underlying pair comparison stays unchanged.
+function createExchange(x,swapped=false){return {stage:"send",step:0,sent:x.slots.map(()=>null),received:x.slots.map(()=>null),swapped:!!swapped};}
+function selectExchange(x,state,index){
+ if(!state||!["send","receive"].includes(state.stage)||!Number.isInteger(index)||!x.slots[state.step]?.options[index])return false;
+ state[state.stage==="send"?"sent":"received"][state.step]=index;return true;
+}
+function advanceExchange(x,state){
+ const i=state.step;
+ if(state.stage==="send"&&Number.isInteger(state.sent[i]))state.stage="handoff";
+ else if(state.stage==="handoff")state.stage="receive";
+ else if(state.stage==="receive"&&Number.isInteger(state.received[i])){
+   if(i===x.slots.length-1){if(!readyActivity(x,state.sent)||!readyActivity(x,state.received))return false;state.stage="done";}
+   else state.stage="passback";
+ }else if(state.stage==="passback"){state.step++;state.stage="send";}
+ else return false;
+ return true;
+}
+function reviewExchange(state){if(state?.stage!=="handoff"&&state?.stage!=="receive")return false;state.stage="send";state.received[state.step]=null;return true;}
