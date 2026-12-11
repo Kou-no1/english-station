@@ -5870,15 +5870,48 @@ const STUDIO_BENTO_TOPPINGS=Object.freeze([
  {id:"carrot",ja:"にんじん",word:"carrot",one:"carrot slice",many:"carrot slices"},
  {id:"cucumber",ja:"きゅうり",word:"cucumber",one:"portion of cucumber",many:"portions of cucumber"}
 ].map(Object.freeze));
+// A25: clothing slots and a nine-cell room. Icons are provisional artwork.
+const STUDIO_CLOTHES=Object.freeze([
+ {id:"cap",ja:"キャップ",word:"cap",phrase:"a cap",slot:0,icon:"🧢"},
+ {id:"hat",ja:"ぼうし",word:"hat",phrase:"a hat",slot:0,icon:"👒"},
+ {id:"crown",ja:"王冠",word:"crown",phrase:"a crown",slot:0,icon:"👑"},
+ {id:"shirt-red",ja:"赤いTシャツ",word:"red T-shirt",phrase:"a red T-shirt",slot:1,garment:"shirt",color:"#d94747"},
+ {id:"jacket-blue",ja:"青いジャケット",word:"blue jacket",phrase:"a blue jacket",slot:1,garment:"jacket",color:"#3b73cc"},
+ {id:"sweater-yellow",ja:"黄色いセーター",word:"yellow sweater",phrase:"a yellow sweater",slot:1,garment:"sweater",color:"#eac347"},
+ {id:"jeans",ja:"ジーンズ",word:"jeans",phrase:"jeans",slot:2,icon:"👖"},
+ {id:"shorts",ja:"短パン",word:"shorts",phrase:"shorts",slot:2,icon:"🩳"},
+ {id:"skirt",ja:"スカート",word:"skirt",phrase:"a skirt",slot:2,icon:"skirt"},
+ {id:"sneakers",ja:"スニーカー",word:"sneakers",phrase:"sneakers",slot:3,icon:"👟"},
+ {id:"boots",ja:"ブーツ",word:"boots",phrase:"boots",slot:3,icon:"🥾"},
+ {id:"sandals",ja:"サンダル",word:"sandals",phrase:"sandals",slot:3,icon:"🩴"}
+].map(Object.freeze));
+const STUDIO_FURNITURE=Object.freeze([
+ {id:"bed",ja:"ベッド",word:"bed",phrase:"a bed",icon:"🛏️"},
+ {id:"chair",ja:"いす",word:"chair",phrase:"a chair",icon:"🪑"},
+ {id:"sofa",ja:"ソファ",word:"sofa",phrase:"a sofa",icon:"🛋️"},
+ {id:"desk",ja:"机",word:"desk",phrase:"a desk",icon:"desk"},
+ {id:"lamp",ja:"ランプ",word:"lamp",phrase:"a lamp",icon:"lamp"},
+ {id:"plant",ja:"植物",word:"plant",phrase:"a plant",icon:"🪴"}
+].map(Object.freeze));
+const STUDIO_ROOM_POSITIONS=Object.freeze(["in the top left corner","at the top","in the top right corner","on the left","in the center","on the right","in the bottom left corner","at the bottom","in the bottom right corner"]);
+const STUDIO_CLOTHES_SLOTS=Object.freeze(["あたま","上の服","下の服","くつ"]);
 const STUDIO_SPECS=Object.freeze({
  pizza:Object.freeze({id:"pizza",title:"じゆうピザ工房",english:"pizza",board:"ピザ",count:9,toppings:STUDIO_TOPPINGS,sauces:STUDIO_SAUCES}),
  parfait:Object.freeze({id:"parfait",title:"じゆうパフェ工房",english:"parfait",board:"パフェ",count:6,toppings:STUDIO_PARFAIT_TOPPINGS,sauces:STUDIO_PARFAIT_SAUCES}),
- bento:Object.freeze({id:"bento",title:"じゆうお弁当工房",english:"lunch box",board:"お弁当",count:6,toppings:STUDIO_BENTO_TOPPINGS,sauces:Object.freeze([])})
+ bento:Object.freeze({id:"bento",title:"じゆうお弁当工房",english:"lunch box",board:"お弁当",count:6,toppings:STUDIO_BENTO_TOPPINGS,sauces:Object.freeze([])}),
+ dress:Object.freeze({id:"dress",title:"きせかえ工房",english:"outfit",board:"キャラクター",count:4,toppings:STUDIO_CLOTHES,sauces:Object.freeze([])}),
+ room:Object.freeze({id:"room",title:"じゆうお部屋工房",english:"room",board:"お部屋",count:9,toppings:STUDIO_FURNITURE,sauces:Object.freeze([])})
 });
 function studioSpec(kind="pizza"){return Object.hasOwn(STUDIO_SPECS,kind)?STUDIO_SPECS[kind]:null;}
 function pizzaStudioTopping(id,kind="pizza"){return studioSpec(kind)?.toppings.find(o=>o.id===id)||null;}
 function pizzaStudioSauce(id,kind="pizza"){return studioSpec(kind)?.sauces.find(o=>o.id===id)||null;}
 function createPizzaStudio(kind="pizza"){const spec=studioSpec(kind);if(!spec)return null;return {kind:spec.id,sauce:spec.sauces[0]?.id??null,slots:Array(spec.count).fill(null),selected:spec.toppings[0].id,history:[],done:false,voice:true};}
+function studioCanPlace(s,index,id=s?.selected){
+ if(!s||s.done||!Number.isInteger(index)||index<0||index>=s.slots.length)return false;
+ if(id===null)return true;
+ const item=pizzaStudioTopping(id,s.kind);
+ return !!item&&(s.kind!=="dress"||item.slot===index);
+}
 function pizzaStudioEdit(s,action,value){
  if(!s)return false;
  if(action==="voice"){s.voice=!s.voice;return true;}
@@ -5891,7 +5924,7 @@ function pizzaStudioEdit(s,action,value){
  }
  const remember=()=>{s.history.push({sauce:s.sauce,slots:s.slots.slice()});if(s.history.length>40)s.history.shift();};
  if(action==="sauce"&&pizzaStudioSauce(value,s.kind)&&s.sauce!==value){remember();s.sauce=value;return true;}
- if(action==="place"&&Number.isInteger(value)&&value>=0&&value<s.slots.length&&s.slots[value]!==s.selected){remember();s.slots[value]=s.selected;return true;}
+ if(action==="place"&&studioCanPlace(s,value)&&s.slots[value]!==s.selected){remember();s.slots[value]=s.selected;return true;}
  if(action==="clear"&&s.slots.some(Boolean)){remember();s.slots.fill(null);return true;}
  return false;
 }
@@ -5899,6 +5932,8 @@ function pizzaStudioCounts(s){
  return studioSpec(s.kind).toppings.map(o=>({...o,count:s.slots.filter(id=>id===o.id).length})).filter(o=>o.count>0);
 }
 function pizzaStudioSpeech(s){
+ if(s.kind==="dress")return ["This is my character.",...s.slots.filter(Boolean).map(id=>"My character is wearing "+pizzaStudioTopping(id,s.kind).phrase+".")];
+ if(s.kind==="room")return ["This is my room.",...s.slots.flatMap((id,i)=>id?["There is "+pizzaStudioTopping(id,s.kind).phrase+" "+STUDIO_ROOM_POSITIONS[i]+"."]:[])];
  const spec=studioSpec(s.kind),sauce=pizzaStudioSauce(s.sauce,s.kind),counts=pizzaStudioCounts(s),numbers=["zero","one","two","three","four","five","six","seven","eight","nine"];
  const pieces=counts.map(o=>numbers[o.count]+" "+(o.count===1?o.one:o.many));
  const list=pieces.length>2?pieces.slice(0,-1).join(", ")+", and "+pieces.at(-1):pieces.join(" and ");
