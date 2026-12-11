@@ -1052,12 +1052,13 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
 
-test('classroom catalog has 37 unique original guide/link/pair entries with useful filters',()=>{
+test('classroom catalog has 39 unique original guide/link/pair/route entries with useful filters',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('ACTIVITY_CATALOG.length'),37);
- assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),37);
+ assert.equal(run('ACTIVITY_CATALOG.length'),39);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),39);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),16);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="route").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="guide").length'),20);
  assert.equal(run('findActivities({grade:4,query:"食べ物",mode:"ペア端末",time:10}).some(x=>x.id==="salad")'),true);
  assert.equal(run('findActivities({query:"Ｗｈａｔ do you want"}).some(x=>x.id==="salad")'),true);
@@ -1118,4 +1119,16 @@ test('three food missions have distinct artwork, 90 valid recipes, and pizza qua
  assert.equal(run('["parfait-shop","pizza-shop","bento-maker"].every(id=>findActivities({query:"食べ物 注文",skill:"聞く",mode:"ペア端末"}).some(x=>x.id===id))'),true);
  assert.equal(run('(()=>{let combinations=0;for(const id of ["parfait-shop","pizza-shop","bento-maker"]){const x=ACTIVITY_CATALOG.find(a=>a.id===id);for(const s of x.slots)if(!s.options.every(o=>o.visual.kind==="number"||FOOD_ART_IDS.includes(o.visual.value)))return false;for(let i=0;i<x.slots[0].options.length;i++)for(let j=0;j<x.slots[1].options.length;j++)for(let k=0;k<x.slots[2].options.length;k++){const m=creationModel(x,[i,j,k]);if(!m.complete)return false;if(id==="pizza-shop"){const p=pizzaToppings(m);if(p.length!==k+1||p.some(o=>o.item!==x.slots[1].options[j].visual.value)||new Set(p.map(o=>o.x+","+o.y)).size!==p.length)return false;}combinations++;}}return combinations===90;})()'),true);
  assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(a=>a.id==="pizza-shop");return pizzaToppings(creationModel(x,[0,1,null])).length===0&&pizzaToppings(creationModel(x,[0,null,2])).length===0&&pizzaToppings(creationModel(x,[0,1,3])).length===4;})()'),true);
+});
+
+
+test('route learning uses the same deterministic movement and shortest safe directions for six destinations',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.keys(ROUTE_MAPS).length'),2);
+ assert.equal(run('Object.keys(ROUTE_MAPS).every(id=>findActivities({query:"道案内",skill:"聞く",mode:"ペア端末"}).some(x=>x.id===id))'),true);
+ assert.equal(run('Object.values(ROUTE_MAPS).every(map=>{let count=0;for(const t of map.targets){const plan=routePlan(map,map.start,t);if(!plan||!plan.commands.length||plan.commands.length>14)return false;let p={...map.start};for(const cmd of plan.commands){p=routeStep(map,p,cmd);if(!p)return false;}if(!routeSame(p,t))return false;count++;}return count===3;})'),true);
+ assert.equal(run('(()=>{const m=ROUTE_MAPS["town-guide"],p={x:2,y:4,dir:0};return routeStep(m,p,"left").dir===3&&routeStep(m,p,"right").dir===1&&routeStep(m,p,"straight").y===3&&routeStep(m,{x:0,y:0,dir:0},"straight")===null&&routeStep(m,{x:1,y:2,dir:0},"straight")===null&&routeStep(m,p,"up")===null;})()'),true);
+ assert.equal(run('Object.values(ROUTE_MAPS).every(map=>map.targets.every(t=>{const g=createRouteGame(map);if(hideRoute(map,g)||driveRoute(map,g,"straight")||!chooseRoute(map,g,t.id)||!hideRoute(map,g)||publicRouteView(map,g).target!==null||!beginRouteDrive(g)||publicRouteView(map,g).plan!==null||finishRoute(map,g))return false;const plan=routePlan(map,g.p,t);for(const cmd of plan.commands)if(!driveRoute(map,g,cmd))return false;return finishRoute(map,g)&&publicRouteView(map,g).target.id===t.id&&routeSame(routeArrival(map,g),t)&&resetRouteDrive(map,g)&&publicRouteView(map,g).target===null&&routeSame(g.p,map.start)&&g.moves.length===0;}))'),true);
+ assert.equal(run('(()=>{const m=ROUTE_MAPS["town-guide"],g=createRouteGame(m);chooseRoute(m,g,"school");hideRoute(m,g);beginRouteDrive(g);for(const cmd of routePlan(m,g.p,m.targets[1]).commands)driveRoute(m,g,cmd);return finishRoute(m,g)&&routeArrival(m,g).id==="library"&&publicRouteView(m,g).target.id==="school";})()'),true);
 });

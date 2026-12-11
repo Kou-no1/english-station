@@ -2530,6 +2530,66 @@ const ACTIVITY_CATALOG=[
       "役割を交代して、違う組み合わせで遊ぶ。"
     ],
     "support": "英語で実際に伝えることが目標。単語だけの返答でもよい。聞き直したり身振りで補ったりしてよい。食品は架空の注文で、食物アレルギー等の個人情報入力や実際の調理は不要。学年は独自のおすすめ。"
+  },
+  {
+    "id": "town-guide",
+    "grade": 5,
+    "title": "まちの道案内",
+    "topic": "道案内・方向・場所・地図・学校・図書館・公園・turn left・turn right・go straight",
+    "goal": "友だちの英語を聞いて、ロボットをひみつの目的地まで案内する。",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "route",
+    "book": "",
+    "phrases": [
+      "Go straight.",
+      "Turn left.",
+      "Turn right.",
+      "One more time, please.",
+      "Where is the ...?"
+    ],
+    "prep": "2人で端末1台。最初に3つの指示を音声で聞き、曲がると向きが変わることを実演する。",
+    "steps": [
+      "案内役がひみつの目的地をえらぶ。道順のお手本を見て練習する。",
+      "目的地をかくして端末を渡す。案内役は英語で一つずつ指示し、運転役は聞いたボタンを押す。",
+      "着いた場所をふたりで確かめる。途中で迷ったら英語で聞き返し、必要なら案内役にだけ地図を見せ直す。",
+      "役割を交代して別の目的地をえらぶ。"
+    ],
+    "support": "前・左・右はキャラクターの向きを基準にする。Turn left/right はその場で90度回転、Go straight は前方へ1マス移動。壁・盤外には進まない。英語の指示を短く繰り返し、身振りや日本語の補助も認める。発音採点なし。小学校向けの独自おすすめ活動。"
+  },
+  {
+    "id": "space-treasure",
+    "grade": 6,
+    "title": "宇宙の宝さがし",
+    "topic": "宝探し・冒険・方向・場所・道案内・宇宙・月面・turn left・turn right・go straight",
+    "goal": "宇宙の地図で英語の指示を聞いて、ひみつの宝の場所を探す。",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "route",
+    "book": "",
+    "phrases": [
+      "Go straight.",
+      "Turn left.",
+      "Turn right.",
+      "One more time, please.",
+      "Where is the ...?"
+    ],
+    "prep": "2人で端末1台。最初に3つの指示を音声で聞き、曲がると向きが変わることを実演する。",
+    "steps": [
+      "案内役がひみつの目的地をえらぶ。道順のお手本を見て練習する。",
+      "目的地をかくして端末を渡す。案内役は英語で一つずつ指示し、運転役は聞いたボタンを押す。",
+      "着いた場所をふたりで確かめる。途中で迷ったら英語で聞き返し、必要なら案内役にだけ地図を見せ直す。",
+      "役割を交代して別の目的地をえらぶ。"
+    ],
+    "support": "前・左・右はキャラクターの向きを基準にする。Turn left/right はその場で90度回転、Go straight は前方へ1マス移動。壁・盤外には進まない。英語の指示を短く繰り返し、身振りや日本語の補助も認める。発音採点なし。小学校向けの独自おすすめ活動。"
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -2616,4 +2676,90 @@ function pizzaToppings(model){
  const item=model.parts[1]?.option?.visual?.value;
  const points=Number.isInteger(model.count)?PIZZA_POINTS[model.count]:null;
  return FOOD_ART_IDS.includes(item)&&points?points.map(([x,y])=>({item,x,y})):[];
+}
+
+
+// Route learning uses one canonical grid, heading and movement function for the guide and driver.
+const ROUTE_COMMANDS=Object.freeze([
+ {id:"straight",en:"Go straight.",ja:"まっすぐ",icon:"↑"},
+ {id:"left",en:"Turn left.",ja:"左を向く",icon:"↶"},
+ {id:"right",en:"Turn right.",ja:"右を向く",icon:"↷"}
+]);
+const ROUTE_VECTORS=Object.freeze([[0,-1],[1,0],[0,1],[-1,0]]);
+const ROUTE_MAPS=Object.freeze({
+ "town-guide":{size:5,theme:"town",start:{x:2,y:4,dir:0},walls:[[1,1],[3,1],[0,3],[4,3]],targets:[
+ {id:"school",x:2,y:0,en:"School",ja:"学校",icon:"🏫"},
+ {id:"library",x:0,y:2,en:"Library",ja:"図書館",icon:"📚"},
+ {id:"park",x:4,y:2,en:"Park",ja:"公園",icon:"🌳"}
+ ]},
+ "space-treasure":{size:5,theme:"space",start:{x:2,y:4,dir:0},walls:[[1,3],[3,3],[2,1],[0,1],[4,1]],targets:[
+ {id:"crystal",x:0,y:2,en:"Crystal cave",ja:"水晶のどうくつ",icon:"💎"},
+ {id:"station",x:2,y:0,en:"Space station",ja:"宇宙基地",icon:"🛰️"},
+ {id:"meteor",x:4,y:2,en:"Meteor crater",ja:"いん石のあと",icon:"☄️"}
+ ]}
+});
+function routeKey(p){return p.x+","+p.y;}
+function routeSame(a,b){return !!a&&!!b&&a.x===b.x&&a.y===b.y;}
+function routePassable(map,x,y){
+ return !!map&&Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<map.size&&y<map.size&&!map.walls.some(([a,b])=>a===x&&b===y);
+}
+function routeStep(map,p,command){
+ if(!p||!Number.isInteger(p.dir)||p.dir<0||p.dir>3||!routePassable(map,p.x,p.y)||!ROUTE_COMMANDS.some(c=>c.id===command))return null;
+ if(command==="left")return {...p,dir:(p.dir+3)%4};
+ if(command==="right")return {...p,dir:(p.dir+1)%4};
+ const [dx,dy]=ROUTE_VECTORS[p.dir];const x=p.x+dx,y=p.y+dy;
+ return routePassable(map,x,y)?{x,y,dir:p.dir}:null;
+}
+function routePlan(map,start,target){
+ if(!map||!start||!target||!Number.isInteger(start.dir)||start.dir<0||start.dir>3||!routePassable(map,start.x,start.y)||!routePassable(map,target.x,target.y))return null;
+ const key=p=>routeKey(p)+","+p.dir;
+ const queue=[{p:{...start},commands:[],cells:[routeKey(start)]}],seen=new Set([key(start)]);
+ for(let i=0;i<queue.length;i++){
+   const item=queue[i];
+   if(routeSame(item.p,target))return {commands:item.commands,cells:item.cells};
+   for(const c of ROUTE_COMMANDS){
+     const next=routeStep(map,item.p,c.id);if(!next||seen.has(key(next)))continue;
+     seen.add(key(next));queue.push({p:next,commands:[...item.commands,c.id],cells:c.id==="straight"?[...item.cells,routeKey(next)]:item.cells});
+   }
+ }
+ return null;
+}
+function createRouteGame(map,swapped=false){
+ return {stage:"choose",targetId:null,p:{...map.start},visited:[routeKey(map.start)],moves:[],swapped:!!swapped,message:""};
+}
+function routeTarget(map,game){return map?.targets.find(t=>t.id===game?.targetId)||null;}
+function routeArrival(map,game){return map?.targets.find(t=>routeSame(t,game?.p))||null;}
+function chooseRoute(map,game,id){
+ if(game?.stage!=="choose"||!map.targets.some(t=>t.id===id))return false;
+ game.targetId=id;return true;
+}
+function hideRoute(map,game){
+ if(game?.stage!=="choose"||!routeTarget(map,game))return false;
+ game.stage="handoff";return true;
+}
+function beginRouteDrive(game){
+ if(game?.stage!=="handoff"&&game?.stage!=="reviewreturn")return false;
+ game.stage="drive";game.message="";return true;
+}
+function driveRoute(map,game,command){
+ if(game?.stage!=="drive"||!ROUTE_COMMANDS.some(c=>c.id===command))return false;
+ const p=routeStep(map,game.p,command);
+ if(!p){game.message="ここは通れないよ。向きを変えて、もう一度聞こう。";return false;}
+ game.p=p;game.message="";game.moves.push(command);
+ if(command==="straight"&&!game.visited.includes(routeKey(p)))game.visited.push(routeKey(p));
+ return true;
+}
+function finishRoute(map,game){
+ if(game?.stage!=="drive"||!routeArrival(map,game)||!routeTarget(map,game))return false;
+ game.stage="done";game.message="";return true;
+}
+function resetRouteDrive(map,game){
+ if(game?.stage!=="drive"&&game?.stage!=="done")return false;
+ game.stage="drive";game.p={...map.start};game.visited=[routeKey(map.start)];game.moves=[];game.message="";return true;
+}
+// Secret details are only returned to renderers in guide or result phases.
+function publicRouteView(map,game){
+ const showSecret=["choose","review","done"].includes(game?.stage);
+ const target=showSecret?routeTarget(map,game):null;
+ return {target,plan:target&&game.stage!=="done"?routePlan(map,game.p,target):null,p:game.p,visited:game.visited};
 }

@@ -103,6 +103,24 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .options .food-art{width:62px;height:62px}.compare .food-art{width:48px;height:48px}
 .creation-compare .parfait-build{width:94px;height:100px}.creation-compare .pizza-build{width:min(100%,108px);border-width:6px}.creation-compare .bento-build{min-height:90px;padding:4px;gap:3px;border-width:2px}.creation-compare .bento-cell .food-art{width:32px;height:32px}.creation-compare .bento-cell:first-child .food-art{width:42px;height:42px}
 @media(max-width:420px){.options .food-art{width:54px;height:54px}.creation-compare .parfait-build{width:84px;height:90px}.creation-compare .pizza-build{max-width:88px}.creation-compare .bento-cell{min-height:31px}}
+
+/* Route boards show the robot heading, known landmarks and blocked cells. Secret target styling exists only in guide/result. */
+.route-board{width:min(100%,425px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px;margin:8px auto;border-radius:13px;background:#c5d6df;border:1px solid #a9c0ce}
+.route-board.space{background:#a8bbd4;border-color:#819ab7}.route-cell{min-width:0;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;isolation:isolate;background:#f5f8fa;border:1px solid #d4e0e8;border-radius:6px;overflow:hidden}
+.route-cell.wall{background:repeating-linear-gradient(135deg,#c8d6c9 0 8px,#bacbbd 8px 16px);border-color:#9fb5a4}.route-board.space .route-cell.wall{background:repeating-linear-gradient(135deg,#9daec8 0 8px,#8ca2c2 8px 16px);border-color:#788eae}
+.route-cell.visited{background:#e3f0f5}.route-cell.planned{box-shadow:inset 0 0 0 2px #247f83;background:#e3f6ef}.route-cell.destination{box-shadow:inset 0 0 0 3px #98651d;background:#fff1cf}.route-cell.arrived{border:3px solid #246a83}
+.route-landmark{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(14px,4vw,26px);line-height:1.05;max-width:100%;width:100%;text-align:center}
+.route-landmark small{font-size:clamp(8px,2.2vw,11px);font-weight:700;line-height:1.08;overflow-wrap:anywhere;padding:2px;color:#24485c}
+.route-cell.occupied .route-landmark{opacity:.4}.route-start{font-size:.63rem;font-weight:700;color:#536e82}.route-wall-mark{font-size:.82rem;color:#405d50}
+.route-robot{display:grid;place-items:center;position:absolute;inset:13%;border-radius:50%;background:#174e75;border:2px solid white;box-shadow:0 1px 4px #23425366;z-index:3}
+.route-robot:before{content:"";display:block;width:64%;height:69%;background:#fff;clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%);transform:rotate(var(--heading));}
+.route-board.sample{max-width:160px;gap:2px;padding:3px}.route-board.sample .route-landmark{font-size:14px}.route-board.sample small,.route-board.sample .route-start{display:none}.route-board.sample .route-cell{border-radius:3px}
+.route-targets,.route-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.route-targets button,.route-controls button{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 4px;min-width:0}.route-targets .route-big,.route-controls .route-big{font-size:30px;line-height:1}.route-controls button small,.route-targets button small{font-size:.76rem;color:inherit}.route-controls button strong,.route-targets button strong{font-size:clamp(.83rem,2.8vw,1rem);line-height:1.15;overflow-wrap:anywhere}.route-targets button[aria-pressed=true]{background:#d6eef1;color:#143c47;border:3px solid #136870}
+.route-plan{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0}.route-plan-item{padding:5px 7px;background:white;border:1px solid #bed0de;border-radius:8px;font-weight:700;display:flex;align-items:center;gap:4px;font-size:.86rem}.route-plan-item b{color:#185779}
+.route-result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.route-result>div{padding:12px;background:#f0f6fa;border:1px solid #c4d5e0;border-radius:12px;text-align:center;overflow-wrap:anywhere}.route-result .route-big{font-size:35px;line-height:1.4}.route-result strong{display:block}
+.route-feedback{min-height:1.5em;color:#3b5b72;font-weight:700;margin:5px 0}.route-legend{font-size:.8rem;color:#45647a;margin:6px 0;text-align:center}.route-hints{margin-top:12px}.route-hints summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}.route-hints .row{padding:4px 0}
+@media(max-width:420px){.route-board{gap:2px;padding:3px}.route-targets,.route-controls{gap:5px}.route-controls button,.route-targets button{min-height:68px}.route-result>div{padding:7px}.route-landmark small{font-size:.6rem}.route-big{font-size:25px}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、友だちとカードをそろえよう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">2人であそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -115,7 +133,7 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", current=null, exchange=null;
+let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", current=null, exchange=null, routeGame=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function foodArt(id,extra=""){
@@ -183,6 +201,7 @@ function creationBoard(model,title,role=""){
  return '<div class="creation" data-creation="'+model.kind+'" data-owner="'+esc(role)+'"><p class="creation-title">'+esc(title)+'</p><div class="creation-stage">'+art+'</div><div class="creation-meta">'+labels+'</div></div>';
 }
 function preview(x){
+ if(x.kind==="route")return routeBoard(ROUTE_MAPS[x.id],{p:ROUTE_MAPS[x.id].start,visited:[],target:null,plan:null},true);
  const sample=CREATION_SAMPLES[x.id];
  if(sample)return creationBoard(creationModel(x,sample),"できあがりの例","sample");
  return x.slots?.[0]?.options.slice(0,3).map(visual).join("")||'<span class="phrase" lang="en">'+esc(x.phrases?.[0]||x.slots?.[0]?.q||"")+'</span>';
@@ -197,7 +216,7 @@ function setLibraryMode(mode){
 }
 function renderCards(){
  const list=findActivities(filters).filter(x=>libraryMode==="teacher"||x.kind!=="guide");
- $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・2人で")+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';
+ $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・2人で")+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"||x.kind==="route"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<p>条件に合う活動がありません。学年やキーワードを変えてみよう。</p>';
 }
 function notice(s){const n=$("audio-notice");if(n)n.textContent=s;}
 function sound(s){
@@ -211,13 +230,75 @@ function sound(s){
 function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
-function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
-function back(){cancelSound();current=null;exchange=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.querySelector("#child-modes [aria-pressed=true]")?.focus();}
+function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
+function back(){cancelSound();current=null;exchange=null;routeGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.querySelector("#child-modes [aria-pressed=true]")?.focus();}
+
+function routeBoard(map,view,sample=false){
+ if(!map)return "";
+ const planned=new Set(view.plan?.cells||[]),visited=new Set(view.visited||[]);
+ let cells="";
+ for(let y=0;y<map.size;y++)for(let x=0;x<map.size;x++){
+   const p={x,y},key=routeKey(p),landmark=map.targets.find(t=>routeSame(t,p)),robot=routeSame(view.p,p),start=routeSame(map.start,p),wall=!routePassable(map,x,y);
+   const target=routeSame(view.target,p);
+   const classes=["route-cell",wall?"wall":"",visited.has(key)?"visited":"",planned.has(key)?"planned":"",target?"destination":"",robot?"occupied arrived":""].filter(Boolean).join(" ");
+   const label=[wall?"通れない":landmark?landmark.ja:start?"出発":"道",robot?"ロボット・"+["上","右","下","左"][view.p.dir]+"向き":"",target?"ひみつの目的地":""].filter(Boolean).join("、");
+   cells+='<div class="'+classes+'" data-route-cell="'+key+'" aria-label="'+esc(label)+'">'+(wall?'<span class="route-wall-mark" aria-hidden="true">▧</span>':landmark?'<span class="route-landmark"><span aria-hidden="true">'+esc(landmark.icon)+'</span><small>'+esc(landmark.ja)+'</small></span>':start?'<span class="route-start">START</span>':"")+(robot?'<span class="route-robot" data-heading="'+view.p.dir+'" style="--heading:'+(view.p.dir*90)+'deg" aria-hidden="true"></span>':"")+'</div>';
+ }
+ return '<div class="route-board '+map.theme+(sample?" sample":"")+'" aria-label="5×5の地図">'+cells+'</div>';
+}
+function routeTargetLabel(t){return t?'<span class="route-big" aria-hidden="true">'+esc(t.icon)+'</span><strong lang="en">'+esc(t.en)+'</strong><span>'+esc(t.ja)+'</span>':"";}
+function routePlanMarkup(plan){
+ if(!plan)return '<p>道順を確認できません。先生と一緒に見てみよう。</p>';
+ if(!plan.commands.length)return '<p>目的地に着いているよ。</p>';
+ return '<p>道順のお手本。1つずつ英語で伝えよう。</p><div class="route-plan" data-secret-plan>'+plan.commands.map(id=>{const c=ROUTE_COMMANDS.find(v=>v.id===id);return '<span class="route-plan-item"><b aria-hidden="true">'+esc(c.icon)+'</b><span lang="en">'+esc(c.en)+'</span></span>';}).join("")+'</div>'+phraseButton(plan.commands.map(id=>ROUTE_COMMANDS.find(c=>c.id===id).en).join(" "),"道順を聞く");
+}
+function routeSpeechHints(){
+ return '<details class="route-hints"><summary>英語のヒント・聞き返す</summary>'+ROUTE_COMMANDS.map(c=>'<div class="row"><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small>'+phraseButton(c.en)+'</div>').join("")+'<div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><small>もう一度お願いします。</small></details>';
+}
+function renderRouteActivity(x){
+ const map=ROUTE_MAPS[x.id],g=routeGame,view=publicRouteView(map,g),guide=g.swapped?"B":"A",driver=g.swapped?"A":"B";
+ let body="";
+ if(g.stage==="choose"){
+ body='<span class="role-label">'+guide+'さん・案内役</span><div class="task"><h3 id="task-title" tabindex="-1">ひみつの場所をえらぼう</h3><p>どこに行ってほしい？ 相手には見せないでね。</p></div><div class="route-targets" role="group" aria-label="ひみつの目的地">'+map.targets.map(t=>'<button type="button" data-route-target="'+esc(t.id)+'" aria-pressed="'+(g.targetId===t.id)+'">'+routeTargetLabel(t)+'</button>').join("")+'</div>'+routeBoard(map,view)+(view.target?'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div>':"")+'<div class="exchange-actions"><button type="button" class="primary" data-route-action="hide" '+(!view.target?"disabled":"")+'>かくして渡す</button></div><details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
+ }else if(["handoff","reviewhandoff","reviewreturn"].includes(g.stage)){
+ const to=g.stage==="reviewhandoff"?guide:driver;
+ body='<div class="handoff"><div class="symbol" aria-hidden="true">🔒</div><h3 id="task-title" tabindex="-1">地図をかくしたよ！</h3><p>'+to+'さんに端末を渡そう。</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="pass">'+(g.stage==="reviewhandoff"?guide+"さんだけ見る":driver+"さんが動かす")+'</button></div>'+(g.stage==="handoff"?'<button type="button" data-route-action="choose-back">案内役だけ見直す</button>':g.stage==="reviewhandoff"?'<button type="button" data-route-action="cancel-review">もどる</button>':"")+'</div>';
+ }else if(g.stage==="review"){
+ body='<span class="role-label">'+guide+'さん・案内役だけ</span><div class="task"><h3 id="task-title" tabindex="-1">道順を見直そう</h3><p>いまのロボットの場所からの道順だよ。</p></div>'+routeBoard(map,view)+'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div><div class="exchange-actions"><button type="button" class="primary" data-route-action="review-hide">かくして渡す</button></div>';
+ }else if(g.stage==="drive"){
+ const arrival=routeArrival(map,g);
+ body='<span class="role-label">'+driver+'さん・運転役</span><div class="task"><h3 id="task-title" tabindex="-1">英語を聞いて、ロボットを動かそう</h3><p>友だちの英語を聞いて、矢印を押そう。</p></div>'+routeBoard(map,view)+'<p class="route-legend">矢印がロボットの前。しましまは通れない場所。</p><div class="route-controls" role="group" aria-label="ロボットを動かす">'+ROUTE_COMMANDS.map(c=>'<button type="button" data-route-command="'+c.id+'"><span class="route-big" aria-hidden="true">'+esc(c.icon)+'</span><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small></button>').join("")+'</div><p class="route-feedback" role="status">'+esc(g.message||("いまの向き："+["上","右","下","左"][g.p.dir]))+'</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="finish" '+(!arrival?"disabled":"")+'>ここについた！</button></div>'+(arrival?'<p class="help-line">いまいる場所：'+esc(arrival.ja)+'</p>':"")+routeSpeechHints()+'<div class="row"><button type="button" data-route-action="review-request">案内役だけ見直す</button><button type="button" data-route-action="reset">出発からやり直す</button></div>';
+ }else if(g.stage==="done"){
+ const arrived=routeArrival(map,g),matched=routeSame(view.target,arrived);
+ body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(matched?"つたわったね！":"ふたりで見くらべよう")+'</h3><p>'+(matched?"英語で案内できたね。":"目的地と着いた場所を確かめて、もう一度案内してもいいよ。")+'</p></div>'+routeBoard(map,view)+'<div class="route-result"><div><small>ひみつの目的地</small>'+routeTargetLabel(view.target)+'</div><div><small>着いた場所</small>'+routeTargetLabel(arrived)+'</div></div><div class="exchange-actions"><button type="button" class="primary" data-route-action="swap">こうたいしてあそぶ</button><button type="button" data-route-action="reset">同じ場所を目指す</button><button type="button" data-action="back">ほかのあそび</button></div>';
+ }
+ return body;
+}
+function handleRouteButton(b){
+ if(!current||!routeGame)return false;
+ const map=ROUTE_MAPS[current.id],g=routeGame,d=b.dataset;
+ if(d.routeTarget!==undefined){if(chooseRoute(map,g,d.routeTarget)){cancelSound();renderDetail();$("detail").querySelector('[data-route-target="'+d.routeTarget+'"]')?.focus();}return true;}
+ if(d.routeCommand!==undefined){if(g.stage==="drive"){driveRoute(map,g,d.routeCommand);cancelSound();renderDetail();$("detail").querySelector('[data-route-command="'+d.routeCommand+'"]')?.focus();}return true;}
+ if(!d.routeAction)return false;
+ switch(d.routeAction){
+ case "hide":hideRoute(map,g);break;
+ case "pass":if(g.stage==="reviewhandoff")g.stage="review";else beginRouteDrive(g);break;
+ case "choose-back":if(g.stage==="handoff")g.stage="choose";break;
+ case "review-request":if(g.stage==="drive")g.stage="reviewhandoff";break;
+ case "cancel-review":if(g.stage==="reviewhandoff")g.stage="drive";break;
+ case "review-hide":if(g.stage==="review")g.stage="reviewreturn";break;
+ case "finish":finishRoute(map,g);break;
+ case "reset":resetRouteDrive(map,g);break;
+ case "swap":if(g.stage==="done")routeGame=createRouteGame(map,!g.swapped);break;
+ }
+ cancelSound();renderDetail(true);return true;
+}
 function renderDetail(focus=false){
  const x=current;if(!x)return;
  const head='<div class="exchange-top"><button type="button" data-action="back">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
  let body="";
- if(!exchange){
+ if(routeGame){body=renderRouteActivity(x);
+ }else if(!exchange){
  body=teacherGuide(x)+(x.kind==="external"?'<a class="action" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">SALADであそぶ</a>':'<button type="button" data-action="print">活動ガイドを印刷</button>');
  }else {
  const st=exchange.stage,i=exchange.step,s=x.slots[i],sender=exchange.swapped?"B":"A",receiver=exchange.swapped?"A":"B";
@@ -251,6 +332,7 @@ document.addEventListener("click",e=>{
  if(b.id==="clear"){filters={query:"",grade:"",mode:"",skill:"",time:""};$("query").value="";chips();renderCards();$("query").focus();return;}
  if(b.dataset.open){openCard(b.dataset.open);return;}
  if(b.dataset.say){sound(b.dataset.say);return;}
+ if(handleRouteButton(b))return;
  if(b.dataset.choice!==undefined&&current&&exchange){if(selectExchange(current,exchange,Number(b.dataset.choice))){cancelSound();renderDetail();$("detail").querySelector('[data-choice="'+b.dataset.choice+'"]')?.focus();}return;}
  if(!current)return;
  switch(b.dataset.action){

@@ -394,13 +394,13 @@ try {
   // Offline classroom navigation is separate from the cached main app.
   await call('Page.navigate',{url:siteUrl+'activities.html'});
   await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
-  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),17);
+  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),19);
   assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
-    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<37'),true);
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<39'),true);
     await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
     assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -489,6 +489,36 @@ try {
       if(id==="parfait-shop")assert.equal(await evaluate('document.querySelector(".creation-compare [data-owner=sender] .parfait-build").dataset.fruit==="strawberry" && document.querySelector(".creation-compare [data-owner=receiver] .parfait-build").dataset.fruit==="banana"'),true);
       if(id==="bento-maker")assert.equal(await evaluate('[...document.querySelectorAll(".creation-compare [data-owner=sender] .bento-cell [data-food-art]")].map(e=>e.dataset.foodArt).join(",")==="rice,chicken,carrot"'),true);
       if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"food-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
+      await evaluate('back()');
+    }
+  }
+  // Real route controls, relative turns, secret review, blocked edges and result comparison.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const id of ["town-guide","space-treasure"]){
+      await evaluate('openCard('+JSON.stringify(id)+')');
+      assert.equal(await evaluate('routeGame.stage==="choose" && document.querySelectorAll("#detail [data-route-target]").length===3 && document.querySelector("#detail [data-route-action=hide]").disabled && document.documentElement.scrollWidth<=innerWidth'),true);
+      await evaluate('document.querySelector("#detail [data-route-target]").click()');
+      assert.equal(await evaluate('!!document.querySelector("#detail .destination") && !!document.querySelector("#detail [data-secret-plan]")'),true);
+      await evaluate('document.querySelector("#detail [data-route-action=hide]").click()');
+      assert.equal(await evaluate('routeGame.stage==="handoff" && !document.querySelector("#detail .route-board") && !document.querySelector("#detail [data-secret-guide]")'),true);
+      await evaluate('document.querySelector("#detail [data-route-action=pass]").click()');
+      assert.equal(await evaluate('routeGame.stage==="drive" && !document.querySelector("#detail .destination") && !document.querySelector("#detail [data-secret-guide]") && document.querySelector("#detail [data-route-action=finish]").disabled && [...document.querySelectorAll("#detail [data-route-command]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
+      await evaluate('document.querySelector("#detail [data-route-command=left]").click()');
+      assert.equal(await evaluate('routeGame.p.dir===3 && routeGame.p.x===2 && routeGame.p.y===4'),true);
+      await evaluate('document.querySelector("#detail [data-route-action=review-request]").click()');
+      assert.equal(await evaluate('!document.querySelector("#detail .route-board")'),true);
+      await evaluate('document.querySelector("#detail [data-route-action=pass]").click()');
+      assert.equal(await evaluate('routeGame.stage==="review" && !!document.querySelector("#detail [data-secret-guide]")'),true);
+      await evaluate('document.querySelector("#detail [data-route-action=review-hide]").click();document.querySelector("#detail [data-route-action=pass]").click()');
+      assert.equal(await evaluate('routeGame.stage==="drive" && !document.querySelector("#detail .destination") && routeGame.p.dir===3'),true);
+      const commands=await evaluate('routePlan(ROUTE_MAPS[current.id],routeGame.p,routeTarget(ROUTE_MAPS[current.id],routeGame)).commands');
+      for(const cmd of commands)await evaluate('document.querySelector("#detail [data-route-command='+cmd+']").click()');
+      await evaluate('document.querySelector("#detail [data-route-action=finish]").click()');
+      assert.equal(await evaluate('routeGame.stage==="done" && routeSame(routeArrival(ROUTE_MAPS[current.id],routeGame),routeTarget(ROUTE_MAPS[current.id],routeGame)) && document.querySelectorAll("#detail .route-result>div").length===2 && document.documentElement.scrollWidth<=innerWidth'),true);
+      if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"route-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
+      await evaluate('document.querySelector("#detail [data-route-action=swap]").click()');
+      assert.equal(await evaluate('routeGame.swapped && routeGame.stage==="choose" && routeGame.targetId===null'),true);
       await evaluate('back()');
     }
   }
