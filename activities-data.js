@@ -2829,6 +2829,125 @@ const ACTIVITY_CATALOG=[
     "book": "",
     "prep": "1人で端末1台。音声が出せない場合も文字で遊べる。",
     "support": "学年は独自のおすすめ。時間制限・減点・児童の記録なし。音声は端末内の合成音声。絵記号は暫定素材であり、読み上げと日本語の短いラベルで補助する。"
+  },
+  {
+    "id": "clock-listener",
+    "grade": 4,
+    "title": "えいごで時計さがし",
+    "topic": "時計・時刻・数字・聞く・リスニング・what time・o'clock",
+    "goal": "英語で聞いた時刻と同じ時計を選ぶ。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "It's one o'clock.",
+      "It's two o'clock.",
+      "It's three o'clock.",
+      "It's four o'clock.",
+      "It's five o'clock.",
+      "It's six o'clock.",
+      "It's seven o'clock.",
+      "It's eight o'clock.",
+      "It's nine o'clock.",
+      "It's ten o'clock.",
+      "It's eleven o'clock.",
+      "It's twelve o'clock."
+    ],
+    "prep": "1人で端末1台。端末内英語音声がない場合は文字ヒントや先生の読み上げを利用する。",
+    "steps": [
+      "「英語を聞く」を押す。",
+      "4つのカードから合うものを選ぶ。必要なら何度でも聞き直す。",
+      "最大6問で1回分。次のセットや聞き違えた問題だけでも練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。時間制限・減点なし。文字ヒント利用時は聞き取りだけの練習とは区別する。正時（○時ちょうど）のみ。長い針は12。"
+  },
+  {
+    "id": "alphabet-finder",
+    "grade": 3,
+    "title": "アルファベット探検",
+    "topic": "アルファベット・大文字・文字・聞く・リスニング・ABC・letter",
+    "goal": "聞いた文字の名前と同じ大文字を探す。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "Find the letter A.",
+      "Find the letter B.",
+      "Find the letter C.",
+      "Find the letter D.",
+      "Find the letter E.",
+      "Find the letter F.",
+      "Find the letter G.",
+      "Find the letter H.",
+      "Find the letter I.",
+      "Find the letter J.",
+      "Find the letter K.",
+      "Find the letter L.",
+      "Find the letter M.",
+      "Find the letter N.",
+      "Find the letter O.",
+      "Find the letter P.",
+      "Find the letter Q.",
+      "Find the letter R.",
+      "Find the letter S.",
+      "Find the letter T.",
+      "Find the letter U.",
+      "Find the letter V.",
+      "Find the letter W.",
+      "Find the letter X.",
+      "Find the letter Y.",
+      "Find the letter Z."
+    ],
+    "prep": "1人で端末1台。端末内英語音声がない場合は文字ヒントや先生の読み上げを利用する。",
+    "steps": [
+      "「英語を聞く」を押す。",
+      "4つのカードから合うものを選ぶ。必要なら何度でも聞き直す。",
+      "最大6問で1回分。次のセットや聞き違えた問題だけでも練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。時間制限・減点なし。文字ヒント利用時は聞き取りだけの練習とは区別する。大文字26字の名前。最後のセットは2字。"
+  },
+  {
+    "id": "animal-clues",
+    "grade": 6,
+    "title": "どうぶつのひみつクイズ",
+    "topic": "動物・特徴・聞く・リスニング・クイズ・has・can・animals",
+    "goal": "動物の特徴を表す英語を聞いて、どの動物か考える。",
+    "kind": "solo",
+    "mode": "個人",
+    "skills": [
+      "聞く"
+    ],
+    "minutes": 5,
+    "book": "",
+    "phrases": [
+      "I have a very long neck.",
+      "I have a long trunk.",
+      "I have black and white stripes.",
+      "I am a bird. I cannot fly, but I can swim.",
+      "I have a pouch for my baby. I can jump.",
+      "The males often have manes.",
+      "I have long ears and a short, fluffy tail.",
+      "I am black and white. I eat bamboo.",
+      "I have a long snout and many sharp teeth. I swim.",
+      "I am a bird with big eyes. I often hunt at night.",
+      "I have six legs and two pairs of wings.",
+      "I have a hard shell on my back."
+    ],
+    "prep": "1人で端末1台。端末内英語音声がない場合は文字ヒントや先生の読み上げを利用する。",
+    "steps": [
+      "「英語を聞く」を押す。",
+      "4つのカードから合うものを選ぶ。必要なら何度でも聞き直す。",
+      "最大6問で1回分。次のセットや聞き違えた問題だけでも練習できる。"
+    ],
+    "support": "学年は独自のおすすめ。時間制限・減点なし。文字ヒント利用時は聞き取りだけの練習とは区別する。絵の候補で一つに絞れる特徴を用いる。専門家校閲は未実施。"
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -3424,15 +3543,599 @@ const SOLO_GAMES={
         }
       }
     ]
+  },
+  "clock-listener": {
+    "type": "listen",
+    "taskTitle": "何時かな？ 時計をさがそう",
+    "hideChoiceLabel": true,
+    "items": [
+      {
+        "id": "hour-1",
+        "en": "It's one o'clock.",
+        "ja": "1時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 1
+        }
+      },
+      {
+        "id": "hour-2",
+        "en": "It's two o'clock.",
+        "ja": "2時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 2
+        }
+      },
+      {
+        "id": "hour-3",
+        "en": "It's three o'clock.",
+        "ja": "3時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 3
+        }
+      },
+      {
+        "id": "hour-4",
+        "en": "It's four o'clock.",
+        "ja": "4時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 4
+        }
+      },
+      {
+        "id": "hour-5",
+        "en": "It's five o'clock.",
+        "ja": "5時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 5
+        }
+      },
+      {
+        "id": "hour-6",
+        "en": "It's six o'clock.",
+        "ja": "6時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 6
+        }
+      },
+      {
+        "id": "hour-7",
+        "en": "It's seven o'clock.",
+        "ja": "7時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 7
+        }
+      },
+      {
+        "id": "hour-8",
+        "en": "It's eight o'clock.",
+        "ja": "8時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 8
+        }
+      },
+      {
+        "id": "hour-9",
+        "en": "It's nine o'clock.",
+        "ja": "9時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 9
+        }
+      },
+      {
+        "id": "hour-10",
+        "en": "It's ten o'clock.",
+        "ja": "10時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 10
+        }
+      },
+      {
+        "id": "hour-11",
+        "en": "It's eleven o'clock.",
+        "ja": "11時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 11
+        }
+      },
+      {
+        "id": "hour-12",
+        "en": "It's twelve o'clock.",
+        "ja": "12時",
+        "visual": {
+          "kind": "clock-face",
+          "value": 12
+        }
+      }
+    ]
+  },
+  "alphabet-finder": {
+    "type": "listen",
+    "taskTitle": "英語を聞いて、文字をさがそう",
+    "hideChoiceLabel": true,
+    "items": [
+      {
+        "id": "letter-a",
+        "en": "A",
+        "prompt": "Find the letter A.",
+        "ja": "A",
+        "visual": {
+          "kind": "symbol",
+          "value": "A"
+        }
+      },
+      {
+        "id": "letter-b",
+        "en": "B",
+        "prompt": "Find the letter B.",
+        "ja": "B",
+        "visual": {
+          "kind": "symbol",
+          "value": "B"
+        }
+      },
+      {
+        "id": "letter-c",
+        "en": "C",
+        "prompt": "Find the letter C.",
+        "ja": "C",
+        "visual": {
+          "kind": "symbol",
+          "value": "C"
+        }
+      },
+      {
+        "id": "letter-d",
+        "en": "D",
+        "prompt": "Find the letter D.",
+        "ja": "D",
+        "visual": {
+          "kind": "symbol",
+          "value": "D"
+        }
+      },
+      {
+        "id": "letter-e",
+        "en": "E",
+        "prompt": "Find the letter E.",
+        "ja": "E",
+        "visual": {
+          "kind": "symbol",
+          "value": "E"
+        }
+      },
+      {
+        "id": "letter-f",
+        "en": "F",
+        "prompt": "Find the letter F.",
+        "ja": "F",
+        "visual": {
+          "kind": "symbol",
+          "value": "F"
+        }
+      },
+      {
+        "id": "letter-g",
+        "en": "G",
+        "prompt": "Find the letter G.",
+        "ja": "G",
+        "visual": {
+          "kind": "symbol",
+          "value": "G"
+        }
+      },
+      {
+        "id": "letter-h",
+        "en": "H",
+        "prompt": "Find the letter H.",
+        "ja": "H",
+        "visual": {
+          "kind": "symbol",
+          "value": "H"
+        }
+      },
+      {
+        "id": "letter-i",
+        "en": "I",
+        "prompt": "Find the letter I.",
+        "ja": "I",
+        "visual": {
+          "kind": "symbol",
+          "value": "I"
+        }
+      },
+      {
+        "id": "letter-j",
+        "en": "J",
+        "prompt": "Find the letter J.",
+        "ja": "J",
+        "visual": {
+          "kind": "symbol",
+          "value": "J"
+        }
+      },
+      {
+        "id": "letter-k",
+        "en": "K",
+        "prompt": "Find the letter K.",
+        "ja": "K",
+        "visual": {
+          "kind": "symbol",
+          "value": "K"
+        }
+      },
+      {
+        "id": "letter-l",
+        "en": "L",
+        "prompt": "Find the letter L.",
+        "ja": "L",
+        "visual": {
+          "kind": "symbol",
+          "value": "L"
+        }
+      },
+      {
+        "id": "letter-m",
+        "en": "M",
+        "prompt": "Find the letter M.",
+        "ja": "M",
+        "visual": {
+          "kind": "symbol",
+          "value": "M"
+        }
+      },
+      {
+        "id": "letter-n",
+        "en": "N",
+        "prompt": "Find the letter N.",
+        "ja": "N",
+        "visual": {
+          "kind": "symbol",
+          "value": "N"
+        }
+      },
+      {
+        "id": "letter-o",
+        "en": "O",
+        "prompt": "Find the letter O.",
+        "ja": "O",
+        "visual": {
+          "kind": "symbol",
+          "value": "O"
+        }
+      },
+      {
+        "id": "letter-p",
+        "en": "P",
+        "prompt": "Find the letter P.",
+        "ja": "P",
+        "visual": {
+          "kind": "symbol",
+          "value": "P"
+        }
+      },
+      {
+        "id": "letter-q",
+        "en": "Q",
+        "prompt": "Find the letter Q.",
+        "ja": "Q",
+        "visual": {
+          "kind": "symbol",
+          "value": "Q"
+        }
+      },
+      {
+        "id": "letter-r",
+        "en": "R",
+        "prompt": "Find the letter R.",
+        "ja": "R",
+        "visual": {
+          "kind": "symbol",
+          "value": "R"
+        }
+      },
+      {
+        "id": "letter-s",
+        "en": "S",
+        "prompt": "Find the letter S.",
+        "ja": "S",
+        "visual": {
+          "kind": "symbol",
+          "value": "S"
+        }
+      },
+      {
+        "id": "letter-t",
+        "en": "T",
+        "prompt": "Find the letter T.",
+        "ja": "T",
+        "visual": {
+          "kind": "symbol",
+          "value": "T"
+        }
+      },
+      {
+        "id": "letter-u",
+        "en": "U",
+        "prompt": "Find the letter U.",
+        "ja": "U",
+        "visual": {
+          "kind": "symbol",
+          "value": "U"
+        }
+      },
+      {
+        "id": "letter-v",
+        "en": "V",
+        "prompt": "Find the letter V.",
+        "ja": "V",
+        "visual": {
+          "kind": "symbol",
+          "value": "V"
+        }
+      },
+      {
+        "id": "letter-w",
+        "en": "W",
+        "prompt": "Find the letter W.",
+        "ja": "W",
+        "visual": {
+          "kind": "symbol",
+          "value": "W"
+        }
+      },
+      {
+        "id": "letter-x",
+        "en": "X",
+        "prompt": "Find the letter X.",
+        "ja": "X",
+        "visual": {
+          "kind": "symbol",
+          "value": "X"
+        }
+      },
+      {
+        "id": "letter-y",
+        "en": "Y",
+        "prompt": "Find the letter Y.",
+        "ja": "Y",
+        "visual": {
+          "kind": "symbol",
+          "value": "Y"
+        }
+      },
+      {
+        "id": "letter-z",
+        "en": "Z",
+        "prompt": "Find the letter Z.",
+        "ja": "Z",
+        "visual": {
+          "kind": "symbol",
+          "value": "Z"
+        }
+      }
+    ]
+  },
+  "animal-clues": {
+    "type": "listen",
+    "taskTitle": "英語のヒントから、どうぶつをさがそう",
+    "hideChoiceLabel": false,
+    "items": [
+      {
+        "id": "giraffe",
+        "en": "giraffe",
+        "ja": "キリン",
+        "prompt": "I have a very long neck.",
+        "explanation": "首がとても長いよ。",
+        "distractors": [
+          "elephant",
+          "rabbit",
+          "penguin"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🦒"
+        }
+      },
+      {
+        "id": "elephant",
+        "en": "elephant",
+        "ja": "ゾウ",
+        "prompt": "I have a long trunk.",
+        "explanation": "長い鼻があるよ。",
+        "distractors": [
+          "lion",
+          "panda",
+          "turtle"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🐘"
+        }
+      },
+      {
+        "id": "zebra",
+        "en": "zebra",
+        "ja": "シマウマ",
+        "prompt": "I have black and white stripes.",
+        "explanation": "黒と白のしま模様があるよ。",
+        "distractors": [
+          "giraffe",
+          "panda",
+          "lion"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🦓"
+        }
+      },
+      {
+        "id": "penguin",
+        "en": "penguin",
+        "ja": "ペンギン",
+        "prompt": "I am a bird. I cannot fly, but I can swim.",
+        "explanation": "飛べない鳥で、泳ぐことができるよ。",
+        "distractors": [
+          "owl",
+          "rabbit",
+          "elephant"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🐧"
+        }
+      },
+      {
+        "id": "kangaroo",
+        "en": "kangaroo",
+        "ja": "カンガルー",
+        "prompt": "I have a pouch for my baby. I can jump.",
+        "explanation": "赤ちゃんを入れる袋があって、ジャンプするよ。",
+        "distractors": [
+          "zebra",
+          "lion",
+          "giraffe"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🦘"
+        }
+      },
+      {
+        "id": "lion",
+        "en": "lion",
+        "ja": "ライオン",
+        "prompt": "The males often have manes.",
+        "explanation": "オスにはたてがみがあることが多いよ。",
+        "distractors": [
+          "panda",
+          "rabbit",
+          "crocodile"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🦁"
+        }
+      },
+      {
+        "id": "rabbit",
+        "en": "rabbit",
+        "ja": "ウサギ",
+        "prompt": "I have long ears and a short, fluffy tail.",
+        "explanation": "長い耳と短いふわふわのしっぽがあるよ。",
+        "distractors": [
+          "giraffe",
+          "owl",
+          "penguin"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🐇"
+        }
+      },
+      {
+        "id": "panda",
+        "en": "giant panda",
+        "ja": "ジャイアントパンダ",
+        "prompt": "I am black and white. I eat bamboo.",
+        "explanation": "黒と白の体で、竹を食べるよ。",
+        "distractors": [
+          "zebra",
+          "penguin",
+          "turtle"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🐼"
+        }
+      },
+      {
+        "id": "crocodile",
+        "en": "crocodile",
+        "ja": "ワニ",
+        "prompt": "I have a long snout and many sharp teeth. I swim.",
+        "explanation": "長い口先と鋭い歯があって、泳ぐよ。",
+        "distractors": [
+          "rabbit",
+          "penguin",
+          "turtle"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🐊"
+        }
+      },
+      {
+        "id": "owl",
+        "en": "owl",
+        "ja": "フクロウ",
+        "prompt": "I am a bird with big eyes. I often hunt at night.",
+        "explanation": "大きな目をした鳥で、夜に狩りをすることが多いよ。",
+        "distractors": [
+          "penguin",
+          "lion",
+          "butterfly"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🦉"
+        }
+      },
+      {
+        "id": "butterfly",
+        "en": "butterfly",
+        "ja": "チョウ",
+        "prompt": "I have six legs and two pairs of wings.",
+        "explanation": "6本の足と2対の羽があるよ。",
+        "distractors": [
+          "owl",
+          "rabbit",
+          "turtle"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🦋"
+        }
+      },
+      {
+        "id": "turtle",
+        "en": "turtle",
+        "ja": "カメ",
+        "prompt": "I have a hard shell on my back.",
+        "explanation": "背中に硬いこうらがあるよ。",
+        "distractors": [
+          "crocodile",
+          "elephant",
+          "butterfly"
+        ],
+        "visual": {
+          "kind": "symbol",
+          "value": "🐢"
+        }
+      }
+    ]
   }
 };
 
 const SOLO_ROUND_SIZE=6;
 function soloItem(spec,id){return spec?.items.find(x=>x.id===id)||null;}
+function soloPrompt(item){return item?.prompt||item?.en||"";}
+function soloNextOffset(spec,g){return g.offset+SOLO_ROUND_SIZE>=spec.items.length?0:g.offset+SOLO_ROUND_SIZE;}
+function clockFaceModel(hour){if(!Number.isInteger(hour)||hour<1||hour>12)return null;return {hour,hourAngle:(hour%12)*30,minuteAngle:0,numbers:Array.from({length:12},(_,i)=>{const n=i+1,a=n*Math.PI/6;return {n,x:50+38*Math.sin(a),y:50-38*Math.cos(a)};})};}
 function createSoloGame(spec,offset=0,reviewIds=null){
  const n=spec.items.length,start=((Number.isInteger(offset)?offset:0)%n+n)%n;
  const reviewed=Array.isArray(reviewIds)?[...new Set(reviewIds)].filter(id=>soloItem(spec,id)):[];
- const ids=reviewed.length?reviewed:spec.items.slice(start).concat(spec.items.slice(0,start)).slice(0,SOLO_ROUND_SIZE).map(x=>x.id);
+ const ids=reviewed.length?reviewed:spec.items.slice(start,start+SOLO_ROUND_SIZE).map(x=>x.id);
  return {stage:"play",offset:start,ids,index:0,ready:spec.type==="read",hint:false,audioFallback:false,correct:false,lastChoice:null,missed:[]};
 }
 function soloCurrent(spec,g){return g?.stage==="play"?soloItem(spec,g.ids[g.index]):null;}
@@ -3440,7 +4143,8 @@ function soloChoices(spec,g){
  const item=soloCurrent(spec,g);if(!item)return [];
  const idx=spec.items.indexOf(item);
  let distractors=[];
- if(item.visual.kind==="color-shape"){
+ if(Array.isArray(item.distractors))distractors=item.distractors.map(id=>soloItem(spec,id));
+ else if(item.visual.kind==="color-shape"){
   const v=item.visual,others=spec.items.filter(x=>x!==item);
   distractors=[others.find(x=>x.visual.color===v.color&&x.visual.shape!==v.shape),others.find(x=>x.visual.color!==v.color&&x.visual.shape===v.shape),others.find(x=>x.visual.color!==v.color&&x.visual.shape!==v.shape)];
  }else{

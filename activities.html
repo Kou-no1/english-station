@@ -165,6 +165,15 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .memory-grid small{font-size:.75rem;color:inherit;line-height:1.15}.mini-progress{font-size:1.05rem;font-weight:700;text-align:center;margin:8px 0;color:#244f70}
 .mini-preview{display:flex;justify-content:center;gap:5px;align-items:center}.mini-preview .visual{width:42px;height:42px;font-size:28px}.mini-preview .mini-card-back{padding:8px 12px;border-radius:8px;background:#244e75;color:white;font-size:1.1rem;font-weight:800}
 @media(max-width:420px){.memory-grid,.bingo-grid{gap:5px}.memory-grid button,.bingo-grid button{min-height:78px}.bingo-grid .visual,.memory-grid .visual{width:40px;height:40px;font-size:28px}.bingo-grid small{font-size:.72rem}}
+
+.clock-face{position:relative;display:block;flex:none;width:96px;aspect-ratio:1;border:2px solid #426583;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #dfeaf1;isolation:isolate}
+.clock-face .clock-num{position:absolute;transform:translate(-50%,-50%);font-size:clamp(8px,2.5vw,11px);line-height:1;font-weight:700;color:#23445e}
+.clock-face .clock-hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:3px;transform:translateX(-50%) rotate(var(--angle));z-index:2}
+.clock-face .clock-hour{height:24%;width:5%;background:#173e5d}.clock-face .clock-minute{height:32%;width:3%;background:#567d95}
+.clock-face .clock-center{position:absolute;left:50%;top:50%;width:7%;height:7%;background:#173e5d;border-radius:50%;transform:translate(-50%,-50%);z-index:3}
+.solo-preview .clock-face{width:52px;border-width:1px}.solo-preview .clock-face .clock-num{font-size:6px}
+.solo-feedback .solo-explanation{display:block;margin-top:5px;color:#305a50}
+@media(max-width:420px){.clock-face{width:86px}.clock-face .clock-num{font-size:9px}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、ひとりでも友だちとでも英語であそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -183,8 +192,13 @@ const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function foodArt(id,extra=""){
  return FOOD_ART_IDS.includes(id)?'<span class="food-art '+id+(extra?" "+extra:"")+'" data-food-art="'+id+'" aria-hidden="true"></span>':"";
 }
+function clockFace(hour){
+ const m=clockFaceModel(hour);if(!m)return "";
+ return '<span class="clock-face" data-clock-hour="'+m.hour+'" aria-hidden="true">'+m.numbers.map(n=>'<span class="clock-num" style="left:'+n.x.toFixed(3)+'%;top:'+n.y.toFixed(3)+'%">'+n.n+'</span>').join("")+'<span class="clock-hand clock-minute" data-angle="'+m.minuteAngle+'" style="--angle:'+m.minuteAngle+'deg"></span><span class="clock-hand clock-hour" data-angle="'+m.hourAngle+'" style="--angle:'+m.hourAngle+'deg"></span><span class="clock-center"></span></span>';
+}
 function visual(o){
  const v=o?.visual;if(!v)return "";
+ if(v.kind==="clock-face")return clockFace(v.value);
  if(v.kind==="color-shape"&&colors[v.color]&&["circle","triangle","star"].includes(v.shape))return '<span class="solo-shape '+v.shape+'" style="--ink:'+colors[v.color]+'" aria-hidden="true"></span>';
  if(v.kind==="food")return foodArt(v.value);
  if(v.kind==="room"){const p=roomPosition(v.value);return p?'<span class="room-choice-preview" aria-hidden="true">'+roomScene(p.furniture,p)+'</span>':"";}
@@ -432,11 +446,11 @@ function renderSoloActivity(x){
  const reading=spec.type==="read",reveal=reading||g.hint||g.correct;
  const choice=soloChoices(spec,g).map(o=>{
   const matched=g.correct&&o.id===item.id,again=!g.correct&&g.lastChoice===o.id;
-  return '<button type="button" data-solo-choice="'+esc(o.id)+'" class="'+(matched?"solo-match":again?"solo-retry":"")+'" '+(!g.ready||g.correct?"disabled":"")+' aria-label="'+esc(o.ja+(matched?"、ぴったり！":""))+'">'+visual(o)+'<small>'+esc(o.ja)+'</small>'+(matched?'<span class="picked">✓ ぴったり！</span>':again?'<span class="picked">もう一度</span>':"")+'</button>';
+  return '<button type="button" data-solo-choice="'+esc(o.id)+'" class="'+(matched?"solo-match":again?"solo-retry":"")+'" '+(!g.ready||g.correct?"disabled":"")+' aria-label="'+esc(o.ja+(matched?"、ぴったり！":""))+'">'+visual(o)+(spec.hideChoiceLabel?"":'<small>'+esc(o.ja)+'</small>')+(matched?'<span class="picked">✓ ぴったり！</span>':again?'<span class="picked">もう一度</span>':"")+'</button>';
  }).join("");
- const title=reading?"英単語と同じ絵をさがそう":"英語を聞いて絵をさがそう";
- const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small></div>':g.lastChoice?'<p class="solo-feedback" role="status">もう一度聞いて、ちがう絵も見てみよう。</p>':"";
- return '<p class="progress">カード '+(g.index+1)+' / '+g.ids.length+'</p><div class="step-track" aria-hidden="true">'+g.ids.map((_,i)=>'<span class="'+(i<=g.index?"filled":"")+'"></span>').join("")+'</div><div class="solo-intro"><h3 id="task-title" tabindex="-1">'+title+'</h3>'+(reveal?'<span class="solo-word" lang="en">'+esc(item.en)+'</span>':'<p>まずは音を聞こう。</p>')+'<button type="button" class="solo-listen" data-solo-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!reading&&!g.hint&&!g.correct?'<button type="button" class="solo-hint" data-solo-action="hint">文字のヒント</button>':"")+(g.audioFallback?'<p class="solo-note" role="status">端末内の音声を再生できないため、文字であそぼう。先生に読んでもらってもいいよ。</p>':"")+'</div><div class="solo-options'+(!g.ready?" waiting":"")+'" role="group" aria-label="絵をえらぶ">'+choice+'</div>'+status+(g.correct?'<div class="exchange-actions"><button class="primary" type="button" data-solo-action="next">'+(g.index===g.ids.length-1?"おしまい":"つぎのカード")+'</button></div>':"")+(g.index===0?'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>':"");
+ const title=spec.taskTitle||(reading?"英単語と同じ絵をさがそう":"英語を聞いて絵をさがそう");
+ const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small>'+(item.explanation?'<small class="solo-explanation">'+esc(item.explanation)+'</small>':"")+'</div>':g.lastChoice?'<p class="solo-feedback" role="status">もう一度聞いて、ちがう絵も見てみよう。</p>':"";
+ return '<p class="progress">カード '+(g.index+1)+' / '+g.ids.length+'</p><div class="step-track" aria-hidden="true">'+g.ids.map((_,i)=>'<span class="'+(i<=g.index?"filled":"")+'"></span>').join("")+'</div><div class="solo-intro"><h3 id="task-title" tabindex="-1">'+title+'</h3>'+(reveal?'<span class="solo-word" lang="en">'+esc(soloPrompt(item))+'</span>':'<p>まずは音を聞こう。</p>')+'<button type="button" class="solo-listen" data-solo-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!reading&&!g.hint&&!g.correct?'<button type="button" class="solo-hint" data-solo-action="hint">文字のヒント</button>':"")+(g.audioFallback?'<p class="solo-note" role="status">端末内の音声を再生できないため、文字であそぼう。先生に読んでもらってもいいよ。</p>':"")+'</div><div class="solo-options'+(!g.ready?" waiting":"")+'" role="group" aria-label="絵をえらぶ">'+choice+'</div>'+status+(g.correct?'<div class="exchange-actions"><button class="primary" type="button" data-solo-action="next">'+(g.index===g.ids.length-1?"おしまい":"つぎのカード")+'</button></div>':"")+(g.index===0?'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>':"");
 }
 function handleSoloButton(b){
  if(!current||!soloGame)return false;
@@ -454,12 +468,12 @@ function handleSoloButton(b){
  case "listen":{
   const item=soloCurrent(spec,g);if(!item)return true;
   soloReady(g);renderDetail();$("detail").querySelector('[data-solo-action="listen"]')?.focus();
-  sound(item.en,()=>{if(soloGame===g&&soloCurrent(spec,g)?.id===item.id){if(!g.correct)soloHint(g,true);else g.audioFallback=true;renderDetail();$("detail").querySelector('[data-solo-action="listen"]')?.focus();}});
+  sound(soloPrompt(item),()=>{if(soloGame===g&&soloCurrent(spec,g)?.id===item.id){if(!g.correct)soloHint(g,true);else g.audioFallback=true;renderDetail();$("detail").querySelector('[data-solo-action="listen"]')?.focus();}});
   return true;
  }
  case "hint":soloHint(g);break;
  case "next":nextSolo(spec,g);break;
- case "repeat":if(g.stage==="done")soloGame=createSoloGame(spec,g.offset+SOLO_ROUND_SIZE);break;
+ case "repeat":if(g.stage==="done")soloGame=createSoloGame(spec,soloNextOffset(spec,g));break;
  case "review":if(g.stage==="done"&&g.missed.length)soloGame=createSoloGame(spec,g.offset,g.missed);break;
  }
  cancelSound();renderDetail(true);return true;

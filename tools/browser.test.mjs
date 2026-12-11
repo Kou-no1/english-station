@@ -394,13 +394,13 @@ try {
   // Offline classroom navigation is separate from the cached main app.
   await call('Page.navigate',{url:siteUrl+'activities.html'});
   await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
-  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),26);
+  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),29);
   assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
-    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<46'),true);
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<49'),true);
     await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
     assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -559,7 +559,7 @@ try {
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
     await evaluate('document.querySelector("[data-play-type=solo]").click()');
-    assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length===5 && !!document.querySelector("#cards [data-open=food-listener]")'),true);
+    assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length===8 && !!document.querySelector("#cards [data-open=food-listener]")'),true);
     for(const id of ["food-listener","shape-signal","school-picture"]){
       await evaluate('openCard('+JSON.stringify(id)+')');
       assert.equal(await evaluate('soloGame.stage==="play" && document.querySelectorAll("#detail [data-solo-choice]").length===4 && document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("#detail [data-solo-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -596,24 +596,24 @@ try {
     assert.equal(await evaluate('document.querySelectorAll("#detail [data-bingo-cell]").length===9 && [...document.querySelectorAll("#detail [data-bingo-cell]")].every(b=>b.disabled&&b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48) && !document.querySelector("#detail .solo-word") && document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('window.__oldGetVoices=speechSynthesis.getVoices;speechSynthesis.getVoices=()=>[];document.querySelector("#detail [data-mini-action=listen]").click();speechSynthesis.getVoices=window.__oldGetVoices');
     assert.equal(await evaluate('miniGame.audioFallback&&miniGame.hint&&!!document.querySelector("#detail .solo-word")'),true);
-    await evaluate('document.querySelector("#detail [data-bingo-cell="+((miniGame.board.indexOf(bingoCurrent(MINI_GAMES[current.id],miniGame).id)+1)%9)+"]").click()');
+    await evaluate('document.querySelectorAll("#detail [data-bingo-cell]")[(miniGame.board.indexOf(bingoCurrent(MINI_GAMES[current.id],miniGame).id)+1)%9].click()');
     assert.equal(await evaluate('miniGame.marked.length===0 && !!document.querySelector("#detail .try-again")'),true);
     for(let step=0;step<9;step++){
       if(await evaluate('miniGame.stage==="done"'))break;
       if(step>0)await evaluate('document.querySelector("#detail [data-mini-action=hint]").click()');
-      await evaluate('document.querySelector("#detail [data-bingo-cell="+miniGame.board.indexOf(bingoCurrent(MINI_GAMES[current.id],miniGame).id)+"]").click();document.querySelector("#detail [data-mini-action=next]").click()');
+      await evaluate('document.querySelectorAll("#detail [data-bingo-cell]")[miniGame.board.indexOf(bingoCurrent(MINI_GAMES[current.id],miniGame).id)].click();document.querySelector("#detail [data-mini-action=next]").click()');
     }
     assert.equal(await evaluate('miniGame.stage==="done" && bingoLines(miniGame).length>0 && document.querySelectorAll("#detail .bingo-grid .line").length>=3 && document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('document.querySelector("#detail [data-mini-action=repeat]").click()');
     assert.equal(await evaluate('miniGame.round===1 && miniGame.marked.length===0 && !miniGame.ready'),true);
     await evaluate('back();openCard("vehicle-memory")');
     assert.equal(await evaluate('document.querySelectorAll("#detail .memory-back").length===12 && !document.querySelector("#detail .word-face") && document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("#detail [data-memory-index]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
-    await evaluate('document.querySelector("#detail [data-memory-kind=word][data-memory-index=0]").click();document.querySelector("#detail [data-memory-kind=picture][data-memory-index="+miniGame.pictures.findIndex(x=>x!==miniGame.words[0])+"]").click()');
+    await evaluate('document.querySelectorAll("#detail [data-memory-kind=word]")[0].click();document.querySelectorAll("#detail [data-memory-kind=picture]")[miniGame.pictures.findIndex(x=>x!==miniGame.words[0])].click()');
     assert.equal(await evaluate('miniGame.mismatch && miniGame.matched.length===0 && document.querySelectorAll("#detail .memory-front").length===2'),true);
     await evaluate('document.querySelector("#detail [data-mini-action=close]").click()');
     assert.equal(await evaluate('!miniGame.mismatch && document.querySelectorAll("#detail .memory-back").length===12'),true);
     for(let i=0;i<6;i++){
-      await evaluate('document.querySelector("#detail [data-memory-kind=word][data-memory-index='+i+']").click();document.querySelector("#detail [data-memory-kind=picture][data-memory-index="+miniGame.pictures.indexOf(miniGame.words['+i+'])+"]").click()');
+      await evaluate('document.querySelectorAll("#detail [data-memory-kind=word]")['+i+'].click();document.querySelectorAll("#detail [data-memory-kind=picture]")[miniGame.pictures.indexOf(miniGame.words['+i+'])].click()');
       assert.equal(await evaluate('miniGame.matched.length==='+ (i+1)+' && document.querySelectorAll("#detail .memory-matched").length==='+ (2*(i+1))),true);
     }
     assert.equal(await evaluate('miniGame.stage==="done" && document.documentElement.scrollWidth<=innerWidth'),true);
@@ -621,6 +621,32 @@ try {
     await evaluate('document.querySelector("#detail [data-mini-action=repeat]").click()');
     assert.equal(await evaluate('miniGame.round===1 && miniGame.matched.length===0 && document.querySelectorAll("#detail .memory-back").length===12'),true);
     await evaluate('back();document.querySelector("[data-play-type=all]").click()');
+  }
+  // Three new listening games, including the exact clock face and final alphabet round.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const id of ["clock-listener","alphabet-finder","animal-clues"]){
+      await evaluate('openCard('+JSON.stringify(id)+')');
+      assert.equal(await evaluate('soloGame.stage==="play" && document.querySelectorAll("#detail [data-solo-choice]").length===4 && !document.querySelector("#detail .solo-word") && document.documentElement.scrollWidth<=innerWidth'),true);
+      if(id==="clock-listener")assert.equal(await evaluate('[...document.querySelectorAll("#detail .solo-options .clock-face")].every(c=>c.querySelectorAll(".clock-num").length===12&&Number(c.querySelector(".clock-hour").dataset.angle)===Number(c.dataset.clockHour)%12*30&&c.querySelector(".clock-minute").dataset.angle==="0"&&c.getBoundingClientRect().width>=70)&&!document.querySelector("#detail .solo-options button small")'),true);
+      for(let i=0;i<6;i++){
+        await evaluate('document.querySelector("#detail [data-solo-action=hint]").click()');
+        assert.equal(await evaluate('document.querySelector("#detail .solo-word").textContent===soloPrompt(soloCurrent(SOLO_GAMES[current.id],soloGame))'),true);
+        await evaluate('[...document.querySelectorAll("#detail [data-solo-choice]")].find(b=>b.dataset.soloChoice===soloCurrent(SOLO_GAMES[current.id],soloGame).id).click()');
+        if(id==="animal-clues")assert.equal(await evaluate('!!document.querySelector("#detail .solo-explanation")'),true);
+        if(i===0&&(width===320||width===768)){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"new-solo-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
+        await evaluate('document.querySelector("#detail [data-solo-action=next]").click()');
+      }
+      assert.equal(await evaluate('soloGame.stage==="done" && soloGame.index===6 && document.documentElement.scrollWidth<=innerWidth'),true);
+      if(id==="alphabet-finder"){
+        await evaluate('soloGame=createSoloGame(SOLO_GAMES[current.id],24);renderDetail()');
+        assert.equal(await evaluate('soloGame.ids.length===2 && soloGame.ids.join(",")==="letter-y,letter-z"'),true);
+        for(let i=0;i<2;i++)await evaluate('document.querySelector("#detail [data-solo-action=hint]").click();[...document.querySelectorAll("#detail [data-solo-choice]")].find(b=>b.dataset.soloChoice===soloCurrent(SOLO_GAMES[current.id],soloGame).id).click();document.querySelector("#detail [data-solo-action=next]").click()');
+        await evaluate('document.querySelector("#detail [data-solo-action=repeat]").click()');
+        assert.equal(await evaluate('soloGame.offset===0 && soloGame.ids[0]==="letter-a"'),true);
+      }
+      await evaluate('back()');
+    }
   }
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');

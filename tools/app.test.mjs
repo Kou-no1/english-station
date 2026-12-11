@@ -1052,15 +1052,15 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
 
-test('classroom catalog has 46 unique original guide/link/pair/route/shop/solo/mini entries with useful filters',()=>{
+test('classroom catalog has 49 unique original guide/link/pair/route/shop/solo/mini entries with useful filters',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('ACTIVITY_CATALOG.length'),46);
- assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),46);
+ assert.equal(run('ACTIVITY_CATALOG.length'),49);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),49);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),16);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="route").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="shop").length'),2);
- assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="solo").length'),3);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="solo").length'),6);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="mini").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="guide").length'),20);
  assert.equal(run('findActivities({grade:4,query:"食べ物",mode:"ペア端末",time:10}).some(x=>x.id==="salad")'),true);
@@ -1148,12 +1148,12 @@ test('shop activities use valid prices, guaranteed affordable options, and the s
 });
 
 
-test('three short solo activities have 36 items, distinct pictures, fair answer choices and complementary six-item rounds',()=>{
+test('six short solo activities have 86 items, distinct pictures, fair answer choices and complementary six-item rounds',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('Object.values(SOLO_GAMES).reduce((n,s)=>n+s.items.length,0)'),36);
+ assert.equal(run('Object.values(SOLO_GAMES).reduce((n,s)=>n+s.items.length,0)'),86);
  assert.equal(run('Object.keys(SOLO_GAMES).every(id=>findActivities({mode:"個人"}).some(x=>x.id===id))'),true);
- assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const a=createSoloGame(s),b=createSoloGame(s,6);return a.ids.length===6&&b.ids.length===6&&new Set([...a.ids,...b.ids]).size===12&&new Set(s.items.map(o=>JSON.stringify(o.visual))).size===12&&s.items.every(item=>{const g=createSoloGame(s,0,[item.id]);const opts=soloChoices(s,g);return opts.length===4&&new Set(opts.map(o=>o.id)).size===4&&opts.filter(o=>o.id===item.id).length===1;});})'),true);
+ assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const a=createSoloGame(s),b=createSoloGame(s,6);return a.ids.length===6&&b.ids.length===6&&new Set([...a.ids,...b.ids]).size===12&&new Set(s.items.map(o=>JSON.stringify(o.visual))).size===s.items.length&&s.items.every(item=>{const g=createSoloGame(s,0,[item.id]);const opts=soloChoices(s,g);return opts.length===4&&new Set(opts.map(o=>o.id)).size===4&&opts.filter(o=>o.id===item.id).length===1;});})'),true);
  assert.equal(run('(()=>{const s=SOLO_GAMES["shape-signal"];return s.items.every(item=>{const g=createSoloGame(s,0,[item.id]),v=item.visual,others=soloChoices(s,g).filter(x=>x.id!==item.id);return others.some(x=>x.visual.color===v.color&&x.visual.shape!==v.shape)&&others.some(x=>x.visual.color!==v.color&&x.visual.shape===v.shape);});})()'),true);
  assert.equal(run('Object.values(SOLO_GAMES).every(s=>{const g=createSoloGame(s);for(let i=0;i<g.ids.length;i++){const item=soloCurrent(s,g);if(!g.ready&&selectSolo(s,g,item.id))return false;if(nextSolo(s,g)||!soloReady(g))return false;const wrong=soloChoices(s,g).find(x=>x.id!==item.id);if(selectSolo(s,g,wrong.id)||g.correct||!g.missed.includes(item.id)||selectSolo(s,g,"missing")||!selectSolo(s,g,item.id)||selectSolo(s,g,wrong.id)||!nextSolo(s,g))return false;}return g.stage==="done"&&g.missed.length===6&&createSoloGame(s,0,g.missed).ids.length===6;})'),true);
  assert.equal(run('(()=>{const s=SOLO_GAMES["food-listener"],g=createSoloGame(s);return !g.ready&&soloHint(g,true)&&g.ready&&g.hint&&g.audioFallback&&selectSolo(s,g,g.ids[0])&&nextSolo(s,g)&&!g.ready&&!g.hint&&!g.audioFallback;})()'),true);
@@ -1180,4 +1180,15 @@ test('vehicle memory hides faces, retains matches, permits mismatch recovery and
  const run=s=>vm.runInContext(s,c);
  assert.equal(run('findActivities({query:"乗り物 神経衰弱",mode:"個人"}).some(x=>x.id==="vehicle-memory")'),true);
  assert.equal(run('(()=>{const s=MINI_GAMES["vehicle-memory"];for(let n=0;n<100;n++){const g=createMemory(s,n);if(g.words.length!==6||new Set(g.words).size!==6||new Set(g.pictures).size!==6||g.words.some(id=>!g.pictures.includes(id))||g.words.every((id,i)=>id===g.pictures[i]))return false;for(const kind of ["word","picture"])for(let i=0;i<6;i++)if(memoryVisible(g,kind,i)!==null)return false;const wrong=g.pictures.findIndex(id=>id!==g.words[0]);if(!memoryFlip(g,"word",0)||memoryFlip(g,"word",1)||!memoryFlip(g,"picture",wrong)||!g.mismatch||g.matched.length||memoryFlip(g,"picture",0)||!memoryClose(g)||memoryVisible(g,"word",0)!==null)return false;for(let i=0;i<6;i++){const j=g.pictures.indexOf(g.words[i]);if(!memoryFlip(g,"picture",j)||!memoryFlip(g,"word",i)||memoryVisible(g,"word",i)!==g.words[i]||memoryVisible(g,"picture",j)!==g.words[i])return false;}if(g.stage!=="done"||g.matched.length!==6||memoryFlip(g,"word",0))return false;}return new Set([...createMemory(s,0).words,...createMemory(s,1).words]).size===12;})()'),true);
+});
+
+
+test('clock, alphabet and animal-clue games cover 50 items with unique options and exact whole-hour diagrams',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('["clock-listener","alphabet-finder","animal-clues"].reduce((n,id)=>n+SOLO_GAMES[id].items.length,0)'),50);
+ assert.equal(run('(()=>{const s=SOLO_GAMES["clock-listener"];return s.items.every((o,i)=>{const h=clockFaceModel(i+1);return o.visual.value===i+1&&o.ja===(i+1)+"時"&&h.hour===i+1&&h.hourAngle===((i+1)%12)*30&&h.minuteAngle===0&&h.numbers.length===12&&Math.abs(h.numbers[11].x-50)<1e-9&&Math.abs(h.numbers[11].y-12)<1e-9;})&&clockFaceModel(0)===null&&clockFaceModel(13)===null&&clockFaceModel(3.5)===null;})()'),true);
+ assert.equal(run('(()=>{const s=SOLO_GAMES["alphabet-finder"];let offset=0,all=[];const sizes=[];for(let i=0;i<5;i++){const g=createSoloGame(s,offset);all.push(...g.ids);sizes.push(g.ids.length);offset=soloNextOffset(s,g);}return sizes.join(",")==="6,6,6,6,2"&&offset===0&&new Set(all).size===26&&s.items.map(o=>o.en).join("")==="ABCDEFGHIJKLMNOPQRSTUVWXYZ"&&s.items.every(o=>soloPrompt(o)==="Find the letter "+o.en+".");})()'),true);
+ assert.equal(run('(()=>{const s=SOLO_GAMES["animal-clues"];return s.items.every(item=>{const g=createSoloGame(s,0,[item.id]),choices=soloChoices(s,g);return choices.length===4&&new Set(choices.map(o=>o.id)).size===4&&choices.some(o=>o.id===item.id)&&item.distractors.every(id=>id!==item.id&&choices.some(o=>o.id===id))&&soloPrompt(item)===item.prompt&&item.explanation.length>0;});})()'),true);
+ assert.equal(run('["clock-listener","alphabet-finder","animal-clues"].every(id=>findActivities({mode:"個人",skill:"聞く",time:5}).some(x=>x.id===id))'),true);
 });
