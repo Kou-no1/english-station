@@ -298,6 +298,26 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 @media(max-width:620px){#library[data-mode=child] .theme-card{min-height:122px}#library[data-mode=child] .theme-picture{height:57px}#library[data-mode=child] .theme-picture .theme-glyph{font-size:30px}#library[data-mode=child] .theme-picture .food-art,#library[data-mode=child] .theme-picture .visual{width:38px;height:38px;font-size:29px}#library[data-mode=child] .theme-picture .badge-shape{width:27px;height:27px}#library[data-mode=child] .theme-picture .calendar-visual{width:37px;height:43px}#library[data-mode=child] .theme-picture .clock-face{width:38px}#library[data-mode=child] .catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#library[data-mode=child] .activity-tile{min-height:158px}#library[data-mode=child] .activity-tile .tile-preview{min-height:86px;padding:6px 3px}#library[data-mode=child] .activity-tile .tile-label{padding:7px 4px}#library[data-mode=child] .activity-tile .tile-title{font-size:18px}#library[data-mode=child] .activity-tile .tile-role{font-size:14px}#library[data-mode=child] .activity-tile .tile-play{font-size:17px}#library[data-mode=child] .activity-tile .card-preview .visual{width:45px;height:45px;font-size:29px}#library[data-mode=child] .activity-tile .solo-preview,#library[data-mode=child] .activity-tile .mini-preview{gap:3px;flex-wrap:wrap}#library[data-mode=child] .activity-tile .solo-preview .visual,#library[data-mode=child] .activity-tile .mini-preview .visual{width:36px;height:36px;font-size:25px}#library[data-mode=child] .activity-tile .creation-stage{min-height:65px}#library[data-mode=child] .activity-tile .creation-title{font-size:13px}#library[data-mode=child] .activity-tile .route-board.sample{max-width:112px}#library[data-mode=child] .activity-tile .conversation-parts{gap:2px;padding:4px}#library[data-mode=child] .activity-tile .conversation-part .visual{width:29px;height:29px;font-size:20px}#library[data-mode=child] .activity-tile .conversation-label{font-size:12px}#library[data-mode=child] .activity-tile .creation-stage .visual{width:34px;height:34px;font-size:24px}#library[data-mode=child] .activity-tile .lunch-tray,#library[data-mode=child] .activity-tile .bento-build{min-width:0}#library[data-mode=child] .activity-tile .room-layout{grid-template-columns:1fr;max-width:72px}#library[data-mode=child] .activity-tile .room-layout .room-scene{aspect-ratio:5/2.5}#library[data-mode=child] .activity-tile .clock-face{width:35px}#library[data-mode=child] .activity-tile .clock-face .clock-num{font-size:5px}#library[data-mode=child] .activity-tile .calendar-visual{width:36px;height:44px}#library[data-mode=child] .activity-tile .calendar-visual strong{font-size:17px}#library[data-mode=child] .activity-tile .solo-shape{width:34px;height:34px}}
 @media(max-width:420px){main{padding:8px}header{padding:10px 12px}header .header-intro{display:none}#library[data-mode=child] .theme-card{min-height:116px}#library[data-mode=child] .theme-name{font-size:17px}#detail{padding:8px}#detail .game-ui .options button,#detail .game-ui .solo-options button{min-height:106px}#detail .game-ui .options .visual,#detail .game-ui .solo-options .visual{width:65px;height:65px;font-size:40px}#detail .game-ui .options .food-art,#detail .game-ui .solo-options .food-art,#detail .game-ui .solo-options .solo-shape{width:62px;height:62px}#detail .game-ui .options button strong,#detail .game-ui .solo-options button>small{font-size:18px}#detail .game-ui .route-controls button strong,#detail .game-ui .route-targets button strong{font-size:17px}#detail .game-ui .route-board{max-width:300px}#detail .game-ui .shop-shelf button strong{font-size:17px}#detail .game-ui .shop-art{width:50px;height:50px;font-size:34px}#detail .game-ui .shop-art .food-art{width:46px;height:46px}#detail .game-ui .memory-grid .word-face{font-size:18px}#detail .game-ui .bingo-grid .visual,#detail .game-ui .memory-grid .visual{width:43px;height:43px;font-size:30px}#detail .game-ui .bingo-grid small,#detail .game-ui .memory-grid small{font-size:15px}}
 @media print{body[data-playing="true"] #detail{border:0}.game-ui .play-help,.game-ui .teacher-detail{display:none}}
+
+/* Child tiles show one recognizable visual, not a miniature screen. */
+#library[data-mode=child] .activity-tile .tile-preview{min-height:116px;padding:9px;align-items:center;justify-content:center}
+.tile-hero{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;line-height:1}
+.tile-hero .hero-glyph{font-size:clamp(54px,8vw,90px);line-height:1.1}
+.tile-hero .hero-glyph.pair{font-size:clamp(38px,6.2vw,65px)}
+.tile-hero .hero-letters{font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:.02em;color:#385b86}
+.tile-hero .food-art,.tile-hero .visual,.tile-hero .clock-face{width:88px!important;height:88px!important;max-width:100%;font-size:54px}
+.tile-hero .clock-face .clock-num{font-size:10px!important}
+.tile-hero .calendar-visual{width:75px!important;height:88px!important}
+.tile-hero .calendar-visual small{font-size:15px!important}
+.tile-hero .calendar-visual strong{font-size:35px!important}
+.tile-hero .hero-shapes{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.tile-hero .badge-shape{width:38px;height:38px;flex:none}
+.tile-hero .room-choice-preview{width:min(100%,170px);max-width:170px}
+#detail .game-ui .result-detail{border-top:1px solid #cbdce7;margin:12px 0 0;padding-top:6px}
+#detail .game-ui .result-detail summary{min-height:48px;font-weight:700;font-size:17px;cursor:pointer}
+#detail .game-ui .result-short{font-weight:700;text-align:center;font-size:19px;margin:8px 0}
+@media(max-width:620px){#library[data-mode=child] .activity-tile .tile-preview{min-height:100px;padding:6px}.tile-hero .hero-glyph{font-size:65px}.tile-hero .hero-glyph.pair{font-size:36px}.tile-hero .badge-shape{width:29px;height:29px}.tile-hero .food-art,.tile-hero .visual,.tile-hero .clock-face{width:74px!important;height:74px!important}.tile-hero .calendar-visual{width:66px!important;height:74px!important}.tile-hero .room-choice-preview{width:100%}}
+@media(max-width:350px){#library[data-mode=child] .theme-picture .theme-glyph{font-size:26px}#library[data-mode=child] .theme-picture .food-art,#library[data-mode=child] .theme-picture .visual{width:33px;height:33px}#library[data-mode=child] .catalog{grid-template-columns:1fr}#library[data-mode=child] .activity-tile{flex-direction:row;min-height:144px}#library[data-mode=child] .activity-tile .tile-preview{flex:0 0 40%;min-height:100%;align-self:stretch}#library[data-mode=child] .activity-tile .tile-label{flex:1;min-width:0}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -460,6 +480,19 @@ function setLibraryMode(mode){
  $("library").dataset.mode=mode;$("teacher-filters").hidden=mode==="child";$("library-heading").textContent=mode==="child"?"なにしてあそぶ？":"授業に合う活動を探す";
  document.querySelectorAll("#child-modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));chips();renderCards();
 }
+const CHILD_TILE_HEROES=Object.freeze({"salad":["🥗"],"badge":["shapes"],"likes":["❤️"],"letter":["ABC"],"smoothie":["🥤"],"outfit":["👕"],"clock":["clock",3],"schedule":["📚","📅"],"lunch":["🥪"],"school":["🏫"],"travel":["🗺️"],"dream":["🌟"],"memory":["📷"],"room-designer":["room"],"parfait-shop":["🍨"],"pizza-shop":["🍕"],"bento-maker":["🍱"],"town-guide":["🚦"],"space-treasure":["🚀"],"fruit-market":["🍎","🍌"],"space-shop":["🤖","🎁"],"food-listener":["food","strawberry"],"shape-signal":["shapes"],"school-picture":["✏️","📏"],"animal-bingo":["🐘","🐼"],"vehicle-memory":["🚗","🚌"],"clock-listener":["clock",7],"alphabet-finder":["ABC"],"animal-clues":["🦒"],"weekday-signal":["weekday","月"],"month-signal":["month",4],"weather-signal":["☀️","☁️"],"birthday-card-maker":["🎂"],"daily-life-card":["🌅","🌙"],"hello-profile":["👋"],"sports-team-card":["⚽","🏀"],"job-interview-card":["🎙️"],"travel-ticket":["✈️"]});
+function childTilePreview(x){
+ const v=CHILD_TILE_HEROES[x.id]||["✦"],kind=v[0];
+ let art="";
+ if(kind==="shapes")art='<span class="hero-shapes"><span class="badge-shape circle" style="--ink:#d65a5a"></span><span class="badge-shape star" style="--ink:#e4b343"></span><span class="badge-shape triangle" style="--ink:#4c8dc6"></span></span>';
+ else if(kind==="ABC")art='<span class="hero-letters">ABC</span>';
+ else if(kind==="clock")art=clockFace(v[1]);
+ else if(kind==="room")art='<span class="room-choice-preview">'+roomScene("table",roomPosition("table:on"))+'</span>';
+ else if(kind==="food")art=foodArt(v[1]);
+ else if(kind==="weekday"||kind==="month")art=calendarVisual(kind,v[1]);
+ else art=v.map(s=>'<span class="hero-glyph'+(v.length>1?" pair":"")+'">'+esc(s)+'</span>').join("");
+ return '<span class="tile-hero" aria-hidden="true">'+art+'</span>';
+}
 function renderCards(){
  const base=libraryActivities(filters,libraryMode,playType),list=filterActivityTheme(base,selectedTheme);
  renderThemes(base);
@@ -467,7 +500,7 @@ function renderCards(){
  if(libraryMode==="child"&&themeExpanded){$("cards").innerHTML="";return;}
  $("cards").innerHTML=list.length?list.map(x=>{
   const pic='<div class="card-preview">'+preview(x)+'</div>',role=x.mode==="個人"?"ひとり":"ふたり";
-  if(libraryMode==="child")return '<article class="card"><button type="button" class="activity-tile" data-open="'+esc(x.id)+'" aria-label="'+esc(x.title+"、"+role+"であそぶ")+'"><div class="tile-preview">'+pic+'</div><span class="tile-label"><span class="tile-title">'+esc(x.title)+'</span><span class="tile-role">'+esc(role)+'</span><span class="tile-play">▶ あそぶ</span></span></button></article>';
+  if(libraryMode==="child")return '<article class="card"><button type="button" class="activity-tile" data-open="'+esc(x.id)+'" aria-label="'+esc(x.title+"、"+role+"であそぶ")+'"><span class="tile-preview">'+childTilePreview(x)+'</span><span class="tile-label"><span class="tile-title">'+esc(x.title)+'</span><span class="tile-role">'+esc(role)+'</span><span class="tile-play">▶ あそぶ</span></span></button></article>';
   return '<article class="card"><div class="signal">'+pic+'</div><div class="inside"><h3>'+esc(x.title)+'</h3>'+tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small><button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="guide"?"授業の進め方":x.kind==="external"?"サラダをつくる":"あそぶ")+'</button></div></article>';
  }).join(""):'<div class="activity-empty"><p>'+(libraryMode==="child"?"ほかのあそびをえらぼう。":"条件に合う活動がありません。")+'</p><button type="button" data-theme-action="reset">ぜんぶ見る</button></div>';
 }
@@ -763,8 +796,13 @@ function renderDetail(focus=false){
  }else if(st==="reviewpass"){
  body=track+'<div class="handoff"><h3 id="task-title" tabindex="-1">'+sender+'さんに端末を渡そう</h3><p>受け取った人だけカードを見直せるよ。</p><div class="exchange-actions"><button type="button" class="primary" data-action="review-confirm">送り手だけ見直す</button><button type="button" data-action="review-cancel">もどる</button></div></div>';
  }else if(st==="done"){
- const compared=compareActivity(x,exchange.sent,exchange.received);
- body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(CREATION_KINDS[x.id]?"作品ができたね！":"3つのカードがそろったね！")+'</h3><p>ふたりで見くらべよう。</p></div>'+(CREATION_KINDS[x.id]?'<div class="creation-compare">'+creationBoard(creationModel(x,exchange.sent),"伝えた作品","sender")+creationBoard(creationModel(x,exchange.received),"聞いて作った作品","receiver")+'</div>':"")+compared.map((r,j)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small>'+visual(r.sent)+'<strong lang="en">'+esc(r.sent.en)+'</strong><small>'+esc(r.sent.ja)+'</small></div><div><small>聞いたカード</small>'+visual(r.received)+'<strong lang="en">'+esc(r.received.en)+'</strong><small>'+esc(r.received.ja)+'</small></div></div><p>'+ (r.same?"✓ つたわったね！":"もう一度話してみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[j],exchange.sent[j]))+'</span>'+phraseButton(answerActivity(x.slots[j],exchange.sent[j]))+'</div></section>').join("")+'<div class="exchange-actions"><button type="button" class="primary" data-action="swap">こうたいしてあそぶ</button><button type="button" data-action="back">ほかのあそび</button></div>';
+ const compared=compareActivity(x,exchange.sent,exchange.received),hasCreation=!!CREATION_KINDS[x.id];
+ const comparison=compared.map((r,j)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small>'+visual(r.sent)+'<strong lang="en">'+esc(r.sent.en)+'</strong><small>'+esc(r.sent.ja)+'</small></div><div><small>聞いたカード</small>'+visual(r.received)+'<strong lang="en">'+esc(r.received.en)+'</strong><small>'+esc(r.received.ja)+'</small></div></div><p>'+(r.same?"✓ つたわったね！":"もう一度話してみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[j],exchange.sent[j]))+'</span>'+phraseButton(answerActivity(x.slots[j],exchange.sent[j]))+'</div></section>').join("");
+ const next='<div class="exchange-actions"><button type="button" class="primary" data-action="swap">こうたいしてあそぶ</button><button type="button" data-action="back">ほかのあそび</button></div>';
+ body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(hasCreation?"作品ができたね！":"3つのカードがそろったね！")+'</h3><p>ふたりで見くらべよう。</p></div>';
+ if(hasCreation){
+  body+='<div class="creation-compare">'+creationBoard(creationModel(x,exchange.sent),"伝えた作品","sender")+creationBoard(creationModel(x,exchange.received),"聞いて作った作品","receiver")+'</div><p class="result-short">'+(compared.every(r=>r.same)?"おなじだね！":"ちがうところを話そう")+'</p>'+next+'<details class="result-detail"><summary>こまかく見くらべる</summary>'+comparison+'</details>';
+ }else body+=comparison+next;
  }
  if(st==="send"&&i===0)body+='<details class="teacher-detail"><summary>あそび方・先生用</summary>'+teacherGuide(x)+'</details>';
  }

@@ -725,13 +725,16 @@ try {
     assert.equal(await evaluate('selectedTheme==="" && filters.grade==="" && filters.query==="" && document.querySelectorAll("#cards [data-open]").length===58'),true);
     await evaluate('setLibraryMode("child")');
   }
+  // Child hero coverage: no miniature previews, and the full set stays playable.
+  await evaluate('setLibraryMode("child");document.querySelector("[data-play-type=all]").click()');
+  assert.equal(await evaluate('document.querySelectorAll("#cards .activity-tile").length===38 && [...document.querySelectorAll("#cards .activity-tile")].every(b=>Object.hasOwn(CHILD_TILE_HEROES,b.dataset.open)&&!!b.querySelector(".tile-hero")&&!b.querySelector(".card-preview"))'),true);
   // Child visual-first checks: no result wall at entry, all-tile launch, no duplicate instructions, larger primary controls.
   for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("child");resetLibraryFilters()');
     assert.equal(await evaluate('document.getElementById("activity-results").hidden && document.getElementById("grade-filter").hidden && document.querySelectorAll("#cards [data-open]").length===0'),true);
     await evaluate('document.querySelector("#theme-grid [data-theme=food]").click()');
-    assert.equal(await evaluate('!document.getElementById("activity-results").hidden && [...document.querySelectorAll("#cards .activity-tile")].every(b=>b.getBoundingClientRect().height>=140 && parseFloat(getComputedStyle(b.querySelector(".tile-title")).fontSize)>=18 && !b.querySelector(".tags")) && !document.getElementById("grade-filter").open && document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evaluate('!document.getElementById("activity-results").hidden && [...document.querySelectorAll("#cards .activity-tile")].every(b=>b.getBoundingClientRect().height>=140 && parseFloat(getComputedStyle(b.querySelector(".tile-title")).fontSize)>=18 && !!b.querySelector(".tile-hero") && !b.querySelector(".card-preview") && !b.querySelector(".tags")) && !document.getElementById("grade-filter").open && document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('document.querySelector("#cards [data-open=pizza-shop]").click()');
     assert.equal(await evaluate('getComputedStyle(document.querySelector("main>header")).display==="none" && document.body.dataset.playing==="true" && !document.querySelector("#detail .task .help-line") && parseFloat(getComputedStyle(document.querySelector("#detail .pair-question .phrase")).fontSize)>=20 && [...document.querySelectorAll("#detail [data-choice]")].every(b=>b.getBoundingClientRect().height>=100&&parseFloat(getComputedStyle(b.querySelector("strong")).fontSize)>=18&&parseFloat(getComputedStyle(b.querySelector("small")).fontSize)>=16) && document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click()');

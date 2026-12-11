@@ -1240,3 +1240,16 @@ test('child visual-first layout retains teacher search while deferring large act
  assert.match(html,/font-size:clamp\(20px,4\.2vw,27px\)/);
  assert.match(html,/\.exchange-actions \.primary\{min-height:60px;font-size:21px/);
 });
+
+
+test('child hero tiles map every playable activity and creation comparison is optional detail',()=>{
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ const match=html.match(/const CHILD_TILE_HEROES=Object\.freeze\((\{[^\n]+\})\);/);
+ assert.ok(match);
+ const heroes=JSON.parse(match[1]);
+ assert.equal(Object.keys(heroes).length,38);
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const ids=vm.runInContext('ACTIVITY_CATALOG.filter(x=>x.kind!=="guide").map(x=>x.id)',c);
+ assert.ok(ids.every(id=>Object.hasOwn(heroes,id)));
+ assert.match(html,/class="result-detail"><summary>こまかく見くらべる/);
+});
