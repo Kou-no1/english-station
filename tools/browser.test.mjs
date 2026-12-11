@@ -11,16 +11,21 @@ const htmlPath = fileURLToPath(new URL('../index.html', import.meta.url));
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'english-browser-'));
 const screenshots = fs.mkdtempSync(path.join(os.tmpdir(), 'english-screens-'));
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-const chrome = spawn(chromePath, ['--headless=new', '--no-first-run', '--disable-extensions', '--disable-background-networking', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+const chrome = spawn(chromePath, ['--headless=new', '--no-first-run', '--disable-extensions', '--disable-background-networking', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: ['ignore','ignore','pipe'] });
+let chromeLaunchError=null,chromeStderr="";
+chrome.on('error',error=>{chromeLaunchError=error;});
+chrome.stderr.on('data',chunk=>{chromeStderr=(chromeStderr+String(chunk)).slice(-4000);});
 let socket;
 let server;
 let closeBrowser;
 try {
   let port;
-  for (let index = 0; index < 100; index++) {
-    try { port = fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; break; } catch { await sleep(100); }
+  for (let index = 0; index < 300; index++) {
+    if(chromeLaunchError||chrome.exitCode!==null)break;
+    try { const candidate=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0].trim();if(/^\d+$/.test(candidate)){port=candidate;break;} } catch {}
+    await sleep(100);
   }
-  if (!port) throw new Error('Chrome did not start. Set CHROME_PATH to the browser executable.');
+  if (!port) throw new Error('Chrome did not start. Set CHROME_PATH to the browser executable. Path: '+chromePath+'; exit: '+chrome.exitCode+'; launch: '+(chromeLaunchError?.message||'none')+'; stderr: '+chromeStderr);
   const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
   socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
@@ -929,6 +934,24 @@ try {
   await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:studioPoints.tx,y:studioPoints.ty,button:'left',buttons:0,clickCount:1});
   assert.equal(await evaluate('pizzaStudio.slots[4]==="olive"&&pizzaStudio.slots.filter(Boolean).length===1&&!document.querySelector(".creation-drag-ghost")'),true);
   await evaluate('exitPizzaStudio()');
+  // A24: new independent studio modes and source-exact speech, four widths.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const [kind,first,second,expected,count] of [["parfait","vanilla","strawberry","two scoops of vanilla ice cream and one strawberry",6],["bento","riceball","chicken","two rice balls and one piece of chicken",9]]){
+      await evaluate('setLibraryMode("child");document.getElementById("studio-entry-'+kind+'").click()');
+      assert.equal(await evaluate('pizzaStudio.kind==="'+kind+'"&&document.querySelectorAll("#detail [data-studio-slot]").length===6&&document.querySelectorAll("#detail [data-studio-topping]").length==='+count+'&&document.querySelectorAll("#detail [data-studio-action=sauce]").length==='+ (kind==="parfait"?3:0)+'&&document.documentElement.scrollWidth<=innerWidth'),true);
+      await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value='+first+']").click();document.querySelector("[data-studio-slot=0]").click();document.querySelector("[data-studio-slot=1]").click();document.querySelector("[data-studio-value='+second+']").click();document.querySelector("[data-studio-slot=5]").click()');
+      assert.equal(await evaluate('pizzaStudio.slots.filter(Boolean).length===3&&document.querySelectorAll("#detail [data-filled=true]").length===3'),true);
+      if(kind==="parfait")await evaluate('document.querySelector("[data-studio-value=berry-sauce]").click()');
+      await evaluate('document.querySelector("[data-studio-action=finish]").click()');
+      assert.equal(await evaluate('pizzaStudio.done&&document.querySelector("#detail .studio-summary").textContent.includes('+JSON.stringify(expected)+')&&document.querySelectorAll("#detail .studio-spot:disabled").length===6&&document.documentElement.scrollWidth<=innerWidth'),true);
+      if(width===390||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"free-"+kind+"-"+width+".png"),Buffer.from(shot.data,"base64"));}
+      await evaluate('document.querySelector("[data-studio-action=new]").click()');
+      assert.equal(await evaluate('pizzaStudio.kind==="'+kind+'"&&pizzaStudio.slots.every(x=>x===null)&&pizzaStudio.voice===false'),true);
+      await evaluate('document.querySelector("[data-studio-action=exit]").click()');
+      assert.equal(await evaluate('pizzaStudio===null&&document.activeElement.id==="studio-entry-'+kind+'"'),true);
+    }
+  }
   // Visible robot motion, blocked moves and shop basket updates at four widths.
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
