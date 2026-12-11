@@ -1390,8 +1390,26 @@ test('A23 free pizza studio supports nine independent spots, counts, undo and na
 test('A24 three studio specifications keep ingredient, sauce, slot and speech states isolated',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('Object.values(STUDIO_SPECS).every(p=>[...p.toppings,...p.sauces].every(o=>!!foodCardSource(o.id)))&&studioSpec("constructor")===null&&createPizzaStudio("unknown")===null'),true);
+ assert.equal(run('["pizza","parfait","bento"].every(kind=>{const p=studioSpec(kind);return [...p.toppings,...p.sauces].every(o=>!!foodCardSource(o.id));})&&studioSpec("constructor")===null&&createPizzaStudio("unknown")===null'),true);
  assert.equal(run('(()=>{const s=createPizzaStudio("parfait");if(s.slots.length!==6||pizzaStudioEdit(s,"select","tomato")||pizzaStudioEdit(s,"sauce","basil-sauce"))return false;pizzaStudioEdit(s,"sauce","berry-sauce");pizzaStudioEdit(s,"place",0);pizzaStudioEdit(s,"place",1);pizzaStudioEdit(s,"select","strawberry");pizzaStudioEdit(s,"place",5);return pizzaStudioSpeech(s).join(" ")==="This is my parfait. It has berry sauce. It has two scoops of vanilla ice cream and one strawberry."&&pizzaStudioCounts(s).reduce((n,o)=>n+o.count,0)===3;})()'),true);
  assert.equal(run('(()=>{const s=createPizzaStudio("bento"),p=createPizzaStudio("pizza");if(s.slots.length!==6||s.sauce!==null||pizzaStudioEdit(s,"sauce","tomato-sauce")||pizzaStudioEdit(s,"select","vanilla"))return false;pizzaStudioEdit(s,"place",0);pizzaStudioEdit(s,"select","chicken");pizzaStudioEdit(s,"place",1);pizzaStudioEdit(s,"place",2);pizzaStudioEdit(s,"select","broccoli");pizzaStudioEdit(s,"place",5);if(pizzaStudioSpeech(s).join(" ")!=="This is my lunch box. It has one rice ball, two pieces of chicken, and one broccoli floret.")return false;pizzaStudioEdit(s,"undo");pizzaStudioEdit(s,"finish");return s.done&&s.slots[5]===null&&p.slots.every(x=>x===null)&&p.sauce==="tomato-sauce";})()'),true);
- assert.equal(run('Object.values(STUDIO_SPECS).every(spec=>{const s=createPizzaStudio(spec.id);for(let i=0;i<spec.count;i++){pizzaStudioEdit(s,"select",spec.toppings[i%spec.toppings.length].id);pizzaStudioEdit(s,"place",i);}return pizzaStudioCounts(s).reduce((n,o)=>n+o.count,0)===spec.count&&pizzaStudioEdit(s,"finish")&&pizzaStudioEdit(s,"edit")&&pizzaStudioEdit(s,"clear")&&pizzaStudioEdit(s,"undo")&&s.slots.every(Boolean);})'),true);
+ assert.equal(run('["pizza","parfait","bento"].map(studioSpec).every(spec=>{const s=createPizzaStudio(spec.id);for(let i=0;i<spec.count;i++){pizzaStudioEdit(s,"select",spec.toppings[i%spec.toppings.length].id);pizzaStudioEdit(s,"place",i);}return pizzaStudioCounts(s).reduce((n,o)=>n+o.count,0)===spec.count&&pizzaStudioEdit(s,"finish")&&pizzaStudioEdit(s,"edit")&&pizzaStudioEdit(s,"clear")&&pizzaStudioEdit(s,"undo")&&s.slots.every(Boolean);})'),true);
+});
+
+
+test('A25 wardrobe restricts garments to appropriate slots and uses exact wearing phrases',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('STUDIO_CLOTHES.length===12&&STUDIO_CLOTHES_SLOTS.length===4&&STUDIO_CLOTHES.every(o=>Number.isInteger(o.slot)&&o.slot>=0&&o.slot<4&&(o.icon||o.garment))'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio("dress");pizzaStudioEdit(s,"select","shirt-red");if(studioCanPlace(s,0)||pizzaStudioEdit(s,"place",0)||s.history.length)return false;if(!studioCanPlace(s,1)||!pizzaStudioEdit(s,"place",1))return false;pizzaStudioEdit(s,"select","jeans");pizzaStudioEdit(s,"place",2);pizzaStudioEdit(s,"select","sneakers");pizzaStudioEdit(s,"place",3);return pizzaStudioSpeech(s).join(" ")==="This is my character. My character is wearing a red T-shirt. My character is wearing jeans. My character is wearing sneakers."&&pizzaStudioCounts(s).length===3;})()'),true);
+ assert.equal(run('STUDIO_CLOTHES.every(o=>{const s=createPizzaStudio("dress");pizzaStudioEdit(s,"select",o.id);return s.slots.every((_,i)=>studioCanPlace(s,i)===(i===o.slot));})'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio("dress");pizzaStudioEdit(s,"place",0);pizzaStudioEdit(s,"select",null);pizzaStudioEdit(s,"place",0);pizzaStudioEdit(s,"undo");return s.slots[0]==="cap"&&pizzaStudioEdit(s,"finish")&&!studioCanPlace(s,0,"hat");})()'),true);
+});
+
+test('A25 room phrases reflect all nine grid positions, replacement and undo',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('STUDIO_FURNITURE.length===6&&new Set(STUDIO_ROOM_POSITIONS).size===9'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio("room");for(let i=0;i<9;i++)pizzaStudioEdit(s,"place",i);return pizzaStudioSpeech(s).length===10&&STUDIO_ROOM_POSITIONS.every((p,i)=>pizzaStudioSpeech(s)[i+1]==="There is a bed "+p+".");})()'),true);
+ assert.equal(run('(()=>{const s=createPizzaStudio("room");pizzaStudioEdit(s,"place",0);pizzaStudioEdit(s,"select","chair");pizzaStudioEdit(s,"place",4);pizzaStudioEdit(s,"select","lamp");pizzaStudioEdit(s,"place",4);pizzaStudioEdit(s,"undo");return pizzaStudioSpeech(s).join(" ")==="This is my room. There is a bed in the top left corner. There is a chair in the center."&&s.slots.filter(Boolean).length===2&&!pizzaStudioEdit(s,"select","shirt-red");})()'),true);
 });
