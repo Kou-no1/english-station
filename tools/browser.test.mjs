@@ -394,13 +394,13 @@ try {
   // Offline classroom navigation is separate from the cached main app.
   await call('Page.navigate',{url:siteUrl+'activities.html'});
   await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
-  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),13);
+  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),14);
   assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
-    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<33'),true);
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<34'),true);
     await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
     assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -436,6 +436,33 @@ try {
     if(id==="lunch")assert.equal(await evaluate('document.querySelectorAll(".creation-compare .meal-part").length===6'),true);
     const capture=await call('Page.captureScreenshot',{format:"png",captureBeyondViewport:false});
     fs.writeFileSync(path.join(screenshots,'creation-'+id+'-320.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('back()');
+  }
+  // Location choices are visual, their positions match the completed boards, and secrets remain hidden.
+  for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("teacher");document.getElementById("query").value="前置詞";document.getElementById("query").dispatchEvent(new Event("input"))');
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=room-designer]")'),true);
+    await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=room-designer]").click()');
+    assert.equal(await evaluate('document.querySelectorAll("#detail [data-choice] .room-scene").length===3 && document.querySelector("#detail .room-layout .room-object")===null && document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evaluate('[...document.querySelectorAll("#detail [data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
+    for(let i=0;i<3;i++){
+      await evaluate('document.querySelector("#detail [data-choice=\\"0\\"]").click()');
+      assert.equal(await evaluate('document.querySelectorAll("#detail [data-owner=sender] .room-object").length===exchange.step+1'),true);
+      await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+      assert.equal(await evaluate('!document.querySelector("#detail .room-scene")'),true);
+      await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+      assert.equal(await evaluate('!document.querySelector("#detail [data-owner=sender]") && document.querySelectorAll("#detail [data-owner=receiver] .room-object").length===exchange.step'),true);
+      await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click();document.querySelector("#detail [data-action=advance]").click()');
+      if(i<2)await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+    }
+    assert.deepEqual(await evaluate('[...document.querySelectorAll(".creation-compare [data-owner=sender] .room-scene")].map(e=>e.dataset.position)'),["on","on","in"]);
+    assert.deepEqual(await evaluate('[...document.querySelectorAll(".creation-compare [data-owner=receiver] .room-scene")].map(e=>e.dataset.position)'),["under","under","left"]);
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && document.querySelectorAll(".creation-compare .room-object").length===6'),true);
+    const capture=await call('Page.captureScreenshot',{format:"png",captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshots,'room-result-'+width+'.png'),Buffer.from(capture.data,'base64'));
+    await evaluate('document.querySelector("#detail [data-action=swap]").click()');
+    assert.equal(await evaluate('exchange.swapped && document.querySelector("#detail .room-layout .room-object")===null'),true);
     await evaluate('back()');
   }
   await call('Page.navigate',{url:siteUrl});

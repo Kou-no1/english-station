@@ -2038,6 +2038,127 @@ const ACTIVITY_CATALOG=[
     "book": "",
     "kind": "guide",
     "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "room-designer",
+    "grade": 5,
+    "title": "お部屋デザイナー",
+    "topic": "前置詞・位置・場所・家具・おもちゃ・部屋・where・on・under・next to・in・left・right",
+    "goal": "相手に物の場所を英語でたずねて、同じ部屋を作る。",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "book": "",
+    "prep": "2人で端末1台。はじめに配置図を見ながら質問と短い答えを聞いてみる。",
+    "steps": [
+      "Aさんが物の置き場所を絵から選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんは英語で質問し、Aさんの答えを聞いて同じ位置を選ぶ。",
+      "3つの物を置いたら、二人の部屋を見くらべる。",
+      "役割を交代する。慣れたら実物を使って同じ活動をする。"
+    ],
+    "support": "学年は発展活動としてのおすすめ。on / under / next to / in などは絵で確認する。左右は画面を見る人からの向き。短い返答でもよい。位置を聞き直したり、身振りを使ったりしてもよい。",
+    "slots": [
+      {
+        "label": "ボール",
+        "q": "Where is the ball?",
+        "cue": "ボールはどこ？",
+        "pattern": "It's {x}.",
+        "options": [
+          {
+            "en": "on the table",
+            "ja": "机の上",
+            "visual": {
+              "kind": "room",
+              "value": "table:on"
+            }
+          },
+          {
+            "en": "under the table",
+            "ja": "机の下",
+            "visual": {
+              "kind": "room",
+              "value": "table:under"
+            }
+          },
+          {
+            "en": "next to the table",
+            "ja": "机のとなり",
+            "visual": {
+              "kind": "room",
+              "value": "table:next"
+            }
+          }
+        ]
+      },
+      {
+        "label": "本",
+        "q": "Where is the book?",
+        "cue": "本はどこ？",
+        "pattern": "It's {x}.",
+        "options": [
+          {
+            "en": "on the chair",
+            "ja": "いすの上",
+            "visual": {
+              "kind": "room",
+              "value": "chair:on"
+            }
+          },
+          {
+            "en": "under the chair",
+            "ja": "いすの下",
+            "visual": {
+              "kind": "room",
+              "value": "chair:under"
+            }
+          },
+          {
+            "en": "next to the chair",
+            "ja": "いすのとなり",
+            "visual": {
+              "kind": "room",
+              "value": "chair:next"
+            }
+          }
+        ]
+      },
+      {
+        "label": "ロボット",
+        "q": "Where is the robot?",
+        "cue": "ロボットはどこ？",
+        "pattern": "It's {x}.",
+        "options": [
+          {
+            "en": "in the box",
+            "ja": "箱の中",
+            "visual": {
+              "kind": "room",
+              "value": "box:in"
+            }
+          },
+          {
+            "en": "to the left of the box",
+            "ja": "箱の左",
+            "visual": {
+              "kind": "room",
+              "value": "box:left"
+            }
+          },
+          {
+            "en": "to the right of the box",
+            "ja": "箱の右",
+            "visual": {
+              "kind": "room",
+              "value": "box:right"
+            }
+          }
+        ]
+      }
+    ]
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -2085,8 +2206,8 @@ function reviewExchange(state){if(state?.stage!=="handoff"&&state?.stage!=="rece
 
 
 // Construction previews use only the selections of the active role, never the other person's secret.
-const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch"});
-const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1])});
+const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch","room-designer":"room"});
+const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1]),"room-designer":Object.freeze([0,1,0])});
 function creationModel(x,indices){
  const kind=CREATION_KINDS[x?.id];
  if(!kind||!Array.isArray(indices)||indices.length!==x.slots.length)return null;
@@ -2098,4 +2219,19 @@ function activeCreation(x,st){
  if(st?.stage==="send")return creationModel(x,st.sent);
  if(st?.stage==="receive")return creationModel(x,st.received);
  return null;
+}
+
+
+// Fixed, front-facing spatial scenes. Percent coordinates use the same reference frame for choices and creations.
+// Each panel has one object; panels are separate, so no placements can overlap other objects.
+const ROOM_SCENES=Object.freeze({
+ table:{label:"つくえとボール",object:"ball",positions:{on:{x:50,y:39},under:{x:50,y:72},next:{x:87,y:72}}},
+ chair:{label:"いすと本",object:"book",positions:{on:{x:50,y:44},under:{x:50,y:74},next:{x:86,y:74}}},
+ box:{label:"箱とロボット",object:"robot",positions:{in:{x:50,y:49},left:{x:13,y:68},right:{x:87,y:68}}}
+});
+function roomPosition(value){
+ if(typeof value!=="string")return null;
+ const [furniture,position,...extra]=value.split(":");
+ if(extra.length||!Object.hasOwn(ROOM_SCENES,furniture)||!Object.hasOwn(ROOM_SCENES[furniture].positions,position))return null;
+ const scene=ROOM_SCENES[furniture];return {furniture,position,object:scene.object,...scene.positions[position]};
 }

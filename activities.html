@@ -40,6 +40,33 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .creation-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.creation-compare .creation{margin:0;padding:8px}.creation-compare .creation-stage{min-height:100px}.creation-compare .creation-chip{padding:3px 5px}.creation-compare .creation-title{text-align:center}.creation-compare .garment{width:78px;height:64px}.creation-compare .accessory{font-size:26px}.creation-compare .badge-shape{width:23px;height:23px}.creation-compare .badge-base{min-width:0;gap:4px;padding:7px}.creation-compare .meal-part .meal-symbol{font-size:24px}
 .card-preview .creation{width:100%;margin:0;padding:4px;background:transparent;border:0}.card-preview .creation-title{display:block;text-align:center;font-size:.74rem;color:#405e76}.card-preview .creation-meta{display:none}.card-preview .creation-stage{padding:2px;min-height:80px}.card-preview .lunch-tray{max-width:220px}
 @media(max-width:420px){.creation{padding:8px}.creation-stage{min-height:72px;gap:5px}.creation-compare .creation{padding:5px}.creation-compare .creation-stage{min-height:86px}.creation-compare .fruit-area{min-width:42px;padding:3px;gap:2px}.creation-compare .fruit-piece{font-size:19px}.creation-compare .cup{width:45px;height:63px}.creation-compare .lunch-tray{gap:3px;padding:3px;border-width:2px}.creation-compare .meal-part{min-height:49px}.creation-compare .meal-part .meal-symbol{font-size:20px}.creation-compare .meal-part small{font-size:.6rem}.creation-compare .creation-chip{font-size:.75rem}.creation-compare .creation-chip small{font-size:.7rem}}
+
+/* Spatial language: the same front-view mini-scene is used in selection, live work and comparison. */
+.room-panel{width:100%;min-width:0}
+.room-scene{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;border:1px solid #aabfce;border-radius:11px;background:linear-gradient(to bottom,#eaf2fa 0 82%,#d7e5ec 82% 100%);isolation:isolate}
+.room-furniture,.room-object,.room-scene span{position:absolute;display:block;box-sizing:border-box}
+.room-table-top{left:24%;top:46%;width:52%;height:7%;background:#c28c59;border:1px solid #825b36;border-radius:3px;z-index:2}
+.room-table-leg{top:53%;height:29%;width:5%;background:#a7754c;border:1px solid #825b36;z-index:1}.room-table-leg.a{left:28%}.room-table-leg.b{left:67%}
+.room-chair-back{left:32%;top:17%;width:7%;height:34%;border:1px solid #6b795d;border-radius:3px;background:#9ebd78;z-index:1}
+.room-chair-seat{left:33%;top:50%;width:35%;height:6%;border:1px solid #6b795d;border-radius:2px;background:#87a768;z-index:2}
+.room-chair-leg{top:56%;width:5%;height:26%;background:#7a9568;border:1px solid #566c4a;z-index:1}.room-chair-leg.a{left:35%}.room-chair-leg.b{left:62%}
+.room-box-back{left:29%;top:39%;width:42%;height:41%;background:#cba77d;border:1px solid #876d4c;border-radius:3px;z-index:1}
+.room-box-opening{left:30%;top:39%;width:40%;height:13%;background:#826344;border:1px solid #6c523a;z-index:2;border-radius:3px}
+.room-box-front{left:29%;top:58%;width:42%;height:24%;background:#dab389;border:1px solid #876d4c;border-radius:2px;z-index:4}
+.room-object{left:var(--ox);top:var(--oy);transform:translate(-50%,-50%);z-index:3}
+.room-object.ball{width:13%;aspect-ratio:1;border-radius:50%;border:1px solid #a94a50;background:radial-gradient(circle at 35% 30%,#ffb5a0,#e56c67 64%,#c94e59)}
+.room-object.book{width:22%;height:12%;border:1px solid #305d96;border-bottom:3px solid #dae8f6;border-radius:2px;background:#518ed0}
+.room-object.robot{width:17%;height:25%;border:1px solid #46687e;border-radius:5px;background:#a8d9dc}
+.room-object.robot:before{content:"";position:absolute;left:16%;right:16%;top:19%;height:22%;border-radius:3px;background:radial-gradient(circle at 25% 50%,#244864 0 13%,transparent 16%),radial-gradient(circle at 75% 50%,#244864 0 13%,transparent 16%),#f4fbfc}
+.room-object.robot:after{content:"";position:absolute;left:43%;top:-20%;width:14%;height:20%;background:#46687e;border-radius:3px}
+.room-layout{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.room-caption{display:block;text-align:center;font-size:.74rem;font-weight:700;color:#385a71;margin-top:2px;overflow-wrap:anywhere}
+.options.room-options button{min-width:0;min-height:112px;gap:6px}.options.room-options .room-scene{width:min(100%,175px)}.options.room-options button strong{font-size:.94rem}.options.room-options button small{font-size:.9rem}
+.room-choice-preview{width:100%;max-width:150px}.compare .room-choice-preview{width:100%;max-width:130px}.compare .room-choice-preview .room-scene{width:100%}
+.creation[data-creation=room] .creation-stage{padding:4px 0;min-height:0}
+.creation-compare .room-layout{grid-template-columns:1fr;gap:5px;max-width:180px}.creation-compare .room-layout .room-scene{max-width:150px;margin:auto}
+.card-preview .room-layout .room-caption{display:none}
+@media(max-width:420px){.room-layout{gap:4px}.room-caption{font-size:.64rem}.options.room-options button{min-height:115px}.creation-compare .room-layout{max-width:100%}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、友だちとカードをそろえよう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">2人であそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -57,9 +84,16 @@ const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","�
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function visual(o){
  const v=o?.visual;if(!v)return "";
+ if(v.kind==="room"){const p=roomPosition(v.value);return p?'<span class="room-choice-preview" aria-hidden="true">'+roomScene(p.furniture,p)+'</span>':"";}
  if(v.kind==="color"&&colors[v.value])return '<span class="visual color" aria-hidden="true" style="--swatch:'+colors[v.value]+'"></span>';
  if(v.kind==="clock"&&Number.isInteger(v.value)&&v.value>=1&&v.value<=12)return '<span class="visual clock" aria-hidden="true" style="--angle:'+(v.value%12*30)+'deg"><i>12</i></span>';
  return '<span class="visual" aria-hidden="true">'+esc(v.value)+'</span>';
+}
+function roomScene(furniture,placement=null){
+ const scene=ROOM_SCENES[furniture];if(!scene)return "";
+ const pieces={table:'<span class="room-table-top"></span><span class="room-table-leg a"></span><span class="room-table-leg b"></span>',chair:'<span class="room-chair-back"></span><span class="room-chair-seat"></span><span class="room-chair-leg a"></span><span class="room-chair-leg b"></span>',box:'<span class="room-box-back"></span><span class="room-box-opening"></span><span class="room-box-front"></span>'}[furniture];
+ const p=placement?.furniture===furniture?placement:null;
+ return '<span class="room-scene" data-furniture="'+furniture+'" data-position="'+esc(p?.position||"")+'" aria-hidden="true">'+pieces+(p?'<span class="room-object '+p.object+'" style="--ox:'+p.x+'%;--oy:'+p.y+'%"></span>':"")+'</span>';
 }
 function creationBoard(model,title,role=""){
  if(!model)return "";
@@ -88,6 +122,8 @@ function creationBoard(model,title,role=""){
   art='<div class="outfit-stage">';
   art+=garment?'<span class="garment '+garment+'" data-garment="'+garment+'" data-color="'+esc(opts[1]?.en||"")+'" aria-hidden="true" style="--ink:'+ink+'"></span>':placeholder("服をえらぼう");
   art+='<span class="accessory" aria-hidden="true">'+(opts[2]?symbol(opts[2]):"＋")+'</span></div>';
+ }else if(model.kind==="room"){
+  art='<div class="room-layout">'+["table","chair","box"].map((f,i)=>'<div class="room-panel">'+roomScene(f,roomPosition(opts[i]?.visual?.value))+'<span class="room-caption">'+esc(model.parts[i].label)+'</span></div>').join("")+'</div>';
  }else if(model.kind==="lunch"){
   art='<div class="lunch-tray">'+model.parts.map(p=>'<div class="meal-part"><span class="meal-symbol" aria-hidden="true">'+(p.option?symbol(p.option):"＋")+'</span><small>'+esc(p.label)+'</small></div>').join("")+'</div>';
  }
@@ -136,7 +172,7 @@ function renderDetail(focus=false){
  const track='<p class="progress">カード '+(i+1)+' / '+x.slots.length+'</p><div class="step-track" aria-hidden="true">'+x.slots.map((_,j)=>'<span class="'+(j<=i?'filled':'')+'"></span>').join("")+'</div>';
  if(st==="send"||st==="receive"){
  const isSend=st==="send",selected=(isSend?exchange.sent:exchange.received)[i],o=selected===null?null:s.options[selected];
- body=track+'<span class="role-label">'+(isSend?sender:receiver)+'さんの番</span><div class="task"><h3 tabindex="-1" id="task-title">'+(isSend?"ひみつのカードをえらぼう":"英語で聞いてみよう")+'</h3><p>'+esc(s.label)+'：'+esc(s.cue||s.q)+'</p><div class="row"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"質問を聞く")+'</div>'+(isSend?'<p class="help-line">相手にまだ見せないでね。</p>':'<p class="help-line">相手の答えを聞いて、カードをえらぼう。</p>')+'</div><div class="options" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓ えらんだ</span>':'')+'</button>').join("")+'</div>';
+ body=track+'<span class="role-label">'+(isSend?sender:receiver)+'さんの番</span><div class="task"><h3 tabindex="-1" id="task-title">'+(isSend?"ひみつのカードをえらぼう":"英語で聞いてみよう")+'</h3><p>'+esc(s.label)+'：'+esc(s.cue||s.q)+'</p><div class="row"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"質問を聞く")+'</div>'+(isSend?'<p class="help-line">相手にまだ見せないでね。</p>':'<p class="help-line">相手の答えを聞いて、カードをえらぼう。</p>')+'</div><div class="options'+(x.id==="room-designer"?" room-options":"")+'" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓ えらんだ</span>':'')+'</button>').join("")+'</div>';
  if(CREATION_KINDS[x.id])body+=creationBoard(activeCreation(x,exchange),isSend?"つくっているカード（ひみつ）":"きいて作ったカード",isSend?"sender":"receiver");
  if(isSend&&o){const answer=answerActivity(s,selected);body+='<div class="selection-model"><p>答え方のお手本</p><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"答えを聞く")+'</div><small>一言だけでもだいじょうぶ。</small></div>';}
  if(!isSend&&o)body+='<div class="selection-model"><div class="row"><span lang="en" class="phrase">'+esc(o.en)+'</span>'+phraseButton(o.en,"えらんだ語を聞く")+'</div></div>';
