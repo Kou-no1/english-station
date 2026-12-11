@@ -1996,7 +1996,7 @@
       if (rec && grade >= 5) content += renderSentenceEntrance() + renderVisualEntrance();
       return '<section class="learning-nav" aria-label="学年から学ぶ"><div class="learning-heading"><div><p class="learning-kicker">MISSION ROUTE</p><h2>なんねんせい？</h2></div>' +
         '<button type="button" class="learning-free" data-learning-free>' + icon("book-open") + ' 自由にえらぶ</button></div>' +
-        '<div class="learning-grades" role="group" aria-label="学年を選ぶ">' + gradeCards + '</div>' + renderJuniorEntrance() + renderEikenEntrance() + content +
+        '<div class="learning-grades" role="group" aria-label="学年を選ぶ">' + gradeCards + '</div>' + '<a class="junior-entry" style="text-decoration:none" href="activities.html"><span class="junior-entry-symbol" aria-hidden="true">A ↔ B</span><span><small>授業・ペア活動</small><strong>英語で伝えるアクティビティ</strong><span>小3〜6・活動を探して友達と遊ぼう</span></span>'+icon("arrow-right")+'</a>' + renderJuniorEntrance() + renderEikenEntrance() + content +
         '<details class="learning-source"><summary>先生・保護者の方へ（学年の目安）</summary><p>文部科学省の学習指導要領（平成29年告示）解説では3・4年、5・6年のまとまりで目標が示されています。ここでは既存教材を学年別のおすすめに整理しています。教科書ごとの単元・時期を指定するものではありません。フォニックスの発展練習も含みます。読み書き・語彙の全範囲を網羅するものではありません。</p><a href="https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf#page=175" target="_blank" rel="noopener noreferrer">学習指導要領解説（外国語活動・外国語編）</a></details></section>';
     }
 

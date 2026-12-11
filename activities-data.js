@@ -1,0 +1,1588 @@
+/* Original activities, theme recommendations; no textbook pages or worksheets reproduced. */
+const ACTIVITY_CATALOG=[
+  {
+    "id": "salad",
+    "grade": 4,
+    "title": "えいごでサラダづくり",
+    "topic": "食べ物・野菜・数・買い物・注文",
+    "goal": "注文を伝えてサラダを作り、二人で確かめる。",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "external",
+    "url": "https://manamaru.net/salad",
+    "book": "Let's Try! 2 Unit 7",
+    "phrases": [
+      "What do you want?",
+      "How many?",
+      "I want ... , please."
+    ],
+    "prep": "2人で端末1台・インターネット接続。",
+    "steps": [
+      "SALADの注文カードを選ぶ。",
+      "カードを隠して、英語で注文する。",
+      "作ったサラダと注文を二人で見比べる。"
+    ],
+    "support": "外部アプリの先生用設定で語句や表示を調整。"
+  },
+  {
+    "id": "badge",
+    "grade": 3,
+    "title": "宇宙バッジ工房",
+    "topic": "色・形・数",
+    "goal": "相手の希望を聞いてバッジの注文カードを再現する。",
+    "slots": [
+      {
+        "label": "色",
+        "q": "What color do you want?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "red",
+            "ja": "赤"
+          },
+          {
+            "en": "blue",
+            "ja": "青"
+          },
+          {
+            "en": "yellow",
+            "ja": "黄"
+          },
+          {
+            "en": "green",
+            "ja": "緑"
+          }
+        ]
+      },
+      {
+        "label": "形",
+        "q": "What do you want?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "a star",
+            "ja": "星"
+          },
+          {
+            "en": "a circle",
+            "ja": "丸"
+          },
+          {
+            "en": "a triangle",
+            "ja": "三角"
+          }
+        ]
+      },
+      {
+        "label": "数",
+        "q": "How many?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "one",
+            "ja": "1"
+          },
+          {
+            "en": "two",
+            "ja": "2"
+          },
+          {
+            "en": "three",
+            "ja": "3"
+          },
+          {
+            "en": "four",
+            "ja": "4"
+          }
+        ]
+      }
+    ],
+    "book": "Let's Try! 1 Unit 7（要求表現）・Unit 3（数）",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "likes",
+    "grade": 3,
+    "title": "すきなもの通信",
+    "topic": "好きなもの・自己紹介",
+    "goal": "相手の好みを聞き取って紹介カードを作る。",
+    "slots": [
+      {
+        "label": "色",
+        "q": "What color do you like?",
+        "pattern": "I like {x}.",
+        "options": [
+          {
+            "en": "red",
+            "ja": "赤"
+          },
+          {
+            "en": "blue",
+            "ja": "青"
+          },
+          {
+            "en": "yellow",
+            "ja": "黄"
+          },
+          {
+            "en": "green",
+            "ja": "緑"
+          }
+        ]
+      },
+      {
+        "label": "動物",
+        "q": "What animal do you like?",
+        "pattern": "I like {x}.",
+        "options": [
+          {
+            "en": "cats",
+            "ja": "ネコ"
+          },
+          {
+            "en": "dogs",
+            "ja": "イヌ"
+          },
+          {
+            "en": "rabbits",
+            "ja": "ウサギ"
+          }
+        ]
+      },
+      {
+        "label": "スポーツ",
+        "q": "What sport do you like?",
+        "pattern": "I like {x}.",
+        "options": [
+          {
+            "en": "soccer",
+            "ja": "サッカー"
+          },
+          {
+            "en": "tennis",
+            "ja": "テニス"
+          },
+          {
+            "en": "basketball",
+            "ja": "バスケットボール"
+          }
+        ]
+      }
+    ],
+    "book": "Let's Try! 1 Unit 4・5",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "letter",
+    "grade": 3,
+    "title": "ひみつの文字コード",
+    "topic": "アルファベット・文字",
+    "goal": "文字を英語で求め、3文字の通信コードをそろえる。",
+    "slots": [
+      {
+        "label": "1文字目",
+        "q": "Which letter?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "A",
+            "ja": "エイ"
+          },
+          {
+            "en": "B",
+            "ja": "ビー"
+          },
+          {
+            "en": "C",
+            "ja": "スィー"
+          }
+        ]
+      },
+      {
+        "label": "2文字目",
+        "q": "Which letter?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "D",
+            "ja": "ディー"
+          },
+          {
+            "en": "E",
+            "ja": "イー"
+          },
+          {
+            "en": "F",
+            "ja": "エフ"
+          }
+        ]
+      },
+      {
+        "label": "3文字目",
+        "q": "Which letter?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "G",
+            "ja": "ジー"
+          },
+          {
+            "en": "H",
+            "ja": "エイチ"
+          },
+          {
+            "en": "I",
+            "ja": "アイ"
+          }
+        ]
+      }
+    ],
+    "book": "Let's Try! 1 Unit 6（文字カードのやり取り）",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "smoothie",
+    "grade": 4,
+    "title": "宇宙スムージー注文",
+    "topic": "食べ物・果物・数・買い物",
+    "goal": "希望の果物と量を聞いて注文票を完成する。",
+    "slots": [
+      {
+        "label": "果物",
+        "q": "What do you want?",
+        "pattern": "I want {x}, please.",
+        "options": [
+          {
+            "en": "bananas",
+            "ja": "バナナ"
+          },
+          {
+            "en": "strawberries",
+            "ja": "イチゴ"
+          },
+          {
+            "en": "peaches",
+            "ja": "モモ"
+          }
+        ]
+      },
+      {
+        "label": "個数",
+        "q": "How many?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "one",
+            "ja": "1"
+          },
+          {
+            "en": "two",
+            "ja": "2"
+          },
+          {
+            "en": "three",
+            "ja": "3"
+          },
+          {
+            "en": "four",
+            "ja": "4"
+          }
+        ]
+      },
+      {
+        "label": "飲み物",
+        "q": "What else do you want?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "milk",
+            "ja": "牛乳"
+          },
+          {
+            "en": "water",
+            "ja": "水"
+          },
+          {
+            "en": "apple juice",
+            "ja": "リンゴジュース"
+          }
+        ]
+      }
+    ],
+    "book": "Let's Try! 2 Unit 7",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "outfit",
+    "grade": 4,
+    "title": "宇宙服コーディネート",
+    "topic": "色・服・注文",
+    "goal": "好みの色と服を聞き、服装カードを作る。",
+    "slots": [
+      {
+        "label": "服",
+        "q": "What do you want?",
+        "pattern": "I want {x}, please.",
+        "options": [
+          {
+            "en": "a T-shirt",
+            "ja": "Tシャツ"
+          },
+          {
+            "en": "a jacket",
+            "ja": "上着"
+          },
+          {
+            "en": "a sweater",
+            "ja": "セーター"
+          }
+        ]
+      },
+      {
+        "label": "色",
+        "q": "What color do you want?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "red",
+            "ja": "赤"
+          },
+          {
+            "en": "blue",
+            "ja": "青"
+          },
+          {
+            "en": "yellow",
+            "ja": "黄"
+          },
+          {
+            "en": "green",
+            "ja": "緑"
+          }
+        ]
+      },
+      {
+        "label": "小物",
+        "q": "What else do you want?",
+        "pattern": "{x}, please.",
+        "options": [
+          {
+            "en": "a cap",
+            "ja": "帽子"
+          },
+          {
+            "en": "a scarf",
+            "ja": "マフラー"
+          },
+          {
+            "en": "a bag",
+            "ja": "バッグ"
+          }
+        ]
+      }
+    ],
+    "book": "Let's Try! 2 Unit 7（表現を服装に応用）",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "clock",
+    "grade": 4,
+    "title": "一日の予定メモ",
+    "topic": "時刻・生活",
+    "goal": "相手の架空の一日の予定を聞き取る。",
+    "slots": [
+      {
+        "label": "起きる時刻",
+        "q": "What time do you get up?",
+        "pattern": "At {x}.",
+        "options": [
+          {
+            "en": "six",
+            "ja": "6時"
+          },
+          {
+            "en": "seven",
+            "ja": "7時"
+          },
+          {
+            "en": "eight",
+            "ja": "8時"
+          }
+        ]
+      },
+      {
+        "label": "夕食",
+        "q": "What time do you have dinner?",
+        "pattern": "At {x}.",
+        "options": [
+          {
+            "en": "five",
+            "ja": "5時"
+          },
+          {
+            "en": "six",
+            "ja": "6時"
+          },
+          {
+            "en": "seven",
+            "ja": "7時"
+          }
+        ]
+      },
+      {
+        "label": "寝る時刻",
+        "q": "What time do you go to bed?",
+        "pattern": "At {x}.",
+        "options": [
+          {
+            "en": "eight",
+            "ja": "8時"
+          },
+          {
+            "en": "nine",
+            "ja": "9時"
+          },
+          {
+            "en": "ten",
+            "ja": "10時"
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "schedule",
+    "grade": 5,
+    "title": "理想の時間割を届けよう",
+    "topic": "学校・教科・曜日・時間割",
+    "goal": "選んだ曜日の授業と昼休みの活動を伝え合う。",
+    "slots": [
+      {
+        "label": "曜日",
+        "q": "What day?",
+        "pattern": "{x}.",
+        "options": [
+          {
+            "en": "Monday",
+            "ja": "月曜日"
+          },
+          {
+            "en": "Wednesday",
+            "ja": "水曜日"
+          },
+          {
+            "en": "Friday",
+            "ja": "金曜日"
+          }
+        ]
+      },
+      {
+        "label": "教科",
+        "q": "What subject do you want to study?",
+        "pattern": "I want to study {x}.",
+        "options": [
+          {
+            "en": "math",
+            "ja": "算数"
+          },
+          {
+            "en": "science",
+            "ja": "理科"
+          },
+          {
+            "en": "English",
+            "ja": "英語"
+          }
+        ]
+      },
+      {
+        "label": "昼休み",
+        "q": "What do you want to do at lunch break?",
+        "pattern": "I want to {x}.",
+        "options": [
+          {
+            "en": "read",
+            "ja": "読書する"
+          },
+          {
+            "en": "play soccer",
+            "ja": "サッカーをする"
+          },
+          {
+            "en": "draw",
+            "ja": "絵を描く"
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "lunch",
+    "grade": 5,
+    "title": "ランチセット通信",
+    "topic": "買い物・食事・注文",
+    "goal": "相手の食事の希望を聞き、メニューをそろえる。",
+    "slots": [
+      {
+        "label": "主食",
+        "q": "What would you like?",
+        "pattern": "I'd like {x}.",
+        "options": [
+          {
+            "en": "rice",
+            "ja": "ごはん"
+          },
+          {
+            "en": "pasta",
+            "ja": "パスタ"
+          },
+          {
+            "en": "a sandwich",
+            "ja": "サンドイッチ"
+          }
+        ]
+      },
+      {
+        "label": "飲み物",
+        "q": "What would you like to drink?",
+        "pattern": "I'd like {x}.",
+        "options": [
+          {
+            "en": "water",
+            "ja": "水"
+          },
+          {
+            "en": "tea",
+            "ja": "お茶"
+          },
+          {
+            "en": "orange juice",
+            "ja": "オレンジジュース"
+          }
+        ]
+      },
+      {
+        "label": "デザート",
+        "q": "What would you like for dessert?",
+        "pattern": "I'd like {x}.",
+        "options": [
+          {
+            "en": "an apple",
+            "ja": "リンゴ"
+          },
+          {
+            "en": "ice cream",
+            "ja": "アイス"
+          },
+          {
+            "en": "yogurt",
+            "ja": "ヨーグルト"
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "school",
+    "grade": 5,
+    "title": "学校の案内係",
+    "topic": "学校・施設・場所",
+    "goal": "架空の学校で会う場所や時刻を伝え合う。",
+    "slots": [
+      {
+        "label": "場所",
+        "q": "Where shall we meet?",
+        "pattern": "At the {x}.",
+        "options": [
+          {
+            "en": "library",
+            "ja": "図書室"
+          },
+          {
+            "en": "gym",
+            "ja": "体育館"
+          },
+          {
+            "en": "entrance",
+            "ja": "入口"
+          }
+        ]
+      },
+      {
+        "label": "曜日",
+        "q": "What day?",
+        "pattern": "{x}.",
+        "options": [
+          {
+            "en": "Monday",
+            "ja": "月曜日"
+          },
+          {
+            "en": "Wednesday",
+            "ja": "水曜日"
+          },
+          {
+            "en": "Friday",
+            "ja": "金曜日"
+          }
+        ]
+      },
+      {
+        "label": "時刻",
+        "q": "What time?",
+        "pattern": "At {x}.",
+        "options": [
+          {
+            "en": "one",
+            "ja": "1時"
+          },
+          {
+            "en": "two",
+            "ja": "2時"
+          },
+          {
+            "en": "three",
+            "ja": "3時"
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "travel",
+    "grade": 6,
+    "title": "旅行プランを受信せよ",
+    "topic": "国・旅行・行きたい場所",
+    "goal": "旅先としたいことを伝え、旅行プランを完成する。",
+    "slots": [
+      {
+        "label": "行きたい国",
+        "q": "Where do you want to go?",
+        "pattern": "I want to go to {x}.",
+        "options": [
+          {
+            "en": "Australia",
+            "ja": "オーストラリア"
+          },
+          {
+            "en": "Canada",
+            "ja": "カナダ"
+          },
+          {
+            "en": "Italy",
+            "ja": "イタリア"
+          }
+        ]
+      },
+      {
+        "label": "活動",
+        "q": "What do you want to do there?",
+        "pattern": "I want to {x}.",
+        "options": [
+          {
+            "en": "visit a museum",
+            "ja": "博物館へ行く"
+          },
+          {
+            "en": "see animals",
+            "ja": "動物を見る"
+          },
+          {
+            "en": "try local food",
+            "ja": "地元の食べ物を味わう"
+          }
+        ]
+      },
+      {
+        "label": "おみやげ",
+        "q": "What do you want to buy?",
+        "pattern": "I want to buy {x}.",
+        "options": [
+          {
+            "en": "a postcard",
+            "ja": "絵はがき"
+          },
+          {
+            "en": "a book",
+            "ja": "本"
+          },
+          {
+            "en": "a souvenir",
+            "ja": "おみやげ"
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "dream",
+    "grade": 6,
+    "title": "未来の自分インタビュー",
+    "topic": "職業・将来・得意",
+    "goal": "架空の将来の夢と得意なことを聞き、プロフィールを作る。",
+    "slots": [
+      {
+        "label": "職業",
+        "q": "What do you want to be?",
+        "pattern": "I want to be {x}.",
+        "options": [
+          {
+            "en": "a teacher",
+            "ja": "先生"
+          },
+          {
+            "en": "a chef",
+            "ja": "料理人"
+          },
+          {
+            "en": "a scientist",
+            "ja": "科学者"
+          }
+        ]
+      },
+      {
+        "label": "好きなこと",
+        "q": "What do you like?",
+        "pattern": "I like {x}.",
+        "options": [
+          {
+            "en": "reading",
+            "ja": "読書"
+          },
+          {
+            "en": "cooking",
+            "ja": "料理"
+          },
+          {
+            "en": "science",
+            "ja": "科学"
+          }
+        ]
+      },
+      {
+        "label": "得意なこと",
+        "q": "What are you good at?",
+        "pattern": "I'm good at {x}.",
+        "options": [
+          {
+            "en": "drawing",
+            "ja": "絵を描くこと"
+          },
+          {
+            "en": "listening",
+            "ja": "話を聞くこと"
+          },
+          {
+            "en": "making things",
+            "ja": "物を作ること"
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "memory",
+    "grade": 6,
+    "title": "思い出の通信記録",
+    "topic": "過去・思い出・休日",
+    "goal": "架空の休日についてたずね、思い出カードを再現する。",
+    "slots": [
+      {
+        "label": "行った場所",
+        "q": "Where did you go?",
+        "pattern": "I went to {x}.",
+        "options": [
+          {
+            "en": "the park",
+            "ja": "公園"
+          },
+          {
+            "en": "the zoo",
+            "ja": "動物園"
+          },
+          {
+            "en": "the library",
+            "ja": "図書館"
+          }
+        ]
+      },
+      {
+        "label": "したこと",
+        "q": "What did you do?",
+        "pattern": "I {x}.",
+        "options": [
+          {
+            "en": "took pictures",
+            "ja": "写真を撮った"
+          },
+          {
+            "en": "read a book",
+            "ja": "本を読んだ"
+          },
+          {
+            "en": "walked around",
+            "ja": "歩き回った"
+          }
+        ]
+      },
+      {
+        "label": "感想",
+        "q": "How was it?",
+        "pattern": "It was {x}.",
+        "options": [
+          {
+            "en": "fun",
+            "ja": "楽しかった"
+          },
+          {
+            "en": "great",
+            "ja": "すばらしかった"
+          },
+          {
+            "en": "interesting",
+            "ja": "おもしろかった"
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。先に質問と語句を声に出して練習。",
+    "steps": [
+      "Aが秘密カードを選ぶ。",
+      "カードを隠してBに端末を渡す。",
+      "Bが英語で質問し、Aの答えを聞いて選ぶ。",
+      "2人でカードを見比べて、必要ならもう一度聞く。役割を交代する。"
+    ],
+    "support": "英語を読めない児童には先生のモデル音声・絵カード・日本語の選択肢を活用。相手が聞き返す時間を保障する。"
+  },
+  {
+    "id": "greet",
+    "grade": 3,
+    "title": "あいさつリレー",
+    "topic": "あいさつ・名前",
+    "goal": "友達と出会い、あいさつを交わす。",
+    "mode": "全体",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 5,
+    "phrases": [
+      "Hello!",
+      "I'm ...",
+      "Nice to meet you."
+    ],
+    "prep": "なし。架空の名前も可。",
+    "steps": [
+      "先生が2人で例を示す。",
+      "隣同士であいさつする。",
+      "席の近い別の相手ともう一度交わす。"
+    ],
+    "book": "Let's Try! 1 Unit 1",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "feeling",
+    "grade": 3,
+    "title": "気分のジェスチャー通信",
+    "topic": "気持ち・感情",
+    "goal": "身振りを手がかりに気持ちを聞く。",
+    "mode": "ペア対面",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 5,
+    "phrases": [
+      "How are you?",
+      "I'm happy.",
+      "I'm sleepy."
+    ],
+    "prep": "happy / sleepy / fineなどの絵カード。気分の告白は求めない。",
+    "steps": [
+      "架空の気分カードを選ぶ。",
+      "身振りと英語で伝える。",
+      "聞き手がカードを指し、役割を交換。"
+    ],
+    "book": "Let's Try! 1 Unit 2",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "count",
+    "grade": 3,
+    "title": "数の探査ミッション",
+    "topic": "数・数える",
+    "goal": "同じ種類の物を数え、数を伝える。",
+    "mode": "グループ",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 8,
+    "phrases": [
+      "How many pencils?",
+      "Five."
+    ],
+    "prep": "鉛筆など同種の実物を1〜10個。",
+    "steps": [
+      "グループで実物を並べる。",
+      "Aが数をたずね、Bが数えて答える。",
+      "数と物を変えて交代する。"
+    ],
+    "book": "Let's Try! 1 Unit 3",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "guess",
+    "grade": 3,
+    "title": "ひみつの物を当てよう",
+    "topic": "物・動物・色・ヒント",
+    "goal": "手がかりを聞いて物の名前を推測する。",
+    "mode": "全体",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 8,
+    "phrases": [
+      "What's this?",
+      "Hint, please.",
+      "It's yellow."
+    ],
+    "prep": "果物など身近な絵カード6枚。",
+    "steps": [
+      "先生が1枚を隠して特徴を伝える。",
+      "児童が候補を選ぶ。",
+      "慣れたら児童が出題者になる。"
+    ],
+    "book": "Let's Try! 1 Unit 8",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "animal",
+    "grade": 3,
+    "title": "どうぶつ変身インタビュー",
+    "topic": "動物・自己紹介",
+    "goal": "英語の質問と肯定・否定で動物を推測する。",
+    "mode": "ペア対面",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 8,
+    "phrases": [
+      "Are you a cat?",
+      "Yes, I am.",
+      "No, I'm not."
+    ],
+    "prep": "動物カード。",
+    "steps": [
+      "出題者がカードを秘密に選ぶ。",
+      "相手が動物名を変えながら質問する。",
+      "当てたら交代する。"
+    ],
+    "book": "Let's Try! 1 Unit 9",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "week",
+    "grade": 4,
+    "title": "曜日イベント会議",
+    "topic": "曜日・好きなもの",
+    "goal": "好きな曜日と活動を伝え合う。",
+    "mode": "グループ",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "phrases": [
+      "What day do you like?",
+      "I like Fridays."
+    ],
+    "prep": "曜日カードと活動カード。",
+    "steps": [
+      "各自が好きな曜日を選ぶ。",
+      "順番に曜日を伝え、似た答えを探す。",
+      "架空のイベントの曜日を相談して決める。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "stationery",
+    "grade": 4,
+    "title": "文房具レスキュー",
+    "topic": "文房具・持ち物",
+    "goal": "相手に必要な持ち物があるか確かめる。",
+    "mode": "ペア対面",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "phrases": [
+      "Do you have a ruler?",
+      "Yes, I do.",
+      "No, I don't."
+    ],
+    "prep": "文房具の絵カード各5枚。",
+    "steps": [
+      "架空の持ち物カードを別々に選ぶ。",
+      "相手に必要な物があるか質問する。",
+      "確認した物を紙に並べ、役割交代。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "time",
+    "grade": 4,
+    "title": "時計合わせ通信",
+    "topic": "時計・時刻",
+    "goal": "聞いた時刻を時計で表す。",
+    "mode": "ペア対面",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 8,
+    "phrases": [
+      "What time is it?",
+      "It's three o'clock."
+    ],
+    "prep": "針を動かせる時計2つ。",
+    "steps": [
+      "Aが時計を隠して時刻を決める。",
+      "Bが質問し同じ時刻を作る。",
+      "二人で比べて交代。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "place",
+    "grade": 4,
+    "title": "学校のお気に入りツアー",
+    "topic": "学校・施設",
+    "goal": "好きな場所を紹介し、友達がどこか当てる。",
+    "mode": "グループ",
+    "skills": [
+      "聞く",
+      "発表"
+    ],
+    "minutes": 10,
+    "phrases": [
+      "This is my favorite place.",
+      "I like the library."
+    ],
+    "prep": "架空の校内施設カード。",
+    "steps": [
+      "好きな場所を選び、紹介を準備。",
+      "小グループで紹介を聞く。",
+      "聞き手が施設を指し、理由も尋ねられる場合は尋ねる。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "lowercase",
+    "grade": 4,
+    "title": "小文字の仲間さがし",
+    "topic": "アルファベット・大文字・小文字",
+    "goal": "大文字と小文字の形と音に慣れる。",
+    "mode": "グループ",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 8,
+    "phrases": [
+      "The B card, please.",
+      "Here you are."
+    ],
+    "prep": "大小文字カードを数組。",
+    "steps": [
+      "各自に文字を配る。",
+      "英語で必要な文字を頼み、ペアをそろえる。",
+      "声で名前を確かめて次のセットへ。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "can",
+    "grade": 5,
+    "title": "できることオーディション",
+    "topic": "できること・スポーツ",
+    "goal": "質問で架空のチームの特技を確認する。",
+    "mode": "グループ",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "phrases": [
+      "Can you swim?",
+      "Yes, I can.",
+      "No, I can't."
+    ],
+    "prep": "架空の特技カード。実際の能力を評価しない。",
+    "steps": [
+      "役割カードを選ぶ。",
+      "必要な特技をたずねる。",
+      "見つけた仲間とチーム案を紹介する。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "birthday",
+    "grade": 5,
+    "title": "誕生日カレンダー",
+    "topic": "月・日付・誕生日",
+    "goal": "日付を聞き取って架空の予定を整理する。",
+    "mode": "ペア対面",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "phrases": [
+      "When is your birthday?",
+      "It's May fifth."
+    ],
+    "prep": "架空の誕生日カードとカレンダー。実際の生年月日不要。",
+    "steps": [
+      "Aがカードの日付を選ぶ。",
+      "Bが質問してカレンダーに印を付ける。",
+      "日付を比較して交代。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "directions",
+    "grade": 5,
+    "title": "教室ロボット道案内",
+    "topic": "方向・道案内",
+    "goal": "英語の道案内を聞き、目的地へ進む。",
+    "mode": "ペア対面",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "phrases": [
+      "Go straight.",
+      "Turn left.",
+      "Turn right."
+    ],
+    "prep": "4×4の自作方眼、コマ、目的地カード。",
+    "steps": [
+      "コマの向きと出発点をそろえる。",
+      "案内役だけ目的地を見て一歩ずつ指示する。",
+      "目的地に着いたか確認し、向きを変えて再挑戦。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "price",
+    "grade": 5,
+    "title": "予算で買い物ミッション",
+    "topic": "買い物・値段・数",
+    "goal": "値段をたずね、予算内で商品を選ぶ。",
+    "mode": "グループ",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 15,
+    "phrases": [
+      "How much is it?",
+      "It's three hundred yen.",
+      "I'd like this one."
+    ],
+    "prep": "架空の商品カード、価格、予算カード。",
+    "steps": [
+      "役割を店員と客に分ける。",
+      "客は必要品の値段を英語で尋ねる。",
+      "予算内に収まるか一緒に確認し交代。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "reading",
+    "grade": 5,
+    "title": "英語の看板を探せ",
+    "topic": "文字・読む・学校",
+    "goal": "音声で慣れた語句を見つけ、意味と結び付ける。",
+    "mode": "全体",
+    "skills": [
+      "読む",
+      "聞く"
+    ],
+    "minutes": 8,
+    "phrases": [
+      "library",
+      "gym",
+      "music room"
+    ],
+    "prep": "先生が準備した文字カードと場所の絵。",
+    "steps": [
+      "絵と音声で語句を確認。",
+      "聞いた語と同じ文字カードを探す。",
+      "学校案内の地図に貼る。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "ecosystem",
+    "grade": 6,
+    "title": "動物たちを守る会議",
+    "topic": "動物・生息地・自然・環境",
+    "goal": "動物の特徴やすみかを伝えて保護案を相談する。",
+    "mode": "グループ",
+    "skills": [
+      "聞く",
+      "やり取り",
+      "発表"
+    ],
+    "minutes": 15,
+    "phrases": [
+      "It lives in the forest.",
+      "We can protect its home."
+    ],
+    "prep": "事実確認済みの動物と生息環境カード。",
+    "steps": [
+      "グループで動物を一種選ぶ。",
+      "すみかと必要なものを確かめる。",
+      "守るための行動を一つ選び、英語で紹介する。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "country",
+    "grade": 6,
+    "title": "世界旅行ポスター",
+    "topic": "国・観光・文化",
+    "goal": "行きたい国としたいことを伝える。",
+    "mode": "グループ",
+    "skills": [
+      "発表",
+      "聞く"
+    ],
+    "minutes": 15,
+    "phrases": [
+      "I want to go to Canada.",
+      "I want to see ..."
+    ],
+    "prep": "事実確認済みの地図・写真・短い情報カード。",
+    "steps": [
+      "行きたい場所と理由を選ぶ。",
+      "ポスターを作り短い英文を準備する。",
+      "聞き手が行きたい場所をたずねる。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "memory-show",
+    "grade": 6,
+    "title": "思い出のミニ放送",
+    "topic": "過去・学校行事・思い出",
+    "goal": "経験を時系列で整理して発表する。",
+    "mode": "グループ",
+    "skills": [
+      "聞く",
+      "発表"
+    ],
+    "minutes": 10,
+    "phrases": [
+      "I went to ...",
+      "I enjoyed ...",
+      "It was fun."
+    ],
+    "prep": "架空の行事カード。写真や個人情報は不要。",
+    "steps": [
+      "出来事と感想をカードから選ぶ。",
+      "短い文を準備して発表する。",
+      "聞き手が一つ内容を確認する。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "future-card",
+    "grade": 6,
+    "title": "未来へのメッセージカード",
+    "topic": "将来・職業・書く",
+    "goal": "慣れ親しんだ表現を例を参考に書いて伝える。",
+    "mode": "個人",
+    "skills": [
+      "書く",
+      "発表"
+    ],
+    "minutes": 15,
+    "phrases": [
+      "I want to be a ...",
+      "I like ..."
+    ],
+    "prep": "紙、職業語彙カード、4線等は学習状況に応じる。",
+    "steps": [
+      "架空の未来の自分を選ぶ。",
+      "既習表現を参考に1〜2文を書く。",
+      "読み合い、内容を伝えられたか振り返る。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  },
+  {
+    "id": "school-next",
+    "grade": 6,
+    "title": "中学校への質問カード",
+    "topic": "中学校・部活動・将来",
+    "goal": "したいことを伝え、相手の希望を聞く。",
+    "mode": "ペア対面",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "phrases": [
+      "What do you want to do?",
+      "I want to join the tennis club."
+    ],
+    "prep": "教科や部活動のカード。",
+    "steps": [
+      "それぞれ関心のある架空の活動を選ぶ。",
+      "希望を英語で聞き合う。",
+      "共通点や違いを紹介する。"
+    ],
+    "book": "",
+    "kind": "guide",
+    "support": "例を先にモデルとして聞く。必要に応じて絵カード・身振りを併用し、児童に合う語句数に絞る。"
+  }
+];
+const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
+
+const normalizeActivity=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").trim();
+function findActivities(filters={}){
+ const words=normalizeActivity(filters.query).split(/\s+/).filter(Boolean);
+ return ACTIVITY_CATALOG.filter(x=>{
+  if(filters.grade&&Number(filters.grade)!==x.grade)return false;
+  if(filters.mode&&filters.mode!==x.mode)return false;
+  if(filters.skill&&!x.skills.includes(filters.skill))return false;
+  if(filters.time&&x.minutes>Number(filters.time))return false;
+  const hay=normalizeActivity([x.title,x.topic,x.goal,x.grade+"年 "+x.grade+"年生 小"+x.grade,x.mode,x.skills.join(" "),x.minutes+"分",x.book,x.phrases?.join(" "),x.slots?.map(s=>[s.label,s.q,s.pattern,s.options.map(o=>o.en+" "+o.ja).join(" ")].join(" ")).join(" ")].join(" "));
+  return words.every(w=>hay.includes(w));
+ });
+}
+function readyActivity(x,indices){
+ return x?.kind==="pair"&&Array.isArray(indices)&&indices.length===x.slots.length&&indices.every((v,i)=>Number.isInteger(v)&&v>=0&&v<x.slots[i].options.length);
+}
+function answerActivity(slot,index){return slot.pattern.replace("{x}",slot.options[index].en);}
+function compareActivity(x,sent,received){
+ if(!readyActivity(x,sent)||!readyActivity(x,received))return null;
+ return x.slots.map((s,i)=>({label:s.label,sent:s.options[sent[i]],received:s.options[received[i]],same:sent[i]===received[i]}));
+}

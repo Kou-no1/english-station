@@ -1,6 +1,6 @@
-const CACHE = 'english-station-v14-eiken-dialogues';
+const CACHE = 'english-station-v15-classroom-activities';
 const scope = new URL('./', self.location.href);
-const assets = ['index.html', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg'].map(path => new URL(path, scope).href);
+const assets = ['index.html', 'activities.html', 'activities-data.js', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg'].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets)));
@@ -23,20 +23,22 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   if (event.request.mode === 'navigate') {
+    const activity = url.pathname === new URL('activities.html', scope).pathname;
+    const entry = new URL(activity ? 'activities.html' : 'index.html', scope).href;
     event.respondWith((async () => {
       try {
         const response = await fetch(event.request);
         if (response.ok && response.headers.get('Content-Type')?.includes('text/html')) {
           try {
             const cache = await caches.open(CACHE);
-            await cache.put(new URL('index.html', scope).href, response.clone());
+            await cache.put(entry, response.clone());
           } catch {
             // Cache quota must not prevent an online navigation.
           }
         }
         return response;
       } catch {
-        return await caches.match(new URL('index.html', scope).href) || Response.error();
+        return await caches.match(entry) || Response.error();
       }
     })());
     return;

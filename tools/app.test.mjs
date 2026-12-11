@@ -1051,3 +1051,30 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  f.run('nextJunior()');f.click({},['data-junior-retry']);assert.equal(f.run('ui.juniorPractice.ids.join()'),"e19");
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
+
+test('classroom catalog has 33 unique original guide/link/pair entries with useful filters',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('ACTIVITY_CATALOG.length'),33);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),33);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),12);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="guide").length'),20);
+ assert.equal(run('findActivities({grade:4,query:"食べ物",mode:"ペア端末",time:10}).some(x=>x.id==="salad")'),true);
+ assert.equal(run('findActivities({query:"Ｗｈａｔ do you want"}).some(x=>x.id==="salad")'),true);
+ assert.equal(run('findActivities({query:"never-found"}).length'),0);
+ assert.equal(run('findActivities({grade:6,skill:"書く"}).some(x=>x.id==="future-card")'),true);
+ assert.equal(run('findActivities({time:5}).every(x=>x.minutes<=5)'),true);
+ assert.equal(run('ACTIVITY_CATALOG.every(x=>x.goal&&x.steps.length>=3&&x.prep&&x.support&&x.skills.length)'),true);
+});
+test('all classroom pair missions reject incomplete/out-of-range selections and compare each slot',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ assert.equal(vm.runInContext('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").every(x=>{const first=x.slots.map(()=>0),last=x.slots.map(s=>s.options.length-1);return readyActivity(x,first)&&!readyActivity(x,[null,0,0])&&!readyActivity(x,[999,0,0])&&compareActivity(x,first,first).every(r=>r.same)&&compareActivity(x,first,last).every(r=>!r.same)&&x.slots.every(s=>new Set(s.options.map(o=>o.en)).size===s.options.length&&s.pattern.includes("{x}")&&s.options.every((o,i)=>answerActivity(s,i).includes(o.en)));})',c),true);
+ const f=fixture();assert.match(f.node('view-home').innerHTML,/href="activities.html"/);
+ f.run('applyPack(defaultPack("5-6"))');assert.doesNotMatch(f.node('view-home').innerHTML,/href="activities.html"/);
+});
+test('classroom page parses and cache separates catalog from main navigation',()=>{
+ const page=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ new vm.Script(page.match(/<script>([\s\S]*?)<\/script>/)[1]);
+ const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+ assert.match(sw,/activities\.html/);assert.match(sw,/activities-data\.js/);assert.match(sw,/cache\.put\(entry/);assert.match(sw,/caches\.match\(entry/);
+});
