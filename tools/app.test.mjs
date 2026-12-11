@@ -1228,3 +1228,15 @@ test('eight themes classify every catalog item exactly once and combine with gra
  assert.equal(run('(()=>{const list=libraryActivities({grade:4,mode:"ペア端末",skill:"聞く",time:10,query:"注文"},"teacher","all","food");return list.some(x=>x.id==="salad")&&list.every(x=>x.grade===4&&x.mode==="ペア端末"&&x.skills.includes("聞く")&&x.minutes<=10&&activityTheme(x.id).id==="food");})()'),true);
  assert.equal(run('libraryActivities({grade:3},"child","solo","adventure").length===0&&findActivities({theme:"food",query:"ピザ"}).some(x=>x.id==="pizza-shop")&&findActivities({theme:"animals",query:"どうぶつ・しぜん"}).length===4'),true);
 });
+
+
+test('child visual-first layout retains teacher search while deferring large activity lists',()=>{
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/id="activity-results" hidden/);
+ assert.match(html,/id="grade-filter" hidden/);
+ assert.match(html,/class="activity-tile"/);
+ assert.match(html,/libraryMode==="child"&&themeExpanded\)\{\$\("cards"\)\.innerHTML="";return;/);
+ assert.match(html,/class="pair-question"/);
+ assert.match(html,/font-size:clamp\(20px,4\.2vw,27px\)/);
+ assert.match(html,/\.exchange-actions \.primary\{min-height:60px;font-size:21px/);
+});

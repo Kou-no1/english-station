@@ -393,7 +393,9 @@ try {
   assert.equal(await evaluate('document.querySelector(".guide-header img").complete && document.querySelector(".guide-header img").naturalWidth>0'), true);
   // Offline classroom navigation is separate from the cached main app.
   await call('Page.navigate',{url:siteUrl+'activities.html'});
-  await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
+  await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#theme-grid [data-theme=craft]")');
+  assert.equal(await evaluate('document.getElementById("activity-results").hidden && document.querySelectorAll("#cards [data-open]").length===0'),true);
+  await evaluate('document.querySelector("[data-play-type=all]").click()');
   assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),38);
   assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
@@ -401,7 +403,7 @@ try {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
     assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<58'),true);
-    await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
+    await evaluate('setLibraryMode("child");document.querySelector("#theme-grid [data-theme=craft]").click();document.querySelector("#cards [data-open=badge]").click()');
     assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
     const capture=await call('Page.captureScreenshot',{format:"png",captureBeyondViewport:false});
@@ -443,7 +445,7 @@ try {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="前置詞";document.getElementById("query").dispatchEvent(new Event("input"))');
     assert.equal(await evaluate('!!document.querySelector("#cards [data-open=room-designer]")'),true);
-    await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=room-designer]").click()');
+    await evaluate('setLibraryMode("child");document.querySelector("[data-play-type=all]").click();document.querySelector("#cards [data-open=room-designer]").click()');
     assert.equal(await evaluate('document.querySelectorAll("#detail [data-choice] .room-scene").length===3 && document.querySelector("#detail .room-layout .room-object")===null && document.documentElement.scrollWidth<=innerWidth'),true);
     assert.equal(await evaluate('[...document.querySelectorAll("#detail [data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
     assert.equal(await evaluate('(()=>{const scenes=[...document.querySelectorAll("#detail [data-choice] .room-scene")];const rect=e=>e.getBoundingClientRect();if(!scenes.every(s=>rect(s).width>20&&rect(s).height>15&&rect(s.querySelector(".room-object")).height>2))return false;const [on,under,next]=scenes;return rect(on.querySelector(".room-object")).bottom<=rect(on.querySelector(".room-table-top")).top+2&&rect(under.querySelector(".room-object")).top>=rect(under.querySelector(".room-table-top")).bottom-2&&rect(next.querySelector(".room-object")).left>rect(next.querySelector(".room-table-top")).right;})()'),true);
@@ -705,15 +707,15 @@ try {
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("child");resetLibraryFilters()');
-    assert.equal(await evaluate('document.querySelectorAll("#theme-grid [data-theme]").length===8 && !document.getElementById("theme-grid").hidden && [...document.querySelectorAll("#theme-grid button")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48) && document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evaluate('document.querySelectorAll("#theme-grid [data-theme]").length===8 && !document.getElementById("theme-grid").hidden && document.getElementById("activity-results").hidden && document.getElementById("grade-filter").hidden && [...document.querySelectorAll("#theme-grid button")].every(b=>b.getBoundingClientRect().width>=100&&b.getBoundingClientRect().height>=110&&parseFloat(getComputedStyle(b.querySelector(".theme-name")).fontSize)>=17) && document.documentElement.scrollWidth<=innerWidth'),true);
     if(width===390||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"theme-entry-"+width+".png"),Buffer.from(capture.data,"base64"));}
     await evaluate('document.querySelector("#theme-grid [data-theme=food]").click()');
     assert.equal(await evaluate('selectedTheme==="food" && document.getElementById("theme-grid").hidden && !document.getElementById("theme-current").hidden && document.querySelectorAll("#cards [data-open]").length===libraryActivities({},"child","all","food").length && !!document.querySelector("#cards [data-open=pizza-shop]") && !document.querySelector("#cards [data-open=badge]")'),true);
     await evaluate('document.querySelector("#cards [data-open=pizza-shop]").click();back()');
     assert.equal(await evaluate('selectedTheme==="food" && document.activeElement.dataset.open==="pizza-shop" && !document.getElementById("library").hidden'),true);
     await evaluate('document.querySelector("[data-theme-action=expand]").click()');
-    assert.equal(await evaluate('selectedTheme==="" && !document.getElementById("theme-grid").hidden && document.querySelectorAll("#cards [data-open]").length===38'),true);
-    await evaluate('document.querySelector("#theme-grid [data-theme=adventure]").click();document.querySelector("[data-play-type=solo]").click();document.querySelector("#grades [data-val=\\"3\\"]").click()');
+    assert.equal(await evaluate('selectedTheme==="" && !document.getElementById("theme-grid").hidden && document.getElementById("activity-results").hidden && document.querySelectorAll("#cards [data-open]").length===0'),true);
+    await evaluate('document.querySelector("#theme-grid [data-theme=adventure]").click();document.querySelector("[data-play-type=solo]").click();document.getElementById("grade-filter").open=true;document.querySelector("#grades [data-val=\\"3\\"]").click()');
     assert.equal(await evaluate('!!document.querySelector("#cards .activity-empty") && !document.querySelector("#cards [data-open]")'),true);
     await evaluate('document.querySelector("#cards [data-theme-action=reset]").click()');
     assert.equal(await evaluate('selectedTheme==="" && playType==="all" && filters.grade==="" && document.querySelectorAll("#cards [data-open]").length===38'),true);
@@ -721,6 +723,26 @@ try {
     assert.equal(await evaluate('document.getElementById("child-themes").hidden && !document.getElementById("teacher-filters").hidden && selectedTheme==="food" && [...document.querySelectorAll("#cards [data-open]")].every(b=>activityTheme(b.dataset.open).id==="food") && !!document.querySelector("#cards [data-open=salad]") && document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('document.getElementById("clear").click()');
     assert.equal(await evaluate('selectedTheme==="" && filters.grade==="" && filters.query==="" && document.querySelectorAll("#cards [data-open]").length===58'),true);
+    await evaluate('setLibraryMode("child")');
+  }
+  // Child visual-first checks: no result wall at entry, all-tile launch, no duplicate instructions, larger primary controls.
+  for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child");resetLibraryFilters()');
+    assert.equal(await evaluate('document.getElementById("activity-results").hidden && document.getElementById("grade-filter").hidden && document.querySelectorAll("#cards [data-open]").length===0'),true);
+    await evaluate('document.querySelector("#theme-grid [data-theme=food]").click()');
+    assert.equal(await evaluate('!document.getElementById("activity-results").hidden && [...document.querySelectorAll("#cards .activity-tile")].every(b=>b.getBoundingClientRect().height>=140 && parseFloat(getComputedStyle(b.querySelector(".tile-title")).fontSize)>=18 && !b.querySelector(".tags")) && !document.getElementById("grade-filter").open && document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('document.querySelector("#cards [data-open=pizza-shop]").click()');
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("main>header")).display==="none" && document.body.dataset.playing==="true" && !document.querySelector("#detail .task .help-line") && parseFloat(getComputedStyle(document.querySelector("#detail .pair-question .phrase")).fontSize)>=20 && [...document.querySelectorAll("#detail [data-choice]")].every(b=>b.getBoundingClientRect().height>=100&&parseFloat(getComputedStyle(b.querySelector("strong")).fontSize)>=18&&parseFloat(getComputedStyle(b.querySelector("small")).fontSize)>=16) && document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click()');
+    assert.equal(await evaluate('document.querySelector("#detail [data-action=advance]").getBoundingClientRect().height>=60 && !document.querySelector("#detail [data-action=advance]").disabled && document.querySelector("#detail .selection-model").getBoundingClientRect().top<document.querySelector("#detail [data-owner=sender]").getBoundingClientRect().top'),true);
+    if(width===320||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"child-visual-"+width+".png"),Buffer.from(shot.data,"base64"));}
+    await evaluate('back()');
+    assert.equal(await evaluate('document.body.dataset.playing==="false"&&selectedTheme==="food"&&document.activeElement.dataset.open==="pizza-shop"'),true);
+    await evaluate('document.querySelector("[data-theme-action=expand]").click();document.querySelector("[data-play-type=solo]").click();document.querySelector("#cards [data-open=food-listener]").click()');
+    assert.equal(await evaluate('document.querySelector("#detail .solo-listen").getBoundingClientRect().height>=60 && parseFloat(getComputedStyle(document.querySelector("#detail .solo-listen")).fontSize)>=20 && [...document.querySelectorAll("#detail [data-solo-choice]")].every(b=>b.getBoundingClientRect().height>=100) && document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('back();setLibraryMode("teacher")');
+    assert.equal(await evaluate('!document.getElementById("activity-results").hidden && document.getElementById("grade-filter").open && !document.getElementById("teacher-filters").hidden && document.querySelectorAll("#cards [data-open]").length===58'),true);
     await evaluate('setLibraryMode("child")');
   }
   await call('Page.navigate',{url:siteUrl});

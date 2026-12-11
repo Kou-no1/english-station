@@ -216,12 +216,94 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .results-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}.results-top h2{font-size:1.12rem;margin:0}.results-top .reset-result{min-height:48px;font-size:.85rem;padding:7px 10px}
 .activity-empty{padding:14px;border:1px solid #c6d7e2;border-radius:13px;background:#fff;grid-column:1/-1}.activity-empty p{margin:0 0 8px}
 @media(max-width:620px){.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.theme-card{min-height:98px}.theme-picture{height:38px}.theme-picture .food-art,.theme-picture .visual{width:29px;height:29px;font-size:21px}.theme-picture .theme-glyph{font-size:24px}.theme-picture .calendar-visual{width:30px;height:34px}.theme-picture .clock-face{width:31px}.theme-current button{font-size:.8rem}}
-</style></head><body><main>
-<header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、ひとりでも友だちとでも英語であそぼう。</p></header>
+
+/* A14: child-first, large visuals and short prompts. Keep teacher data behind teacher mode. */
+body{font-size:18px;line-height:1.5}
+body[data-playing="true"] main>header,body[data-playing="true"] .sources,body[data-library-mode="child"] .sources{display:none}
+body[data-playing="true"] main{max-width:1100px;padding-top:8px}
+header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kicker{display:none}header h1{font-size:clamp(28px,5vw,40px);margin:4px 0}header .header-intro{margin:0;font-size:18px}
+#child-modes{margin:8px 0;gap:8px}.mode-choice{font-size:18px;min-height:50px}.mode-choice[data-mode=teacher]{flex:0 1 auto;font-size:16px}
+#library[data-mode=child] .filters{padding:12px;margin:8px 0}#library[data-mode=child] .child-intro{font-size:24px;margin:0 0 8px}
+#library[data-mode=child] .theme-section{margin:0 0 8px}#library[data-mode=child] .theme-grid{gap:8px;margin:0 0 8px}
+#library[data-mode=child] .theme-card{min-height:142px;padding:8px;gap:6px;justify-content:center}
+#library[data-mode=child] .theme-picture{height:72px;max-width:100%;gap:5px}
+#library[data-mode=child] .theme-picture .theme-glyph{font-size:39px}#library[data-mode=child] .theme-picture .food-art,#library[data-mode=child] .theme-picture .visual{width:48px;height:48px;font-size:35px}
+#library[data-mode=child] .theme-picture .badge-shape{width:35px;height:35px}#library[data-mode=child] .theme-picture .calendar-visual{width:44px;height:50px}#library[data-mode=child] .theme-picture .clock-face{width:46px}#library[data-mode=child] .theme-picture .theme-abc{font-size:25px}
+#library[data-mode=child] .theme-name{font-size:clamp(17px,2.9vw,22px);line-height:1.2;font-weight:800}#library[data-mode=child] .theme-count{font-size:14px}
+#library[data-mode=child] #play-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0}
+#library[data-mode=child] #play-types button{min-height:54px;font-size:17px;padding:5px 3px}
+#library[data-mode=child] .grade-filter{margin-top:8px}.grade-filter summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:17px}.grade-filter summary:before{content:"＋";margin-right:6px}.grade-filter[open] summary:before{content:"−"}
+#library[data-mode=teacher] .grade-filter summary{display:none}#library[data-mode=child] .grade-filter #grades>strong{display:none}
+#library[data-mode=child] .theme-current{padding:7px 8px;margin:0}.theme-current strong{font-size:20px}.theme-current button{font-size:16px;min-height:48px}
+#library[data-mode=child] .results-top{margin:8px 0}.results-top h2{font-size:22px}.results-top #count{font-size:16px;color:#38536a}.results-top .reset-result{font-size:16px}
+#library[data-mode=child] .catalog{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+#library[data-mode=child] .activity-tile{padding:0;display:flex;flex-direction:column;width:100%;height:100%;margin:0;min-height:180px;border:none;border-radius:16px;background:white;color:#173d5a;text-align:center;overflow:hidden}
+#library[data-mode=child] .activity-tile .tile-preview{background:#e9f2f8;padding:10px 6px;min-height:100px;width:100%;display:flex;align-items:center;justify-content:center;flex:1;overflow:hidden}
+#library[data-mode=child] .activity-tile .tile-label{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 7px;width:100%;justify-content:center}
+#library[data-mode=child] .activity-tile .tile-title{font-size:clamp(19px,3.4vw,23px);line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+#library[data-mode=child] .activity-tile .tile-role{font-size:15px;font-weight:600;color:#486479;line-height:1.25}
+#library[data-mode=child] .activity-tile .tile-play{font-size:18px;font-weight:800;color:#17627a}
+#library[data-mode=child] .activity-tile .card-preview{width:100%;flex-wrap:wrap;gap:5px}#library[data-mode=child] .activity-tile .card-preview .visual{width:62px;height:62px;font-size:38px}
+#library[data-mode=child] .activity-tile .creation-title{font-size:14px}
+#library[data-mode=child] .activity-tile .creation-stage{min-height:78px}
+#detail{margin:4px 0 10px;padding:12px}
+#detail .game-ui{max-width:820px;margin:auto}
+#detail .game-ui .exchange-top{display:flex;align-items:center;gap:10px;justify-content:flex-start;margin:0 0 4px}
+#detail .game-ui .exchange-top h2{font-size:clamp(19px,3.8vw,27px);line-height:1.25;flex:1;margin:0}
+#detail .game-ui .exchange-top button{min-width:48px;min-height:48px;padding:6px 10px;font-size:16px}
+#detail .game-ui .progress{font-size:16px;margin:6px 0 2px}.game-ui .step-track{margin:4px 0 8px;height:6px}
+#detail .game-ui .role-label{font-size:17px;padding:3px 9px}
+#detail .game-ui .pair-progress{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+#detail .game-ui .pair-progress .progress{margin:0}
+#detail .game-ui .task,#detail .game-ui .solo-intro{padding:10px 12px;margin:8px 0;border-radius:13px}
+#detail .game-ui .task h3,#detail .game-ui .solo-intro h3{font-size:clamp(22px,4.5vw,28px);line-height:1.3;margin:0 0 4px}
+#detail .game-ui .task p,#detail .game-ui .solo-intro p{font-size:17px;line-height:1.35;margin:3px 0}
+#detail .game-ui .phrase,#detail .game-ui .selection-model strong{font-size:clamp(20px,4.2vw,27px);line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+#detail .game-ui .listen{font-size:18px;min-height:52px;min-width:76px;padding:7px 12px}
+#detail .game-ui .pair-question{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#detail .game-ui .pair-question .phrase{flex:1;min-width:min(100%,150px)}#detail .game-ui .pair-question .listen{flex:none}
+#detail .game-ui .options,#detail .game-ui .solo-options{gap:8px;margin:8px 0;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+#detail .game-ui .options button,#detail .game-ui .solo-options button{min-height:112px;min-width:0;gap:4px;padding:8px 5px}
+#detail .game-ui .options button strong,#detail .game-ui .solo-options button>small{font-size:19px;line-height:1.25;font-weight:800}
+#detail .game-ui .options button>small{font-size:16px;line-height:1.2}
+#detail .game-ui .options .visual,#detail .game-ui .solo-options .visual{width:76px;height:76px;font-size:46px}
+#detail .game-ui .options .food-art,#detail .game-ui .solo-options .food-art,#detail .game-ui .solo-options .solo-shape{width:70px;height:70px}
+#detail .game-ui .options .picked,#detail .game-ui .solo-options .picked{font-size:16px;line-height:1.2}
+#detail .game-ui .selection-model{padding:8px 10px;margin:8px 0}#detail .game-ui .selection-model .row{gap:8px}
+#detail .game-ui .exchange-actions{margin:8px 0;gap:8px}#detail .game-ui .exchange-actions button,#detail .game-ui .exchange-actions a.action{min-height:52px;font-size:18px}
+#detail .game-ui .exchange-actions .primary{min-height:60px;font-size:21px;flex:1;line-height:1.25;padding:9px 12px}
+#detail .game-ui .primary:disabled{opacity:.68}
+#detail .game-ui .solo-listen{font-size:21px;min-height:62px;margin:6px auto}
+#detail .game-ui .solo-intro .solo-hint,#detail .game-ui .solo-intro [data-mini-action=hint]{font-size:16px;min-height:48px;padding:6px 10px;margin:4px auto}
+#detail .game-ui .solo-feedback{margin:8px 0;padding:8px;font-size:19px;line-height:1.3}#detail .game-ui .solo-feedback small{font-size:16px}
+#detail .game-ui .solo-word{font-size:clamp(23px,5vw,34px);line-height:1.25;margin:5px 0}
+#detail .game-ui .creation{margin:8px 0}#detail .game-ui .creation-title{font-size:17px}
+#detail .game-ui .creation-chip,#detail .game-ui .creation-chip small{font-size:14px}#detail .game-ui .compare strong{font-size:19px}#detail .game-ui .compare small{font-size:16px}
+#detail .game-ui .handoff{padding:14px 10px;margin:10px 0}#detail .game-ui .handoff h3{font-size:clamp(24px,5vw,32px);line-height:1.25}#detail .game-ui .handoff p{font-size:18px;margin:4px 0}
+#detail .game-ui .route-controls button,#detail .game-ui .route-targets button,#detail .game-ui .shop-price-options button{min-height:90px}
+#detail .game-ui .route-controls button strong,#detail .game-ui .route-targets button strong{font-size:18px}#detail .game-ui .route-controls button small,#detail .game-ui .route-targets button small{font-size:16px}
+#detail .game-ui .route-big{font-size:36px}#detail .game-ui .route-feedback{font-size:17px;margin:4px 0}
+#detail .game-ui .route-board{max-width:360px;margin:6px auto}
+#detail .game-ui .shop-shelf button{min-height:115px}#detail .game-ui .shop-shelf button strong{font-size:19px}#detail .game-ui .shop-shelf button small{font-size:16px}
+#detail .game-ui .shop-art{width:65px;height:65px;font-size:43px}#detail .game-ui .shop-art .food-art{width:56px;height:56px}
+#detail .game-ui .shop-price-options button{font-size:25px}#detail .game-ui .shop-price-options button small{font-size:15px}
+#detail .game-ui .shop-wallet small{font-size:16px}#detail .game-ui .shop-wallet strong{font-size:26px}
+#detail .game-ui .shop-speech{padding:8px 10px;margin:7px 0}#detail .game-ui .shop-speech small{font-size:16px}
+#detail .game-ui .bingo-grid button{min-height:90px}#detail .game-ui .bingo-grid .visual,#detail .game-ui .memory-grid .visual{width:56px;height:56px;font-size:39px}#detail .game-ui .bingo-grid small,#detail .game-ui .memory-grid small{font-size:16px}
+#detail .game-ui .memory-grid .word-face{font-size:20px}
+#detail .game-ui .teacher-detail,#detail .game-ui .play-help{margin:10px 0 0;padding:6px 0 0;border-top:1px solid #cbdce7}
+#detail .game-ui .teacher-detail summary,#detail .game-ui .play-help summary{min-height:48px;font-size:16px;cursor:pointer;font-weight:700}
+#detail .game-ui .audio-notice:empty{display:none}
+@media(min-width:660px){#detail .game-ui .options,#detail .game-ui .solo-options{grid-template-columns:repeat(4,minmax(0,1fr))}#detail .game-ui .options:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}#detail .game-ui .options:has(>button:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#library[data-mode=child] .theme-card{min-height:122px}#library[data-mode=child] .theme-picture{height:57px}#library[data-mode=child] .theme-picture .theme-glyph{font-size:30px}#library[data-mode=child] .theme-picture .food-art,#library[data-mode=child] .theme-picture .visual{width:38px;height:38px;font-size:29px}#library[data-mode=child] .theme-picture .badge-shape{width:27px;height:27px}#library[data-mode=child] .theme-picture .calendar-visual{width:37px;height:43px}#library[data-mode=child] .theme-picture .clock-face{width:38px}#library[data-mode=child] .catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#library[data-mode=child] .activity-tile{min-height:158px}#library[data-mode=child] .activity-tile .tile-preview{min-height:86px;padding:6px 3px}#library[data-mode=child] .activity-tile .tile-label{padding:7px 4px}#library[data-mode=child] .activity-tile .tile-title{font-size:18px}#library[data-mode=child] .activity-tile .tile-role{font-size:14px}#library[data-mode=child] .activity-tile .tile-play{font-size:17px}#library[data-mode=child] .activity-tile .card-preview .visual{width:45px;height:45px;font-size:29px}#library[data-mode=child] .activity-tile .solo-preview,#library[data-mode=child] .activity-tile .mini-preview{gap:3px;flex-wrap:wrap}#library[data-mode=child] .activity-tile .solo-preview .visual,#library[data-mode=child] .activity-tile .mini-preview .visual{width:36px;height:36px;font-size:25px}#library[data-mode=child] .activity-tile .creation-stage{min-height:65px}#library[data-mode=child] .activity-tile .creation-title{font-size:13px}#library[data-mode=child] .activity-tile .route-board.sample{max-width:112px}#library[data-mode=child] .activity-tile .conversation-parts{gap:2px;padding:4px}#library[data-mode=child] .activity-tile .conversation-part .visual{width:29px;height:29px;font-size:20px}#library[data-mode=child] .activity-tile .conversation-label{font-size:12px}#library[data-mode=child] .activity-tile .creation-stage .visual{width:34px;height:34px;font-size:24px}#library[data-mode=child] .activity-tile .lunch-tray,#library[data-mode=child] .activity-tile .bento-build{min-width:0}#library[data-mode=child] .activity-tile .room-layout{grid-template-columns:1fr;max-width:72px}#library[data-mode=child] .activity-tile .room-layout .room-scene{aspect-ratio:5/2.5}#library[data-mode=child] .activity-tile .clock-face{width:35px}#library[data-mode=child] .activity-tile .clock-face .clock-num{font-size:5px}#library[data-mode=child] .activity-tile .calendar-visual{width:36px;height:44px}#library[data-mode=child] .activity-tile .calendar-visual strong{font-size:17px}#library[data-mode=child] .activity-tile .solo-shape{width:34px;height:34px}}
+@media(max-width:420px){main{padding:8px}header{padding:10px 12px}header .header-intro{display:none}#library[data-mode=child] .theme-card{min-height:116px}#library[data-mode=child] .theme-name{font-size:17px}#detail{padding:8px}#detail .game-ui .options button,#detail .game-ui .solo-options button{min-height:106px}#detail .game-ui .options .visual,#detail .game-ui .solo-options .visual{width:65px;height:65px;font-size:40px}#detail .game-ui .options .food-art,#detail .game-ui .solo-options .food-art,#detail .game-ui .solo-options .solo-shape{width:62px;height:62px}#detail .game-ui .options button strong,#detail .game-ui .solo-options button>small{font-size:18px}#detail .game-ui .route-controls button strong,#detail .game-ui .route-targets button strong{font-size:17px}#detail .game-ui .route-board{max-width:300px}#detail .game-ui .shop-shelf button strong{font-size:17px}#detail .game-ui .shop-art{width:50px;height:50px;font-size:34px}#detail .game-ui .shop-art .food-art{width:46px;height:46px}#detail .game-ui .memory-grid .word-face{font-size:18px}#detail .game-ui .bingo-grid .visual,#detail .game-ui .memory-grid .visual{width:43px;height:43px;font-size:30px}#detail .game-ui .bingo-grid small,#detail .game-ui .memory-grid small{font-size:15px}}
+@media print{body[data-playing="true"] #detail{border:0}.game-ui .play-help,.game-ui .teacher-detail{display:none}}
+</style></head><body data-library-mode="child"><main>
+<header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
-<h2 class="child-intro" id="library-heading">どれであそぶ？</h2><section class="theme-section" id="child-themes" aria-label="テーマをえらぶ"><h3>すきなテーマをえらぼう</h3><div id="theme-current" class="theme-current" hidden></div><div id="theme-grid" class="theme-grid" role="group" aria-label="あそびのテーマ"></div></section><div id="play-types" class="chips" role="group" aria-label="何人で遊ぶ"><button type="button" data-play-type="all" aria-pressed="true">ぜんぶ</button><button type="button" data-play-type="solo" aria-pressed="false">ひとりで</button><button type="button" data-play-type="pair" aria-pressed="false">ふたりで</button></div><div id="grades"></div>
-<div id="teacher-filters" class="teacher-filters" hidden><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7"><section class="theme-section" aria-label="テーマ検索"><h3>テーマ</h3><div id="teacher-themes" class="theme-teacher" role="group" aria-label="テーマで絞り込む"></div></section><div id="modes"></div><div id="skills"></div><div id="times"></div><button id="clear" type="button">条件をリセット</button><p class="muted">学年はおすすめ。教科書別の対応は確認した一部の単元だけを表示します。</p></div><span id="count" role="status"></span>
-</section><div class="results-top"><h2 id="results-heading" tabindex="-1">すべてのあそび</h2><button type="button" class="reset-result" id="reset-results" hidden>しぼりこみをリセット</button></div><div class="catalog" id="cards"></div></section>
+<h2 class="child-intro" id="library-heading">なにしてあそぶ？</h2><section class="theme-section" id="child-themes" aria-label="テーマをえらぶ"><div id="theme-current" class="theme-current" hidden></div><div id="theme-grid" class="theme-grid" role="group" aria-label="あそびのテーマ"></div></section><div id="play-types" class="chips" role="group" aria-label="何人で遊ぶ"><button type="button" data-play-type="all" aria-pressed="true">ぜんぶ見る</button><button type="button" data-play-type="solo" aria-pressed="false">ひとりで</button><button type="button" data-play-type="pair" aria-pressed="false">ふたりで</button></div><details class="grade-filter" id="grade-filter" hidden><summary>学年でしぼる</summary><div id="grades"></div></details>
+<div id="teacher-filters" class="teacher-filters" hidden><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7"><section class="theme-section" aria-label="テーマ検索"><h3>テーマ</h3><div id="teacher-themes" class="theme-teacher" role="group" aria-label="テーマで絞り込む"></div></section><div id="modes"></div><div id="skills"></div><div id="times"></div><button id="clear" type="button">条件をリセット</button><p class="muted">学年はおすすめ。教科書別の対応は確認した一部の単元だけを表示します。</p></div>
+</section><section id="activity-results" hidden aria-labelledby="results-heading"><div class="results-top"><h2 id="results-heading" tabindex="-1">すべてのあそび</h2><span id="count" role="status"></span><button type="button" class="reset-result" id="reset-results" hidden>リセット</button></div><div class="catalog" id="cards"></div></section></section>
 <section id="detail" class="panel" hidden aria-labelledby="detail-title"></section>
 <section class="panel sources"><details><summary>先生・保護者の方へ：参考資料と対応範囲</summary><p>2026-12-11公開資料を調査。学習内容・言語活動の参考資料であり、本文・問題・音声・紙面は転載していません。令和6年度版6社の単元ごとの対応表は今後照合します。表示された学年は独自の目安。活動時間も目安です。</p><ul id="sources"></ul><p>音声は端末の合成音声です。録音・外部送信・児童名入力・進捗保存はこのページでは行いません。対面の会話が主役です。</p></details></section>
 </main><script src="activities-data.js"></script><script>
@@ -347,6 +429,11 @@ function renderThemes(base){
  const count=t=>base.filter(x=>t.ids.includes(x.id)).length;
  const teacher=libraryMode==="teacher";
  $("child-themes").hidden=teacher;
+ const landing=!teacher&&themeExpanded;
+ $("library-heading").hidden=!teacher&&!landing;
+ $("activity-results").hidden=landing;
+ $("grade-filter").hidden=landing;
+ if(teacher)$("grade-filter").open=true;
  $("theme-grid").hidden=!themeExpanded;
  $("theme-current").hidden=themeExpanded;
  if(!teacher){
@@ -358,7 +445,7 @@ function renderThemes(base){
  $("reset-results").hidden=!selectedTheme&&playType==="all"&&!Object.values(filters).some(Boolean);
 }
 function resetLibraryFilters(){
- filters={query:"",grade:"",mode:"",skill:"",time:""};selectedTheme="";themeExpanded=true;playType="all";$("query").value="";
+ filters={query:"",grade:"",mode:"",skill:"",time:""};selectedTheme="";themeExpanded=libraryMode==="child";playType="all";$("query").value="";$("grade-filter").open=libraryMode==="teacher";
  document.querySelectorAll("#play-types button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.playType==="all")));chips();renderCards();
 }
 function selectTheme(id){
@@ -369,14 +456,20 @@ function selectTheme(id){
 }
 function setLibraryMode(mode){
  if(!["child","teacher"].includes(mode))return;
- libraryMode=mode;playType="all";selectedTheme="";themeExpanded=true;$("play-types").hidden=mode==="teacher";document.querySelectorAll("#play-types button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.playType==="all")));const grade=filters.grade;filters={query:"",grade,mode:"",skill:"",time:""};$("query").value="";
- $("library").dataset.mode=mode;$("teacher-filters").hidden=mode==="child";$("library-heading").textContent=mode==="child"?"どれであそぶ？":"授業に合う活動を探す";
+ libraryMode=mode;document.body.dataset.libraryMode=mode;playType="all";selectedTheme="";themeExpanded=mode==="child";$("grade-filter").open=mode==="teacher";$("play-types").hidden=mode==="teacher";document.querySelectorAll("#play-types button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.playType==="all")));const grade=filters.grade;filters={query:"",grade,mode:"",skill:"",time:""};$("query").value="";
+ $("library").dataset.mode=mode;$("teacher-filters").hidden=mode==="child";$("library-heading").textContent=mode==="child"?"なにしてあそぶ？":"授業に合う活動を探す";
  document.querySelectorAll("#child-modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));chips();renderCards();
 }
 function renderCards(){
  const base=libraryActivities(filters,libraryMode,playType),list=filterActivityTheme(base,selectedTheme);
  renderThemes(base);
- $("count").textContent=list.length+"件";$("cards").innerHTML=list.length?list.map(x=>'<article class="card"><div class="signal"><div class="card-preview">'+preview(x)+'</div></div><div class="inside"><h3>'+esc(x.title)+'</h3>'+(libraryMode==="teacher"?tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small>':'<small>'+esc(x.grade+"年おすすめ・"+(x.mode==="個人"?"ひとりで":"ふたりで"))+'</small>')+'<button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="pair"||x.kind==="route"||x.kind==="shop"||x.kind==="solo"||x.kind==="mini"?"あそぶ":x.kind==="external"?"サラダをつくる":"授業の進め方")+'</button></div></article>').join(""):'<div class="activity-empty"><p>'+ (libraryMode==="child"?"この条件のあそびはまだないよ。ほかのテーマや学年をえらんでね。":"条件に合う活動がありません。テーマ、学年、キーワードなどを変えてください。")+'</p><button type="button" data-theme-action="reset">ぜんぶ見る</button></div>';
+ $("count").textContent=list.length+"件";
+ if(libraryMode==="child"&&themeExpanded){$("cards").innerHTML="";return;}
+ $("cards").innerHTML=list.length?list.map(x=>{
+  const pic='<div class="card-preview">'+preview(x)+'</div>',role=x.mode==="個人"?"ひとり":"ふたり";
+  if(libraryMode==="child")return '<article class="card"><button type="button" class="activity-tile" data-open="'+esc(x.id)+'" aria-label="'+esc(x.title+"、"+role+"であそぶ")+'"><div class="tile-preview">'+pic+'</div><span class="tile-label"><span class="tile-title">'+esc(x.title)+'</span><span class="tile-role">'+esc(role)+'</span><span class="tile-play">▶ あそぶ</span></span></button></article>';
+  return '<article class="card"><div class="signal">'+pic+'</div><div class="inside"><h3>'+esc(x.title)+'</h3>'+tags(x)+'<p>'+esc(x.goal)+'</p><small>'+esc(x.book||x.topic)+'</small><button type="button" class="primary" data-open="'+esc(x.id)+'">'+(x.kind==="guide"?"授業の進め方":x.kind==="external"?"サラダをつくる":"あそぶ")+'</button></div></article>';
+ }).join(""):'<div class="activity-empty"><p>'+(libraryMode==="child"?"ほかのあそびをえらぼう。":"条件に合う活動がありません。")+'</p><button type="button" data-theme-action="reset">ぜんぶ見る</button></div>';
 }
 function notice(s){const n=$("audio-notice");if(n)n.textContent=s;}
 function sound(s,onFailure=null){
@@ -393,8 +486,8 @@ function sound(s,onFailure=null){
 function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
-function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;renderDetail(true);}
-function back(){const id=current?.id;cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
+function openCard(id){current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
+function back(){const id=current?.id;cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
 
 function routeBoard(map,view,sample=false){
  if(!map)return "";
@@ -422,15 +515,15 @@ function renderRouteActivity(x){
  const map=ROUTE_MAPS[x.id],g=routeGame,view=publicRouteView(map,g),guide=g.swapped?"B":"A",driver=g.swapped?"A":"B";
  let body="";
  if(g.stage==="choose"){
- body='<span class="role-label">'+guide+'さん・案内役</span><div class="task"><h3 id="task-title" tabindex="-1">ひみつの場所をえらぼう</h3><p>どこに行ってほしい？ 相手には見せないでね。</p></div><div class="route-targets" role="group" aria-label="ひみつの目的地">'+map.targets.map(t=>'<button type="button" data-route-target="'+esc(t.id)+'" aria-pressed="'+(g.targetId===t.id)+'">'+routeTargetLabel(t)+'</button>').join("")+'</div>'+routeBoard(map,view)+(view.target?'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div>':"")+'<div class="exchange-actions"><button type="button" class="primary" data-route-action="hide" '+(!view.target?"disabled":"")+'>かくして渡す</button></div><details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
+ body='<span class="role-label">'+guide+'さん・案内役</span><div class="task"><h3 id="task-title" tabindex="-1">ひみつの場所をえらぼう</h3><p>相手にはひみつ！</p></div><div class="route-targets" role="group" aria-label="ひみつの目的地">'+map.targets.map(t=>'<button type="button" data-route-target="'+esc(t.id)+'" aria-pressed="'+(g.targetId===t.id)+'">'+routeTargetLabel(t)+'</button>').join("")+'</div>'+routeBoard(map,view)+(view.target?'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div>':"")+'<div class="exchange-actions"><button type="button" class="primary" data-route-action="hide" '+(!view.target?"disabled":"")+'>かくして渡す</button></div><details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
  }else if(["handoff","reviewhandoff","reviewreturn"].includes(g.stage)){
  const to=g.stage==="reviewhandoff"?guide:driver;
  body='<div class="handoff"><div class="symbol" aria-hidden="true">🔒</div><h3 id="task-title" tabindex="-1">地図をかくしたよ！</h3><p>'+to+'さんに端末を渡そう。</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="pass">'+(g.stage==="reviewhandoff"?guide+"さんだけ見る":driver+"さんが動かす")+'</button></div>'+(g.stage==="handoff"?'<button type="button" data-route-action="choose-back">案内役だけ見直す</button>':g.stage==="reviewhandoff"?'<button type="button" data-route-action="cancel-review">もどる</button>':"")+'</div>';
  }else if(g.stage==="review"){
- body='<span class="role-label">'+guide+'さん・案内役だけ</span><div class="task"><h3 id="task-title" tabindex="-1">道順を見直そう</h3><p>いまのロボットの場所からの道順だよ。</p></div>'+routeBoard(map,view)+'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div><div class="exchange-actions"><button type="button" class="primary" data-route-action="review-hide">かくして渡す</button></div>';
+ body='<span class="role-label">'+guide+'さん・案内役だけ</span><div class="task"><h3 id="task-title" tabindex="-1">道順を見直そう</h3></div>'+routeBoard(map,view)+'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div><div class="exchange-actions"><button type="button" class="primary" data-route-action="review-hide">かくして渡す</button></div>';
  }else if(g.stage==="drive"){
  const arrival=routeArrival(map,g);
- body='<span class="role-label">'+driver+'さん・運転役</span><div class="task"><h3 id="task-title" tabindex="-1">英語を聞いて、ロボットを動かそう</h3><p>友だちの英語を聞いて、矢印を押そう。</p></div>'+routeBoard(map,view)+'<p class="route-legend">矢印がロボットの前。しましまは通れない場所。</p><div class="route-controls" role="group" aria-label="ロボットを動かす">'+ROUTE_COMMANDS.map(c=>'<button type="button" data-route-command="'+c.id+'"><span class="route-big" aria-hidden="true">'+esc(c.icon)+'</span><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small></button>').join("")+'</div><p class="route-feedback" role="status">'+esc(g.message||("いまの向き："+["上","右","下","左"][g.p.dir]))+'</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="finish" '+(!arrival?"disabled":"")+'>ここについた！</button></div>'+(arrival?'<p class="help-line">いまいる場所：'+esc(arrival.ja)+'</p>':"")+routeSpeechHints()+'<div class="row"><button type="button" data-route-action="review-request">案内役だけ見直す</button><button type="button" data-route-action="reset">出発からやり直す</button></div>';
+ body='<span class="role-label">'+driver+'さん・運転役</span><div class="task"><h3 id="task-title" tabindex="-1">英語でロボットを動かそう</h3></div>'+routeBoard(map,view)+'<p class="route-legend">矢印がロボットの前。しましまは通れない場所。</p><div class="route-controls" role="group" aria-label="ロボットを動かす">'+ROUTE_COMMANDS.map(c=>'<button type="button" data-route-command="'+c.id+'"><span class="route-big" aria-hidden="true">'+esc(c.icon)+'</span><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small></button>').join("")+'</div><p class="route-feedback" role="status">'+esc(g.message||("いまの向き："+["上","右","下","左"][g.p.dir]))+'</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="finish" '+(!arrival?"disabled":"")+'>ここについた！</button></div>'+(arrival?'<p class="help-line">いまいる場所：'+esc(arrival.ja)+'</p>':"")+routeSpeechHints()+'<div class="row"><button type="button" data-route-action="review-request">案内役だけ見直す</button><button type="button" data-route-action="reset">出発からやり直す</button></div>';
  }else if(g.stage==="done"){
  const arrived=routeArrival(map,g),matched=routeSame(view.target,arrived);
  body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(matched?"つたわったね！":"ふたりで見くらべよう")+'</h3><p>'+(matched?"英語で案内できたね。":"目的地と着いた場所を確かめて、もう一度案内してもいいよ。")+'</p></div>'+routeBoard(map,view)+'<div class="route-result"><div><small>ひみつの目的地</small>'+routeTargetLabel(view.target)+'</div><div><small>着いた場所</small>'+routeTargetLabel(arrived)+'</div></div><div class="exchange-actions"><button type="button" class="primary" data-route-action="swap">こうたいしてあそぶ</button><button type="button" data-route-action="reset">同じ場所を目指す</button><button type="button" data-action="back">ほかのあそび</button></div>';
@@ -489,7 +582,7 @@ function renderShopActivity(x){
   return role(buyer+"さん・お客さん")+task(complete?"もう少し買う？":"何を買おうかな？","予算の中で、ちがう商品を"+map.goal+"つ買ってみよう。")+shopWallet(map,v)+'<div class="shop-shelf">'+map.items.map(item=>{const bought=v.basket.some(b=>b.item.id===item.id);return '<button type="button" data-shop-item="'+esc(item.id)+'" '+(bought?"disabled":"")+'>'+shopArt(item)+'<strong lang="en">'+esc(item.en)+'</strong><small>'+esc(bought?"買ったよ":item.ja)+'</small></button>';}).join("")+'</div>'+shopBasket(v)+actions(shopAction("finish",complete?"買いもの完了！":"ここでおしまい",true,!v.basket.length))+'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
  }
  if(g.stage==="ask"){
-  return role(buyer+"さん・お客さん")+task("英語で値段を聞こう","店員さんにたずねてから端末を渡そう。")+shopHead(v.item)+shopSpeech("How much is it?","いくらですか？")+actions(shopAction("to-clerk","店員さんに渡す",true)+shopAction("browse","ほかの商品"));
+  return role(buyer+"さん・お客さん")+task("英語で値段を聞こう","聞いたら、端末を渡そう。")+shopHead(v.item)+shopSpeech("How much is it?","いくらですか？")+actions(shopAction("to-clerk","店員さんに渡す",true)+shopAction("browse","ほかの商品"));
  }
  if(["clerk-handoff","review-handoff","customer-handoff"].includes(g.stage)){
   const to=g.stage==="customer-handoff"?buyer:clerk;
@@ -497,14 +590,14 @@ function renderShopActivity(x){
  }
  if(g.stage==="clerk"||g.stage==="review"){
   const existing=Object.hasOwn(g.quotes,v.item.id);
-  return role(clerk+"さん・店員だけ")+task(g.stage==="review"?"値段を見直そう":existing?"同じ値段で答えよう":"ひみつの値段をえらぼう","相手に画面を見せずに、英語で値段を伝えよう。")+shopHead(v.item)+(g.stage==="clerk"&&!existing?shopPriceOptions(v.item,v.price,"price"):"")+(v.price!==null?'<div data-secret-price="'+v.price+'">'+shopSpeech(shopPriceText(v.price),v.price+"円です。")+'</div>':"")+actions(shopAction("hide","かくしてお客さんへ",true,v.price===null));
+  return role(clerk+"さん・店員だけ")+task(g.stage==="review"?"値段を見直そう":existing?"同じ値段で答えよう":"ひみつの値段をえらぼう","英語で値段を伝えよう。")+shopHead(v.item)+(g.stage==="clerk"&&!existing?shopPriceOptions(v.item,v.price,"price"):"")+(v.price!==null?'<div data-secret-price="'+v.price+'">'+shopSpeech(shopPriceText(v.price),v.price+"円です。")+'</div>':"")+actions(shopAction("hide","かくしてお客さんへ",true,v.price===null));
  }
  if(g.stage==="listen"){
-  return role(buyer+"さん・お客さん")+task("いくらって言っていた？","英語を聞いて、値段をえらぼう。")+shopHead(v.item)+shopWallet(map,v)+shopPriceOptions(v.item,v.guess,"guess")+actions(shopAction("check","ふたりでたしかめる",true,v.guess===null))+shopSpeech("One more time, please.","もう一度お願いします。")+'<button type="button" data-shop-action="review">店員だけ値段を見直す</button>';
+  return role(buyer+"さん・お客さん")+task("いくらって言っていた？","聞いた値段をえらぼう。")+shopHead(v.item)+shopWallet(map,v)+shopPriceOptions(v.item,v.guess,"guess")+actions(shopAction("check","ふたりでたしかめる",true,v.guess===null))+shopSpeech("One more time, please.","もう一度お願いします。")+'<button type="button" data-shop-action="review">店員だけ値段を見直す</button>';
  }
  if(g.stage==="checked"){
   const matched=v.price===v.guess,affordable=v.price<=v.remaining;
-  return task(matched?"つたわったね！":"もう一度聞いてみよう",matched?"ふたりで値段を確認できたよ。":"聞こえた値段と店員の値段を見くらべよう。")+shopHead(v.item)+'<div class="shop-result"><div><small>店員の値段</small><strong data-actual-price="'+v.price+'">¥'+v.price+'</strong></div><div><small>聞いた値段</small><strong>¥'+v.guess+'</strong></div></div>'+shopSpeech(shopPriceText(v.price),v.price+"円です。")+shopWallet(map,v)+(matched?(affordable?shopSpeech("I'd like this one, please.","これをください。")+shopSpeech("Here you are. Thank you.","どうぞ。ありがとう。")+actions(shopAction("buy","これを買う",true)+shopAction("browse","買わずにもどる")):'<p class="note">のこりのお金より高いね。ほかの商品を選んでみよう。</p>'+actions(shopAction("browse","ほかの商品を見に行く",true))):actions(shopAction("retry","もう一度えらぶ",true)+shopAction("review","店員だけ見直す")+shopAction("browse","ほかの商品を見る")));
+  return task(matched?"つたわったね！":"もう一度聞いてみよう",matched?"値段を確認できたよ。":"もう一度聞こう。")+shopHead(v.item)+'<div class="shop-result"><div><small>店員の値段</small><strong data-actual-price="'+v.price+'">¥'+v.price+'</strong></div><div><small>聞いた値段</small><strong>¥'+v.guess+'</strong></div></div>'+shopSpeech(shopPriceText(v.price),v.price+"円です。")+shopWallet(map,v)+(matched?(affordable?shopSpeech("I'd like this one, please.","これをください。")+shopSpeech("Here you are. Thank you.","どうぞ。ありがとう。")+actions(shopAction("buy","これを買う",true)+shopAction("browse","買わずにもどる")):'<p class="note">のこりのお金より高いね。ほかの商品を選んでみよう。</p>'+actions(shopAction("browse","ほかの商品を見に行く",true))):actions(shopAction("retry","もう一度えらぶ",true)+shopAction("review","店員だけ見直す")+shopAction("browse","ほかの商品を見る")));
  }
  if(g.stage==="done"){
   const completed=v.basket.length>=map.goal;
@@ -547,8 +640,8 @@ function renderSoloActivity(x){
   return '<button type="button" data-solo-choice="'+esc(o.id)+'" class="'+(matched?"solo-match":again?"solo-retry":"")+'" '+(!g.ready||g.correct?"disabled":"")+' aria-label="'+esc(o.ja+(matched?"、ぴったり！":""))+'">'+visual(o)+(spec.hideChoiceLabel?"":'<small>'+esc(o.ja)+'</small>')+(matched?'<span class="picked">✓ ぴったり！</span>':again?'<span class="picked">もう一度</span>':"")+'</button>';
  }).join("");
  const title=spec.taskTitle||(reading?"英単語と同じ絵をさがそう":"英語を聞いて絵をさがそう");
- const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small>'+(item.explanation?'<small class="solo-explanation">'+esc(item.explanation)+'</small>':"")+'</div>':g.lastChoice?'<p class="solo-feedback" role="status">もう一度聞いて、ちがう絵も見てみよう。</p>':"";
- return '<p class="progress">カード '+(g.index+1)+' / '+g.ids.length+'</p><div class="step-track" aria-hidden="true">'+g.ids.map((_,i)=>'<span class="'+(i<=g.index?"filled":"")+'"></span>').join("")+'</div><div class="solo-intro"><h3 id="task-title" tabindex="-1">'+title+'</h3>'+(reveal?'<span class="solo-word" lang="en">'+esc(soloPrompt(item))+'</span>':'<p>まずは音を聞こう。</p>')+'<button type="button" class="solo-listen" data-solo-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!reading&&!g.hint&&!g.correct?'<button type="button" class="solo-hint" data-solo-action="hint">文字のヒント</button>':"")+(g.audioFallback?'<p class="solo-note" role="status">端末内の音声を再生できないため、文字であそぼう。先生に読んでもらってもいいよ。</p>':"")+'</div><div class="solo-options'+(!g.ready?" waiting":"")+'" role="group" aria-label="絵をえらぶ">'+choice+'</div>'+status+(g.correct?'<div class="exchange-actions"><button class="primary" type="button" data-solo-action="next">'+(g.index===g.ids.length-1?"おしまい":"つぎのカード")+'</button></div>':"")+(g.index===0?'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>':"");
+ const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small>'+(item.explanation?'<small class="solo-explanation">'+esc(item.explanation)+'</small>':"")+'</div>':g.lastChoice?'<p class="solo-feedback" role="status">もう一度聞こう。</p>':"";
+ return '<p class="progress">カード '+(g.index+1)+' / '+g.ids.length+'</p><div class="step-track" aria-hidden="true">'+g.ids.map((_,i)=>'<span class="'+(i<=g.index?"filled":"")+'"></span>').join("")+'</div><div class="solo-intro"><h3 id="task-title" tabindex="-1">'+title+'</h3>'+(reveal?'<span class="solo-word" lang="en">'+esc(soloPrompt(item))+'</span>':'')+'<button type="button" class="solo-listen" data-solo-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!reading&&!g.hint&&!g.correct?'<button type="button" class="solo-hint" data-solo-action="hint">文字のヒント</button>':"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないときは、文字であそぼう。</p>':"")+'</div><div class="solo-options'+(!g.ready?" waiting":"")+'" role="group" aria-label="絵をえらぶ">'+choice+'</div>'+status+(g.correct?'<div class="exchange-actions"><button class="primary" type="button" data-solo-action="next">'+(g.index===g.ids.length-1?"おしまい":"つぎのカード")+'</button></div>':"")+(g.index===0?'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>':"");
 }
 function handleSoloButton(b){
  if(!current||!soloGame)return false;
@@ -592,7 +685,7 @@ function renderBingo(spec,g){
  const item=bingoCurrent(spec,g),lines=bingoLines(g);
  if(g.stage==="done")return miniCompletion("BINGO!","英語を聞いて、1列そろったね！")+bingoBoard(spec,g)+miniActions(miniAction("repeat","新しいカードであそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>');
  const status=g.correct?'<div class="solo-feedback good" role="status"><strong lang="en">'+(lines.length?"BINGO!":"Nice!")+'</strong><span class="phrase" lang="en">'+esc(item.en)+'</span><small>'+esc(item.ja)+'</small></div>':g.lastChoice!==null?'<p class="solo-feedback" role="status">もう一度聞いてみよう。</p>':"";
- return '<div class="solo-intro"><h3 id="task-title" tabindex="-1">英語を聞いて、どうぶつをさがそう</h3><p>たて・よこ・ななめに3つそろえよう。</p>'+(g.hint||g.correct?'<span class="solo-word" lang="en">'+esc(item.en)+'</span>':"")+'<button type="button" class="solo-listen" data-mini-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!g.hint&&!g.correct?miniAction("hint","文字のヒント"):"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないため、文字であそぼう。</p>':"")+'</div>'+bingoBoard(spec,g)+status+(g.correct?miniActions(miniAction("next",lines.length?"ビンゴ！":"つぎの英語",true)):"");
+ return '<div class="solo-intro"><h3 id="task-title" tabindex="-1">どうぶつをさがそう</h3><p>3つそろえよう！</p>'+(g.hint||g.correct?'<span class="solo-word" lang="en">'+esc(item.en)+'</span>':"")+'<button type="button" class="solo-listen" data-mini-action="listen"><span class="sound-mark" aria-hidden="true">🔊</span>'+(g.ready?"もう一度聞く":"英語を聞く")+'</button>'+(!g.hint&&!g.correct?miniAction("hint","文字のヒント"):"")+(g.audioFallback?'<p class="solo-note" role="status">音声が聞けないため、文字であそぼう。</p>':"")+'</div>'+bingoBoard(spec,g)+status+(g.correct?miniActions(miniAction("next",lines.length?"ビンゴ！":"つぎの英語",true)):"");
 }
 function memoryGrid(spec,g,kind){
  const deck=memoryDeck(g,kind),word=kind==="word";
@@ -605,7 +698,7 @@ function renderMemory(spec,g){
  const openWord=g.openWord===null?null:miniItem(spec,g.words[g.openWord]),last=miniItem(spec,g.lastMatch);
  const next=g.stage==="done"?miniActions(miniAction("repeat","新しいカードであそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>'):g.mismatch?miniActions(miniAction("close","カードをとじる",true)):"";
  const intro=g.stage==="done"?miniCompletion("Great job!","6つの英語と絵がそろったね！"):'<div class="solo-intro"><h3 id="task-title" tabindex="-1">同じ乗りものを見つけよう</h3><p>英語と絵を1枚ずつめくろう。</p></div>';
- const status=g.mismatch?'<p class="solo-feedback" role="status">ちがう乗りものだったね。カードをよく見てから、とじよう。</p>':last?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(last.en)+'</span><small>'+esc(last.ja)+'</small><div>'+phraseButton(last.en,"英語を聞く")+'</div></div>':"";
+ const status=g.mismatch?'<p class="solo-feedback" role="status">見てから、とじよう。</p>':last?'<div class="solo-feedback good" role="status"><strong lang="en">Nice!</strong><span class="phrase" lang="en">'+esc(last.en)+'</span><small>'+esc(last.ja)+'</small><div>'+phraseButton(last.en,"英語を聞く")+'</div></div>':"";
  return intro+'<p class="mini-progress">みつけたペア '+g.matched.length+' / '+g.words.length+'</p><div class="memory-area"><h3>英語カード</h3>'+memoryGrid(spec,g,"word")+(openWord?'<div class="row">'+phraseButton(openWord.en,"英語を聞く")+'</div>':"")+'<h3>絵カード</h3>'+memoryGrid(spec,g,"picture")+'</div>'+status+next;
 }
 function renderMiniActivity(x){
@@ -646,46 +739,45 @@ function handleMiniButton(b){
 }
 function renderDetail(focus=false){
  const x=current;if(!x)return;
- const head='<div class="exchange-top"><button type="button" data-action="back">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
+ const head='<div class="exchange-top"><button type="button" data-action="back" aria-label="もどる">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(x.title)+'</h2></div>';
  let body="";
  if(miniGame){body=renderMiniActivity(x);
  }else if(soloGame){body=renderSoloActivity(x);
  }else if(shopGame){body=renderShopActivity(x);
  }else if(routeGame){body=renderRouteActivity(x);
  }else if(!exchange){
- body=teacherGuide(x)+(x.kind==="external"?'<a class="action" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">SALADであそぶ</a>':'<button type="button" data-action="print">活動ガイドを印刷</button>');
+ body=x.kind==="external"?'<div class="handoff"><div class="symbol" aria-hidden="true">🥗</div><h3 id="task-title" tabindex="-1">サラダをつくろう！</h3><div class="exchange-actions"><a class="action primary" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">SALADであそぶ ↗</a></div></div><details class="teacher-detail"><summary>あそび方・先生用</summary>'+teacherGuide(x)+'</details>':teacherGuide(x)+'<button type="button" data-action="print">活動ガイドを印刷</button>';
  }else {
  const st=exchange.stage,i=exchange.step,s=x.slots[i],sender=exchange.swapped?"B":"A",receiver=exchange.swapped?"A":"B";
- const track='<p class="progress">カード '+(i+1)+' / '+x.slots.length+'</p><div class="step-track" aria-hidden="true">'+x.slots.map((_,j)=>'<span class="'+(j<=i?'filled':'')+'"></span>').join("")+'</div>';
+ const track='<p class="progress">'+(i+1)+' / '+x.slots.length+'</p>';
  if(st==="send"||st==="receive"){
  const isSend=st==="send",selected=(isSend?exchange.sent:exchange.received)[i],o=selected===null?null:s.options[selected];
- body=track+'<span class="role-label">'+(isSend?sender:receiver)+'さんの番</span><div class="task"><h3 tabindex="-1" id="task-title">'+(isSend?"ひみつのカードをえらぼう":"英語で聞いてみよう")+'</h3><p>'+esc(s.label)+'：'+esc(s.cue||s.q)+'</p><div class="row"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"質問を聞く")+'</div>'+(isSend?'<p class="help-line">相手にまだ見せないでね。</p>':'<p class="help-line">相手の答えを聞いて、カードをえらぼう。</p>')+'</div><div class="options'+(x.id==="room-designer"?" room-options":"")+'" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓ えらんだ</span>':'')+'</button>').join("")+'</div>';
- if(CREATION_KINDS[x.id])body+=creationBoard(activeCreation(x,exchange),isSend?"つくっているカード（ひみつ）":"きいて作ったカード",isSend?"sender":"receiver");
- if(isSend&&o){const answer=answerActivity(s,selected);body+='<div class="selection-model"><p>答え方のお手本</p><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"答えを聞く")+'</div><small>一言だけでもだいじょうぶ。</small></div>';}
- if(!isSend&&o)body+='<div class="selection-model"><div class="row"><span lang="en" class="phrase">'+esc(o.en)+'</span>'+phraseButton(o.en,"えらんだ語を聞く")+'</div></div>';
- if(!isSend)body+='<details><summary>聞き返したいとき</summary><div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><small>もう一度お願いします。</small></details>';
+ body='<div class="pair-progress"><span class="role-label">'+(isSend?sender+"さん・ひみつ":receiver+"さん・聞く")+'</span>'+track+'</div><div class="task"><h3 tabindex="-1" id="task-title">'+esc(s.cue||s.label)+'</h3><div class="pair-question"><span lang="en" class="phrase">'+esc(s.q)+'</span>'+phraseButton(s.q,"聞く")+'</div></div><div class="options'+(x.id==="room-designer"?" room-options":"")+'" role="group" aria-label="'+esc(s.label)+'">'+s.options.map((v,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="'+(selected===j)+'">'+visual(v)+'<strong lang="en">'+esc(v.en)+'</strong><small>'+esc(v.ja)+'</small>'+(selected===j?'<span class="picked">✓</span>':'')+'</button>').join("")+'</div>';
+ if(isSend&&o){const answer=answerActivity(s,selected);body+='<div class="selection-model"><div class="row"><strong lang="en">'+esc(answer)+'</strong>'+phraseButton(answer,"聞く")+'</div></div>';}
+ if(!isSend&&o)body+='<div class="selection-model"><div class="row"><span lang="en" class="phrase">'+esc(o.en)+'</span>'+phraseButton(o.en,"聞く")+'</div></div>';
  body+='<div class="exchange-actions"><button type="button" class="primary" data-action="advance" '+(o===null?"disabled":"")+'>'+(isSend?"かくして渡す":i===x.slots.length-1?"ふたりで見くらべる":"つぎのカードへ")+'</button></div>';
- if(!isSend)body+='<button type="button" data-action="review-pass">送り手がわすれたとき</button>';
+ if(CREATION_KINDS[x.id])body+=creationBoard(activeCreation(x,exchange),isSend?"ひみつの作品":"きいて作った作品",isSend?"sender":"receiver");
+ if(!isSend)body+='<details class="play-help"><summary>もう一度聞きたいとき</summary><div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><p>もう一度お願いします。</p><button type="button" data-action="review-pass">送り手だけ見直す</button></details>';
  }else if(st==="handoff"||st==="passback"){
  const handing=st==="handoff";body=track+'<div class="handoff"><div class="symbol" aria-hidden="true">'+(handing?"🔒":"↔")+'</div><h3 id="task-title" tabindex="-1">'+(handing?"カードをかくしたよ！":"つぎのカードだよ！")+'</h3><p>'+ (handing?receiver:sender)+'さんに端末を渡そう。</p><div class="exchange-actions"><button type="button" class="primary" data-action="advance">'+(handing?receiver+"さんが聞く":sender+"さんがえらぶ")+'</button></div>'+(handing?'<button type="button" data-action="review">送り手だけ見直す</button>':'')+'</div>';
  }else if(st==="reviewpass"){
  body=track+'<div class="handoff"><h3 id="task-title" tabindex="-1">'+sender+'さんに端末を渡そう</h3><p>受け取った人だけカードを見直せるよ。</p><div class="exchange-actions"><button type="button" class="primary" data-action="review-confirm">送り手だけ見直す</button><button type="button" data-action="review-cancel">もどる</button></div></div>';
  }else if(st==="done"){
  const compared=compareActivity(x,exchange.sent,exchange.received);
- body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(CREATION_KINDS[x.id]?"作品ができたね！":"3つのカードがそろったね！")+'</h3><p>英語で伝え合えたかな？ ふたりで見くらべよう。</p></div>'+(CREATION_KINDS[x.id]?'<div class="creation-compare">'+creationBoard(creationModel(x,exchange.sent),"伝えた作品","sender")+creationBoard(creationModel(x,exchange.received),"聞いて作った作品","receiver")+'</div>':"")+compared.map((r,j)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small>'+visual(r.sent)+'<strong lang="en">'+esc(r.sent.en)+'</strong><small>'+esc(r.sent.ja)+'</small></div><div><small>聞いたカード</small>'+visual(r.received)+'<strong lang="en">'+esc(r.received.en)+'</strong><small>'+esc(r.received.ja)+'</small></div></div><p>'+ (r.same?"✓ つたわったね！":"もう一度話してみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[j],exchange.sent[j]))+'</span>'+phraseButton(answerActivity(x.slots[j],exchange.sent[j]))+'</div></section>').join("")+'<div class="exchange-actions"><button type="button" class="primary" data-action="swap">こうたいしてあそぶ</button><button type="button" data-action="back">ほかのあそび</button></div>';
+ body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(CREATION_KINDS[x.id]?"作品ができたね！":"3つのカードがそろったね！")+'</h3><p>ふたりで見くらべよう。</p></div>'+(CREATION_KINDS[x.id]?'<div class="creation-compare">'+creationBoard(creationModel(x,exchange.sent),"伝えた作品","sender")+creationBoard(creationModel(x,exchange.received),"聞いて作った作品","receiver")+'</div>':"")+compared.map((r,j)=>'<section class="slot"><h3>'+esc(r.label)+'</h3><div class="compare"><div><small>伝えたカード</small>'+visual(r.sent)+'<strong lang="en">'+esc(r.sent.en)+'</strong><small>'+esc(r.sent.ja)+'</small></div><div><small>聞いたカード</small>'+visual(r.received)+'<strong lang="en">'+esc(r.received.en)+'</strong><small>'+esc(r.received.ja)+'</small></div></div><p>'+ (r.same?"✓ つたわったね！":"もう一度話してみよう")+'</p><div class="row"><span lang="en">'+esc(answerActivity(x.slots[j],exchange.sent[j]))+'</span>'+phraseButton(answerActivity(x.slots[j],exchange.sent[j]))+'</div></section>').join("")+'<div class="exchange-actions"><button type="button" class="primary" data-action="swap">こうたいしてあそぶ</button><button type="button" data-action="back">ほかのあそび</button></div>';
  }
- if(st==="send"&&i===0)body+='<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
+ if(st==="send"&&i===0)body+='<details class="teacher-detail"><summary>あそび方・先生用</summary>'+teacherGuide(x)+'</details>';
  }
- $("detail").innerHTML='<div class="exchange">'+head+body+'<p id="audio-notice" class="audio-notice" role="status"></p></div>';
+ $("detail").innerHTML='<div class="exchange'+(x.kind==="guide"?"":" game-ui")+'">'+head+body+'<p id="audio-notice" class="audio-notice" role="status"></p></div>';
  if(focus)($("task-title")||$("detail-title")).focus();
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
  if(b.dataset.mode){setLibraryMode(b.dataset.mode);return;}
  if(b.dataset.theme!==undefined){selectTheme(b.dataset.theme);return;}
- if(b.dataset.themeAction==="expand"&&libraryMode==="child"){themeExpanded=true;selectedTheme="";renderCards();$("theme-grid").querySelector("button")?.focus();return;}
- if(b.dataset.themeAction==="reset"||b.id==="reset-results"){resetLibraryFilters();$("results-heading").focus();return;}
- if(b.dataset.playType&&libraryMode==="child"&&["all","solo","pair"].includes(b.dataset.playType)){playType=b.dataset.playType;document.querySelectorAll("#play-types button").forEach(el=>el.setAttribute("aria-pressed",String(el===b)));renderCards();return;}
+ if(b.dataset.themeAction==="expand"&&libraryMode==="child"){themeExpanded=true;selectedTheme="";playType="all";filters.grade="";$("grade-filter").open=false;document.querySelectorAll("#play-types button").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.playType==="all")));chips();renderCards();$("theme-grid").querySelector("button")?.focus();return;}
+ if(b.dataset.themeAction==="reset"||b.id==="reset-results"){resetLibraryFilters();if(libraryMode==="child"){themeExpanded=false;renderCards();}$("results-heading").focus();return;}
+ if(b.dataset.playType&&libraryMode==="child"&&["all","solo","pair"].includes(b.dataset.playType)){playType=b.dataset.playType;const wasLanding=themeExpanded;themeExpanded=false;document.querySelectorAll("#play-types button").forEach(el=>el.setAttribute("aria-pressed",String(el===b)));renderCards();if(wasLanding)$("results-heading").focus();return;}
  if(b.dataset.filter){filters[b.dataset.filter]=b.dataset.val;const group=b.closest(".chips");group.querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",String(el===b)));renderCards();return;}
  if(b.id==="clear"){resetLibraryFilters();$("query").focus();return;}
  if(b.dataset.open){openCard(b.dataset.open);return;}
