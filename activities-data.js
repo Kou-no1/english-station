@@ -3300,6 +3300,466 @@ const ACTIVITY_CATALOG=[
       "役割を交代して遊ぶ。"
     ],
     "support": "英語を使って相手に伝えることが目標。短い返答や聞き直しも認める。架空の人物の誕生日・生活を使い、実際の誕生日・生活習慣・個人情報は入力しない。学年は独自のおすすめ。"
+  },
+  {
+    "id": "hello-profile",
+    "grade": 3,
+    "title": "はじめましてカード",
+    "topic": "自己紹介・名前・あいさつ・好きなもの・気分・hello・name・like",
+    "goal": "架空のキャラクターになりきり、英語で自己紹介してプロフィールを作る。",
+    "slots": [
+      {
+        "label": "なまえ",
+        "q": "What's your name?",
+        "cue": "おなまえは？",
+        "pattern": "I'm {x}.",
+        "options": [
+          {
+            "en": "Alex",
+            "ja": "アレックス",
+            "visual": {
+              "kind": "symbol",
+              "value": "A"
+            }
+          },
+          {
+            "en": "Sam",
+            "ja": "サム",
+            "visual": {
+              "kind": "symbol",
+              "value": "S"
+            }
+          },
+          {
+            "en": "Yuki",
+            "ja": "ユキ",
+            "visual": {
+              "kind": "symbol",
+              "value": "Y"
+            }
+          }
+        ]
+      },
+      {
+        "label": "きもち",
+        "q": "How are you?",
+        "cue": "どんな気分？",
+        "pattern": "I'm {x}.",
+        "options": [
+          {
+            "en": "happy",
+            "ja": "うれしい",
+            "visual": {
+              "kind": "symbol",
+              "value": "😊"
+            }
+          },
+          {
+            "en": "sleepy",
+            "ja": "ねむい",
+            "visual": {
+              "kind": "symbol",
+              "value": "😴"
+            }
+          },
+          {
+            "en": "hungry",
+            "ja": "おなかがすいた",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍽️"
+            }
+          }
+        ]
+      },
+      {
+        "label": "すきなもの",
+        "q": "What food do you like?",
+        "cue": "何の食べ物が好き？",
+        "pattern": "I like {x}.",
+        "options": [
+          {
+            "en": "apples",
+            "ja": "りんご",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍎"
+            }
+          },
+          {
+            "en": "bananas",
+            "ja": "バナナ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍌"
+            }
+          },
+          {
+            "en": "rice",
+            "ja": "ごはん",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍚"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。最初に絵を見て質問と答えのお手本を聞いてみよう。",
+    "steps": [
+      "Aさんが架空の人物のカードを1つ選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんが英語で質問し、Aさんの答えを聞いてカードを選ぶ。",
+      "3つの情報がそろったら作品を見くらべる。",
+      "役割を交代し、別の組み合わせで遊ぶ。"
+    ],
+    "support": "短い返答や聞き直しもよい。架空の人物の設定を使い、実際の氏名、能力、個人情報を入力したり評価したりしない。学年は独自のおすすめ。最後に Hello! Nice to meet you. とあいさつしてもよい。"
+  },
+  {
+    "id": "sports-team-card",
+    "grade": 5,
+    "title": "できることチームカード",
+    "topic": "スポーツ・できること・can・can you・運動・特技・インタビュー",
+    "goal": "架空の宇宙チームの特技を聞き、できることカードを作る。",
+    "slots": [
+      {
+        "label": "泳ぐ",
+        "q": "Can you swim?",
+        "cue": "泳げる？",
+        "pattern": "{x}.",
+        "options": [
+          {
+            "en": "Yes, I can",
+            "ja": "できる",
+            "visual": {
+              "kind": "symbol",
+              "value": "✓"
+            }
+          },
+          {
+            "en": "No, I can't",
+            "ja": "まだできない",
+            "visual": {
+              "kind": "symbol",
+              "value": "−"
+            }
+          }
+        ]
+      },
+      {
+        "label": "サッカー",
+        "q": "Can you play soccer?",
+        "cue": "サッカーができる？",
+        "pattern": "{x}.",
+        "options": [
+          {
+            "en": "Yes, I can",
+            "ja": "できる",
+            "visual": {
+              "kind": "symbol",
+              "value": "✓"
+            }
+          },
+          {
+            "en": "No, I can't",
+            "ja": "まだできない",
+            "visual": {
+              "kind": "symbol",
+              "value": "−"
+            }
+          }
+        ]
+      },
+      {
+        "label": "ダンス",
+        "q": "Can you dance?",
+        "cue": "ダンスができる？",
+        "pattern": "{x}.",
+        "options": [
+          {
+            "en": "Yes, I can",
+            "ja": "できる",
+            "visual": {
+              "kind": "symbol",
+              "value": "✓"
+            }
+          },
+          {
+            "en": "No, I can't",
+            "ja": "まだできない",
+            "visual": {
+              "kind": "symbol",
+              "value": "−"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。最初に絵を見て質問と答えのお手本を聞いてみよう。",
+    "steps": [
+      "Aさんが架空の人物のカードを1つ選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんが英語で質問し、Aさんの答えを聞いてカードを選ぶ。",
+      "3つの情報がそろったら作品を見くらべる。",
+      "役割を交代し、別の組み合わせで遊ぶ。"
+    ],
+    "support": "短い返答や聞き直しもよい。架空の人物の設定を使い、実際の氏名、能力、個人情報を入力したり評価したりしない。学年は独自のおすすめ。できる・できないは架空のキャラクターの設定。児童の運動能力や優劣を評価しない。"
+  },
+  {
+    "id": "job-interview-card",
+    "grade": 6,
+    "title": "お仕事インタビュー放送",
+    "topic": "職業・仕事・将来・インタビュー・job・work・want to be",
+    "goal": "架空の人物に仕事や好きなことを質問し、紹介カードを作る。",
+    "slots": [
+      {
+        "label": "仕事",
+        "q": "What do you want to be?",
+        "cue": "何になりたい？",
+        "pattern": "I want to be {x}.",
+        "options": [
+          {
+            "en": "a firefighter",
+            "ja": "消防士",
+            "visual": {
+              "kind": "symbol",
+              "value": "🚒"
+            }
+          },
+          {
+            "en": "a veterinarian",
+            "ja": "獣医師",
+            "visual": {
+              "kind": "symbol",
+              "value": "🐾"
+            }
+          },
+          {
+            "en": "an artist",
+            "ja": "芸術家",
+            "visual": {
+              "kind": "symbol",
+              "value": "🎨"
+            }
+          }
+        ]
+      },
+      {
+        "label": "すきなこと",
+        "q": "What do you like doing?",
+        "cue": "何をするのが好き？",
+        "pattern": "I like {x}.",
+        "options": [
+          {
+            "en": "helping people",
+            "ja": "人を助けること",
+            "visual": {
+              "kind": "symbol",
+              "value": "🤝"
+            }
+          },
+          {
+            "en": "taking care of animals",
+            "ja": "動物の世話をすること",
+            "visual": {
+              "kind": "symbol",
+              "value": "🐕"
+            }
+          },
+          {
+            "en": "making things",
+            "ja": "ものを作ること",
+            "visual": {
+              "kind": "symbol",
+              "value": "🛠️"
+            }
+          }
+        ]
+      },
+      {
+        "label": "とくいなこと",
+        "q": "What are you good at?",
+        "cue": "何がとくい？",
+        "pattern": "I'm good at {x}.",
+        "options": [
+          {
+            "en": "drawing",
+            "ja": "絵を描くこと",
+            "visual": {
+              "kind": "symbol",
+              "value": "🖍️"
+            }
+          },
+          {
+            "en": "reading",
+            "ja": "本を読むこと",
+            "visual": {
+              "kind": "symbol",
+              "value": "📖"
+            }
+          },
+          {
+            "en": "listening",
+            "ja": "話を聞くこと",
+            "visual": {
+              "kind": "symbol",
+              "value": "👂"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。最初に絵を見て質問と答えのお手本を聞いてみよう。",
+    "steps": [
+      "Aさんが架空の人物のカードを1つ選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんが英語で質問し、Aさんの答えを聞いてカードを選ぶ。",
+      "3つの情報がそろったら作品を見くらべる。",
+      "役割を交代し、別の組み合わせで遊ぶ。"
+    ],
+    "support": "短い返答や聞き直しもよい。架空の人物の設定を使い、実際の氏名、能力、個人情報を入力したり評価したりしない。学年は独自のおすすめ。仕事と特技は自由に組み合わせられる。職業に性別や特定の能力を結び付けない。"
+  },
+  {
+    "id": "travel-ticket",
+    "grade": 6,
+    "title": "世界旅行チケット工房",
+    "topic": "世界・国・旅行・交通・行きたい国・travel・where・how",
+    "goal": "行きたい国・乗り物・現地でしたいことを聞き、架空の旅行チケットを作る。",
+    "slots": [
+      {
+        "label": "行きたい国",
+        "q": "Where do you want to go?",
+        "cue": "どこの国へ行きたい？",
+        "pattern": "I want to go to {x}.",
+        "options": [
+          {
+            "en": "Canada",
+            "ja": "カナダ",
+            "visual": {
+              "kind": "symbol",
+              "value": "🇨🇦"
+            }
+          },
+          {
+            "en": "Australia",
+            "ja": "オーストラリア",
+            "visual": {
+              "kind": "symbol",
+              "value": "🇦🇺"
+            }
+          },
+          {
+            "en": "Italy",
+            "ja": "イタリア",
+            "visual": {
+              "kind": "symbol",
+              "value": "🇮🇹"
+            }
+          }
+        ]
+      },
+      {
+        "label": "乗り物",
+        "q": "What vehicle do you want to ride?",
+        "cue": "どの乗り物に乗りたい？",
+        "pattern": "I want to ride in {x}.",
+        "options": [
+          {
+            "en": "a bus",
+            "ja": "バス",
+            "visual": {
+              "kind": "symbol",
+              "value": "🚌"
+            }
+          },
+          {
+            "en": "a taxi",
+            "ja": "タクシー",
+            "visual": {
+              "kind": "symbol",
+              "value": "🚕"
+            }
+          },
+          {
+            "en": "a car",
+            "ja": "車",
+            "visual": {
+              "kind": "symbol",
+              "value": "🚗"
+            }
+          }
+        ]
+      },
+      {
+        "label": "したいこと",
+        "q": "What do you want to do there?",
+        "cue": "そこで何をしたい？",
+        "pattern": "I want to {x}.",
+        "options": [
+          {
+            "en": "visit a museum",
+            "ja": "博物館に行く",
+            "visual": {
+              "kind": "symbol",
+              "value": "🏛️"
+            }
+          },
+          {
+            "en": "take pictures",
+            "ja": "写真を撮る",
+            "visual": {
+              "kind": "symbol",
+              "value": "📷"
+            }
+          },
+          {
+            "en": "try local food",
+            "ja": "地元の食べ物を味わう",
+            "visual": {
+              "kind": "symbol",
+              "value": "🍽️"
+            }
+          }
+        ]
+      }
+    ],
+    "book": "",
+    "mode": "ペア端末",
+    "skills": [
+      "聞く",
+      "やり取り"
+    ],
+    "minutes": 10,
+    "kind": "pair",
+    "prep": "2人で端末1台。最初に絵を見て質問と答えのお手本を聞いてみよう。",
+    "steps": [
+      "Aさんが架空の人物のカードを1つ選ぶ。",
+      "画面をかくしてBさんに渡す。Bさんが英語で質問し、Aさんの答えを聞いてカードを選ぶ。",
+      "3つの情報がそろったら作品を見くらべる。",
+      "役割を交代し、別の組み合わせで遊ぶ。"
+    ],
+    "support": "短い返答や聞き直しもよい。架空の人物の設定を使い、実際の氏名、能力、個人情報を入力したり評価したりしない。学年は独自のおすすめ。乗り物は現地で利用したいもの。実際の旅程・予約・観光地情報ではない。"
   }
 ];
 const ACTIVITY_SOURCES=[["文部科学省・学習指導要領解説・研修資料","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00005.htm"],["文部科学省・授業動画","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/index_00004.htm"],["Let's Try! / We Can! 音声リンク一覧","https://www.mext.go.jp/a_menu/kokusai/gaikokugo/1387503_00001.htm"],["Let's Try! 1 指導編（単元目次）","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2017/12/12/1395221_01.pdf"],["Let's Try! 2 Unit 7 指導案例","https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/08/22/1395223_0407.pdf"],["東京書籍 NEW HORIZON Elementary / My Picture Dictionary","https://www.tokyo-shoseki.co.jp/product/textbook/e/13/"],["開隆堂 Junior Sunshine","https://www.kairyudo.co.jp/2024/english/"],["光村 Here We Go!","https://www.mitsumura-tosho.co.jp/kyokasho/s-eigo"],["三省堂 CROWN Jr.","https://tb.sanseido-publ.co.jp/e-school/06cj/"],["教育出版 ONE WORLD Smiles","https://www.kyoiku-shuppan.co.jp/textbook/shou/gaikokugo/document/docu5/r6plan.html"],["啓林館 Blue Sky elementary","https://www.shinko-keirin.co.jp/keirinkan/sho_r6/eigo/curriculum.html"],["教育出版 小学校英語アクティビティ集（書籍紹介）","https://www.kyoiku-shuppan.co.jp/book/book/cate5/cate519/post-88.html"]];
@@ -3347,8 +3807,8 @@ function reviewExchange(state){if(state?.stage!=="handoff"&&state?.stage!=="rece
 
 
 // Construction previews use only the selections of the active role, never the other person's secret.
-const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch","room-designer":"room","parfait-shop":"parfait","pizza-shop":"pizza","bento-maker":"bento","birthday-card-maker":"birthday","daily-life-card":"routine"});
-const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1]),"room-designer":Object.freeze([0,1,0]),"parfait-shop":Object.freeze([0,1,2]),"pizza-shop":Object.freeze([0,1,3]),"bento-maker":Object.freeze([0,1,0]),"birthday-card-maker":Object.freeze([1,2,0]),"daily-life-card":Object.freeze([0,1,2])});
+const CREATION_KINDS=Object.freeze({badge:"badge",smoothie:"smoothie",outfit:"outfit",lunch:"lunch","room-designer":"room","parfait-shop":"parfait","pizza-shop":"pizza","bento-maker":"bento","birthday-card-maker":"birthday","daily-life-card":"routine","hello-profile":"profile","sports-team-card":"skills","job-interview-card":"career","travel-ticket":"ticket"});
+const CREATION_SAMPLES=Object.freeze({badge:Object.freeze([0,0,2]),smoothie:Object.freeze([1,2,0]),outfit:Object.freeze([0,1,0]),lunch:Object.freeze([0,2,1]),"room-designer":Object.freeze([0,1,0]),"parfait-shop":Object.freeze([0,1,2]),"pizza-shop":Object.freeze([0,1,3]),"bento-maker":Object.freeze([0,1,0]),"birthday-card-maker":Object.freeze([1,2,0]),"daily-life-card":Object.freeze([0,1,2]),"hello-profile":Object.freeze([0,0,1]),"sports-team-card":Object.freeze([0,1,0]),"job-interview-card":Object.freeze([1,1,2]),"travel-ticket":Object.freeze([0,1,2])});
 function creationModel(x,indices){
  const kind=CREATION_KINDS[x?.id];
  if(!kind||!Array.isArray(indices)||indices.length!==x.slots.length)return null;

@@ -188,6 +188,18 @@ body{font-size:17px}button{touch-action:manipulation}header{padding:18px}header 
 .creation-compare .birthday-date .calendar-visual{width:43px;height:48px}.creation-compare .birthday-date .calendar-visual strong{font-size:1.15rem}
 .card-preview .routine-panel small{display:none}
 @media(max-width:420px){.calendar-visual{width:68px;height:68px}.birthday-banner{font-size:.8rem}.creation-compare .birthday-build{padding:5px 2px}.creation-compare .birthday-date{gap:2px}.creation-compare .routine-panel .visual{width:35px;height:35px;font-size:24px}}
+
+/* Profile and conversation creations: information is shown only for the currently active role. */
+.conversation-build{width:min(100%,320px);border:1px solid #b7c9d7;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 5px #233e5511}
+.conversation-banner{display:flex;align-items:center;gap:7px;padding:8px 10px;background:#dbeaf4;color:#224c6a;font-size:.86rem;font-weight:800;letter-spacing:.025em}.conversation-banner .conversation-mark{font-size:1.25rem}
+.conversation-build.profile .conversation-banner{background:#dcefeb;color:#20574f}.conversation-build.skills .conversation-banner{background:#e2edf7;color:#214d75}.conversation-build.career .conversation-banner{background:#ece5f4;color:#5b4178}.conversation-build.ticket .conversation-banner{background:#fff0d5;color:#754c21}
+.conversation-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:7px}.conversation-part{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;gap:4px;text-align:center;background:#f2f7fa;border-radius:9px;padding:5px 2px}
+.conversation-part .conversation-label{font-size:.67rem;line-height:1.25;color:#33536b;font-weight:700;overflow-wrap:anywhere}.conversation-part .visual{width:43px;height:43px;font-size:29px}.conversation-part .conversation-value{font-size:.7rem;line-height:1.2;color:#29485f;overflow-wrap:anywhere}
+.conversation-build.skills .conversation-part .visual{font-size:1.65rem;font-weight:800}.conversation-build.ticket .conversation-parts{border-top:1px dashed #c7a26e}
+.creation-compare .conversation-parts{grid-template-columns:1fr;gap:4px;padding:5px}.creation-compare .conversation-part{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;text-align:left;padding:4px}.creation-compare .conversation-part .visual{grid-row:1/3;grid-column:1;width:34px;height:34px;font-size:23px}.creation-compare .conversation-label,.creation-compare .conversation-value{grid-column:2}.creation-compare .conversation-part .unknown-art{grid-column:1;grid-row:1/3}
+.creation-compare .conversation-banner{padding:6px;font-size:.72rem;gap:4px}.creation-compare .conversation-banner .conversation-mark{font-size:1rem}
+.card-preview .conversation-value{display:none}.card-preview .conversation-build{box-shadow:none}
+@media(max-width:420px){.conversation-part .visual{width:36px;height:36px;font-size:24px}.conversation-part .conversation-label,.conversation-part .conversation-value{font-size:.65rem}.creation-compare .conversation-part{grid-template-columns:30px minmax(0,1fr)}.creation-compare .conversation-part .visual{width:29px;height:29px;font-size:20px}}
 </style></head><body><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p>きいて、はなして、ひとりでも友だちとでも英語であそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -273,6 +285,9 @@ function creationBoard(model,title,role=""){
   if(topping&&model.count===null)art+=placeholder("かずはこれから");
  }else if(model.kind==="bento"){
   art='<div class="bento-build" aria-hidden="true">'+model.parts.map((p,i)=>'<div class="bento-cell" data-food-slot="'+i+'">'+(p.option?foodArt(p.option.visual?.value):'<span class="unknown-art">＋</span>')+'</div>').join("")+'</div>';
+ }else if(["profile","skills","career","ticket"].includes(model.kind)){
+  const heads={profile:["👋","HELLO!"],skills:["✦","WE CAN!"],career:["🎙","FUTURE INTERVIEW"],ticket:["✈","TRAVEL TICKET"]},h=heads[model.kind];
+  art='<div class="conversation-build '+model.kind+'"><div class="conversation-banner"><span class="conversation-mark" aria-hidden="true">'+h[0]+'</span><span lang="en">'+h[1]+'</span></div><div class="conversation-parts">'+model.parts.map((p,i)=>'<div class="conversation-part" data-conversation-part="'+i+'" data-value="'+esc(p.option?.en||"")+'"><span class="conversation-label">'+esc(p.label)+'</span>'+(p.option?visual(p.option)+'<span class="conversation-value">'+esc(p.option.ja)+'</span>':placeholder("まだ"))+'</div>').join("")+'</div></div>';
  }else if(model.kind==="birthday"){
   art='<div class="birthday-build" data-month="'+esc(opts[0]?.visual?.value??"")+'" data-day="'+esc(opts[1]?.visual?.value??"")+'"><span class="birthday-banner" lang="en">Happy Birthday!</span><div class="birthday-date">'+(opts[0]?visual(opts[0]):placeholder("何月？"))+(opts[1]?visual(opts[1]):placeholder("何日？"))+'</div><div class="birthday-gift">'+(opts[2]?visual(opts[2]):placeholder("プレゼント"))+'</div></div>';
  }else if(model.kind==="routine"){

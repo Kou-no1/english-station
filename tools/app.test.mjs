@@ -1052,12 +1052,12 @@ test('Eiken dialogue additions retain original IDs and use contextual hints with
  assert.equal(f.run('JSON.stringify(state)'),before);
 });
 
-test('classroom catalog has 54 unique original guide/link/pair/route/shop/solo/mini entries with useful filters',()=>{
+test('classroom catalog has 58 unique original guide/link/pair/route/shop/solo/mini entries with useful filters',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('ACTIVITY_CATALOG.length'),54);
- assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),54);
- assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),18);
+ assert.equal(run('ACTIVITY_CATALOG.length'),58);
+ assert.equal(run('new Set(ACTIVITY_CATALOG.map(x=>x.id)).size'),58);
+ assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="pair").length'),22);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="route").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="shop").length'),2);
  assert.equal(run('ACTIVITY_CATALOG.filter(x=>x.kind==="solo").length'),9);
@@ -1094,10 +1094,10 @@ test('child exchange moves one secret at a time, blocks incomplete answers, and 
 });
 
 
-test('construction models use exact selections for all eight activities and do not expose the secret in the receiving role',()=>{
+test('construction models use exact selections for all fourteen activities and do not expose the secret in the receiving role',()=>{
  const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
  const run=s=>vm.runInContext(s,c);
- assert.equal(run('Object.keys(CREATION_KINDS).length'),10);
+ assert.equal(run('Object.keys(CREATION_KINDS).length'),14);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id);let checked=0;for(let i=0;i<x.slots[0].options.length;i++)for(let j=0;j<x.slots[1].options.length;j++)for(let k=0;k<x.slots[2].options.length;k++){const values=[i,j,k],m=creationModel(x,values);if(!m.complete||m.parts.some((p,n)=>p.option!==x.slots[n].options[values[n]]))return false;if(id==="badge"&&m.count!==Number(x.slots[2].options[k].ja))return false;if(id==="smoothie"&&m.count!==Number(x.slots[1].options[j].ja))return false;checked++;}return checked>0;})'),true);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id),st=createExchange(x);selectExchange(x,st,1);if(activeCreation(x,st).parts[0].option!==x.slots[0].options[1])return false;advanceExchange(x,st);if(activeCreation(x,st)!==null)return false;advanceExchange(x,st);if(activeCreation(x,st).parts.some(p=>p.option!==null))return false;selectExchange(x,st,0);return activeCreation(x,st).parts[0].option===x.slots[0].options[0]&&st.sent[0]===1;})'),true);
  assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id);return creationModel(x,CREATION_SAMPLES[id]).complete&&!creationModel(x,[null,null,null]).complete&&creationModel(x,[99,null,null]).parts[0].option===null;})'),true);
@@ -1206,4 +1206,13 @@ test('birthday and routine creation data support every combination without inval
  const run=s=>vm.runInContext(s,c);
  assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="birthday-card-maker");let n=0;for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let d=0;d<3;d++){const m=creationModel(x,[a,b,d]);if(!m.complete||m.parts[0].option.visual.value<1||m.parts[0].option.visual.value>12||m.parts[1].option.visual.value<1||m.parts[1].option.visual.value>28)return false;n++;}return n===48;})()'),true);
  assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="daily-life-card");return x.slots.length===3&&x.slots.every(s=>s.options.length===3&&s.options.every((o,i)=>answerActivity(s,i)==="I "+o.en+"."));})()'),true);
+});
+
+
+test('four fictional conversation creation activities have 89 combinations and complete model answers',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('(()=>{const ids=["hello-profile","sports-team-card","job-interview-card","travel-ticket"];let total=0;for(const id of ids){const x=ACTIVITY_CATALOG.find(y=>y.id===id);if(typeof x.grade!=="number"||x.slots.length!==3||!x.support.includes("架空")||!x.slots.every(s=>s.options.every((o,i)=>o.visual&&answerActivity(s,i).includes(o.en))))return false;const a=x.slots[0].options.length,b=x.slots[1].options.length,d=x.slots[2].options.length;for(let i=0;i<a;i++)for(let j=0;j<b;j++)for(let k=0;k<d;k++){const m=creationModel(x,[i,j,k]);if(!m.complete||m.parts.some((p,n)=>p.option!==x.slots[n].options[[i,j,k][n]]))return false;total++;}}return total===89;})()'),true);
+ assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(x=>x.id==="sports-team-card");return x.slots.every(s=>s.q.startsWith("Can you ")&&answerActivity(s,0)==="Yes, I can."&&answerActivity(s,1)==="No, I can\\u0027t.");})()'),true);
+ assert.equal(run('findActivities({query:"自己紹介",grade:3,mode:"ペア端末"}).some(x=>x.id==="hello-profile")&&findActivities({query:"旅行",grade:6,mode:"ペア端末"}).some(x=>x.id==="travel-ticket")&&findActivities({query:"職業",grade:6,mode:"ペア端末"}).some(x=>x.id==="job-interview-card")'),true);
 });

@@ -1,4 +1,4 @@
-const CACHE = 'english-station-v28-calendar-life';
+const CACHE = 'english-station-v29-conversation-creations';
 const scope = new URL('./', self.location.href);
 const assets = ['index.html', 'activities.html', 'activities-data.js', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg'].map(path => new URL(path, scope).href);
 

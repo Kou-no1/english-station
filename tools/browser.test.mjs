@@ -394,13 +394,13 @@ try {
   // Offline classroom navigation is separate from the cached main app.
   await call('Page.navigate',{url:siteUrl+'activities.html'});
   await until('document.readyState==="complete" && typeof ACTIVITY_CATALOG!=="undefined" && document.querySelector("#cards [data-open=badge]")');
-  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),34);
+  assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length'),38);
   assert.equal(await evaluate('navigator.serviceWorker.controller!==null'),true);
   await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("teacher");document.getElementById("query").value="食べ物";document.getElementById("query").dispatchEvent(new Event("input"))');
-    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<54'),true);
+    assert.equal(await evaluate('!!document.querySelector("#cards [data-open=salad]") && document.querySelectorAll("#cards [data-open]").length<58'),true);
     await evaluate('setLibraryMode("child");document.querySelector("#cards [data-open=badge]").click()');
     assert.equal(await evaluate('exchange.stage==="send" && document.querySelectorAll("[data-choice]").length===4 && document.querySelector("[data-action=advance]").disabled'),true);
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("[data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
@@ -586,7 +586,7 @@ try {
       await evaluate('back()');
     }
     await evaluate('document.querySelector("[data-play-type=pair]").click()');
-    assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length===23 && !document.querySelector("#cards [data-open=food-listener]")'),true);
+    assert.equal(await evaluate('document.querySelectorAll("#cards [data-open]").length===27 && !document.querySelector("#cards [data-open=food-listener]")'),true);
     await evaluate('document.querySelector("[data-play-type=all]").click()');
   }
   // New mini-games: full bingo and all six memory pairs at each supported width.
@@ -677,6 +677,27 @@ try {
       if(id==="birthday-card-maker")assert.equal(await evaluate('document.querySelector(".creation-compare [data-owner=sender] .birthday-build").dataset.month==="4" && document.querySelector(".creation-compare [data-owner=sender] .birthday-build").dataset.day==="8" && document.querySelector(".creation-compare [data-owner=receiver] .birthday-build").dataset.month==="1"'),true);
       if(id==="daily-life-card")assert.equal(await evaluate('[...document.querySelectorAll(".creation-compare [data-owner=sender] .routine-panel")].map(e=>e.dataset.activity).join(",")==="brush my teeth,do my homework,take a bath"'),true);
       if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"calendar-pair-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
+      await evaluate('back()');
+    }
+  }
+  // Four communication creations, role separation, comparison and keyboard-sized cards.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const id of ["hello-profile","sports-team-card","job-interview-card","travel-ticket"]){
+      await evaluate('openCard('+JSON.stringify(id)+')');
+      assert.equal(await evaluate('!!document.querySelector("#detail [data-owner=sender] .conversation-build") && document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("#detail [data-choice]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
+      for(let i=0;i<3;i++){
+        await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click();document.querySelector("#detail [data-action=advance]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail [data-creation]") && !document.querySelector("#detail [data-say]")'),true);
+        await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail [data-owner=sender]") && !!document.querySelector("#detail [data-owner=receiver] .conversation-build")'),true);
+        await evaluate('document.querySelector("#detail [data-choice=\\"0\\"]").click();document.querySelector("#detail [data-action=advance]").click()');
+        if(i<2)await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+      }
+      assert.equal(await evaluate('exchange.stage==="done" && document.querySelectorAll(".creation-compare .conversation-build").length===2 && [...document.querySelectorAll(".creation-compare [data-owner=sender] .conversation-part")].every((e,i)=>e.dataset.value===current.slots[i].options[1].en) && [...document.querySelectorAll(".creation-compare [data-owner=receiver] .conversation-part")].every((e,i)=>e.dataset.value===current.slots[i].options[0].en) && document.documentElement.scrollWidth<=innerWidth'),true);
+      if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"conversation-"+id+"-"+width+".png"),Buffer.from(capture.data,"base64"));}
+      await evaluate('document.querySelector("#detail [data-action=swap]").click()');
+      assert.equal(await evaluate('exchange.swapped && exchange.stage==="send" && exchange.sent.every(v=>v===null)&&!document.querySelector("#detail .conversation-value")'),true);
       await evaluate('back()');
     }
   }
