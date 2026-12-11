@@ -1360,3 +1360,16 @@ test('A21 listening cues follow ready and correct flags and do not reveal the an
  assert.match(html,/class="memory-board" data-active=/);
  assert.match(html,/class="memory-pairs"/);
 });
+
+
+test('A22 drop bounds reject outside, empty, and non-finite coordinates',()=>{
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ const src=html.match(/function creationDropHit\(rect,x,y\)\{[\s\S]*?\n\}/)?.[0];
+ assert.ok(src);
+ const c=vm.createContext({});vm.runInContext(src,c);
+ assert.equal(vm.runInContext('(()=>{const r={left:10,top:20,right:110,bottom:120,width:100,height:100};return [[10,20],[110,120],[60,70]].every(([x,y])=>creationDropHit(r,x,y))&&[[9,20],[111,120],[60,19],[60,121],[NaN,70],[60,Infinity]].every(([x,y])=>!creationDropHit(r,x,y))&&!creationDropHit({...r,width:0},10,20);})()',c),true);
+ assert.match(html,/if\(accept\)chooseActivityOption\(d.choice\)/);
+ assert.match(html,/if\(b.dataset.choice!==undefined&&current&&exchange\)\{chooseActivityOption/);
+ assert.match(html,/exchange\?\.stage===drag.stage&&exchange\?\.step===drag.step/);
+ assert.match(html,/document.addEventListener\("pointercancel"/);
+});
