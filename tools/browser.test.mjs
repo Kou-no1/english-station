@@ -738,7 +738,7 @@ try {
     await evaluate('document.querySelector("#cards [data-open=pizza-shop]").click()');
     assert.equal(await evaluate('getComputedStyle(document.querySelector("main>header")).display==="none" && document.body.dataset.playing==="true" && !document.querySelector("#detail .task .help-line") && parseFloat(getComputedStyle(document.querySelector("#detail .pair-question .phrase")).fontSize)>=20 && [...document.querySelectorAll("#detail [data-choice]")].every(b=>b.getBoundingClientRect().height>=100&&parseFloat(getComputedStyle(b.querySelector("strong")).fontSize)>=18&&parseFloat(getComputedStyle(b.querySelector("small")).fontSize)>=16) && document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('document.querySelector("#detail [data-choice=\\"1\\"]").click()');
-    assert.equal(await evaluate('document.querySelector("#detail [data-action=advance]").getBoundingClientRect().height>=60 && !document.querySelector("#detail [data-action=advance]").disabled && !!(document.querySelector("#detail .selection-model").compareDocumentPosition(document.querySelector("#detail [data-owner=sender]")) & Node.DOCUMENT_POSITION_FOLLOWING)'),true);
+    assert.equal(await evaluate('document.querySelector("#detail [data-action=advance]").getBoundingClientRect().height>=60 && !document.querySelector("#detail [data-action=advance]").disabled && !!(document.querySelector("#detail [data-owner=sender]").compareDocumentPosition(document.querySelector("#detail .selection-model")) & Node.DOCUMENT_POSITION_FOLLOWING)'),true);
     if(width===320||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"child-visual-"+width+".png"),Buffer.from(shot.data,"base64"));}
     await evaluate('back()');
     assert.equal(await evaluate('document.body.dataset.playing==="false"&&selectedTheme==="food"&&document.activeElement.dataset.open==="pizza-shop"'),true);
@@ -838,6 +838,38 @@ try {
   }
   // Decode all 42 SVG images; fail on invalid XML or any missing drawing.
   assert.equal(await evaluate('(async()=>{const ids=Object.entries(PICTURE_CARD_GROUPS).flatMap(([g,v])=>Object.keys(v).map(k=>g+":"+k));const ok=await Promise.all(ids.map(async id=>{const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(pictureCardSource(id));try{await img.decode();return img.naturalWidth===128&&img.naturalHeight===128;}catch{return false;}}));return ids.length===42&&ok.every(Boolean);})()'),true);
+  // Live workbench: all three food creations update immediately, reveal only the current role, and keep exact topping count.
+  for(const [width,height] of [[320,740],[390,844],[768,1024],[1280,900]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<620});
+    for(const id of ["pizza-shop","parfait-shop","bento-maker"]){
+      await evaluate('setLibraryMode("child");openCard('+JSON.stringify(id)+')');
+      assert.equal(await evaluate('document.querySelector("#detail .creation-workbench .pair-preview").dataset.liveParts==="0" && document.querySelector("#detail .creation-workbench").contains(document.querySelector("#detail .options"))&&document.querySelector("#detail .pair-preview").getBoundingClientRect().top<=document.querySelector("#detail .options").getBoundingClientRect().top+2&&document.documentElement.scrollWidth<=innerWidth'),true);
+      for(let i=0;i<3;i++){
+        const choice=id==="pizza-shop"&&i===2?3:1;
+        await evaluate('document.querySelectorAll("#detail [data-choice]")['+choice+'].click()');
+        assert.equal(await evaluate('document.querySelector("#detail .pair-preview").dataset.liveParts==="'+(i+1)+'" && document.querySelectorAll("#detail .live-progress-dots .filled").length==='+ (i+1)+' && !!document.querySelector("#detail [data-new-part=true]")&&document.querySelector("#detail .pair-preview").dataset.liveComplete==="'+String(i===2)+'"'),true);
+        if(id==="pizza-shop"&&i===1)assert.equal(await evaluate('!!document.querySelector("#detail [data-pending-count]")&&!document.querySelector("#detail .pizza-build .topping")'),true);
+        if(id==="pizza-shop"&&i===2){
+          await until('document.querySelectorAll("#detail .pizza-build .topping img").length===4&&[...document.querySelectorAll("#detail .pizza-build .topping img")].every(e=>e.complete&&e.naturalWidth===128)');
+          assert.equal(await evaluate('!document.querySelector("#detail [data-pending-count]")&&document.querySelector("#detail .pizza-build").dataset.count==="4"'),true);
+        }
+        if(i===2&&(width===390||width===768)){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"live-workbench-"+id+"-"+width+".png"),Buffer.from(shot.data,"base64"));}
+        await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+        assert.equal(await evaluate('!document.querySelector("#detail .creation-workbench")&&!document.querySelector("#detail [data-new-part]")&&!document.querySelector("#detail [data-owner=sender]")'),true);
+        await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+        assert.equal(await evaluate('document.querySelector("#detail .pair-preview").dataset.liveParts==="'+i+'"&&!!document.querySelector("#detail [data-owner=receiver]")&&!document.querySelector("#detail [data-owner=sender]")&&!document.querySelector("#detail [data-new-part]")'),true);
+        await evaluate('document.querySelectorAll("#detail [data-choice]")[0].click();document.querySelector("#detail [data-action=advance]").click()');
+        if(i<2)await evaluate('document.querySelector("#detail [data-action=advance]").click()');
+      }
+      assert.equal(await evaluate('exchange.stage==="done"&&document.querySelectorAll("#detail .creation-compare .creation").length===2&&!document.querySelector("#detail .creation-workbench")&&document.documentElement.scrollWidth<=innerWidth'),true);
+      await evaluate('back()');
+    }
+  }
+  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+  await evaluate('openCard("pizza-shop");document.querySelector("#detail [data-choice=\\"1\\"]").click()');
+  assert.equal(await evaluate('getComputedStyle(document.querySelector("#detail [data-new-part=true]")).animationName==="none"'),true);
+  await evaluate('back()');
+  await call("Emulation.setEmulatedMedia",{features:[]});
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');
   assert.equal(await evaluate('document.querySelector("h1").textContent'), '星間通信局');

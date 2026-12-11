@@ -1292,7 +1292,7 @@ test('standalone food illustrations cover every original ingredient and whole pr
  assert.equal(run('SOLO_GAMES["food-listener"].items.find(o=>o.id==="tomato").visual.value==="tomato-whole"&&SOLO_GAMES["food-listener"].items.find(o=>o.id==="cucumber").visual.value==="cucumber-whole"'),true);
  assert.equal(run('SHOP_MAPS["fruit-market"].items.every(o=>!!foodCardSource(o.id))'),true);
  const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
- assert.match(html,/function foodCardArt\(id\)/);
+ assert.match(html,/function foodCardArt\(id,extra=/);
  assert.match(html,/data:image\/svg\+xml/);
  assert.match(html,/illustrated-food img/);
  assert.match(html,/pizzaToppings\(model\)/);
@@ -1313,4 +1313,17 @@ test('school, animal and vehicle drawings cover 42 distinct semantic IDs, all 48
  const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
  assert.match(html,/function pictureCardArt\(id\)/);
  assert.match(html,/v\.kind==="picture-card"/);
+});
+
+
+test('live creation progress is a projection of the active role and does not infer an unknown quantity',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.keys(CREATION_KINDS).every(id=>{const x=ACTIVITY_CATALOG.find(y=>y.id===id),g=createExchange(x);let q=creationProgress(activeCreation(x,g));if(q.picked!==0||q.total!==3||q.complete)return false;for(let i=0;i<3;i++){selectExchange(x,g,0);q=creationProgress(activeCreation(x,g));if(q.picked!==i+1||q.complete!==(i===2))return false;advanceExchange(x,g);if(activeCreation(x,g)!==null||creationProgress(activeCreation(x,g)).picked!==0)return false;advanceExchange(x,g);q=creationProgress(activeCreation(x,g));if(q.picked!==i||q.complete)return false;selectExchange(x,g,1);q=creationProgress(activeCreation(x,g));if(q.picked!==i+1)return false;advanceExchange(x,g);if(i<2)advanceExchange(x,g);}return g.stage==="done"&&activeCreation(x,g)===null;})'),true);
+ assert.equal(run('(()=>{const x=ACTIVITY_CATALOG.find(y=>y.id==="pizza-shop"),m=creationModel(x,[0,1,null]);return m.count===null&&creationProgress(m).picked===2&&pizzaToppings(m).length===0&&pizzaToppings(creationModel(x,[0,1,3])).length===4;})()'),true);
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/function renderCreationWorkbench/);
+ assert.match(html,/function animateCreationChoice/);
+ assert.match(html,/prefers-reduced-motion:reduce/);
+ assert.match(html,/data-pending-count="true"/);
 });

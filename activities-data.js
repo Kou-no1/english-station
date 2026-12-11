@@ -3968,6 +3968,11 @@ function creationModel(x,indices){
  const num=kind==="badge"||kind==="pizza"?parts[2].option:kind==="smoothie"?parts[1].option:null;
  return {kind,parts,count:num?Number(num.ja):null,complete:readyActivity(x,indices)};
 }
+// A preview is a read-only projection of the active role, including partial selections.
+function creationProgress(model){
+ const filled=model?.parts?.map(p=>!!p.option)||[];
+ return {filled,picked:filled.filter(Boolean).length,total:filled.length,complete:!!model?.complete};
+}
 function activeCreation(x,st){
  if(st?.stage==="send")return creationModel(x,st.sent);
  if(st?.stage==="receive")return creationModel(x,st.received);
