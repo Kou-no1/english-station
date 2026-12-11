@@ -1327,3 +1327,18 @@ test('live creation progress is a projection of the active role and does not inf
  assert.match(html,/prefers-reduced-motion:reduce/);
  assert.match(html,/data-pending-count="true"/);
 });
+
+
+test('route animation model follows accepted moves, turn direction and blocked cells without mutating positions',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.values(ROUTE_MAPS).every(map=>{for(let y=0;y<map.size;y++)for(let x=0;x<map.size;x++)for(let dir=0;dir<4;dir++){if(!routePassable(map,x,y))continue;const p={x,y,dir},before=JSON.stringify(p);for(const cmd of ROUTE_COMMANDS){const dest=routeStep(map,p,cmd.id),m=routeMotion(map,p,dest||p,cmd.id,!!dest);if(!m||JSON.stringify(p)!==before)return false;if(!dest){if(m.kind!=="blocked"||m.dx!==0||m.dy!==0)return false;}else if(cmd.id==="straight"){if(m.kind!=="move"||Math.abs(m.dx)+Math.abs(m.dy)!==1||m.turn!==0)return false;}else if(m.kind!=="turn"||m.dx||m.dy||m.turn!==(cmd.id==="left"?90:-90))return false;}}return true;})'),true);
+ assert.equal(run('(()=>{const m=ROUTE_MAPS["town-guide"],p=m.start;return routeMotion(m,p,{...p,dir:2},"left",true)===null&&routeMotion(m,p,p,"unknown",false)===null;})()'),true);
+});
+test('visual shopping display uses exact budget, purchases and remaining goal slots',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.values(SHOP_MAPS).every(map=>{const g=createShopGame(map),initial=shopDisplay(map,shopView(map,g));if(initial.remaining!==map.budget||initial.emptySlots!==map.goal||initial.count!==0)return false;for(const item of map.items.slice(0,2)){if(!(shopSelect(map,g,item.id)&&shopPassToClerk(g)&&shopEnterClerk(g)&&shopSetPrice(map,g,200)&&shopHidePrice(map,g)&&shopEnterCustomer(g)&&shopGuess(map,g,200)&&shopCheck(g)&&shopBuy(map,g)))return false;const s=shopDisplay(map,shopView(map,g));if(s.remaining+s.spent!==s.budget||s.count!==g.basket.length||s.emptySlots!==Math.max(0,map.goal-g.basket.length))return false;}return shopDisplay(map,shopView(map,g)).emptySlots===0;})'),true);
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/function animateRouteCommand/);assert.match(html,/function animateShopPurchase/);assert.match(html,/class="wallet-meter"/);assert.match(html,/prefers-reduced-motion: reduce/);
+});

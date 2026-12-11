@@ -4037,6 +4037,14 @@ function routeStep(map,p,command){
  const [dx,dy]=ROUTE_VECTORS[p.dir];const x=p.x+dx,y=p.y+dy;
  return routePassable(map,x,y)?{x,y,dir:p.dir}:null;
 }
+// Read-only motion model derived from canonical positions.
+function routeMotion(map,before,after,command,accepted){
+ const expected=routeStep(map,before,command);
+ if(!before||!after||!ROUTE_COMMANDS.some(c=>c.id===command))return null;
+ if(!accepted)return command==="straight"&&!expected&&routeSame(before,after)&&before.dir===after.dir?{kind:"blocked",dx:0,dy:0,turn:0}:null;
+ if(!expected||!routeSame(expected,after)||expected.dir!==after.dir)return null;
+ return {kind:command==="straight"?"move":"turn",dx:before.x-after.x,dy:before.y-after.y,turn:command==="left"?90:command==="right"?-90:0};
+}
 function routePlan(map,start,target){
  if(!map||!start||!target||!Number.isInteger(start.dir)||start.dir<0||start.dir>3||!routePassable(map,start.x,start.y)||!routePassable(map,target.x,target.y))return null;
  const key=p=>routeKey(p)+","+p.dir;
@@ -4153,6 +4161,10 @@ function shopBrowse(g){
  g.stage="browse";g.itemId=null;g.price=null;g.guess=null;return true;
 }
 function shopFinish(g){if(g?.stage!=="browse"||g.basket.length===0)return false;g.stage="done";return true;}
+function shopDisplay(map,v){
+ if(!map||!v||!Number.isFinite(map.budget)||map.budget<=0)return null;
+ return {budget:map.budget,remaining:v.remaining,spent:v.spent,emptySlots:Math.max(0,map.goal-v.basket.length),count:v.basket.length,goal:map.goal};
+}
 function shopView(map,g){
  const secret=["clerk","review","checked"].includes(g.stage);
  return {item:shopItem(map,g.itemId),price:secret?g.price:null,guess:["listen","checked"].includes(g.stage)?g.guess:null,

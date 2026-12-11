@@ -440,6 +440,49 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 @media (min-width:700px){#detail .game-ui .creation-workbench{grid-template-columns:minmax(215px,.83fr) minmax(0,1.17fr);gap:12px;align-items:start}#detail .game-ui .creation-workbench .pair-preview{position:relative;min-height:220px}#detail .game-ui .creation-workbench .creation-stage{min-height:175px}#detail .game-ui .creation-workbench .pizza-build{width:min(100%,180px)}#detail .game-ui .creation-workbench .parfait-build{width:176px;height:168px}#detail .game-ui .creation-workbench .bento-build{min-height:150px}#detail .game-ui .creation-workbench .room-layout{grid-template-columns:1fr;max-width:210px}#detail .game-ui .creation-workbench .room-scene{max-width:160px;margin:auto}}
 @media(max-width:420px){#detail .game-ui .creation-workbench .pair-preview{padding:6px 7px}#detail .game-ui .creation-workbench .creation-stage{min-height:105px}#detail .game-ui .creation-workbench .pizza-build{width:min(100%,122px);border-width:8px}#detail .game-ui .creation-workbench .parfait-build{width:126px;height:120px}#detail .game-ui .creation-workbench .bento-build{min-height:104px}#detail .game-ui .creation-workbench .bento-cell .food-art{width:42px;height:42px}#detail .game-ui .creation-workbench .bento-cell:first-child .food-art{width:65px;height:65px}.pizza-pending .food-art{width:42px;height:42px}#detail .game-ui .creation-compare .pizza-build{max-width:132px}#detail .game-ui .creation-compare .parfait-build{height:112px}#detail .game-ui .creation-compare .bento-cell .food-art{width:35px;height:35px}#detail .game-ui .creation-compare .bento-cell:first-child .food-art{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){#detail .game-ui .creation-workbench [data-new-part="true"]{animation:none!important}}
+
+/* A20: visually continuous robot motion and a growing shopping basket. */
+#detail .game-ui .route-playfield{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-items:start;margin:6px 0}
+#detail .game-ui .route-board{position:relative;overflow:visible}
+#detail .game-ui .route-cell.occupied{overflow:visible;z-index:4}
+#detail .game-ui .route-robot{will-change:transform}
+#detail .game-ui .route-controls{margin:6px 0}
+#detail .game-ui .route-controls button{min-height:100px}
+#detail .game-ui .route-controls button .route-big{font-size:38px;line-height:1}
+#detail .game-ui .route-legend{font-size:16px;margin:4px 0;line-height:1.25}
+#detail .game-ui .route-feedback{min-height:40px;display:flex;gap:7px;align-items:center;justify-content:center;font-size:18px;background:#e8f1f7;border-radius:11px;padding:5px 7px;margin:6px 0;color:#294d69}
+.route-feedback .last-command-icon{font-size:24px;font-weight:800;line-height:1}
+.route-feedback[data-route-blocked=true]{background:#fff1dc!important;color:#725121!important}
+#detail .game-ui .shop-dashboard{display:grid;gap:7px;grid-template-columns:minmax(0,1fr);margin:8px 0}
+#detail .game-ui .shop-dashboard .shop-wallet{margin:0;padding:8px 10px;gap:6px;background:#e7f2eb}
+#detail .game-ui .shop-wallet .wallet-main{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#detail .game-ui .shop-wallet .wallet-icon{font-size:25px;line-height:1}
+#detail .game-ui .shop-wallet .wallet-main strong{font-size:clamp(28px,5vw,36px);font-variant-numeric:tabular-nums}
+#detail .game-ui .shop-wallet .wallet-secondary{font-size:17px;color:#345a4c;font-weight:700}
+#detail .game-ui .shop-wallet .wallet-meter{flex-basis:100%;width:100%;height:11px;border:0;border-radius:10px;overflow:hidden;appearance:none;background:#c5d5ca;accent-color:#31775b}
+#detail .game-ui .wallet-meter::-webkit-progress-bar{background:#c5d5ca;border-radius:10px}
+#detail .game-ui .wallet-meter::-webkit-progress-value{background:#31775b;border-radius:10px}
+#detail .game-ui .wallet-meter::-moz-progress-bar{background:#31775b;border-radius:10px}
+#detail .game-ui .shop-basket-board{background:#f4f8fa;border:1px solid #bfcfda;border-radius:15px;padding:8px 10px;min-width:0}
+.basket-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#284d68;font-size:18px;font-weight:800}
+.basket-heading .basket-count{font-size:20px}
+#detail .game-ui .shop-basket{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 0}
+#detail .game-ui .shop-basket-item,#detail .game-ui .basket-empty-slot{flex:1 1 90px;min-width:0;max-width:155px;min-height:58px;display:flex;gap:5px;align-items:center;justify-content:center;border-radius:10px;padding:4px}
+#detail .game-ui .shop-basket-item{background:#fff;border:2px solid #8bb8a3}
+#detail .game-ui .shop-basket-item .shop-art{width:43px;height:43px;font-size:29px;flex:none}
+#detail .game-ui .shop-basket-item .shop-art .food-art{width:40px;height:40px}
+#detail .game-ui .shop-basket-item strong{font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+#detail .game-ui .shop-basket-item .basket-price{font-size:16px;font-weight:800;color:#345a4c;line-height:1.2}
+#detail .game-ui .basket-empty-slot{border:2px dashed #9eb7c9;background:#fff;color:#54758d;font-size:26px}
+#detail .game-ui .shop-basket-item[data-just-added=true]{animation:basket-drop 320ms cubic-bezier(.2,.8,.3,1) both;border-color:#397d63}
+#detail .game-ui .basket-heading .basket-confirm{font-size:15px;color:#24654f}
+#detail .game-ui .shop-shelf{margin:7px 0}
+#detail .game-ui .shop-shelf button{min-height:110px}
+#detail .game-ui .shop-shelf button:disabled{opacity:.88;background:#e9f1eb}
+@keyframes basket-drop{0%{transform:translateY(-12px) scale(.84);opacity:.35}65%{transform:translateY(2px) scale(1.025);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@media(min-width:700px){#detail .game-ui .route-playfield{grid-template-columns:minmax(0,1fr) minmax(210px,.75fr);gap:12px;align-items:center}#detail .game-ui .route-playfield .route-controls{grid-template-columns:1fr;gap:7px}#detail .game-ui .route-playfield .route-controls button{min-height:70px;display:grid;grid-template-columns:55px 1fr;align-items:center;text-align:left}#detail .game-ui .route-playfield .route-controls .route-big{grid-row:1/3}#detail .game-ui .route-playfield .route-controls strong,#detail .game-ui .route-playfield .route-controls small{grid-column:2}#detail .game-ui .shop-dashboard{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}}
+@media(max-width:420px){#detail .game-ui .route-controls button{min-height:94px}#detail .game-ui .route-controls button .route-big{font-size:33px}#detail .game-ui .route-feedback{font-size:16px}#detail .game-ui .shop-dashboard .shop-wallet{padding:6px 8px}#detail .game-ui .shop-basket-board{padding:6px 8px}#detail .game-ui .shop-basket-item,#detail .game-ui .basket-empty-slot{min-height:52px;flex-basis:82px}#detail .game-ui .shop-shelf button{min-height:104px}}
+@media(prefers-reduced-motion:reduce){#detail .game-ui .shop-basket-item[data-just-added=true]{animation:none!important}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -708,6 +751,28 @@ function routePlanMarkup(plan){
 function routeSpeechHints(){
  return '<details class="route-hints"><summary>英語のヒント・聞き返す</summary>'+ROUTE_COMMANDS.map(c=>'<div class="row"><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small>'+phraseButton(c.en)+'</div>').join("")+'<div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><small>もう一度お願いします。</small></details>';
 }
+function routeFeedback(g){
+ const last=ROUTE_COMMANDS.find(c=>c.id===g.moves.at(-1));
+ if(g.message)return '<p class="route-feedback" data-route-blocked="true" role="status"><span class="last-command-icon" aria-hidden="true">▧</span>ここは通れないよ</p>';
+ if(last)return '<p class="route-feedback" data-last-command="'+last.id+'" role="status"><span class="last-command-icon" aria-hidden="true">'+esc(last.icon)+'</span><strong lang="en">'+esc(last.en)+'</strong></p>';
+ return '<p class="route-feedback" role="status">↑ 矢印をえらぼう</p>';
+}
+function animateRouteCommand(map,before,g,command,accepted){
+ const motion=routeMotion(map,before,g.p,command,accepted),root=$("detail");
+ if(!motion)return;
+ const robot=root.querySelector(".route-board .route-robot");
+ if(!robot)return;
+ robot.dataset.motion=motion.kind;
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||typeof robot.animate!=="function")return;
+ if(motion.kind==="move"){
+  const from=root.querySelector('[data-route-cell="'+routeKey(before)+'"]'),to=root.querySelector('[data-route-cell="'+routeKey(g.p)+'"]');
+  if(!from||!to)return;
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+  robot.animate([{transform:'translate('+(a.x-b.x)+'px,'+(a.y-b.y)+'px)'},{transform:"translate(0,0)"}],{duration:220,easing:"ease-out"});
+ }else if(motion.kind==="turn"){
+  robot.animate([{transform:"rotate("+motion.turn+"deg)"},{transform:"rotate(0deg)"}],{duration:180,easing:"ease-out"});
+ }else robot.animate([{transform:"scale(1)"},{transform:"scale(.87)"},{transform:"scale(1)"}],{duration:180,easing:"ease-in-out"});
+}
 function renderRouteActivity(x){
  const map=ROUTE_MAPS[x.id],g=routeGame,view=publicRouteView(map,g),guide=g.swapped?"B":"A",driver=g.swapped?"A":"B";
  let body="";
@@ -720,7 +785,7 @@ function renderRouteActivity(x){
  body=turnBadge(guide,"案内役だけ")+'<div class="task"><h3 id="task-title" tabindex="-1">道順を見直そう</h3></div>'+routeBoard(map,view)+'<div class="selection-model" data-secret-guide><p>ひみつの目的地：<strong>'+esc(view.target.ja)+'</strong></p>'+routePlanMarkup(view.plan)+'</div><div class="exchange-actions"><button type="button" class="primary" data-route-action="review-hide">かくして渡す</button></div>';
  }else if(g.stage==="drive"){
  const arrival=routeArrival(map,g);
- body=turnBadge(driver,"運転役")+'<div class="task"><h3 id="task-title" tabindex="-1">英語でロボットを動かそう</h3></div>'+routeBoard(map,view)+'<p class="route-legend">矢印がロボットの前。しましまは通れない場所。</p><div class="route-controls" role="group" aria-label="ロボットを動かす">'+ROUTE_COMMANDS.map(c=>'<button type="button" data-route-command="'+c.id+'"><span class="route-big" aria-hidden="true">'+esc(c.icon)+'</span><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small></button>').join("")+'</div><p class="route-feedback" role="status">'+esc(g.message||("いまの向き："+["上","右","下","左"][g.p.dir]))+'</p><div class="exchange-actions"><button type="button" class="primary" data-route-action="finish" '+(!arrival?"disabled":"")+'>ここについた！</button></div>'+(arrival?'<p class="help-line">いまいる場所：'+esc(arrival.ja)+'</p>':"")+routeSpeechHints()+'<div class="row"><button type="button" data-route-action="review-request">案内役だけ見直す</button><button type="button" data-route-action="reset">出発からやり直す</button></div>';
+ body=turnBadge(driver,"運転役")+'<div class="task"><h3 id="task-title" tabindex="-1">ロボットを動かそう</h3></div><div class="route-playfield"><div>'+routeBoard(map,view)+'<p class="route-legend">▧ 通れない場所</p></div><div class="route-controls" role="group" aria-label="ロボットを動かす">'+ROUTE_COMMANDS.map(c=>'<button type="button" data-route-command="'+c.id+'"><span class="route-big" aria-hidden="true">'+esc(c.icon)+'</span><strong lang="en">'+esc(c.en)+'</strong><small>'+esc(c.ja)+'</small></button>').join("")+'</div></div>'+routeFeedback(g)+'<div class="exchange-actions"><button type="button" class="primary" data-route-action="finish" '+(!arrival?"disabled":"")+'>ここについた！</button></div>'+(arrival?'<p class="help-line">いまいる場所：'+esc(arrival.ja)+'</p>':"")+routeSpeechHints()+'<div class="row"><button type="button" data-route-action="review-request">案内役だけ見直す</button><button type="button" data-route-action="reset">出発からやり直す</button></div>';
  }else if(g.stage==="done"){
  const arrived=routeArrival(map,g),matched=routeSame(view.target,arrived);
  body='<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(matched?"つたわったね！":"ふたりで見くらべよう")+'</h3><p>'+(matched?"英語で案内できたね。":"目的地と着いた場所を確かめて、もう一度案内してもいいよ。")+'</p></div>'+routeBoard(map,view)+'<div class="route-result"><div><small>ひみつの目的地</small>'+routeTargetLabel(view.target)+'</div><div><small>着いた場所</small>'+routeTargetLabel(arrived)+'</div></div><div class="exchange-actions"><button type="button" class="primary" data-route-action="swap">こうたいしてあそぶ</button><button type="button" data-route-action="reset">同じ場所を目指す</button><button type="button" data-action="back">ほかのあそび</button></div>';
@@ -731,7 +796,7 @@ function handleRouteButton(b){
  if(!current||!routeGame)return false;
  const map=ROUTE_MAPS[current.id],g=routeGame,d=b.dataset;
  if(d.routeTarget!==undefined){if(chooseRoute(map,g,d.routeTarget)){cancelSound();renderDetail();$("detail").querySelector('[data-route-target="'+d.routeTarget+'"]')?.focus();}return true;}
- if(d.routeCommand!==undefined){if(g.stage==="drive"){driveRoute(map,g,d.routeCommand);cancelSound();renderDetail();$("detail").querySelector('[data-route-command="'+d.routeCommand+'"]')?.focus({preventScroll:true});}return true;}
+ if(d.routeCommand!==undefined){if(g.stage==="drive"){const before={...g.p},accepted=driveRoute(map,g,d.routeCommand);cancelSound();renderDetail();animateRouteCommand(map,before,g,d.routeCommand,accepted);$("detail").querySelector('[data-route-command="'+d.routeCommand+'"]')?.focus({preventScroll:true});}return true;}
  if(!d.routeAction)return false;
  switch(d.routeAction){
  case "hide":hideRoute(map,g);break;
@@ -755,10 +820,19 @@ function shopHead(item){
  return '<div class="shop-item-head">'+shopArt(item)+'<div><strong lang="en">'+esc(item.en)+'</strong><small>'+esc(item.ja)+'</small></div></div>';
 }
 function shopWallet(map,v){
- return '<div class="shop-wallet"><div><small>のこりのお金</small><strong data-wallet-remaining="'+v.remaining+'">¥'+v.remaining+'</strong></div><div><small>つかったお金</small><strong>¥'+v.spent+'</strong></div><div><small>買ったもの</small><strong>'+v.basket.length+' / '+map.goal+'</strong></div></div>';
+ const display=shopDisplay(map,v);
+ return '<div class="shop-wallet"><div class="wallet-main"><span class="wallet-icon" aria-hidden="true">👛</span><div><small>のこり</small><strong data-wallet-remaining="'+display.remaining+'">¥'+display.remaining+'</strong></div></div><div class="wallet-secondary"><small>つかったお金</small>¥'+display.spent+'</div><progress class="wallet-meter" aria-label="のこりのお金" max="'+display.budget+'" value="'+display.remaining+'"></progress></div>';
 }
-function shopBasket(v){
- return '<h3>買いものかご</h3><div class="shop-basket">'+(v.basket.length?v.basket.map(({item,price})=>'<div class="shop-basket-item" data-basket-item="'+esc(item.id)+'">'+shopArt(item)+'<div><strong>'+esc(item.ja)+'</strong>¥'+price+'</div></div>').join(""):'<p class="help-line">まだ何も入っていないよ。</p>')+'</div>';
+function shopBasket(map,v){
+ const display=shopDisplay(map,v);
+ return '<section class="shop-basket-board" aria-label="買いものかご"><div class="basket-heading"><span>🛒 かご</span><span class="basket-confirm" role="status"></span><strong class="basket-count">'+display.count+' / '+display.goal+'</strong></div><div class="shop-basket">'+v.basket.map(({item,price})=>'<div class="shop-basket-item" data-basket-item="'+esc(item.id)+'">'+shopArt(item)+'<div><strong>'+esc(item.ja)+'</strong><span class="basket-price">¥'+price+'</span></div></div>').join("")+Array.from({length:display.emptySlots},()=>'<div class="basket-empty-slot" aria-label="空いているかごの場所"><span aria-hidden="true">＋</span></div>').join("")+'</div></section>';
+}
+function shopDashboard(map,v){return '<div class="shop-dashboard">'+shopWallet(map,v)+shopBasket(map,v)+'</div>';}
+function animateShopPurchase(id){
+ const root=$("detail"),item=[...root.querySelectorAll("[data-basket-item]")].find(e=>e.dataset.basketItem===id);
+ if(!item)return;
+ item.dataset.justAdded="true";
+ const status=root.querySelector(".basket-confirm");if(status)status.textContent="✓ 入ったよ";
 }
 function shopPriceOptions(item,selected,role){
  return '<div class="shop-price-options" role="group" aria-label="値段をえらぶ">'+item.prices.map(n=>'<button type="button" data-shop-'+role+'="'+n+'" aria-pressed="'+(selected===n)+'">¥'+n+'<small lang="en">'+esc(SHOP_PRICE_WORDS[n])+'</small></button>').join("")+'</div>';
@@ -776,7 +850,7 @@ function renderShopActivity(x){
  const actions=body=>'<div class="exchange-actions">'+body+'</div>';
  if(g.stage==="browse"){
   const complete=v.basket.length>=map.goal;
-  return role(buyer+"さん・お客さん")+task(complete?"もう少し買う？":"何を買おうかな？","予算の中で、ちがう商品を"+map.goal+"つ買ってみよう。")+shopWallet(map,v)+'<div class="shop-shelf">'+map.items.map(item=>{const bought=v.basket.some(b=>b.item.id===item.id);return '<button type="button" data-shop-item="'+esc(item.id)+'" '+(bought?"disabled":"")+'>'+shopArt(item)+'<strong lang="en">'+esc(item.en)+'</strong><small>'+esc(bought?"買ったよ":item.ja)+'</small></button>';}).join("")+'</div>'+shopBasket(v)+actions(shopAction("finish",complete?"買いもの完了！":"ここでおしまい",true,!v.basket.length))+'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
+  return role(buyer+"さん・お客さん")+task(complete?"もう少し買う？":"何を買おうかな？",map.goal+"つ買ってみよう。")+shopDashboard(map,v)+'<div class="shop-shelf">'+map.items.map(item=>{const bought=v.basket.some(b=>b.item.id===item.id);return '<button type="button" data-shop-item="'+esc(item.id)+'" '+(bought?"disabled":"")+'>'+shopArt(item)+'<strong lang="en">'+esc(item.en)+'</strong><small>'+esc(bought?"買ったよ":item.ja)+'</small></button>';}).join("")+'</div>'+actions(shopAction("finish",complete?"買いもの完了！":"ここでおしまい",true,!v.basket.length))+'<details class="teacher-detail"><summary>先生用・あそび方</summary>'+teacherGuide(x)+'</details>';
  }
  if(g.stage==="ask"){
   return role(buyer+"さん・お客さん")+task("英語で値段を聞こう","聞いたら、端末を渡そう。")+shopHead(v.item)+shopSpeech("How much is it?","いくらですか？")+actions(shopAction("to-clerk","店員さんに渡す",true)+shopAction("browse","ほかの商品"));
@@ -798,7 +872,7 @@ function renderShopActivity(x){
  }
  if(g.stage==="done"){
   const completed=v.basket.length>=map.goal;
-  return '<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(completed?"買いものミッション完了！":"英語で買いものができたね！")+'</h3><p>英語でたずねて、予算の中で買いものができたね。</p></div>'+shopWallet(map,v)+shopBasket(v)+shopSpeech("Thank you!","ありがとう！")+actions(shopAction("swap","こうたいしてあそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>');
+  return '<div class="handoff"><div class="symbol" aria-hidden="true">✦</div><h3 id="task-title" tabindex="-1">'+(completed?"買いものミッション完了！":"英語で買いものができたね！")+'</h3><p>英語でたずねて、予算の中で買いものができたね。</p></div>'+shopDashboard(map,v)+shopSpeech("Thank you!","ありがとう！")+actions(shopAction("swap","こうたいしてあそぶ",true)+'<button type="button" data-action="back">ほかのあそび</button>');
  }
  return "";
 }
@@ -818,7 +892,7 @@ function handleShopButton(b){
  case "check":shopCheck(g);break;
  case "retry":shopRetry(g);break;
  case "review":shopReview(g);break;
- case "buy":shopBuy(map,g);break;
+ case "buy":{const id=g.itemId;if(shopBuy(map,g)){cancelSound();renderDetail(true);animateShopPurchase(id);return true;}break;}
  case "browse":shopBrowse(g);break;
  case "finish":shopFinish(g);break;
  case "swap":if(g.stage==="done")shopGame=createShopGame(map,!g.swapped);break;

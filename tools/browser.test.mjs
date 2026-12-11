@@ -870,6 +870,35 @@ try {
   assert.equal(await evaluate('getComputedStyle(document.querySelector("#detail [data-new-part=true]")).animationName==="none"'),true);
   await evaluate('back()');
   await call("Emulation.setEmulatedMedia",{features:[]});
+  // Visible robot motion, blocked moves and shop basket updates at four widths.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child");openCard("town-guide");document.querySelector("#detail [data-route-target]").click();document.querySelector("#detail [data-route-action=hide]").click();document.querySelector("#detail [data-route-action=pass]").click()');
+    await evaluate('document.querySelector("#detail [data-route-command=straight]").click()');
+    assert.equal(await evaluate('routeGame.p.x===2&&routeGame.p.y===3&&document.querySelector("#detail .route-robot").dataset.motion==="move"&&document.querySelector("#detail .route-cell.occupied").dataset.routeCell===routeKey(routeGame.p)&&document.querySelector("#detail [data-last-command]").dataset.lastCommand==="straight"&&!document.querySelector("#detail [data-secret-guide]")'),true);
+    await evaluate('document.querySelector("#detail [data-route-command=right]").click();document.querySelector("#detail [data-route-command=straight]").click()');
+    assert.equal(await evaluate('routeGame.p.x===3&&routeGame.p.y===3&&routeGame.p.dir===1'),true);
+    await evaluate('document.querySelector("#detail [data-route-command=straight]").click()');
+    assert.equal(await evaluate('routeGame.p.x===3&&routeGame.p.y===3&&!!document.querySelector("#detail [data-route-blocked=true]")&&document.querySelector("#detail .route-robot").dataset.motion==="blocked"&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('document.querySelector("#detail [data-route-command=left]").click()');
+    assert.equal(await evaluate('routeGame.p.dir===0&&document.querySelector("#detail .route-robot").dataset.motion==="turn"&&document.querySelector("#detail .route-robot").dataset.heading==="0"'),true);
+    if(width===390||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"route-motion-"+width+".png"),Buffer.from(shot.data,"base64"));}
+    await evaluate('back();openCard("fruit-market")');
+    assert.equal(await evaluate('document.querySelectorAll("#detail .basket-empty-slot").length===2&&document.querySelector("#detail .wallet-meter").value===500&&document.querySelector("#detail .shop-dashboard").getBoundingClientRect().top<document.querySelector("#detail .shop-shelf").getBoundingClientRect().top'),true);
+    for(let i=0;i<2;i++){
+      await evaluate('document.querySelector("#detail [data-shop-item]:not(:disabled)").click();document.querySelector("#detail [data-shop-action=to-clerk]").click();document.querySelector("#detail [data-shop-action=pass]").click();document.querySelector("#detail [data-shop-price=\\"200\\"]").click();document.querySelector("#detail [data-shop-action=hide]").click();document.querySelector("#detail [data-shop-action=pass]").click();document.querySelector("#detail [data-shop-guess=\\"200\\"]").click();document.querySelector("#detail [data-shop-action=check]").click();document.querySelector("#detail [data-shop-action=buy]").click()');
+      assert.equal(await evaluate('document.querySelectorAll("#detail [data-basket-item]").length==='+ (i+1)+'&&document.querySelectorAll("#detail .basket-empty-slot").length==='+ (1-i)+'&&document.querySelector("#detail .wallet-meter").value==='+ (500-200*(i+1))+'&&document.querySelectorAll("#detail [data-just-added=true]").length===1&&document.documentElement.scrollWidth<=innerWidth'),true);
+    }
+    if(width===390||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"shop-basket-"+width+".png"),Buffer.from(shot.data,"base64"));}
+    await evaluate('document.querySelector("#detail [data-shop-action=finish]").click();document.querySelector("#detail [data-shop-action=swap]").click()');
+    assert.equal(await evaluate('shopGame.basket.length===0&&document.querySelectorAll("#detail .basket-empty-slot").length===2&&document.querySelector("#detail .wallet-meter").value===500&&!document.querySelector("#detail [data-just-added]")'),true);
+    await evaluate('back()');
+  }
+  await call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+  await evaluate('openCard("town-guide");document.querySelector("#detail [data-route-target]").click();document.querySelector("#detail [data-route-action=hide]").click();document.querySelector("#detail [data-route-action=pass]").click();document.querySelector("#detail [data-route-command=straight]").click()');
+  assert.equal(await evaluate('routeGame.p.y===3&&document.querySelector("#detail .route-robot").getAnimations().length===0'),true);
+  await evaluate('back()');
+  await call("Emulation.setEmulatedMedia",{features:[]});
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');
   assert.equal(await evaluate('document.querySelector("h1").textContent'), '星間通信局');
