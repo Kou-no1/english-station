@@ -816,6 +816,28 @@ try {
     assert.equal(await evaluate('!!document.querySelector("#detail [data-food-card=tomato]")&&!document.querySelector("#detail [data-food-card=tomato-whole]")'),true);
     await evaluate('back()');
   }
+  // Validate image decoding, layout and all picture IDs without relying on platform emoji.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child");openCard("school-picture")');
+    await until('document.querySelectorAll("#detail .solo-options .picture-art img").length===4&&[...document.querySelectorAll("#detail .solo-options .picture-art img")].every(i=>i.complete&&i.naturalWidth===128)');
+    assert.equal(await evaluate('[...document.querySelectorAll("#detail .solo-options .picture-art")].every(i=>i.getBoundingClientRect().width>=80)&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('back();openCard("animal-clues")');
+    await until('document.querySelectorAll("#detail .solo-options .picture-art img").length===4&&[...document.querySelectorAll("#detail .solo-options .picture-art img")].every(i=>i.complete&&i.naturalWidth===128)');
+    assert.equal(await evaluate('!!document.querySelector("#detail [data-picture-card=\\"animal:giraffe\\"]")&&document.documentElement.scrollWidth<=innerWidth'),true);
+    await evaluate('back();openCard("animal-bingo")');
+    await until('document.querySelectorAll("#detail .bingo-grid .picture-art img").length===9&&[...document.querySelectorAll("#detail .bingo-grid .picture-art img")].every(i=>i.complete&&i.naturalWidth===128)');
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll("#detail .bingo-grid .picture-art")].every(i=>i.getBoundingClientRect().width>=50)'),true);
+    await evaluate('back();openCard("vehicle-memory")');
+    assert.equal(await evaluate('!document.querySelector("#detail .memory-grid [data-picture-card]")'),true);
+    await evaluate('document.querySelector("#detail [data-memory-kind=picture]").click()');
+    await until('document.querySelector("#detail .memory-grid .picture-art img")?.naturalWidth===128');
+    assert.equal(await evaluate('document.querySelectorAll("#detail .memory-grid [data-picture-card]").length===1&&document.documentElement.scrollWidth<=innerWidth'),true);
+    if(width===390||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"picture-card-"+width+".png"),Buffer.from(shot.data,"base64"));}
+    await evaluate('back()');
+  }
+  // Decode all 42 SVG images; fail on invalid XML or any missing drawing.
+  assert.equal(await evaluate('(async()=>{const ids=Object.entries(PICTURE_CARD_GROUPS).flatMap(([g,v])=>Object.keys(v).map(k=>g+":"+k));const ok=await Promise.all(ids.map(async id=>{const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(pictureCardSource(id));try{await img.decode();return img.naturalWidth===128&&img.naturalHeight===128;}catch{return false;}}));return ids.length===42&&ok.every(Boolean);})()'),true);
   await call('Page.navigate',{url:siteUrl});
   await until('document.readyState==="complete" && typeof ui!=="undefined"');
   assert.equal(await evaluate('document.querySelector("h1").textContent'), '星間通信局');

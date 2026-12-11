@@ -1297,3 +1297,20 @@ test('standalone food illustrations cover every original ingredient and whole pr
  assert.match(html,/illustrated-food img/);
  assert.match(html,/pizzaToppings\(model\)/);
 });
+
+
+test('school, animal and vehicle drawings cover 42 distinct semantic IDs, all 48 game items and no external resources',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.keys(SCHOOL_CARD_DRAWINGS).length'),12);
+ assert.equal(run('Object.keys(ANIMAL_CARD_DRAWINGS).length'),18);
+ assert.equal(run('Object.keys(VEHICLE_CARD_DRAWINGS).length'),12);
+ assert.equal(run('new Set(Object.values(PICTURE_CARD_GROUPS).flatMap(g=>Object.values(g))).size'),42);
+ assert.equal(run('[SOLO_GAMES["school-picture"],SOLO_GAMES["animal-clues"],MINI_GAMES["animal-bingo"],MINI_GAMES["vehicle-memory"]].flatMap(s=>s.items).length'),48);
+ assert.equal(run('[SOLO_GAMES["school-picture"],SOLO_GAMES["animal-clues"],MINI_GAMES["animal-bingo"],MINI_GAMES["vehicle-memory"]].every(s=>s.items.every(o=>o.visual.kind==="picture-card"&&pictureCardSource(o.visual.value).includes("128 128")))'),true);
+ assert.equal(run('Object.values(PICTURE_CARD_GROUPS).every(g=>Object.values(g).every(v=>!v.includes("<script")&&!v.includes("<image")&&!v.includes("http")))'),true);
+ assert.equal(run('pictureCardSource("animal:missing")===""&&pictureCardSource("animal:panda:extra")===""&&pictureCardSource("constructor:constructor")===""'),true);
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/function pictureCardArt\(id\)/);
+ assert.match(html,/v\.kind==="picture-card"/);
+});

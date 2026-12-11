@@ -4403,8 +4403,8 @@ const SOLO_GAMES={
         "en": "pencil",
         "ja": "えんぴつ",
         "visual": {
-          "kind": "symbol",
-          "value": "✏️"
+          "kind": "picture-card",
+          "value": "school:pencil"
         }
       },
       {
@@ -4412,8 +4412,8 @@ const SOLO_GAMES={
         "en": "ruler",
         "ja": "ものさし",
         "visual": {
-          "kind": "symbol",
-          "value": "📏"
+          "kind": "picture-card",
+          "value": "school:ruler"
         }
       },
       {
@@ -4421,8 +4421,8 @@ const SOLO_GAMES={
         "en": "notebook",
         "ja": "ノート",
         "visual": {
-          "kind": "symbol",
-          "value": "📓"
+          "kind": "picture-card",
+          "value": "school:notebook"
         }
       },
       {
@@ -4430,8 +4430,8 @@ const SOLO_GAMES={
         "en": "book",
         "ja": "本",
         "visual": {
-          "kind": "symbol",
-          "value": "📕"
+          "kind": "picture-card",
+          "value": "school:book"
         }
       },
       {
@@ -4439,8 +4439,8 @@ const SOLO_GAMES={
         "en": "school bag",
         "ja": "ランドセル・かばん",
         "visual": {
-          "kind": "symbol",
-          "value": "🎒"
+          "kind": "picture-card",
+          "value": "school:bag"
         }
       },
       {
@@ -4448,8 +4448,8 @@ const SOLO_GAMES={
         "en": "scissors",
         "ja": "はさみ",
         "visual": {
-          "kind": "symbol",
-          "value": "✂️"
+          "kind": "picture-card",
+          "value": "school:scissors"
         }
       },
       {
@@ -4457,8 +4457,8 @@ const SOLO_GAMES={
         "en": "umbrella",
         "ja": "かさ",
         "visual": {
-          "kind": "symbol",
-          "value": "☂️"
+          "kind": "picture-card",
+          "value": "school:umbrella"
         }
       },
       {
@@ -4466,8 +4466,8 @@ const SOLO_GAMES={
         "en": "clock",
         "ja": "時計",
         "visual": {
-          "kind": "symbol",
-          "value": "🕒"
+          "kind": "picture-card",
+          "value": "school:clock"
         }
       },
       {
@@ -4475,8 +4475,8 @@ const SOLO_GAMES={
         "en": "key",
         "ja": "かぎ",
         "visual": {
-          "kind": "symbol",
-          "value": "🔑"
+          "kind": "picture-card",
+          "value": "school:key"
         }
       },
       {
@@ -4484,8 +4484,8 @@ const SOLO_GAMES={
         "en": "hat",
         "ja": "ぼうし",
         "visual": {
-          "kind": "symbol",
-          "value": "🧢"
+          "kind": "picture-card",
+          "value": "school:hat"
         }
       },
       {
@@ -4493,8 +4493,8 @@ const SOLO_GAMES={
         "en": "shoes",
         "ja": "くつ",
         "visual": {
-          "kind": "symbol",
-          "value": "👟"
+          "kind": "picture-card",
+          "value": "school:shoes"
         }
       },
       {
@@ -4502,8 +4502,8 @@ const SOLO_GAMES={
         "en": "glasses",
         "ja": "めがね",
         "visual": {
-          "kind": "symbol",
-          "value": "👓"
+          "kind": "picture-card",
+          "value": "school:glasses"
         }
       }
     ]
@@ -4907,8 +4907,8 @@ const SOLO_GAMES={
           "penguin"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🦒"
+          "kind": "picture-card",
+          "value": "animal:giraffe"
         }
       },
       {
@@ -4923,8 +4923,8 @@ const SOLO_GAMES={
           "turtle"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🐘"
+          "kind": "picture-card",
+          "value": "animal:elephant"
         }
       },
       {
@@ -4939,8 +4939,8 @@ const SOLO_GAMES={
           "lion"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🦓"
+          "kind": "picture-card",
+          "value": "animal:zebra"
         }
       },
       {
@@ -4955,8 +4955,8 @@ const SOLO_GAMES={
           "elephant"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🐧"
+          "kind": "picture-card",
+          "value": "animal:penguin"
         }
       },
       {
@@ -4971,8 +4971,8 @@ const SOLO_GAMES={
           "giraffe"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🦘"
+          "kind": "picture-card",
+          "value": "animal:kangaroo"
         }
       },
       {
@@ -4987,8 +4987,8 @@ const SOLO_GAMES={
           "crocodile"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🦁"
+          "kind": "picture-card",
+          "value": "animal:lion"
         }
       },
       {
@@ -5003,8 +5003,8 @@ const SOLO_GAMES={
           "penguin"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🐇"
+          "kind": "picture-card",
+          "value": "animal:rabbit"
         }
       },
       {
@@ -5019,8 +5019,8 @@ const SOLO_GAMES={
           "turtle"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🐼"
+          "kind": "picture-card",
+          "value": "animal:panda"
         }
       },
       {
@@ -5035,8 +5035,8 @@ const SOLO_GAMES={
           "turtle"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🐊"
+          "kind": "picture-card",
+          "value": "animal:crocodile"
         }
       },
       {
@@ -5051,8 +5051,8 @@ const SOLO_GAMES={
           "butterfly"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🦉"
+          "kind": "picture-card",
+          "value": "animal:owl"
         }
       },
       {
@@ -5067,8 +5067,8 @@ const SOLO_GAMES={
           "turtle"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🦋"
+          "kind": "picture-card",
+          "value": "animal:butterfly"
         }
       },
       {
@@ -5083,8 +5083,8 @@ const SOLO_GAMES={
           "butterfly"
         ],
         "visual": {
-          "kind": "symbol",
-          "value": "🐢"
+          "kind": "picture-card",
+          "value": "animal:turtle"
         }
       }
     ]
@@ -5412,8 +5412,8 @@ const MINI_GAMES={
         "en": "dog",
         "ja": "いぬ",
         "visual": {
-          "kind": "symbol",
-          "value": "🐕"
+          "kind": "picture-card",
+          "value": "animal:dog"
         }
       },
       {
@@ -5421,8 +5421,8 @@ const MINI_GAMES={
         "en": "cat",
         "ja": "ねこ",
         "visual": {
-          "kind": "symbol",
-          "value": "🐈"
+          "kind": "picture-card",
+          "value": "animal:cat"
         }
       },
       {
@@ -5430,8 +5430,8 @@ const MINI_GAMES={
         "en": "rabbit",
         "ja": "うさぎ",
         "visual": {
-          "kind": "symbol",
-          "value": "🐇"
+          "kind": "picture-card",
+          "value": "animal:rabbit"
         }
       },
       {
@@ -5439,8 +5439,8 @@ const MINI_GAMES={
         "en": "elephant",
         "ja": "ぞう",
         "visual": {
-          "kind": "symbol",
-          "value": "🐘"
+          "kind": "picture-card",
+          "value": "animal:elephant"
         }
       },
       {
@@ -5448,8 +5448,8 @@ const MINI_GAMES={
         "en": "lion",
         "ja": "ライオン",
         "visual": {
-          "kind": "symbol",
-          "value": "🦁"
+          "kind": "picture-card",
+          "value": "animal:lion"
         }
       },
       {
@@ -5457,8 +5457,8 @@ const MINI_GAMES={
         "en": "tiger",
         "ja": "とら",
         "visual": {
-          "kind": "symbol",
-          "value": "🐅"
+          "kind": "picture-card",
+          "value": "animal:tiger"
         }
       },
       {
@@ -5466,8 +5466,8 @@ const MINI_GAMES={
         "en": "panda",
         "ja": "パンダ",
         "visual": {
-          "kind": "symbol",
-          "value": "🐼"
+          "kind": "picture-card",
+          "value": "animal:panda"
         }
       },
       {
@@ -5475,8 +5475,8 @@ const MINI_GAMES={
         "en": "giraffe",
         "ja": "きりん",
         "visual": {
-          "kind": "symbol",
-          "value": "🦒"
+          "kind": "picture-card",
+          "value": "animal:giraffe"
         }
       },
       {
@@ -5484,8 +5484,8 @@ const MINI_GAMES={
         "en": "monkey",
         "ja": "さる",
         "visual": {
-          "kind": "symbol",
-          "value": "🐒"
+          "kind": "picture-card",
+          "value": "animal:monkey"
         }
       },
       {
@@ -5493,8 +5493,8 @@ const MINI_GAMES={
         "en": "penguin",
         "ja": "ペンギン",
         "visual": {
-          "kind": "symbol",
-          "value": "🐧"
+          "kind": "picture-card",
+          "value": "animal:penguin"
         }
       },
       {
@@ -5502,8 +5502,8 @@ const MINI_GAMES={
         "en": "bear",
         "ja": "くま",
         "visual": {
-          "kind": "symbol",
-          "value": "🐻"
+          "kind": "picture-card",
+          "value": "animal:bear"
         }
       },
       {
@@ -5511,8 +5511,8 @@ const MINI_GAMES={
         "en": "koala",
         "ja": "コアラ",
         "visual": {
-          "kind": "symbol",
-          "value": "🐨"
+          "kind": "picture-card",
+          "value": "animal:koala"
         }
       }
     ]
@@ -5525,8 +5525,8 @@ const MINI_GAMES={
         "en": "car",
         "ja": "くるま",
         "visual": {
-          "kind": "symbol",
-          "value": "🚗"
+          "kind": "picture-card",
+          "value": "vehicle:car"
         }
       },
       {
@@ -5534,8 +5534,8 @@ const MINI_GAMES={
         "en": "bus",
         "ja": "バス",
         "visual": {
-          "kind": "symbol",
-          "value": "🚌"
+          "kind": "picture-card",
+          "value": "vehicle:bus"
         }
       },
       {
@@ -5543,8 +5543,8 @@ const MINI_GAMES={
         "en": "train",
         "ja": "電車",
         "visual": {
-          "kind": "symbol",
-          "value": "🚆"
+          "kind": "picture-card",
+          "value": "vehicle:train"
         }
       },
       {
@@ -5552,8 +5552,8 @@ const MINI_GAMES={
         "en": "airplane",
         "ja": "飛行機",
         "visual": {
-          "kind": "symbol",
-          "value": "✈️"
+          "kind": "picture-card",
+          "value": "vehicle:airplane"
         }
       },
       {
@@ -5561,8 +5561,8 @@ const MINI_GAMES={
         "en": "ship",
         "ja": "船",
         "visual": {
-          "kind": "symbol",
-          "value": "🚢"
+          "kind": "picture-card",
+          "value": "vehicle:ship"
         }
       },
       {
@@ -5570,8 +5570,8 @@ const MINI_GAMES={
         "en": "bicycle",
         "ja": "自転車",
         "visual": {
-          "kind": "symbol",
-          "value": "🚲"
+          "kind": "picture-card",
+          "value": "vehicle:bicycle"
         }
       },
       {
@@ -5579,8 +5579,8 @@ const MINI_GAMES={
         "en": "truck",
         "ja": "トラック",
         "visual": {
-          "kind": "symbol",
-          "value": "🚚"
+          "kind": "picture-card",
+          "value": "vehicle:truck"
         }
       },
       {
@@ -5588,8 +5588,8 @@ const MINI_GAMES={
         "en": "taxi",
         "ja": "タクシー",
         "visual": {
-          "kind": "symbol",
-          "value": "🚕"
+          "kind": "picture-card",
+          "value": "vehicle:taxi"
         }
       },
       {
@@ -5597,8 +5597,8 @@ const MINI_GAMES={
         "en": "helicopter",
         "ja": "ヘリコプター",
         "visual": {
-          "kind": "symbol",
-          "value": "🚁"
+          "kind": "picture-card",
+          "value": "vehicle:helicopter"
         }
       },
       {
@@ -5606,8 +5606,8 @@ const MINI_GAMES={
         "en": "rocket",
         "ja": "ロケット",
         "visual": {
-          "kind": "symbol",
-          "value": "🚀"
+          "kind": "picture-card",
+          "value": "vehicle:rocket"
         }
       },
       {
@@ -5615,8 +5615,8 @@ const MINI_GAMES={
         "en": "motorcycle",
         "ja": "バイク",
         "visual": {
-          "kind": "symbol",
-          "value": "🏍️"
+          "kind": "picture-card",
+          "value": "vehicle:motorcycle"
         }
       },
       {
@@ -5624,8 +5624,8 @@ const MINI_GAMES={
         "en": "ambulance",
         "ja": "救急車",
         "visual": {
-          "kind": "symbol",
-          "value": "🚑"
+          "kind": "picture-card",
+          "value": "vehicle:ambulance"
         }
       }
     ]
@@ -5733,4 +5733,83 @@ const FOOD_CARD_GRADIENTS='<defs><linearGradient id="red" x1="0" y1="0" x2=".8" 
 function foodCardSource(id){
  if(!Object.hasOwn(FOOD_CARD_DRAWINGS,id))return "";
  return '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">'+FOOD_CARD_GRADIENTS+'<ellipse cx="64" cy="116" rx="43" ry="6" fill="#243a50" opacity=".12"/>'+FOOD_CARD_DRAWINGS[id]+'</svg>';
+}
+
+// A18: consistent, self-contained educational pictograms (original authored SVG).
+// Each drawing uses a stable, language-independent semantic id.
+function picCircle(x,y,r,fill,stroke="#334f60",w=2.2){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';}
+function picEllipse(x,y,rx,ry,fill,stroke="#334f60",w=2.2){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';}
+function picRect(x,y,w,h,r,fill,stroke="#334f60",sw=2.2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';}
+function picPath(path,fill,stroke="#334f60",w=2.2){return '<path d="'+path+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';}
+function picLine(path,stroke="#334f60",w=2.4){return picPath(path,"none",stroke,w);}
+function picEye(x,y,r=3.2){return picCircle(x,y,r,"#263c48","none",0)+picCircle(x-.8,y-.9,.8,"#fff","none",0);}
+function picWheel(x,y,r=12){return picCircle(x,y,r,"#314756","#263d48")+picCircle(x,y,r*.43,"#dbe9eb","#8195a0",1.6);}
+const SCHOOL_CARD_DRAWINGS=Object.freeze({
+ pencil:'<g transform="rotate(39 64 64)">'+picRect(52,15,24,84,3,"#f3c75a","#a97b38")+picRect(52,13,24,16,4,"#ee9695","#a66b67")+picRect(52,28,24,10,1,"#b9cdd6","#8098a5")+picPath("M52 99L64 119 76 99Z","#efd4a5","#9d815b")+picPath("M59 111L64 119 69 111Z","#3b4852","#3b4852")+picLine("M59 39V96","#ffeca5",3)+picLine("M70 39V96","#c59540",2)+'</g>',
+ ruler:'<g transform="rotate(-37 64 64)">'+picRect(17,49,94,30,4,"#f5d58a","#ae8947")+Array.from({length:13},(_,i)=>picLine("M"+(23+i*6.8)+" 50V"+(i%3===0?65:59),"#775d3d",1.8)).join("")+picCircle(102,70,3,"#fff4cf","#ae8947",1.3)+'</g>',
+ notebook:picRect(26,16,79,100,7,"#82a9c8","#466e91")+picRect(33,21,64,89,4,"#e5f0f5","#648ba5",1.6)+picRect(37,30,54,70,4,"#92b7d1","#6c99b6",1.3)+picRect(48,43,32,22,2,"#fff5dd","#b4a582",1.3)+picLine("M54 51H74M54 57H70","#8493a3",1.5)+Array.from({length:8},(_,i)=>picLine("M22 "+(27+i*11)+"H34","#42677e",4)).join(""),
+ book:picPath("M19 34Q44 20 64 36 84 20 109 34V104Q86 94 64 110 42 94 19 104Z","#b54f52","#873e42")+picPath("M24 29Q45 21 64 36V103Q42 89 24 98Z","#fff8e6","#b6a48d")+picPath("M104 29Q83 21 64 36V103Q85 89 104 98Z","#fff8e6","#b6a48d")+picLine("M64 36V103","#8f8170",2.4)+picLine("M32 48Q46 46 55 53M32 61Q46 59 55 66M73 53Q88 46 96 48M73 66Q88 59 96 61","#ab9d89",2),
+ bag:picPath("M49 30V24Q49 12 64 12 79 12 79 24V30","#d7e8f2","#477191",4)+picPath("M32 42Q24 30 20 42V100Q20 113 33 111M96 42Q104 30 108 42V100Q108 113 95 111","none","#42637d",6)+picRect(28,27,72,87,21,"#76a6c9","#375f81")+picPath("M30 50Q64 64 98 50V72Q64 80 30 72Z","#5790b8","#375f81",1.8)+picRect(40,77,48,27,8,"#a9cadc","#4f7b9a")+picLine("M44 83H83","#3d6685",2.8)+picRect(59,61,10,12,2,"#e7c77a","#977c43",1.5),
+ scissors:picPath("M58 71L30 20Q26 13 30 13 42 17 66 55L101 14Q110 8 106 20L74 74Z","#c8d9df","#6d8794")+picPath("M70 61L104 93M58 61L25 93","none","#6e8592",7)+picCircle(64,64,7,"#f6e1a0","#9e8548")+picCircle(27,96,19,"#cf6b6c","#963e49")+picCircle(27,96,10,"#fff","#963e49",1.6)+picCircle(101,96,19,"#cf6b6c","#963e49")+picCircle(101,96,10,"#fff","#963e49",1.6),
+ umbrella:picLine("M64 57V101Q64 115 77 115 88 115 88 103","#456a86",5)+picPath("M10 61Q13 15 64 14 115 15 118 61Q104 48 90 61 77 48 64 61 51 48 38 61 24 48 10 61Z","#edc86f","#a77b37")+picLine("M64 14Q43 25 38 60M64 14Q84 25 90 60","#b48c47",2.4)+picLine("M64 14V7","#456a86",4),
+ clock:picCircle(64,64,50,"#e2edf3","#52728b",3)+picCircle(64,64,43,"#fff","#9ab5c6",1.8)+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return picLine("M"+(64+34*Math.sin(a)).toFixed(1)+" "+(64-34*Math.cos(a)).toFixed(1)+"L"+(64+39*Math.sin(a)).toFixed(1)+" "+(64-39*Math.cos(a)).toFixed(1),"#526a7e",i%3===0?3:1.5);}).join("")+picLine("M64 64V34","#5b839b",4)+picLine("M64 64H85","#334f60",6)+picCircle(64,64,4,"#334f60","none",0),
+ key:'<g transform="rotate(-35 64 64)">'+picPath("M54 49H74V102H66V111H53V101H47V49Z","#e5c16b","#aa843f")+picCircle(60,32,23,"#edcf81","#aa843f",2.8)+picCircle(60,32,10,"#fff","#aa843f",2)+picLine("M61 55V94","#fff3ba",3)+'</g>',
+ hat:picPath("M18 77Q18 25 63 23 97 24 104 67L99 79Z","#77a1c9","#3f6c95")+picPath("M53 79Q79 67 104 67 123 74 119 88 99 96 69 94 56 91 53 79Z","#5688b8","#3f6c95")+picLine("M63 24Q49 47 53 78M63 24Q80 46 82 73","#426e96",2.4)+picCircle(63,24,4,"#466f98","#375777",1.5),
+ shoes:'<g transform="translate(0 -15) scale(.95)">'+picPath("M24 58L31 29Q35 22 45 32L62 59Q76 66 107 67 122 67 123 84L118 92H19Q7 87 11 76Z","#7ba6c8","#3f6e92")+picPath("M13 83Q42 89 122 82V96Q70 107 15 100Z","#f6f4e8","#879dab")+picLine("M42 46L57 43M48 55L64 52M54 64L70 61","#fff",4)+'</g><g transform="translate(14 47) scale(.8)">'+picPath("M24 58L31 29Q35 22 45 32L62 59Q76 66 107 67 122 67 123 84L118 92H19Q7 87 11 76Z","#8fb8d5","#3f6e92")+picPath("M13 83Q42 89 122 82V96Q70 107 15 100Z","#f6f4e8","#879dab")+picLine("M42 46L57 43M48 55L64 52M54 64L70 61","#fff",4)+'</g>',
+ glasses:picLine("M12 49L6 38M116 49L122 38M53 59Q64 50 75 59","#35536b",5)+picRect(9,48,46,36,13,"#dcecf4","#35536b",4)+picRect(73,48,46,36,13,"#dcecf4","#35536b",4)+picLine("M18 57L33 52M82 57L97 52","#fff",3)
+});
+function vehicleBody(fill="#77a8cd",taxi=false,ambulance=false){
+ return picPath("M10 77L15 62 33 55 48 32Q51 29 60 29H86Q92 30 99 39L111 58 119 65V91H9Z",fill,"#45667b",2.7)+picPath("M41 55L54 37H66V55ZM72 37H86L99 55H72Z","#d9eef3","#628ca1",1.8)+picLine("M69 57V84M13 76H117","#547891",2)+picRect(11,66,12,9,3,"#fff0b5","#a48d63",1.2)+picRect(108,66,10,9,2,"#e88b7f","#a46a62",1.2)+picWheel(33,92)+picWheel(94,92)+(taxi?picRect(57,19,24,12,3,"#fff2c5","#a88d4e")+picPath("M27 75H101V83H27Z","#46596a","#46596a",1):"")+(ambulance?picPath("M56 60H64V69H73V77H64V86H56V77H47V69H56Z","#cb6261","none",0)+picRect(58,19,25,12,4,"#b9dbed","#5186a9",2):"");
+}
+function cycleBody(motor=false){
+ return picWheel(28,85,23)+picWheel(99,85,23)+picLine("M28 85L54 45 76 85 28 85 54 45 91 53 99 85M76 85L91 53 84 32H99","#477c9d",4.5)+picLine("M54 45L47 32M39 32H61","#3d5669",4.5)+picCircle(76,85,6,"#dbe7e9","#637985",1.7)+picLine("M76 85L69 94H61","#425b6e",3)+(motor?picPath("M43 51Q62 40 82 54L76 69H46Z","#d77b66","#925342")+picRect(43,66,26,16,4,"#a4b2bb","#607684")+picPath("M38 38H66L72 47H42Z","#354c5d","#354c5d")+picPath("M88 30H105V42H89Z","#f5e6b4","#a18b55"):"");
+}
+const VEHICLE_CARD_DRAWINGS=Object.freeze({
+ car:vehicleBody("#72a5cc"),
+ taxi:vehicleBody("#edc45d",true),
+ ambulance:picRect(14,31,100,62,10,"#fff8ef","#708696",2.5)+picPath("M79 38H104L113 60H79Z","#c6e1ed","#7195a6")+picRect(24,42,40,38,3,"#e5edf0","#a1b8c2",1.4)+picPath("M39 48H49V56H57V66H49V74H39V66H31V56H39Z","#c95d5b","none",0)+picRect(47,21,26,11,4,"#e88980","#ac5553",2)+picLine("M15 84H113","#cf6867",4)+picWheel(35,95)+picWheel(95,95),
+ bus:picRect(9,27,110,66,10,"#edc86f","#99793b",2.5)+Array.from({length:4},(_,i)=>picRect(17+i*21,36,16,25,3,"#d5eaf1","#6f9aae",1.6)).join("")+picRect(101,37,11,44,2,"#cfe5ed","#6f9aae",1.6)+picLine("M10 71H100","#b38d42",3)+picWheel(33,94)+picWheel(95,94),
+ train:picRect(13,29,102,64,13,"#80b1a8","#427d75",2.5)+picRect(23,37,30,26,3,"#dcecf1","#729ca4",1.6)+picRect(59,37,21,26,3,"#dcecf1","#729ca4",1.6)+picRect(86,37,20,40,3,"#dcecf1","#729ca4",1.6)+picLine("M15 69H84","#e9d89a",5)+picWheel(35,93,10)+picWheel(92,93,10)+picLine("M12 108H116M22 113L28 108M48 113L54 108M74 113L80 108M100 113L106 108","#7c8d91",2.5),
+ airplane:picPath("M14 61Q20 54 30 54H51L39 24Q36 18 43 18L51 20 75 54H103Q116 54 120 63 116 70 103 70H75L51 104 43 108Q36 108 39 102L51 70H30Q21 70 14 66L7 76 3 73 10 63 3 53 7 50Z","#e4eff4","#557e99",2.5)+picPath("M51 54L39 24 47 21 73 54Z","#8cb5d2","#557e99",1.8)+picPath("M51 70L39 102 47 105 73 70Z","#8cb5d2","#557e99",1.8)+picRect(93,59,16,6,3,"#4f7897","#4f7897",1)+picLine("M26 63H83","#6c9cbf",2.5),
+ ship:picPath("M9 80H118L103 103H29Z","#426f95","#35546d",2.5)+picPath("M27 80V52H102V80Z","#f1ece1","#84909a")+picRect(40,33,45,20,3,"#edf1e9","#84909a")+picRect(61,18,18,15,2,"#c96b63","#95514b")+Array.from({length:5},(_,i)=>picRect(32+i*14,59,9,10,2,"#82aabe","#60889e",1.4)).join("")+picLine("M13 111Q23 106 33 111T53 111T73 111T93 111T113 111","#77afcf",3),
+ bicycle:cycleBody(false),
+ motorcycle:cycleBody(true),
+ truck:picRect(8,27,66,62,5,"#94b6ca","#597c91",2.5)+picPath("M75 50H97L117 66V91H75Z","#df906e","#97634d")+picPath("M83 55H95L108 67H83Z","#d9eef1","#7396a6",1.6)+picLine("M9 76H74","#7292a7",2)+picWheel(32,94)+picWheel(97,94),
+ helicopter:picPath("M14 66Q16 44 43 42 75 37 89 59L112 50 120 43 124 48 116 69 88 75Q65 92 37 84 15 83 14 66Z","#8ab7bf","#4b7988",2.5)+picPath("M20 65Q23 48 44 48L45 72H22Z","#d5edf1","#6a9aa6")+picLine("M60 42V24M14 24H106M118 41V61M108 51H128","#3d6178",4)+picLine("M37 86L30 100H94L87 84M20 102H103","#486b7e",4),
+ rocket:picPath("M64 9Q88 27 89 57L83 93H45L39 57Q40 27 64 9Z","#e9edf1","#688594",2.5)+picPath("M64 9Q81 20 85 36H43Q47 20 64 9Z","#dc7e6c","#a7554b")+picCircle(64,53,14,"#82b6d5","#5c849b",2.5)+picCircle(64,53,8,"#d7f0fa","#7097ac",1.3)+picPath("M42 67L25 96H45L49 83M86 67L103 96H83L79 83","#d57768","#a45e54")+picRect(48,92,32,9,2,"#657c8c","#4b6373")+picPath("M53 103L64 122 75 103Z","#ec9f4d","#d18036",1.5)+picPath("M59 103L64 115 69 103Z","#fff0a2","none",0)
+});
+function animalHead(cx,cy,rx,ry,fill){return picEllipse(cx,cy,rx,ry,fill,"#765c4e",2.2);}
+function furryFace(fill,ear="#ce9b80",muzzle="#fff1db",round=false){
+ return picCircle(36,35,round?14:12,fill,"#765c4e")+picCircle(92,35,round?14:12,fill,"#765c4e")+picCircle(36,35,7,ear,"none",0)+picCircle(92,35,7,ear,"none",0)+animalHead(64,60,39,36,fill)+picEllipse(64,74,20,15,muzzle,"none",0)+picEye(49,56)+picEye(79,56)+picPath("M59 68Q64 64 69 68L64 74Z","#55483f","none",0)+picLine("M64 74Q61 80 56 79M64 74Q67 80 72 79","#765c4e",1.8);
+}
+function catFace(tiger=false){
+ const fur=tiger?"#e7a54d":"#b8c3c8",inner=tiger?"#f3bc9c":"#e7acaf";
+ return picPath("M29 51L24 14 53 36M99 51L104 14 75 36",fur,"#715f54",2.4)+picPath("M33 35L30 24 44 38M95 35L98 24 84 38",inner,"none",0)+animalHead(64,65,42,36,fur)+picEllipse(64,80,22,15,"#fff3df","none",0)+picEye(47,59)+picEye(81,59)+picPath("M58 75Q64 71 70 75L64 80Z","#a66c69","none",0)+picLine("M64 80V85M64 85Q58 90 53 85M64 85Q70 90 75 85","#765c4e",1.7)+picLine("M20 69L44 73M18 80L44 79M108 69L84 73M110 80L84 79","#6e6b66",1.7)+(tiger?picLine("M50 35L55 49M64 31V48M78 35L73 49M25 57L36 64M103 57L92 64M27 88L39 82M101 88L89 82","#5c4a3c",5):"");
+}
+const ANIMAL_CARD_DRAWINGS=Object.freeze({
+ dog:picEllipse(64,86,30,29,"#c49a70","#876344")+picEllipse(37,51,15,32,"#9b7555","#79593f")+picEllipse(91,51,15,32,"#9b7555","#79593f")+animalHead(64,50,34,30,"#d8b38a")+picEllipse(64,63,21,14,"#f8e7cd","none",0)+picEye(51,47)+picEye(77,47)+picEllipse(64,58,7,5,"#39454a","none",0)+picLine("M64 63V68","#6b5142",2)+picEllipse(50,112,12,5,"#b88d68","#876344",1.5)+picEllipse(78,112,12,5,"#b88d68","#876344",1.5),
+ cat:catFace(false),
+ tiger:catFace(true),
+ rabbit:picEllipse(49,34,11,27,"#c7b5ab","#927b6e")+picEllipse(79,34,11,27,"#c7b5ab","#927b6e")+picEllipse(49,32,5,19,"#eab8b1","none",0)+picEllipse(79,32,5,19,"#eab8b1","none",0)+picEllipse(64,91,27,24,"#c7b5ab","#927b6e")+picCircle(88,102,10,"#f3e9da","#b6a390")+animalHead(64,64,32,27,"#d5c6ba")+picEllipse(64,76,17,12,"#fff2e5","none",0)+picEye(51,61)+picEye(77,61)+picPath("M59 72Q64 69 69 72L64 78Z","#a97979","none",0),
+ elephant:picEllipse(61,78,37,28,"#97b1c6","#5d7e97")+picRect(35,89,16,23,5,"#97b1c6","#5d7e97")+picRect(71,89,16,23,5,"#97b1c6","#5d7e97")+picEllipse(35,48,23,27,"#91adbf","#5d7e97")+picEllipse(91,48,23,27,"#91adbf","#5d7e97")+picEllipse(35,49,14,20,"#c7c5cc","none",0)+picEllipse(91,49,14,20,"#c7c5cc","none",0)+picEllipse(64,55,29,30,"#a6becf","#5d7e97")+picPath("M52 65Q50 95 61 105 76 117 91 100L84 91Q75 103 68 96 65 90 69 65Z","#a6becf","#5d7e97",2.4)+picEye(49,53)+picEye(79,53)+picPath("M46 71L38 87 52 78M81 72L93 86 76 79","#fff1d4","#b9aa8c",1.6),
+ giraffe:picEllipse(50,83,29,19,"#e3b36a","#a17645")+picPath("M67 86L78 31 91 35 83 87Z","#e7bc76","#a17645")+picRect(29,89,11,27,3,"#e3b36a","#a17645")+picRect(58,89,11,27,3,"#e3b36a","#a17645")+picEllipse(93,29,19,14,"#edc989","#a17645")+picEllipse(105,34,11,8,"#edc989","#a17645")+picLine("M82 18L79 9M94 17L97 8","#a17645",4)+picCircle(79,8,4,"#936d49","#a17645",1)+picCircle(97,8,4,"#936d49","#a17645",1)+picEllipse(77,28,8,4,"#c69b61","#a17645",1.3)+picEye(99,26,2.8)+picLine("M24 79L14 92","#a17645",3)+picPath("M37 71L46 68 50 76 42 82ZM54 83L64 78 70 85 62 91ZM75 53L84 51 83 60 74 63ZM79 37L88 39 86 47 78 46Z","#a87347","none",0),
+ lion:picEllipse(64,88,28,26,"#d6aa60","#987342")+picPath("M64 13L76 20 89 17 96 30 108 34 110 50 119 62 110 75 109 90 95 96 88 110 73 105 64 113 54 105 39 110 32 96 19 89 18 74 9 62 18 49 20 34 32 30 39 17 52 20Z","#bc814a","#895737")+animalHead(64,60,34,34,"#ecc17f")+picEllipse(64,74,19,14,"#fff0ce","none",0)+picEye(50,54)+picEye(78,54)+picPath("M57 67Q64 63 71 67L64 75Z","#705240","none",0)+picLine("M64 75V81M64 81Q58 86 53 81M64 81Q70 86 75 81","#8a664c",1.8),
+ panda:picCircle(35,34,15,"#394a53","#283941")+picCircle(93,34,15,"#394a53","#283941")+picEllipse(64,89,33,25,"#f2eee6","#6e7d80")+picEllipse(39,94,12,21,"#394a53","#283941")+picEllipse(89,94,12,21,"#394a53","#283941")+picEllipse(64,57,41,33,"#fff9ee","#849498")+picEllipse(47,56,11,15,"#3b4c55","none",0)+picEllipse(81,56,11,15,"#3b4c55","none",0)+picCircle(47,55,3,"#f4f3eb","none",0)+picCircle(81,55,3,"#f4f3eb","none",0)+picEllipse(64,73,7,5,"#394a53","none",0)+picLine("M64 78Q60 84 55 81M64 78Q68 84 73 81","#4f5b5e",1.8),
+ penguin:picPath("M42 58Q23 70 21 89L31 96 47 77M86 58Q105 70 107 89L97 96 81 77","#394f5b","#314651")+picEllipse(64,72,34,43,"#3c5261","#314651")+picEllipse(64,80,24,32,"#faf5e9","none",0)+picEllipse(64,40,30,29,"#3c5261","#314651")+picEllipse(51,44,14,18,"#faf5e9","none",0)+picEllipse(77,44,14,18,"#faf5e9","none",0)+picEye(51,40)+picEye(77,40)+picPath("M54 54L64 64 74 54Z","#e9b457","#b48336",1.6)+picEllipse(49,114,13,5,"#e9b457","#b48336",1.6)+picEllipse(79,114,13,5,"#e9b457","#b48336",1.6),
+ monkey:picLine("M88 89Q123 76 115 108Q109 121 97 112","#a0785a",7)+picEllipse(64,89,28,26,"#a0785a","#76583f")+furryFace("#a0785a","#d6b295","#f2d9ba",true),
+ bear:picEllipse(64,92,34,25,"#ac8565","#78573e")+furryFace("#ac8565","#d2a887","#ecd2b5",true),
+ koala:picCircle(30,42,22,"#a5b7bd","#718b94")+picCircle(98,42,22,"#a5b7bd","#718b94")+picCircle(30,42,13,"#d9dddb","#a2b4b8",1.2)+picCircle(98,42,13,"#d9dddb","#a2b4b8",1.2)+picEllipse(64,85,28,30,"#a5b7bd","#718b94")+picEllipse(64,59,39,33,"#b1c1c4","#718b94")+picEllipse(64,63,10,14,"#425b64","none",0)+picEye(47,54)+picEye(81,54)+picLine("M57 82Q64 87 71 82","#667b82",1.8),
+ zebra:picEllipse(48,77,29,19,"#f3efe6","#78828a")+picPath("M63 80L75 36 91 41 83 84Z","#f3efe6","#78828a")+picPath("M74 39L66 21 79 25 91 37Z","#4d5c65","#4d5c65",1.6)+picEllipse(93,33,20,13,"#f3efe6","#78828a")+picEllipse(106,39,11,8,"#87959c","#78828a",1.7)+picPath("M80 23L79 11 90 19M95 21L101 11 103 25","#f3efe6","#78828a")+picRect(29,88,11,28,2,"#f3efe6","#78828a")+picRect(61,88,11,28,2,"#f3efe6","#78828a")+picLine("M23 74L12 91","#4d5c65",3)+picLine("M36 61L32 87M49 59L45 94M61 62L59 88M73 46L88 53M70 59L85 66M68 72L82 80M34 99H39M62 105H70M90 23L86 40M100 24L96 40","#41515a",4)+picEye(99,30,2.5),
+ kangaroo:picPath("M45 80Q30 97 6 104 35 110 62 90Z","#c19773","#896449")+picEllipse(67,74,26,35,"#c19773","#896449")+picPath("M77 54L89 31 103 40 86 72Z","#c19773","#896449")+picEllipse(99,32,18,12,"#d0aa86","#896449")+picEllipse(91,13,5,17,"#c19773","#896449")+picEllipse(101,12,5,17,"#c19773","#896449")+picPath("M71 65L55 80 67 84 84 70","#d0aa86","#896449")+picPath("M59 87L45 111H77L82 98 94 111H114L96 92Z","#c19773","#896449")+picPath("M50 69Q67 59 82 69L77 92Q66 100 55 91Z","#e6c4a0","#a9835f",1.8)+picEllipse(66,68,8,8,"#c19773","#896449",1.5)+picEye(102,30,2.6),
+ crocodile:picPath("M11 88Q14 65 41 60 58 35 77 48L111 47Q123 50 121 59L117 68 86 72 71 88Q46 103 20 94Z","#7ea46c","#4f7851",2.5)+picPath("M14 85Q38 74 47 77L73 91Q46 101 14 94Z","#c2cf99","#6d925d",1.7)+picPath("M42 61L46 48 56 57 61 41 72 48","#527e4f","#527e4f",1.5)+picPath("M42 85L27 109H48L58 88M76 83L68 106H88L91 77","#7ea46c","#4f7851")+picEye(80,53)+picLine("M86 66H119","#466b47",2)+picPath("M95 66L99 73 103 66 107 72 112 66","#fff5df","#889271",1.1),
+ owl:picEllipse(64,72,36,43,"#b39b79","#7f6c55")+picPath("M35 32L28 14 50 24M93 32L100 14 78 24","#b39b79","#7f6c55")+picEllipse(44,46,20,22,"#f3e2bf","#9a845f",1.6)+picEllipse(84,46,20,22,"#f3e2bf","#9a845f",1.6)+picCircle(44,46,10,"#e2b858","#9c7a40",1.5)+picCircle(84,46,10,"#e2b858","#9c7a40",1.5)+picEye(44,46,5)+picEye(84,46,5)+picPath("M57 59L64 71 71 59Z","#d6a85c","#927441",1.7)+picEllipse(64,86,22,24,"#dbc4a3","none",0)+picLine("M50 80L56 87 62 80M67 80L73 87 79 80M57 94L64 101 71 94","#9f876a",1.7)+picLine("M46 114H59M69 114H82","#ac8955",4),
+ butterfly:picPath("M60 61Q53 27 24 18 4 15 10 44 15 68 40 71 15 86 28 105 47 116 61 82Z","#da925b","#975f4b",2.3)+picPath("M68 61Q75 27 104 18 124 15 118 44 113 68 88 71 113 86 100 105 81 116 67 82Z","#da925b","#975f4b",2.3)+picPath("M53 62Q35 42 21 33M75 62Q93 42 107 33M53 82L35 95M75 82L93 95","#f9d59e","none",0)+picLine("M62 59L46 48M66 59L82 48M62 68L42 68M66 68L86 68M62 77L46 88M66 77L82 88","#654f48",2)+picEllipse(64,67,5,25,"#6a584c","#50463f",1.7)+picCircle(64,42,6,"#6a584c","#50463f",1.5)+picLine("M61 38L52 25M67 38L76 25","#6a584c",2),
+ turtle:picEllipse(55,69,44,33,"#a5b87a","#6f8551",2.5)+picEllipse(102,70,18,13,"#88a86d","#5c8155")+picEye(108,67,2.8)+picEllipse(30,94,11,16,"#88a86d","#5c8155")+picEllipse(78,94,11,16,"#88a86d","#5c8155")+picPath("M13 78L3 83 15 91Z","#88a86d","#5c8155")+picPath("M55 38L75 51 75 76 55 91 35 76 35 51Z","#7f9a5f","#5f7849",2)+picLine("M55 38V26M75 51L96 44M75 76L95 91M55 91V102M35 76L15 91M35 51L16 44","#657d4e",2)
+});
+const PICTURE_CARD_GROUPS=Object.freeze({school:SCHOOL_CARD_DRAWINGS,vehicle:VEHICLE_CARD_DRAWINGS,animal:ANIMAL_CARD_DRAWINGS});
+function pictureCardSource(id){
+ if(typeof id!=="string")return "";
+ const [group,key,...extra]=id.split(":");
+ if(extra.length||!Object.hasOwn(PICTURE_CARD_GROUPS,group)||!Object.hasOwn(PICTURE_CARD_GROUPS[group],key))return "";
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><ellipse cx="64" cy="118" rx="46" ry="5" fill="#243a50" opacity=".10"/>'+PICTURE_CARD_GROUPS[group][key]+'</svg>';
 }
