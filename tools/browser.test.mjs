@@ -596,7 +596,9 @@ try {
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
     await evaluate('document.querySelector("[data-play-type=solo]").click();document.querySelector("#cards [data-open=animal-bingo]").click()');
     assert.equal(await evaluate('document.querySelectorAll("#detail [data-bingo-cell]").length===9 && [...document.querySelectorAll("#detail [data-bingo-cell]")].every(b=>b.disabled&&b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48) && !document.querySelector("#detail .solo-word") && document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evaluate('document.querySelector("#detail .listen-flow-step[data-active=true]").textContent.includes("聞く")'),true);
     await evaluate('window.__oldGetVoices=speechSynthesis.getVoices;speechSynthesis.getVoices=()=>[];document.querySelector("#detail [data-mini-action=listen]").click();speechSynthesis.getVoices=window.__oldGetVoices');
+    assert.equal(await evaluate('document.querySelector("#detail .listen-flow-step[data-active=true]").textContent.includes("えらぶ")'),true);
     assert.equal(await evaluate('miniGame.audioFallback&&miniGame.hint&&!!document.querySelector("#detail .solo-word")'),true);
     await evaluate('document.querySelectorAll("#detail [data-bingo-cell]")[(miniGame.board.indexOf(bingoCurrent(MINI_GAMES[current.id],miniGame).id)+1)%9].click()');
     assert.equal(await evaluate('miniGame.marked.length===0 && !!document.querySelector("#detail .try-again")'),true);
@@ -609,6 +611,7 @@ try {
     await evaluate('document.querySelector("#detail [data-mini-action=repeat]").click()');
     assert.equal(await evaluate('miniGame.round===1 && miniGame.marked.length===0 && !miniGame.ready'),true);
     await evaluate('back();openCard("vehicle-memory")');
+    assert.equal(await evaluate('document.querySelectorAll("#detail .memory-board").length===2&&document.querySelectorAll("#detail .memory-pairs span").length===6&&getComputedStyle(document.querySelector("#detail .memory-area")).gridTemplateColumns.split(" ").length===(innerWidth>=700?2:1)'),true);
     assert.equal(await evaluate('document.querySelectorAll("#detail .memory-back").length===12 && !document.querySelector("#detail .word-face") && document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("#detail [data-memory-index]")].every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)'),true);
     await evaluate('document.querySelectorAll("#detail [data-memory-kind=word]")[0].click();document.querySelectorAll("#detail [data-memory-kind=picture]")[miniGame.pictures.findIndex(x=>x!==miniGame.words[0])].click()');
     assert.equal(await evaluate('miniGame.mismatch && miniGame.matched.length===0 && document.querySelectorAll("#detail .memory-front").length===2'),true);
@@ -616,7 +619,7 @@ try {
     assert.equal(await evaluate('!miniGame.mismatch && document.querySelectorAll("#detail .memory-back").length===12'),true);
     for(let i=0;i<6;i++){
       await evaluate('document.querySelectorAll("#detail [data-memory-kind=word]")['+i+'].click();document.querySelectorAll("#detail [data-memory-kind=picture]")[miniGame.pictures.indexOf(miniGame.words['+i+'])].click()');
-      assert.equal(await evaluate('miniGame.matched.length==='+ (i+1)+' && document.querySelectorAll("#detail .memory-matched").length==='+ (2*(i+1))),true);
+      assert.equal(await evaluate('miniGame.matched.length==='+ (i+1)+' && document.querySelectorAll("#detail .memory-matched").length==='+ (2*(i+1))+' && document.querySelectorAll("#detail .memory-pairs [data-matched=true]").length==='+ (i+1)),true);
     }
     assert.equal(await evaluate('miniGame.stage==="done" && document.documentElement.scrollWidth<=innerWidth'),true);
     if(width===320||width===768){const capture=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"memory-"+width+".png"),Buffer.from(capture.data,"base64"));}
