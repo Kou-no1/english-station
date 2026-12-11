@@ -914,9 +914,9 @@ try {
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("child");document.getElementById("studio-entry").click()');
     assert.equal(await evaluate('pizzaStudio!==null&&current===null&&document.querySelectorAll("#detail [data-studio-slot]").length===9&&document.querySelectorAll("#detail [data-studio-topping]").length===6&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector("[data-studio-action=finish]").disabled'),true);
-    await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value=basil-sauce]").click();document.querySelector("[data-studio-value=tomato]").click();document.querySelector("[data-studio-slot=0]").click();document.querySelector("[data-studio-slot=1]").click();document.querySelector("[data-studio-value=mushroom]").click();document.querySelector("[data-studio-slot=4]").click()');
+    await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value=basil-sauce]").click();document.querySelector("[data-studio-value=tomato]").click();document.querySelector("[data-studio-slot=\"0\"]").click();document.querySelector("[data-studio-slot=\"1\"]").click();document.querySelector("[data-studio-value=mushroom]").click();document.querySelector("[data-studio-slot=\"4\"]").click()');
     assert.equal(await evaluate('pizzaStudio.slots.filter(Boolean).length===3&&document.querySelectorAll("#detail [data-filled=true]").length===3&&document.querySelector("#detail .studio-pizza").dataset.sauce==="basil-sauce"'),true);
-    await evaluate('document.querySelector("[data-studio-action=erase]").click();document.querySelector("[data-studio-slot=4]").click();document.querySelector("[data-studio-action=undo]").click();document.querySelector("[data-studio-action=finish]").click()');
+    await evaluate('document.querySelector("[data-studio-action=erase]").click();document.querySelector("[data-studio-slot=\"4\"]").click();document.querySelector("[data-studio-action=undo]").click();document.querySelector("[data-studio-action=finish]").click()');
     assert.equal(await evaluate('pizzaStudio.done&&document.querySelector("#detail .studio-summary").textContent.includes("two tomato slices and one mushroom")&&document.querySelectorAll("#detail .studio-spot:disabled").length===9&&document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('document.querySelector("[data-studio-action=edit]").click();document.querySelector("[data-studio-action=clear]").click();document.querySelector("[data-studio-action=undo]").click()');
     assert.equal(await evaluate('!pizzaStudio.done&&pizzaStudio.slots.filter(Boolean).length===3'),true);
@@ -927,10 +927,10 @@ try {
   // Real mouse drag onto one exact slot in the free studio.
   await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
   await evaluate('openPizzaStudio();document.querySelector("[data-studio-action=voice]").click()');
-  const studioPoints=await evaluate('(()=>{const a=document.querySelector("[data-studio-topping=olive] .studio-grip").getBoundingClientRect(),b=document.querySelector("[data-studio-slot=4]").getBoundingClientRect();return {x:Math.round(a.left+a.width/2),y:Math.round(a.top+a.height/2),tx:Math.round(b.left+b.width/2),ty:Math.round(b.top+b.height/2)};})()');
+  const studioPoints=await evaluate('(()=>{const a=document.querySelector("[data-studio-topping=olive] .studio-grip").getBoundingClientRect(),b=document.querySelector("[data-studio-slot=\"4\"]").getBoundingClientRect();return {x:Math.round(a.left+a.width/2),y:Math.round(a.top+a.height/2),tx:Math.round(b.left+b.width/2),ty:Math.round(b.top+b.height/2)};})()');
   await call('Input.dispatchMouseEvent',{type:'mousePressed',x:studioPoints.x,y:studioPoints.y,button:'left',buttons:1,clickCount:1});
   await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:studioPoints.tx,y:studioPoints.ty,button:'left',buttons:1});
-  assert.equal(await evaluate('!!document.querySelector(".creation-drag-ghost")&&document.querySelector("[data-studio-slot=4]").dataset.over==="true"'),true);
+  assert.equal(await evaluate('!!document.querySelector(".creation-drag-ghost")&&document.querySelector("[data-studio-slot=\"4\"]").dataset.over==="true"'),true);
   await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:studioPoints.tx,y:studioPoints.ty,button:'left',buttons:0,clickCount:1});
   assert.equal(await evaluate('pizzaStudio.slots[4]==="olive"&&pizzaStudio.slots.filter(Boolean).length===1&&!document.querySelector(".creation-drag-ghost")'),true);
   await evaluate('exitPizzaStudio()');
@@ -940,7 +940,7 @@ try {
     for(const [kind,first,second,expected,count] of [["parfait","vanilla","strawberry","two scoops of vanilla ice cream and one strawberry",6],["bento","riceball","chicken","two rice balls and one piece of chicken",9]]){
       await evaluate('setLibraryMode("child");document.getElementById("studio-entry-'+kind+'").click()');
       assert.equal(await evaluate('pizzaStudio.kind==="'+kind+'"&&document.querySelectorAll("#detail [data-studio-slot]").length===6&&document.querySelectorAll("#detail [data-studio-topping]").length==='+count+'&&document.querySelectorAll("#detail [data-studio-action=sauce]").length==='+ (kind==="parfait"?3:0)+'&&document.documentElement.scrollWidth<=innerWidth'),true);
-      await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value='+first+']").click();document.querySelector("[data-studio-slot=0]").click();document.querySelector("[data-studio-slot=1]").click();document.querySelector("[data-studio-value='+second+']").click();document.querySelector("[data-studio-slot=5]").click()');
+      await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value='+first+']").click();document.querySelector("[data-studio-slot=\"0\"]").click();document.querySelector("[data-studio-slot=\"1\"]").click();document.querySelector("[data-studio-value='+second+']").click();document.querySelector("[data-studio-slot=\"5\"]").click()');
       assert.equal(await evaluate('pizzaStudio.slots.filter(Boolean).length===3&&document.querySelectorAll("#detail [data-filled=true]").length===3'),true);
       if(kind==="parfait")await evaluate('document.querySelector("[data-studio-value=berry-sauce]").click()');
       await evaluate('document.querySelector("[data-studio-action=finish]").click()');
@@ -957,14 +957,34 @@ try {
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
     await evaluate('setLibraryMode("child");document.getElementById("studio-entry-dress").click()');
     assert.equal(await evaluate('pizzaStudio.kind==="dress"&&document.querySelectorAll("[data-studio-slot]").length===4&&document.querySelectorAll("[data-studio-topping]").length===12&&document.documentElement.scrollWidth<=innerWidth'),true);
-    await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value=shirt-red]").click();document.querySelector("[data-studio-slot=0]").click()');
-    assert.equal(await evaluate('pizzaStudio.slots.every(x=>x===null)&&document.querySelector("[data-studio-slot=0]").dataset.invalid==="true"'),true);
-    await evaluate('document.querySelector("[data-studio-slot=1]").click();document.querySelector("[data-studio-value=jeans]").click();document.querySelector("[data-studio-slot=2]").click();document.querySelector("[data-studio-value=sneakers]").click();document.querySelector("[data-studio-slot=3]").click();document.querySelector("[data-studio-action=finish]").click()');
+    await evaluate('document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-value=shirt-red]").click();document.querySelector("[data-studio-slot=\"0\"]").click()');
+    assert.equal(await evaluate('pizzaStudio.slots.every(x=>x===null)&&document.querySelector("[data-studio-slot=\"0\"]").dataset.invalid==="true"'),true);
+    await evaluate('document.querySelector("[data-studio-slot=\"1\"]").click();document.querySelector("[data-studio-value=jeans]").click();document.querySelector("[data-studio-slot=\"2\"]").click();document.querySelector("[data-studio-value=sneakers]").click();document.querySelector("[data-studio-slot=\"3\"]").click();document.querySelector("[data-studio-action=finish]").click()');
     assert.equal(await evaluate('pizzaStudio.done&&document.querySelector("#detail .studio-summary").textContent.includes("My character is wearing a red T-shirt.")&&document.querySelector("#detail .studio-summary").textContent.includes("My character is wearing jeans.")&&document.querySelectorAll("#detail [data-filled=true]").length===3&&document.documentElement.scrollWidth<=innerWidth'),true);
-    await evaluate('exitPizzaStudio();document.getElementById("studio-entry-room").click();document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-slot=0]").click();document.querySelector("[data-studio-value=chair]").click();document.querySelector("[data-studio-slot=4]").click();document.querySelector("[data-studio-action=finish]").click()');
+    await evaluate('exitPizzaStudio();document.getElementById("studio-entry-room").click();document.querySelector("[data-studio-action=voice]").click();document.querySelector("[data-studio-slot=\"0\"]").click();document.querySelector("[data-studio-value=chair]").click();document.querySelector("[data-studio-slot=\"4\"]").click();document.querySelector("[data-studio-action=finish]").click()');
     assert.equal(await evaluate('pizzaStudio.kind==="room"&&pizzaStudio.done&&document.querySelectorAll("[data-studio-slot]").length===9&&document.querySelectorAll("[data-filled=true]").length===2&&document.querySelector("#detail .studio-summary").textContent.includes("There is a bed in the top left corner.")&&document.querySelector("#detail .studio-summary").textContent.includes("There is a chair in the center.")&&document.documentElement.scrollWidth<=innerWidth'),true);
     await evaluate('exitPizzaStudio()');
     assert.equal(await evaluate('pizzaStudio===null&&document.activeElement.id==="studio-entry-room"'),true);
+  }
+  // A26: direct visual controls and exact character parts for each type at all four widths.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const kind of ["robot","monster","pet"]){
+      await evaluate('setLibraryMode("child");document.getElementById("studio-entry-'+kind+'").click()');
+      assert.equal(await evaluate('pizzaStudio.kind==="'+kind+'"&&document.querySelectorAll(".character-group").length===5&&document.querySelector("[data-studio-action=finish]").disabled&&document.documentElement.scrollWidth<=innerWidth'),true);
+      await evaluate('document.querySelector("[data-studio-action=voice]").click()');
+      for(const id of ["color-blue","shape-square","eye-3",kind==="pet"?"ear-2":"arm-4","leg-4"]){
+        await evaluate('document.querySelector("[data-studio-value='+id+']").click()');
+      }
+      assert.equal(await evaluate('studioReady(pizzaStudio)&&document.querySelector(".character-stage").dataset.color==="blue"&&document.querySelector(".character-body").dataset.shape==="square"&&document.querySelectorAll("[data-character-part=eye]").length===3&&document.querySelectorAll("[data-character-part=leg]").length===4&&document.querySelectorAll("[data-character-part='+(kind==="pet"?"ear":"arm")+']").length==='+ (kind==="pet"?2:4)+'&&document.querySelectorAll(".character-progress [data-selected=true]").length===5&&document.documentElement.scrollWidth<=innerWidth'),true);
+      await evaluate('document.querySelector("[data-studio-action=finish]").click()');
+      assert.equal(await evaluate('pizzaStudio.done&&document.querySelector(".studio-summary").textContent.includes("It has three eyes.")&&document.querySelector(".studio-summary").textContent.includes("It has four legs.")&&document.querySelector(".studio-summary").textContent.includes('+JSON.stringify(kind==="pet"?"It has two ears.":"It has four arms.")+')'),true);
+      if(width===390||width===768){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"character-"+kind+"-"+width+".png"),Buffer.from(shot.data,"base64"));}
+      await evaluate('document.querySelector("[data-studio-action=edit]").click();document.querySelector("[data-studio-action=undo]").click()');
+      assert.equal(await evaluate('!pizzaStudio.done&&!studioReady(pizzaStudio)&&document.querySelectorAll("[data-character-part=leg]").length===0&&document.querySelector("[data-studio-action=finish]").disabled'),true);
+      await evaluate('exitPizzaStudio()');
+      assert.equal(await evaluate('pizzaStudio===null&&document.activeElement.id==="studio-entry-'+kind+'"'),true);
+    }
   }
   // Visible robot motion, blocked moves and shop basket updates at four widths.
   for(const width of [320,390,768,1280]){
