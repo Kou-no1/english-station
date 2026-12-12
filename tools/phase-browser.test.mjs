@@ -333,7 +333,12 @@ try {
   }
 
   if (phases.has('preflight')) {
-    stage = 'A38 classroom preflight'; await navigate('preflight.html');
+    stage = 'A38 classroom preflight';
+    // The preceding skills scenario enters index.html, which legitimately normalizes its own fixture.
+    // Take the real storage baseline before navigation; do not re-seed or clear it.
+    const allStorage = () => evaluate('JSON.stringify(Object.keys(localStorage).sort().map(key=>[key,localStorage.getItem(key)]))');
+    const beforePreflight = await allStorage();
+    await navigate('preflight.html');
     await checkLayout('preflight');
     assert.equal(await evaluate('document.querySelectorAll("#pf-checks .pf-task").length'),8);
     assert.equal(await evaluate('document.querySelectorAll("#pf-checks [data-value=pending][aria-pressed=true]").length'),8);
@@ -345,10 +350,11 @@ try {
     await tap('#pf-check-cache');
     await until('!document.getElementById("pf-check-cache").disabled');
     assert.equal(await evaluate('document.querySelectorAll("#pf-checks [data-value=pass][aria-pressed=true]").length'),1);
-    await assertLegacy();
+    assert.equal(await allStorage(), beforePreflight, 'Preflight observations and cache inspection must not change any existing localStorage entry');
     await navigate('preflight.html');
     assert.equal(await evaluate('document.querySelectorAll("#pf-checks [data-value=pending][aria-pressed=true]").length'),8);
-    await assertLegacy(); evidence.flows.push('A38 read-only cache observation, manual check separation and four widths');
+    assert.equal(await allStorage(), beforePreflight, 'Reload must not persist observations or change any existing localStorage entry');
+    evidence.flows.push('A38 read-only cache observation, manual check separation and four widths');
   }
 
   if (phases.has('offline')) {

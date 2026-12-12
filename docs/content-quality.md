@@ -173,3 +173,7 @@
 4. [日本英語検定協会：3級の試験内容](https://www.eiken.or.jp/eiken/exam/grade_3/solutions.html) — 一次の読む・書く・聞く、二次の面接形式の案内。
 5. [Eiken Foundation: About EIKEN Grade 3](https://www.eiken.or.jp/eiken/en/grades/grade_3/) — Eメール15〜25語、英作文25〜35語の目安。
 6. [日本英語検定協会：3級英作文の採点に関する観点および注意点](https://www.eiken.or.jp/eiken/exam/2017scoring_3w_info.html) — 内容・構成・語彙・文法を自己点検項目に整理する際に参照。公式得点の自動算出には用いない。
+
+## A39 初回再校閲
+
+37教材の本文・設問・正答根拠または回答例を [A39再校閲台帳](skills-review-a39.md) に記録。聞く3題・話す2カードで表現の明確さと自然さを改善。人による校閲、実機音声、授業での難しさの確認は全件未実施。
