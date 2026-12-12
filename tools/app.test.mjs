@@ -1423,3 +1423,12 @@ test('A26 character studios use validated independent choices and exact visible 
  assert.equal(run('(()=>{const s=createPizzaStudio("pet");if(pizzaStudioEdit(s,"select","arm-4"))return false;for(const [i,id] of ["color-purple","shape-oval","eye-1","ear-2","leg-4"].entries()){pizzaStudioEdit(s,"select",id);pizzaStudioEdit(s,"place",i);}const m=characterModel(s);return m.sidePart==="ear"&&m.sideCount===2&&m.eyes===1&&m.legs===4&&pizzaStudioSpeech(s).join(" ")==="This is my pet. It is purple. Its body is oval. It has one eye. It has two ears. It has four legs."&&createPizzaStudio("monster").slots.every(x=>x===null);})()'),true);
  assert.equal(run('["robot","monster","pet"].every(kind=>{const s=createPizzaStudio(kind),spec=studioSpec(kind);for(const o of spec.toppings){pizzaStudioEdit(s,"select",o.id);pizzaStudioEdit(s,"place",o.slot);const m=characterModel(s);if(o.part==="eye"&&m.eyes!==o.count||["ear","arm"].includes(o.part)&&m.sideCount!==o.count||o.part==="leg"&&m.legs!==o.count)return false;}return studioReady(s);})'),true);
 });
+
+
+test('A27 presentation slides are bounded read-only views of all eight completed works',()=>{
+ const c=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ const run=s=>vm.runInContext(s,c);
+ assert.equal(run('Object.keys(STUDIO_SPECS).length===8&&Object.keys(STUDIO_SPECS).every(kind=>{const s=createPizzaStudio(kind),spec=studioSpec(kind);if(studioPresentationSlide(s,0)!==null)return false;for(let i=0;i<spec.count;i++){const o=spec.toppings.find(o=>!Number.isInteger(o.slot)||o.slot===i);pizzaStudioEdit(s,"select",o.id);pizzaStudioEdit(s,"place",i);}if(!pizzaStudioEdit(s,"finish"))return false;const before=JSON.stringify(s),lines=pizzaStudioSpeech(s);if(studioPresentationSlide(s,-1)!==null||studioPresentationSlide(s,lines.length)!==null||studioPresentationSlide(s,0.5)!==null)return false;for(let i=0;i<lines.length;i++){const p=studioPresentationSlide(s,i);if(p.line!==lines[i]||p.total!==lines.length||p.index!==i||p.hasPrevious!==(i>0)||p.hasNext!==(i+1<lines.length))return false;}return JSON.stringify(s)===before;})'),true);
+ const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
+ assert.match(html,/function renderStudioSummary/);assert.match(html,/class="character-figure"/);assert.match(html,/\.character-figure\[data-reaction=true\]\{animation:none\}/);
+});
