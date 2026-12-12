@@ -5981,3 +5981,12 @@ function pizzaStudioSpeech(s){
  const list=pieces.length>2?pieces.slice(0,-1).join(", ")+", and "+pieces.at(-1):pieces.join(" and ");
  return ["This is my "+spec.english+".",...(sauce?["It has "+sauce.en+"."]:[]),...(list?["It has "+list+"."]:[])];
 }
+
+
+// A27: a presentation is a read-only projection of a finished work.
+function studioPresentationSlide(s,index){
+ if(!s?.done||!Number.isInteger(index))return null;
+ const lines=pizzaStudioSpeech(s);
+ if(index<0||index>=lines.length)return null;
+ return {index,total:lines.length,line:lines[index],hasPrevious:index>0,hasNext:index+1<lines.length};
+}
