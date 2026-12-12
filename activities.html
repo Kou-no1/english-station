@@ -699,6 +699,26 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 #detail .game-ui .studio-exchange-values strong{font-size:20px}
 #detail .game-ui .studio-exchange-checks p{margin:7px 0 0;font-size:16px;font-weight:700}
 @media(min-width:700px){#detail .game-ui .studio-exchange-works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* A29: short speaking cues and sentence-level feedback use the same work data. */
+#detail .game-ui .studio-exchange-cue{min-width:0;padding:14px;border:2px solid #b2cbe0;border-radius:17px;background:#eef6fc;display:grid;gap:12px}
+#detail .game-ui .studio-cue-meta{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#detail .game-ui .studio-cue-label{font-size:21px;margin:0;line-height:1.3;color:#2b4f70}
+#detail .game-ui .studio-cue-count{margin:0;color:#4d6d85;font-size:17px;font-weight:700;white-space:nowrap}
+#detail .game-ui .studio-cue-line{min-height:120px;padding:12px;border:1px solid #bdd3e3;border-radius:12px;background:white;display:grid;place-items:center;text-align:center;font-size:clamp(24px,4vw,32px);line-height:1.4;font-weight:750;color:#193f5c;overflow-wrap:anywhere}
+#detail .game-ui .studio-cue-line[data-hidden=true]{font-size:23px;color:#506f85}
+#detail .game-ui .studio-cue-controls,#detail .game-ui .studio-cue-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#detail .game-ui .studio-exchange-cue button{min-width:0;min-height:52px;padding:8px;font-size:17px;white-space:normal}
+#detail .game-ui .studio-exchange-review{padding:12px;border:1px solid #c1d2e3;border-radius:14px;background:#f5f9fd}
+#detail .game-ui .studio-exchange-review>p{font-size:17px;line-height:1.5;margin:0 0 10px}
+#detail .game-ui .studio-review-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#detail .game-ui .studio-review-filters button{min-width:0;min-height:52px;padding:8px;font-size:17px;white-space:normal}
+#detail .game-ui .studio-review-filters button[aria-pressed=true]{background:#e0edf9;border:3px solid #386c97;color:#214b6d}
+#detail .game-ui .studio-exchange-values [data-review-side]{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:6px}
+#detail .game-ui .studio-exchange-checks .studio-review-sentence{font-size:20px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;margin:0}
+#detail .game-ui .studio-exchange-values [data-say]{min-height:50px;margin-top:auto;white-space:normal;font-size:17px}
+#detail .game-ui .studio-exchange-checks .studio-review-empty{font-size:17px;font-weight:500;color:#586f81;margin:0}
+#detail .game-ui .studio-review-empty-state{padding:14px;border:1px solid #b8d3ce;border-radius:12px;background:#eaf7f1;color:#315e54;font-size:19px;line-height:1.5}
+@media(max-width:559px){#detail .game-ui .studio-exchange-values{grid-template-columns:minmax(0,1fr)}#detail .game-ui .studio-exchange-cue{padding:11px}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -713,7 +733,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", playType="all", selectedTheme="", themeExpanded=true, current=null, exchange=null, routeGame=null, shopGame=null, soloGame=null, miniGame=null;
 let playDockObserver=null;
-let pizzaStudio=null,studioDrag=null,studioSuppressClick=false,studioPresentation=null,studioExchange=null;
+let pizzaStudio=null,studioDrag=null,studioSuppressClick=false,studioPresentation=null,studioExchange=null,studioExchangeReading=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function pictureCardArt(id){
@@ -943,7 +963,7 @@ function sound(s,onFailure=null){
 function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
-function openCard(id){clearStudioDrag();pizzaStudio=null;studioPresentation=null;studioExchange=null;current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
+function openCard(id){clearStudioDrag();pizzaStudio=null;studioPresentation=null;studioExchange=null;studioExchangeReading=null;current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
 function back(){const id=current?.id;clearPlayDock();clearCreationDrag();if(pizzaStudio){exitPizzaStudio();return;}cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
 
 function routeBoard(map,view,sample=false){
@@ -1326,13 +1346,13 @@ function renderDetail(focus=false){
 // Free studios and their oral exchanges use only transient, independent work states.
 function openPizzaStudio(kind="pizza"){
  if(!studioSpec(kind))return;
- clearCreationDrag();clearStudioDrag();clearPlayDock();cancelSound();studioSuppressClick=false;studioPresentation=null;studioExchange=null;
+ clearCreationDrag();clearStudioDrag();clearPlayDock();cancelSound();studioSuppressClick=false;studioPresentation=null;studioExchange=null;studioExchangeReading=null;
  current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;
  pizzaStudio=createPizzaStudio(kind);$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing="true";
  renderPizzaStudio(true);
 }
 function exitPizzaStudio(){
- const kind=pizzaStudio?.kind||"pizza";clearStudioDrag();cancelSound();clearPlayDock();pizzaStudio=null;studioSuppressClick=false;studioPresentation=null;studioExchange=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";$(kind==="pizza"?"studio-entry":"studio-entry-"+kind).focus();
+ const kind=pizzaStudio?.kind||"pizza";clearStudioDrag();cancelSound();clearPlayDock();pizzaStudio=null;studioSuppressClick=false;studioPresentation=null;studioExchange=null;studioExchangeReading=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";$(kind==="pizza"?"studio-entry":"studio-entry-"+kind).focus();
 }
 function studioItemArt(id,kind){
  const item=pizzaStudioTopping(id,kind);if(!item)return "";
@@ -1395,14 +1415,32 @@ function studioExchangeRule(kind){
 function exchangeWork(s,role,title){
  return '<section class="studio-exchange-work" data-exchange-work="'+role+'"><h3>'+esc(title)+'</h3>'+renderStudioBoard(s)+'</section>';
 }
+function exchangeReading(e){
+ if(studioExchangeReading?.state!==e)studioExchangeReading={state:e,cueIndex:0,hideEnglish:false,reviewFilter:"all",reviewOpen:false};
+ return studioExchangeReading;
+}
+function renderStudioExchangeCue(e,view){
+ const prompt=studioExchangePrompt(e,view.cueIndex);if(!prompt)return "";
+ const hidden=view.hideEnglish;
+ return '<section class="studio-exchange-cue" data-cue-key="'+esc(prompt.key)+'" aria-label="伝える英文"><div class="studio-cue-meta"><h3 class="studio-cue-label">'+esc(prompt.label)+'</h3><p class="studio-cue-count">'+(prompt.index+1)+' / '+prompt.total+'</p></div><div class="studio-cue-line" tabindex="-1" data-hidden="'+hidden+'"'+(hidden?'':' lang="en"')+'>'+esc(hidden?"作品を見て、英語で言ってみよう！":prompt.line)+'</div><div class="studio-cue-controls"><button type="button" data-studio-action="exchange-cue-toggle">'+(hidden?"英文をみる":"英文をかくす")+'</button><button type="button" class="listen" data-cue-audio data-say="'+esc(prompt.line)+'" aria-label="この文のお手本を聞く">🔊 お手本</button></div><div class="studio-cue-nav"><button type="button" data-studio-action="exchange-cue-prev" '+(!prompt.hasPrevious?"disabled":"")+'>← まえ</button><button type="button" data-studio-action="exchange-cue-next" '+(!prompt.hasNext?"disabled":"")+'>つぎ →</button></div></section>';
+}
+function renderStudioExchangeReview(e,view){
+ const differences=view.reviewFilter==="differences",items=studioExchangeReview(e,differences);if(!items)return "";
+ const side=(item,name)=>{
+  const line=name==="expected"?item.expectedLine:item.actualLine,value=name==="expected"?item.expected:item.actual,who=name==="expected"?"A":"B";
+  return '<div data-review-side="'+name+'"><small>'+who+'さんの作品</small><strong>'+esc(value)+'</strong>'+(line?'<p class="studio-review-sentence" lang="en">'+esc(line)+'</p><button type="button" class="listen" data-say="'+esc(line)+'" aria-label="'+who+'さんの英文を聞く">🔊 聞く</button>':'<p class="studio-review-empty">ここは選んでいないよ。</p>')+'</div>';
+ };
+ const rows=items.map(item=>'<section data-review-key="'+esc(item.key)+'" data-match="'+item.match+'"><h4>'+esc(item.label)+'</h4><div class="studio-exchange-values">'+side(item,"expected")+side(item,"actual")+'</div><p>'+(item.match?"✓ 同じだね":"ここを、もう一度話そう")+'</p></section>').join('');
+ return '<details class="studio-exchange-details" '+(view.reviewOpen?'open':'')+'><summary>英語でたしかめる</summary><section class="studio-exchange-review" aria-label="英文の聞き比べ"><p>それぞれの作品を英語で言って、聞き比べよう。</p><div class="studio-review-filters" role="group" aria-label="見くらべるところ"><button type="button" data-studio-action="exchange-review-differences" aria-pressed="'+differences+'">ちがうところ</button><button type="button" data-studio-action="exchange-review-all" aria-pressed="'+(!differences)+'">ぜんぶ</button></div><div class="studio-exchange-checks">'+(rows||'<p class="studio-review-empty-state" role="status">ちがうところはないね！「ぜんぶ」で英文をたしかめよう。</p>')+'</div></section></details>';
+}
 function renderStudioExchange(focus=false){
  const e=studioExchange;if(!e)return;
- const spec=studioSpec(e.kind),stage=e.stage,rule='<p class="studio-exchange-rule">'+esc(studioExchangeRule(e.kind))+'</p>';
+ const view=exchangeReading(e),stage=e.stage,rule='<p class="studio-exchange-rule">'+esc(studioExchangeRule(e.kind))+'</p>';
  const top='<div class="exchange-top"><button type="button" data-studio-action="exit">← あそびをえらぶ</button><h2 id="detail-title" tabindex="-1">ふたりで伝えよう</h2></div>';
  let body='';
  if(stage==="sender"){
-  body='<div class="studio-exchange-intro"><h3 id="task-title" tabindex="-1">Aさん：作品を英語で伝えよう</h3><p>Bさんには、作品と英文を見せないでね。</p><p>言うことを確かめたら、画面をかくして渡そう。Bさんが作る間も話していいよ。</p></div>'+rule;
-  const speech='<div class="studio-exchange-speech">'+pizzaStudioSpeech(e.target).map(line=>'<div class="row"><span class="studio-sentence" lang="en">'+esc(line)+'</span>'+phraseButton(line)+'</div>').join('')+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="exchange-hide">かくしてBさんへ</button><button type="button" data-studio-action="exchange-close">自分の作品にもどる</button></div></div>';
+  body='<div class="studio-exchange-intro"><h3 id="task-title" tabindex="-1">Aさん：ひとつずつ伝えよう</h3><p>作品と英文はAさんだけで確認しよう。言うことが分かったら、かくしてBさんへ。</p></div>'+rule;
+  const speech='<div class="studio-exchange-speech">'+renderStudioExchangeCue(e,view)+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="exchange-hide">かくしてBさんへ</button><button type="button" data-studio-action="exchange-close">自分の作品にもどる</button></div></div>';
   body+='<div class="studio-layout">'+exchangeWork(e.target,"target","Aさんの作品")+speech+'</div>';
  }else if(stage==="handoff-listener"||stage==="handoff-sender"){
   const listener=stage==="handoff-listener",who=listener?"B":"A";
@@ -1412,28 +1450,52 @@ function renderStudioExchange(focus=false){
  }else if(stage==="result"){
   const result=studioExchangeComparison(e);if(!result)return;
   body='<div class="studio-exchange-intro"><h3 id="task-title" tabindex="-1">ふたりで見くらべよう</h3><p>同じところや、ちがうところを英語で話してみよう。</p></div><div class="studio-exchange-result" data-equal="'+result.equal+'" role="status">'+(result.equal?"✓ つたわったね！":"もう一度、伝え合ってみよう")+'</div>'+rule;
-  body+='<div class="studio-exchange-works">'+exchangeWork(e.target,"target","Aさんが伝えた作品")+exchangeWork(e.receiver,"receiver","Bさんが聞いて作った作品")+'</div><div class="studio-finish"><button type="button" class="primary" data-studio-action="exchange-retry">もう一度、聞いてつくる</button><button type="button" data-studio-action="exchange-close">Aさんの作品にもどる</button><button type="button" data-studio-action="exchange-new">交代して、新しくつくる</button></div>';
-  body+='<details class="studio-exchange-details"><summary>こまかく見くらべる</summary><div class="studio-exchange-checks">'+result.items.map(item=>'<section data-match="'+item.match+'"><h4>'+esc(item.label)+'</h4><div class="studio-exchange-values"><div><small>伝えた作品</small><strong>'+esc(item.expected)+'</strong></div><div><small>聞いて作った作品</small><strong>'+esc(item.actual)+'</strong></div></div><p>'+(item.match?"✓ 同じだね":"ここを、もう一度話そう")+'</p></section>').join('')+'</div></details>';
+  body+='<div class="studio-exchange-works">'+exchangeWork(e.target,"target","Aさんが伝えた作品")+exchangeWork(e.receiver,"receiver","Bさんが聞いて作った作品")+'</div>'+renderStudioExchangeReview(e,view)+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="exchange-retry">もう一度、聞いてつくる</button><button type="button" data-studio-action="exchange-close">Aさんの作品にもどる</button><button type="button" data-studio-action="exchange-new">交代して、新しくつくる</button></div>';
  }
  $("detail").innerHTML='<div class="exchange game-ui"><section class="pizza-studio" data-studio-exchange="'+esc(stage)+'">'+top+body+'<p id="audio-notice" class="audio-notice" role="status"></p></section></div>';
  if(focus)focusStudio();
 }
 function activeStudio(){return studioExchange?(studioExchange.stage==="listener"?studioExchange.receiver:null):pizzaStudio;}
 function editActiveStudio(action,value){return studioExchange?studioExchangeEdit(studioExchange,action,value):pizzaStudioEdit(pizzaStudio,action,value);}
+function handleStudioExchangeReading(a){
+ const e=studioExchange;if(!e)return true;
+ const view=exchangeReading(e);
+ if(a.startsWith("exchange-cue-")&&e.stage==="sender"){
+  const prompt=studioExchangePrompt(e,view.cueIndex);if(!prompt)return true;
+  if(a==="exchange-cue-toggle")view.hideEnglish=!view.hideEnglish;
+  else if(a==="exchange-cue-prev"&&prompt.hasPrevious)view.cueIndex--;
+  else if(a==="exchange-cue-next"&&prompt.hasNext)view.cueIndex++;
+  else return true;
+  cancelSound();renderPizzaStudio();
+  const target=a==="exchange-cue-toggle"?$("detail").querySelector('[data-studio-action="exchange-cue-toggle"]'):$("detail").querySelector('.studio-cue-line');
+  target?.focus({preventScroll:true});return true;
+ }
+ if(e.stage==="result"&&["exchange-review-all","exchange-review-differences"].includes(a)){
+  view.reviewFilter=a==="exchange-review-all"?"all":"differences";view.reviewOpen=true;
+  cancelSound();renderPizzaStudio();
+  $("detail").querySelector('[data-studio-action="'+a+'"]')?.focus({preventScroll:true});return true;
+ }
+ return true;
+}
 function handleStudioExchangeAction(a){
+ if(a.startsWith("exchange-cue-")||a.startsWith("exchange-review-"))return handleStudioExchangeReading(a);
  if(a==="exchange-start"){
   if(studioExchange)return true;
   const next=createStudioExchange(pizzaStudio);if(!next)return true;
-  studioExchange=next;
+  studioExchange=next;studioExchangeReading=null;
  }else if(!studioExchange)return true;
  else if(a==="exchange-close"){
   if(!["sender","result"].includes(studioExchange.stage))return true;
-  studioExchange=null;
+  studioExchange=null;studioExchangeReading=null;
  }else if(a==="exchange-new"){
   if(studioExchange.stage!=="result")return true;
   const kind=studioExchange.kind,voice=pizzaStudio.voice;
-  studioExchange=null;pizzaStudio=createPizzaStudio(kind);pizzaStudio.voice=voice;
+  studioExchange=null;studioExchangeReading=null;pizzaStudio=createPizzaStudio(kind);pizzaStudio.voice=voice;
  }else if(!studioExchangeAction(studioExchange,a.slice("exchange-".length)))return true;
+ if(a==="exchange-check"){
+  const result=studioExchangeComparison(studioExchange),view=exchangeReading(studioExchange);
+  view.reviewFilter=result.equal?"all":"differences";view.reviewOpen=!result.equal;
+ }
  clearStudioDrag();cancelSound();studioPresentation=null;studioSuppressClick=false;renderPizzaStudio(true);return true;
 }
 function handleStudioButton(b){

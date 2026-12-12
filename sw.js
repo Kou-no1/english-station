@@ -1,4 +1,4 @@
-const CACHE = 'english-station-v46-studio-exchange';
+const CACHE = 'english-station-v47-speaking-cues';
 const scope = new URL('./', self.location.href);
 const assets = ['index.html', 'activities.html', 'activities-data.js', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg'].map(path => new URL(path, scope).href);
 

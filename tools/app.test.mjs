@@ -1551,3 +1551,103 @@ test('A28 every character feature is required and zero arms or legs remain valid
   return !wrong.equal&&wrong.items.filter(item=>!item.match).length===1&&wrong.items[2].expected==="1つ"&&wrong.items[2].actual==="3つ";
  })`),true);
 });
+
+test('A29 sender prompts cover all studios with stable labels, bounds and read-only stage gating',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`(()=>{
+  const cases=[
+   ["pizza",["tomato","tomato","mushroom"],["This is my pizza.","It has tomato sauce.","It has two tomato slices.","It has one mushroom."]],
+   ["parfait",["vanilla","vanilla","strawberry"],["This is my parfait.","It has chocolate sauce.","It has two scoops of vanilla ice cream.","It has one strawberry."]],
+   ["bento",["riceball","chicken","chicken"],["This is my lunch box.","It has one rice ball.","It has two pieces of chicken."]],
+   ["dress",[null,"shirt-red",null,"sneakers"],["This is my character.","My character is wearing a red T-shirt.","My character is wearing sneakers."]],
+   ["room",["bed",null,null,null,"bed"],["This is my room.","There is a bed in the top left corner.","There is a bed in the center."]],
+   ["robot",["color-blue","shape-square","eye-3","arm-0","leg-0"],["This is my robot.","It is blue.","Its body is square.","It has three eyes.","It has no arms.","It has no legs."]],
+   ["monster",["color-green","shape-oval","eye-1","arm-2","leg-4"],["This is my monster.","It is green.","Its body is oval.","It has one eye.","It has two arms.","It has four legs."]],
+   ["pet",["color-purple","shape-circle","eye-2","ear-1","leg-2"],["This is my pet.","It is purple.","Its body is round.","It has two eyes.","It has one ear.","It has two legs."]]
+  ];
+  for(const [kind,ids,lines] of cases){
+   const source=finishedStudio(kind,ids),e=createStudioExchange(source),snapshot=JSON.stringify([source,e]),keys=[];
+   for(let index=0;index<lines.length;index++){
+    const prompt=studioExchangePrompt(e,index);
+    if(prompt.line!==lines[index]||prompt.index!==index||prompt.total!==lines.length||prompt.hasPrevious!==(index>0)||prompt.hasNext!==(index+1<lines.length)||!prompt.label)return false;
+    keys.push(prompt.key);prompt.line="changed";
+    if(studioExchangePrompt(e,index).line!==lines[index])return false;
+   }
+   if(new Set(keys).size!==keys.length||JSON.stringify([source,e])!==snapshot)return false;
+   for(const index of [-1,lines.length,0.5,NaN,Infinity,"0",null])if(studioExchangePrompt(e,index)!==null)return false;
+   studioExchangeAction(e,"hide");if(studioExchangePrompt(e,0)!==null)return false;
+   studioExchangeAction(e,"ready-listener");if(studioExchangePrompt(e,0)!==null)return false;
+   fillStudioListener(e,source.slots);studioExchangeAction(e,"sender");if(studioExchangePrompt(e,0)!==null)return false;
+   studioExchangeAction(e,"ready-sender");if(studioExchangePrompt(e,1).line!==lines[1])return false;
+   enterStudioListener(e);studioExchangeAction(e,"check");if(studioExchangePrompt(e,0)!==null)return false;
+  }
+  return studioExchangePrompt({},0)===null&&studioExchangePrompt(null,0)===null;
+ })()`),true);
+});
+
+test('A29 ingredient prompts keep singular, plural and maximum counts in separate short sentences',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`["pizza","parfait","bento"].every(kind=>{
+  const spec=studioSpec(kind);
+  return spec.toppings.every(item=>[1,2,spec.count].every(count=>{
+   const source=finishedStudio(kind,Array(count).fill(item.id)),e=createStudioExchange(source),index=spec.sauces.length?2:1;
+   const expected="It has "+({1:"one",2:"two",6:"six",9:"nine"}[count])+" "+(count===1?item.one:item.many)+".";
+   return studioExchangePrompt(e,index).line===expected&&studioExchangePrompt(e,0).total===(spec.sauces.length?3:2);
+  }));
+ })`),true);
+ assert.equal(run(`(()=>{
+  const source=finishedStudio("pizza",["tomato","mushroom","olive","chicken","broccoli","carrot","tomato","mushroom","olive"]),e=createStudioExchange(source);
+  const cards=studioExchangeSpeechCards(e.target);
+  return cards.length===8&&cards.slice(2).every(card=>card.line.startsWith("It has ")&&!card.line.includes(" and "))&&pizzaStudioSpeech(source).length===3&&pizzaStudioSpeech(source)[2].includes(", and one carrot slice.");
+ })()`),true);
+});
+
+test('A29 result English handles missing ingredients and sauce while filtering only actual differences',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`(()=>{
+  const source=finishedStudio("pizza",["tomato","tomato","mushroom"]),e=createStudioExchange(source);
+  if(studioExchangeReview(e)!==null)return false;
+  studioExchangeAction(e,"hide");if(studioExchangeReview(e,true)!==null)return false;
+  studioExchangeAction(e,"ready-listener");if(studioExchangeReview(e,true)!==null)return false;
+  fillStudioListener(e,["tomato","chicken"]);studioExchangeEdit(e,"sauce","basil-sauce");studioExchangeAction(e,"check");
+  const snapshot=JSON.stringify([source,e]),all=studioExchangeReview(e),diff=studioExchangeReview(e,true),byKey=Object.fromEntries(all.map(item=>[item.key,item]));
+  if(all.length!==4||diff.length!==4||diff.some(item=>item.match))return false;
+  if(byKey.tomato.expectedLine!=="It has two tomato slices."||byKey.tomato.actualLine!=="It has one tomato slice.")return false;
+  if(byKey.mushroom.expectedLine!=="It has one mushroom."||byKey.mushroom.actualLine!=="It has no mushrooms.")return false;
+  if(byKey.chicken.expectedLine!=="It has no pieces of chicken."||byKey.chicken.actualLine!=="It has one piece of chicken.")return false;
+  if(byKey.sauce.expectedLine!=="It has tomato sauce."||byKey.sauce.actualLine!=="It has basil sauce.")return false;
+  all[0].expectedLine="changed";diff.reverse();
+  if(studioExchangeReview(e)[0].expectedLine!=="It has two tomato slices."||JSON.stringify([source,e])!==snapshot)return false;
+  studioExchangeAction(e,"retry");if(studioExchangeReview(e)!==null)return false;
+  studioExchangeAction(e,"ready-listener");studioExchangeEdit(e,"clear");fillStudioListener(e,["mushroom","tomato","tomato"]);studioExchangeEdit(e,"sauce","tomato-sauce");studioExchangeAction(e,"check");
+  return studioExchangeReview(e,true).length===0&&studioExchangeReview(e).every(item=>item.match&&item.expectedLine===item.actualLine)&&studioExchangeReview({})===null;
+ })()`),true);
+});
+
+test('A29 result English keeps furniture positions and empty clothing slots unambiguous',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`(()=>{
+  const source=finishedStudio("room",["bed",null,null,null,"bed"]),e=createStudioExchange(source);enterStudioListener(e);
+  fillStudioListener(e,[null,null,"bed",null,"bed"]);studioExchangeAction(e,"check");
+  const rows=studioExchangeReview(e),diff=studioExchangeReview(e,true);
+  return rows.length===9&&diff.length===2&&rows[0].label==="左上"&&rows[0].expectedLine==="There is a bed in the top left corner."&&rows[0].actualLine===null&&rows[2].expectedLine===null&&rows[2].actualLine==="There is a bed in the top right corner."&&rows[4].expectedLine==="There is a bed in the center."&&rows[4].actualLine===rows[4].expectedLine&&rows[8].expectedLine===null&&rows[8].actualLine===null;
+ })()`),true);
+ assert.equal(run(`(()=>{
+  const source=finishedStudio("dress",[null,"shirt-red",null,"sneakers"]),e=createStudioExchange(source);enterStudioListener(e);
+  fillStudioListener(e,["cap","shirt-red","jeans"]);studioExchangeAction(e,"check");
+  const rows=studioExchangeReview(e),diff=studioExchangeReview(e,true);
+  return diff.length===3&&rows[0].expectedLine===null&&rows[0].actualLine==="My character is wearing a cap."&&rows[1].match&&rows[1].expectedLine==="My character is wearing a red T-shirt."&&rows[2].expectedLine===null&&rows[2].actualLine==="My character is wearing jeans."&&rows[3].expectedLine==="My character is wearing sneakers."&&rows[3].actualLine===null;
+ })()`),true);
+});
+
+test('A29 character review follows every feature including singular parts and valid zero choices',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`["robot","monster","pet"].every(kind=>{
+  const source=finishedStudio(kind,["color-purple","shape-circle","eye-1",kind==="pet"?"ear-1":"arm-0","leg-0"]),e=createStudioExchange(source);enterStudioListener(e);
+  fillStudioListener(e,["color-blue","shape-oval","eye-3",kind==="pet"?"ear-3":"arm-4","leg-2"]);studioExchangeAction(e,"check");
+  const rows=studioExchangeReview(e,true);
+  const expected=["It is purple.","Its body is round.","It has one eye.",kind==="pet"?"It has one ear.":"It has no arms.","It has no legs."];
+  const actual=["It is blue.","Its body is oval.","It has three eyes.",kind==="pet"?"It has three ears.":"It has four arms.","It has two legs."];
+  return rows.length===5&&rows.every((row,index)=>row.key==="slot-"+index&&row.expectedLine===expected[index]&&row.actualLine===actual[index]&&!row.match);
+ })`),true);
+});

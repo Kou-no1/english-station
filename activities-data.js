@@ -5894,6 +5894,7 @@ const STUDIO_FURNITURE=Object.freeze([
  {id:"plant",ja:"植物",word:"plant",phrase:"a plant",icon:"🪴"}
 ].map(Object.freeze));
 const STUDIO_ROOM_POSITIONS=Object.freeze(["in the top left corner","at the top","in the top right corner","on the left","in the center","on the right","in the bottom left corner","at the bottom","in the bottom right corner"]);
+const STUDIO_ROOM_LABELS=Object.freeze(["左上","上","右上","左","真ん中","右","左下","下","右下"]);
 const STUDIO_CLOTHES_SLOTS=Object.freeze(["あたま","上の服","下の服","くつ"]);
 // A26: countable body parts and colors use a single model for art and English.
 const STUDIO_CHARACTER_COLORS=Object.freeze([
@@ -5972,11 +5973,12 @@ function pizzaStudioEdit(s,action,value){
 function pizzaStudioCounts(s){
  return studioSpec(s.kind).toppings.map(o=>({...o,count:s.slots.filter(id=>id===o.id).length})).filter(o=>o.count>0);
 }
+const STUDIO_NUMBERS=Object.freeze(["zero","one","two","three","four","five","six","seven","eight","nine"]);
 function pizzaStudioSpeech(s){
  if(Object.hasOwn(CHARACTER_SLOTS,s.kind))return characterSpeech(s);
  if(s.kind==="dress")return ["This is my character.",...s.slots.filter(Boolean).map(id=>"My character is wearing "+pizzaStudioTopping(id,s.kind).phrase+".")];
  if(s.kind==="room")return ["This is my room.",...s.slots.flatMap((id,i)=>id?["There is "+pizzaStudioTopping(id,s.kind).phrase+" "+STUDIO_ROOM_POSITIONS[i]+"."]:[])];
- const spec=studioSpec(s.kind),sauce=pizzaStudioSauce(s.sauce,s.kind),counts=pizzaStudioCounts(s),numbers=["zero","one","two","three","four","five","six","seven","eight","nine"];
+ const spec=studioSpec(s.kind),sauce=pizzaStudioSauce(s.sauce,s.kind),counts=pizzaStudioCounts(s),numbers=STUDIO_NUMBERS;
  const pieces=counts.map(o=>numbers[o.count]+" "+(o.count===1?o.one:o.many));
  const list=pieces.length>2?pieces.slice(0,-1).join(", ")+", and "+pieces.at(-1):pieces.join(" and ");
  return ["This is my "+spec.english+".",...(sauce?["It has "+sauce.en+"."]:[]),...(list?["It has "+list+"."]:[])];
@@ -6047,19 +6049,61 @@ function studioExchangeComparison(e){
  if(!STUDIO_EXCHANGES.has(e)||e.stage!=="result")return null;
  const spec=studioSpec(e.kind),target=e.target,receiver=e.receiver;
  const counts=["pizza","parfait","bento"].includes(e.kind),items=[];
- const add=(key,label,expected,actual)=>items.push({key,label,expected,actual,match:expected===actual});
+ const add=(key,label,expected,actual,match=expected===actual)=>items.push({key,label,expected,actual,match,expectedLine:studioExchangeWorkLine(target,key),actualLine:studioExchangeWorkLine(receiver,key)});
  if(counts){
   for(const item of spec.toppings){
    const expected=target.slots.filter(id=>id===item.id).length,actual=receiver.slots.filter(id=>id===item.id).length;
    if(expected||actual)add(item.id,item.ja,expected,actual);
   }
-  if(spec.sauces.length)add("sauce","ソース",pizzaStudioSauce(target.sauce,e.kind).ja,pizzaStudioSauce(receiver.sauce,e.kind).ja);
+  if(spec.sauces.length)add("sauce","ソース",pizzaStudioSauce(target.sauce,e.kind).ja,pizzaStudioSauce(receiver.sauce,e.kind).ja,target.sauce===receiver.sauce);
  }else{
-  const labels=e.kind==="room"?["左上","上","右上","左","真ん中","右","左下","下","右下"]:e.kind==="dress"?STUDIO_CLOTHES_SLOTS:CHARACTER_SLOTS[e.kind];
+  const labels=e.kind==="room"?STUDIO_ROOM_LABELS:e.kind==="dress"?STUDIO_CLOTHES_SLOTS:CHARACTER_SLOTS[e.kind];
   for(let i=0;i<spec.count;i++){
    const expected=pizzaStudioTopping(target.slots[i],e.kind)?.ja??"なし",actual=pizzaStudioTopping(receiver.slots[i],e.kind)?.ja??"なし";
-   add("slot-"+i,labels[i],expected,actual);
+   add("slot-"+i,labels[i],expected,actual,target.slots[i]===receiver.slots[i]);
   }
  }
  return {kind:e.kind,mode:counts?"counts":"slots",equal:items.every(item=>item.match),items};
+}
+
+// A29: short sender prompts and result-only English review share the same work data.
+function studioExchangeWorkLine(s,key){
+ if(!validStudioWork(s)||s.done!==true||typeof key!=="string")return null;
+ if(key==="intro")return pizzaStudioSpeech(s)[0];
+ if(key==="sauce"){
+  const sauce=pizzaStudioSauce(s.sauce,s.kind);
+  return sauce?"It has "+sauce.en+".":null;
+ }
+ if(["pizza","parfait","bento"].includes(s.kind)){
+  const item=pizzaStudioTopping(key,s.kind);if(!item)return null;
+  const count=s.slots.filter(id=>id===key).length;
+  return "It has "+(count===0?"no":STUDIO_NUMBERS[count])+" "+(count===1?item.one:item.many)+".";
+ }
+ if(!/^slot-[0-8]$/.test(key))return null;
+ const index=Number(key.slice(5));if(!s.slots[index])return null;
+ // Existing speech omits empty slots; count preceding occupied slots to retain the same grammar.
+ return pizzaStudioSpeech(s)[1+s.slots.slice(0,index).filter(Boolean).length]??null;
+}
+function studioExchangeSpeechCards(s){
+ if(!validStudioWork(s)||s.done!==true||!studioReady(s))return [];
+ const cards=[{key:"intro",label:"はじめのひとこと",line:studioExchangeWorkLine(s,"intro")}],spec=studioSpec(s.kind);
+ const add=(key,label)=>cards.push({key,label,line:studioExchangeWorkLine(s,key)});
+ if(["pizza","parfait","bento"].includes(s.kind)){
+  if(spec.sauces.length)add("sauce","ソース");
+  for(const item of pizzaStudioCounts(s))add(item.id,item.ja);
+ }else{
+  const labels=s.kind==="room"?STUDIO_ROOM_LABELS:s.kind==="dress"?STUDIO_CLOTHES_SLOTS:CHARACTER_SLOTS[s.kind];
+  s.slots.forEach((id,index)=>{if(id)add("slot-"+index,labels[index]);});
+ }
+ return cards;
+}
+function studioExchangePrompt(e,index){
+ if(!STUDIO_EXCHANGES.has(e)||e.stage!=="sender"||!Number.isInteger(index))return null;
+ const cards=studioExchangeSpeechCards(e.target);
+ if(index<0||index>=cards.length)return null;
+ return {index,total:cards.length,...cards[index],hasPrevious:index>0,hasNext:index+1<cards.length};
+}
+function studioExchangeReview(e,differencesOnly=false){
+ const result=studioExchangeComparison(e);if(!result)return null;
+ return differencesOnly===true?result.items.filter(item=>!item.match):result.items;
 }

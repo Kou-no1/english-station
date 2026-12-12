@@ -1031,11 +1031,11 @@ try {
     assert.equal(await evaluate('studioExchange.stage==='+JSON.stringify(stage)+'&&document.querySelector("#detail [data-studio-exchange]").dataset.studioExchange==='+JSON.stringify(stage)+'&&JSON.stringify(pizzaStudio)===window.a28Source&&JSON.stringify([Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])===window.a28Storage&&document.documentElement.scrollWidth<=innerWidth'),true,'exchange stage '+stage);
   };
   const exchangePrivate=async()=>{
-    assert.equal(await evaluate('!document.querySelector("#detail [data-exchange-work=target], #detail .studio-summary, #detail .studio-sentence, #detail .studio-presentation")&&[...document.querySelectorAll("#detail [data-say]")].every(b=>b.dataset.say==="One more time, please.")'),true,'target is absent from listener DOM and audio');
+    assert.equal(await evaluate('!document.querySelector("#detail [data-exchange-work=target], #detail .studio-summary, #detail .studio-sentence, #detail .studio-presentation, #detail .studio-exchange-cue, #detail .studio-exchange-review")&&[...document.querySelectorAll("#detail [data-say]")].every(b=>b.dataset.say==="One more time, please.")'),true,'target is absent from listener DOM and audio');
   };
   const exchangeHandoff=async stage=>{
     await exchangeStage(stage);
-    assert.equal(await evaluate('!document.querySelector("#detail [data-exchange-work], #detail .studio-board-panel, #detail [data-studio-slot], #detail [data-studio-topping], #detail [data-say], #detail .studio-summary, #detail .studio-sentence, #detail .studio-presentation")'),true,'handoff contains no work, choices or target audio');
+    assert.equal(await evaluate('!document.querySelector("#detail [data-exchange-work], #detail .studio-board-panel, #detail [data-studio-slot], #detail [data-studio-topping], #detail [data-say], #detail .studio-summary, #detail .studio-sentence, #detail .studio-presentation, #detail .studio-exchange-cue, #detail .studio-exchange-review")'),true,'handoff contains no work, choices or target audio');
   };
   const exchangeScreenshot=async(kind,stage,width)=>{
     if(['pizza','robot'].includes(kind)&&[390,768].includes(width)){
@@ -1053,8 +1053,35 @@ try {
       assert.equal(await evaluate('studioExchange.target!==pizzaStudio&&studioExchange.target.slots!==pizzaStudio.slots&&studioExchange.receiver.slots.every(id=>id===null)&&!!document.querySelector("#detail [data-exchange-work=target]")&&!document.querySelector("#detail [data-exchange-work=receiver]")'),true,'independent sender target and empty receiver');
       // Closing the sender view returns the untouched completed work, then starts a new exchange.
       await exchangeClick('exchange-close');
-      assert.equal(await evaluate('studioExchange===null&&JSON.stringify(pizzaStudio)===window.a28Source&&!!document.querySelector("#detail [data-studio-action=exchange-start]")'),true,'sender close restores source');
+      assert.equal(await evaluate('studioExchange===null&&studioExchangeReading===null&&JSON.stringify(pizzaStudio)===window.a28Source&&!!document.querySelector("#detail [data-studio-action=exchange-start]")'),true,'sender close restores source');
       await exchangeClick('exchange-start');
+      // A29: each cue is one immutable statement, with bounded navigation and no autoplay.
+      assert.equal(await evaluate('studioExchangeReading.state===studioExchange&&studioExchangeReading.cueIndex===0&&studioExchangeReading.hideEnglish===false'),true,'new exchange resets reading state');
+      const cueTotal=await evaluate('studioExchangePrompt(studioExchange,0).total');
+      const readingSnapshot=await evaluate('JSON.stringify([pizzaStudio,studioExchange.target,studioExchange.receiver,Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])');
+      for(let cueIndex=0;cueIndex<cueTotal;cueIndex++){
+        assert.equal(await evaluate('(()=>{const p=studioExchangePrompt(studioExchange,'+cueIndex+');return document.querySelector(".studio-exchange-cue").dataset.cueKey===p.key&&document.querySelector(".studio-cue-line").textContent===p.line&&document.querySelector(".studio-cue-label").textContent===p.label&&document.querySelector(".studio-cue-count").textContent.includes(String(p.index+1))&&document.querySelector(".studio-cue-count").textContent.includes(String(p.total))&&document.querySelector("[data-studio-action=exchange-cue-prev]").disabled===!p.hasPrevious&&document.querySelector("[data-studio-action=exchange-cue-next]").disabled===!p.hasNext&&document.querySelector("[data-cue-audio]").dataset.say===p.line&&document.querySelectorAll("[data-cue-audio]").length===1&&document.documentElement.scrollWidth<=innerWidth;})()'),true,'cue content '+kind+' '+cueIndex+' at '+width);
+        if(cueIndex+1<cueTotal){await exchangeClick('exchange-cue-next');assert.equal(await evaluate('document.activeElement===document.querySelector(".studio-cue-line")'),true,'next focuses current statement');}
+      }
+      for(let cueIndex=cueTotal-1;cueIndex>1;cueIndex--)await exchangeClick('exchange-cue-prev');
+      assert.equal(await evaluate('studioExchangeReading.cueIndex===1'),true);
+      await exchangeClick('exchange-cue-toggle');
+      assert.equal(await evaluate('(()=>{const p=studioExchangePrompt(studioExchange,1),line=document.querySelector(".studio-cue-line"),audio=document.querySelector("[data-cue-audio]");return line.dataset.hidden==="true"&&!line.textContent.includes(p.line)&&!line.hasAttribute("lang")&&audio.dataset.say===p.line&&!audio.getAttribute("aria-label").includes(p.line)&&document.activeElement===document.querySelector("[data-studio-action=exchange-cue-toggle]");})()'),true,'hidden cue keeps optional model sound without exposing English in text/aria');
+      await exchangeClick('exchange-cue-prev');
+      assert.equal(await evaluate('studioExchangeReading.cueIndex===0&&document.querySelector(".studio-cue-line").dataset.hidden==="true"&&document.querySelector("[data-studio-action=exchange-cue-prev]").disabled'),true);
+      // One native keyboard activation also uses the same action path.
+      await evaluate('document.querySelector("[data-studio-action=exchange-cue-next]").focus()');
+      await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});
+      await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      assert.equal(await evaluate('studioExchangeReading.cueIndex===1&&document.activeElement===document.querySelector(".studio-cue-line")'),true,'keyboard advances cue');
+      assert.equal(await evaluate('JSON.stringify([pizzaStudio,studioExchange.target,studioExchange.receiver,Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])'),readingSnapshot,'cue navigation and visibility do not change works or storage');
+      if(['pizza','robot'].includes(kind)&&[390,768].includes(width)){
+        await exchangeClick('exchange-cue-toggle');
+        await evaluate('document.querySelector(".studio-exchange-cue").scrollIntoView({block:"center"})');
+        const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+        fs.writeFileSync(path.join(screenshots,'studio-cue-'+kind+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
+        await exchangeClick('exchange-cue-toggle');
+      }
       await exchangeScreenshot(kind,'sender',width);
       await exchangeClick('exchange-hide');
       await exchangeHandoff('handoff-listener');
@@ -1068,6 +1095,7 @@ try {
       await exchangeClick('exchange-ready-sender');
       await exchangeStage('sender');
       assert.equal(await evaluate('!!document.querySelector("#detail [data-exchange-work=target]")&&studioExchange.receiver.slots.every(id=>id===null)'),true);
+      assert.equal(await evaluate('studioExchangeReading.state===studioExchange&&studioExchangeReading.cueIndex===1&&studioExchangeReading.hideEnglish===true&&document.querySelector(".studio-cue-line").dataset.hidden==="true"&&document.querySelector("[data-cue-audio]").dataset.say===studioExchangePrompt(studioExchange,1).line'),true,'sender resumes the same cue after asking again');
       await exchangeClick('exchange-hide');
       await exchangeHandoff('handoff-listener');
       await exchangeClick('exchange-ready-listener');
@@ -1093,6 +1121,24 @@ try {
       await exchangeStage('result');
       assert.equal(await evaluate('document.querySelector("#detail .studio-exchange-result").dataset.equal'),String(kind!=='room'),'semantic comparison for '+kind);
       assert.equal(await evaluate('document.querySelectorAll("#detail [data-exchange-work=target]").length===1&&document.querySelectorAll("#detail [data-exchange-work=receiver]").length===1'),true,'both works are revealed once');
+      // A29: comparison lines describe each side and filters keep the review open/focused.
+      assert.equal(await evaluate('studioExchangeReading.reviewFilter==='+(kind==='room'?'"differences"':'"all"')+'&&document.querySelector(".studio-exchange-details").open==='+String(kind==='room')),true,'review starts on the useful result state');
+      await evaluate('if(!document.querySelector(".studio-exchange-details").open)document.querySelector(".studio-exchange-details>summary").click()');
+      const reviewSnapshot=await evaluate('JSON.stringify([pizzaStudio,studioExchange.target,studioExchange.receiver,Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])');
+      await exchangeClick('exchange-review-all');
+      assert.equal(await evaluate('document.querySelector(".studio-exchange-details").open&&document.querySelector("[data-studio-action=exchange-review-all]").getAttribute("aria-pressed")==="true"&&document.activeElement===document.querySelector("[data-studio-action=exchange-review-all]")&&document.querySelectorAll(".studio-exchange-checks [data-review-key]").length===studioExchangeReview(studioExchange,false).length'),true,'all filter preserves open review and focus');
+      assert.equal(await evaluate('studioExchangeReview(studioExchange,false).every(item=>{const row=[...document.querySelectorAll(".studio-exchange-checks [data-review-key]")].find(r=>r.dataset.reviewKey===item.key);return row&&["expected","actual"].every(side=>{const area=row.querySelector("[data-review-side="+side+"]"),line=item[side+"Line"],text=area?.querySelector(".studio-review-sentence"),audio=area?.querySelector("[data-say]");return line?text?.textContent===line&&text.lang==="en"&&audio?.dataset.say===line:!!area?.querySelector(".studio-review-empty")&&!text&&!audio;});})'),true,'review English/audio correspond to actual work and empty sides have no invented audio');
+      await exchangeClick('exchange-review-differences');
+      assert.equal(await evaluate('document.querySelector(".studio-exchange-details").open&&document.querySelector("[data-studio-action=exchange-review-differences]").getAttribute("aria-pressed")==="true"&&document.activeElement===document.querySelector("[data-studio-action=exchange-review-differences]")&&document.querySelectorAll(".studio-exchange-checks [data-review-key]").length===studioExchangeReview(studioExchange,true).length&&document.documentElement.scrollWidth<=innerWidth'),true,'differences filter is accessible and bounded');
+      if(kind!=='room')assert.equal(await evaluate('!!document.querySelector(".studio-review-empty-state")&&document.querySelector(".studio-review-empty-state").getAttribute("role")==="status"'),true,'equal works show a clear no-differences state');
+      assert.equal(await evaluate('JSON.stringify([pizzaStudio,studioExchange.target,studioExchange.receiver,Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])'),reviewSnapshot,'review filtering does not mutate works or storage');
+      if(['pizza','robot','room'].includes(kind)&&[390,768].includes(width)){
+        if(kind!=='room')await exchangeClick('exchange-review-all');
+        await evaluate('document.querySelector(".studio-exchange-review").scrollIntoView({block:"start"})');
+        const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+        fs.writeFileSync(path.join(screenshots,'studio-review-'+kind+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
+      }
+      await exchangeClick('exchange-review-all');
       if(kind==='room'){
         assert.equal(await evaluate('document.querySelectorAll("#detail [data-match=false]").length===2'),true,'room mismatch is position-sensitive');
         await exchangeClick('exchange-retry');
@@ -1108,11 +1154,40 @@ try {
       assert.equal(await evaluate('document.querySelector("#detail .studio-exchange-result").dataset.equal==="true"&&document.querySelectorAll("#detail [data-match=false]").length===0&&document.querySelectorAll("#detail [data-match=true]").length>0'),true,'all stated features match');
       await exchangeScreenshot(kind,'result',width);
       await exchangeClick('exchange-close');
-      assert.equal(await evaluate('studioExchange===null&&JSON.stringify(pizzaStudio)===window.a28Source&&!!document.querySelector("#detail [data-studio-action=exchange-start]")&&JSON.stringify([Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])===window.a28Storage'),true,'exchange leaves source and saved records unchanged');
+      assert.equal(await evaluate('studioExchange===null&&studioExchangeReading===null&&JSON.stringify(pizzaStudio)===window.a28Source&&!!document.querySelector("#detail [data-studio-action=exchange-start]")&&JSON.stringify([Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])===window.a28Storage'),true,'exchange leaves source and saved records unchanged');
       await exchangeClick('exchange-start');
       await exchangeClick('exchange-hide');
       await exchangeClick('exit');
-      assert.equal(await evaluate('studioExchange===null&&pizzaStudio===null&&document.getElementById("detail").innerHTML===""&&document.activeElement.id==='+JSON.stringify(kind==='pizza'?'studio-entry':'studio-entry-'+kind)),true,'exit clears exchange and restores gallery focus');
+      assert.equal(await evaluate('studioExchange===null&&studioExchangeReading===null&&pizzaStudio===null&&document.getElementById("detail").innerHTML===""&&document.activeElement.id==='+JSON.stringify(kind==='pizza'?'studio-entry':'studio-entry-'+kind)),true,'exit clears exchange and restores gallery focus');
+    }
+  }
+  // A29: mismatches teach the specific difference, including absence and character zero.
+  const reviewCases=[
+    {kind:'pizza',receiver:['mushroom','olive',null,null,null,null,null,null,null],lines:{tomato:['It has two tomato slices.','It has no tomato slices.'],olive:['It has no olives.','It has one olive.'],sauce:['It has basil sauce.','It has tomato sauce.']}},
+    {kind:'robot',receiver:['color-blue','shape-square','eye-3','arm-2','leg-2'],lines:{'slot-3':['It has no arms.','It has two arms.'],'slot-4':['It has no legs.','It has two legs.']}},
+    {kind:'dress',receiver:['cap','shirt-red','jeans',null],lines:{'slot-2':[null,'My character is wearing jeans.'],'slot-3':['My character is wearing sneakers.',null]}}
+  ];
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const sample of reviewCases){
+      await evaluate('openPizzaStudio('+JSON.stringify(sample.kind)+');pizzaStudio.voice=false;(()=>{const fixture='+JSON.stringify(exchangeFixtures[sample.kind])+';fixture.slots.forEach((id,index)=>{if(id!==null){pizzaStudioEdit(pizzaStudio,"select",id);pizzaStudioEdit(pizzaStudio,"place",index);}});if(fixture.sauce)pizzaStudioEdit(pizzaStudio,"sauce",fixture.sauce);pizzaStudioEdit(pizzaStudio,"finish");renderPizzaStudio(true);})()');
+      await exchangeClick('exchange-start');
+      await exchangeClick('exchange-hide');
+      await exchangeClick('exchange-ready-listener');
+      await evaluate('(()=>{const slots='+JSON.stringify(sample.receiver)+';slots.forEach((id,index)=>{if(id!==null){studioExchangeEdit(studioExchange,"select",id);studioExchangeEdit(studioExchange,"place",index);}});renderPizzaStudio();})()');
+      await exchangeClick('exchange-check');
+      assert.equal(await evaluate('document.querySelector(".studio-exchange-details").open&&studioExchangeReading.reviewFilter==="differences"&&document.querySelectorAll(".studio-exchange-checks [data-match=true]").length===0&&document.documentElement.scrollWidth<=innerWidth'),true,'mismatch review is open and focused on differences');
+      for(const [key,lines] of Object.entries(sample.lines)){
+        assert.equal(await evaluate('(()=>{const row=[...document.querySelectorAll("[data-review-key]")].find(r=>r.dataset.reviewKey==='+JSON.stringify(key)+'),lines='+JSON.stringify(lines)+';return !!row&&["expected","actual"].every((side,index)=>{const area=row.querySelector("[data-review-side="+side+"]"),line=area.querySelector(".studio-review-sentence"),audio=area.querySelector("[data-say]");return lines[index]===null?!!area.querySelector(".studio-review-empty")&&!line&&!audio:line?.textContent===lines[index]&&audio?.dataset.say===lines[index];});})()'),true,'specific spoken contrast '+sample.kind+' '+key);
+      }
+      if(sample.kind==='pizza'&&[390,768].includes(width)){
+        await evaluate('document.querySelector(".studio-exchange-review").scrollIntoView({block:"start"})');
+        const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+        fs.writeFileSync(path.join(screenshots,'studio-review-differences-'+width+'.png'),Buffer.from(shot.data,'base64'));
+      }
+      await evaluate('openCard("town-guide")');
+      assert.equal(await evaluate('studioExchange===null&&studioExchangeReading===null&&!document.querySelector(".studio-exchange-cue, .studio-exchange-review")'),true,'opening a different activity clears reading state');
+      await evaluate('back()');
     }
   }
   // Visible robot motion, blocked moves and shop basket updates at four widths.
