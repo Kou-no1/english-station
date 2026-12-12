@@ -1330,7 +1330,7 @@ function renderStudioSummary(s){
   const p=studioPresentation,slide=studioPresentationSlide(s,p.index);
   if(slide){
    const line=p.hidden?"英語で言ってみよう！":slide.line;
-   return '<section class="studio-summary studio-presentation" aria-label="発表モード"><h3 id="task-title" tabindex="-1">発表モード</h3><p class="presentation-count" role="status">'+(slide.index+1)+' / '+slide.total+'</p><div class="presentation-line" data-hidden="'+p.hidden+'" '+(p.hidden?'':'lang="en"')+'>'+esc(line)+'</div><div class="presentation-controls"><button type="button" data-studio-action="present-hide">'+(p.hidden?"英文をみる":"英文をかくす")+'</button>'+phraseButton(slide.line,"お手本を聞く")+'</div><div class="presentation-nav"><button type="button" data-studio-action="present-prev" '+(!slide.hasPrevious?"disabled":"")+'>← まえ</button><button type="button" class="primary" data-studio-action="'+(slide.hasNext?"present-next":"present-close")+'">'+(slide.hasNext?"つぎ →":"発表おしまい")+'</button></div><button type="button" class="presentation-back" data-studio-action="present-close">紹介文の一覧へ</button></section>';
+   return '<section class="studio-summary studio-presentation" aria-label="発表モード"><h3 id="task-title" tabindex="-1">発表モード</h3><p class="presentation-count" role="status">'+(slide.index+1)+' / '+slide.total+'</p><div class="presentation-line" tabindex="-1" data-hidden="'+p.hidden+'" '+(p.hidden?'':'lang="en"')+'>'+esc(line)+'</div><div class="presentation-controls"><button type="button" data-studio-action="present-hide">'+(p.hidden?"英文をみる":"英文をかくす")+'</button>'+'<button type="button" class="listen" data-say="'+esc(slide.line)+'" aria-label="お手本を聞く">🔊 お手本</button></div><div class="presentation-nav"><button type="button" data-studio-action="present-prev" '+(!slide.hasPrevious?"disabled":"")+'>← まえ</button><button type="button" class="primary" data-studio-action="'+(slide.hasNext?"present-next":"present-close")+'">'+(slide.hasNext?"つぎ →":"発表おしまい")+'</button></div><button type="button" class="presentation-back" data-studio-action="present-close">紹介文の一覧へ</button></section>';
   }
  }
  return '<div class="studio-summary"><h3 id="task-title" tabindex="-1">英語で紹介しよう！</h3>'+lines.map(line=>'<div class="row"><span class="studio-sentence" lang="en">'+esc(line)+'</span>'+phraseButton(line)+'</div>').join("")+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="present">▶ 発表する</button><button type="button" data-say="'+esc(lines.join(" "))+'">🔊 ぜんぶ聞く</button><button type="button" data-studio-action="edit">つづきをつくる</button><button type="button" data-studio-action="new">新しくつくる</button></div></div>';
@@ -1373,7 +1373,9 @@ function handleStudioButton(b){
   else if(a==="present-prev"&&slide.hasPrevious)p.index--;
   else if(a==="present-next"&&slide.hasNext)p.index++;
   else return true;
-  cancelSound();renderPizzaStudio(true);return true;
+  cancelSound();renderPizzaStudio();
+  const focusTarget=a==="present-close"?$("detail").querySelector('[data-studio-action="present"]'):a==="present-hide"?$("detail").querySelector('[data-studio-action="present-hide"]'):$("detail").querySelector(".presentation-line");
+  focusTarget?.focus({preventScroll:true});return true;
  }
  if(a==="edit")studioPresentation=null;
  if(a==="character"){
