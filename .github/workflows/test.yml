@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '24'
       - name: Regression Tests
-        run: node --test tools/app.test.mjs tools/creations.test.mjs tools/station-tools.test.mjs tools/skills.test.mjs tools/teaching.test.mjs tools/offline.test.mjs
+        run: node --test tools/app.test.mjs tools/creations.test.mjs tools/station-tools.test.mjs tools/skills.test.mjs tools/teaching.test.mjs tools/offline.test.mjs tools/preflight.test.mjs
       - name: Browser and Offline Tests
         run: node tools/browser.test.mjs
       - name: Learning Bridge Integration Tests

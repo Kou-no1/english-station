@@ -1,0 +1,14 @@
+/* A38: adult classroom checks, responsive and printable. */
+#preflight .hero{display:block}#preflight .hero .lead{max-width:55ch}
+.pf-info,.pf-samples,.pf-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pf-info>div,.pf-task,.pf-cache-row{min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper);overflow-wrap:anywhere}
+.pf-info dt{font-size:1rem;color:var(--muted)}.pf-info dd{margin:0;font-weight:800}
+.pf-task h3{margin:0 0 6px}.pf-task p{margin:0 0 8px}
+.pf-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pf-options button{min-width:0;padding:7px 4px;min-height:56px;line-height:1.4}
+.pf-options button[data-value="issue"][aria-pressed="true"]{background:#8b461f;border-color:#8b461f;color:white}
+.pf-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pf-actions p{margin:0}.pf-cache-row{margin:8px 0}.pf-cache-row h3{overflow-wrap:anywhere}
+#pf-summary{font-weight:800;background:#e3f2eb;border:1px solid #a6c9ba;padding:10px;border-radius:12px}
+@media(max-width:680px){.pf-info,.pf-samples,.pf-checks{grid-template-columns:1fr}.pf-task{padding:9px}}
+@media print{body[data-page=preflight] .site-header,body[data-page=preflight] .site-footer,body[data-page=preflight] .station-tools,body[data-page=preflight] .pf-actions,body[data-page=preflight] #pf-check-cache,body[data-page=preflight] .pf-samples button,body[data-page=preflight] #pf-practice{display:none!important}body[data-page=preflight] .pf-options button[aria-pressed="false"]{display:none!important}body[data-page=preflight] .pf-options{grid-template-columns:1fr}body[data-page=preflight] .pf-task,body[data-page=preflight] .pf-cache-row{break-inside:avoid}body[data-page=preflight] .pf-options button[aria-pressed="true"]{background:white!important;color:black!important;border:1px solid black!important}}

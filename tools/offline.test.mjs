@@ -12,16 +12,16 @@ function worker(redirectTo=null){
  return {scope,data,offline:()=>{online=false;},online:()=>{online=true;},install:async()=>{let done;listeners.install({waitUntil:p=>done=p});await done;},request:async(url,mode='navigate',method='GET')=>{let response;listeners.fetch({request:{url:new URL(url,scope).href,method,mode},respondWith:p=>response=p});return response?await response:null;}};
 }
 test('offline manifest includes all new app entry points and points only to existing local files',()=>{
- for(const name of ['index.html','activities.html','skills.html','teach.html','guide.html','family.html','resources/teacher-pack.html','resources/family-cards.html','studio-library.js','station-tools.js','station-tools.css'])assert.ok(assets.includes(name),name);
+ for(const name of ['index.html','activities.html','skills.html','teach.html','guide.html','family.html','preflight.html','resources/teacher-pack.html','resources/family-cards.html','studio-library.js','station-tools.js','station-tools.css'])assert.ok(assets.includes(name),name);
  assert.equal(new Set(assets).size,assets.length);
  for(const name of assets){assert.equal(name.startsWith('/')||name.includes('..')||name.includes('://'),false,name);assert.ok(fs.statSync(new URL('../'+name,import.meta.url)).isFile(),name);}
  const embedded=JSON.parse(source.match(/OFFLINE_ASSETS_START \*\/([\s\S]+?)\/\* OFFLINE_ASSETS_END/)[1]);assert.deepEqual(embedded,assets);
 });
-test('all six app pages retain independent offline content and preserve query-driven routing',async()=>{
+test('all seven app pages retain independent offline content and preserve query-driven routing',async()=>{
  const w=worker();await w.install();
- for(const page of ['index.html','activities.html','skills.html','teach.html','guide.html','family.html'])await w.request(page+'?unit=anything');
+ for(const page of ['index.html','activities.html','skills.html','teach.html','guide.html','family.html','preflight.html'])await w.request(page+'?unit=anything');
  w.offline();
- for(const page of ['index.html','activities.html','skills.html','teach.html','guide.html','family.html'])assert.equal(await(await w.request(page+'?studio=pizza')).text(),'live:/english-station/'+page);
+ for(const page of ['index.html','activities.html','skills.html','teach.html','guide.html','family.html','preflight.html'])assert.equal(await(await w.request(page+'?studio=pizza')).text(),'live:/english-station/'+page);
  assert.equal(await(await w.request('./')).text(),'live:/english-station/index.html');
 });
 test('unknown offline pages never display another page, and foreign/outside/post requests remain untouched',async()=>{

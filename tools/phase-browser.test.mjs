@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const chromePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const phases = new Set((process.env.PHASE_BROWSER_SCOPE || 'activities,family,teach,guide,skills,offline').split(',').map(value => value.trim()));
+const phases = new Set((process.env.PHASE_BROWSER_SCOPE || 'activities,family,teach,guide,skills,preflight,offline').split(',').map(value => value.trim()));
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'english-a37-profile-'));
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), 'english-a37-'));
 const downloads = path.join(artifacts, 'downloads'); fs.mkdirSync(downloads);
@@ -332,6 +332,25 @@ try {
     evidence.flows.push('skills foundation link opens the actual junior lesson');
   }
 
+  if (phases.has('preflight')) {
+    stage = 'A38 classroom preflight'; await navigate('preflight.html');
+    await checkLayout('preflight');
+    assert.equal(await evaluate('document.querySelectorAll("#pf-checks .pf-task").length'),8);
+    assert.equal(await evaluate('document.querySelectorAll("#pf-checks [data-value=pending][aria-pressed=true]").length'),8);
+    await tap('[data-observation=voice][data-value=pass]');
+    await tap('[data-observation=offline][data-value=issue]');
+    assert.ok(await evaluate('document.getElementById("pf-summary").textContent.includes("確認できた 1 / 8")&&document.getElementById("pf-summary").textContent.includes("要対応 1")'));
+    await tap('[data-practice="2"]');
+    assert.equal(await evaluate('document.getElementById("pf-practice-count").textContent'),'3 / 3');
+    await tap('#pf-check-cache');
+    await until('!document.getElementById("pf-check-cache").disabled');
+    assert.equal(await evaluate('document.querySelectorAll("#pf-checks [data-value=pass][aria-pressed=true]").length'),1);
+    await assertLegacy();
+    await navigate('preflight.html');
+    assert.equal(await evaluate('document.querySelectorAll("#pf-checks [data-value=pending][aria-pressed=true]").length'),8);
+    await assertLegacy(); evidence.flows.push('A38 read-only cache observation, manual check separation and four widths');
+  }
+
   if (phases.has('offline')) {
     stage = 'offline application and resource entries';
     const expectedAssets = JSON.parse(fs.readFileSync(path.join(repository, 'offline-assets.json'), 'utf8'));
@@ -343,7 +362,7 @@ try {
     assert.ok(assets.every(asset => asset.ok && asset.bytes > 0), 'Every precached asset must be available without network');
     evidence.offlineAssets = assets.length;
     evidence.offlineCache = expectedCache;
-    for (const relative of ['activities.html', 'family.html', 'skills.html', 'teach.html', 'guide.html', 'index.html']) {
+    for (const relative of ['activities.html', 'family.html', 'skills.html', 'teach.html', 'guide.html', 'preflight.html', 'index.html']) {
       const expectedTitle = fs.readFileSync(path.join(repository, relative), 'utf8').match(/<title>([^<]+)<\/title>/)[1];
       await navigate(relative);
       const origin = await evaluate('performance.timeOrigin');
@@ -368,7 +387,7 @@ try {
       assert.equal(received, text);
     }
     await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-    evidence.flows.push('six distinct offline application reloads and individually cached printable HTML and Markdown resources');
+    evidence.flows.push('seven distinct offline application reloads and individually cached printable HTML and Markdown resources');
   }
 
   assert.deepEqual(evidence.errors, [], 'No uncaught JavaScript errors');
