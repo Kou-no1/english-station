@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const top=fs.readdirSync(root).filter(name=>/\.(html|css|js)$/.test(name)&&name!=='sw.js');
+const scan=(dir)=>fs.existsSync(path.join(root,dir))?fs.readdirSync(path.join(root,dir),{recursive:true}).filter(name=>/\.(webp|png|jpg|jpeg|json|html|pdf|md)$/.test(name)&&fs.statSync(path.join(root,dir,name)).isFile()).map(name=>dir+'/'+name.split(path.sep).join('/')):[];
+const assets=[...new Set([...top,...scan('assets'),...scan('resources'),'manifest.webmanifest','station.svg','offline-assets.json'])].sort();
+fs.writeFileSync(path.join(root,'offline-assets.json'),JSON.stringify(assets,null,2)+'\n');
+const worker=path.join(root,'sw.js');
+const code=fs.readFileSync(worker,'utf8');
+const start=code.indexOf('/* OFFLINE_ASSETS_START */'),end=code.indexOf('/* OFFLINE_ASSETS_END */');
+if(start<0||end<start)throw new Error('Offline asset marker missing');
+fs.writeFileSync(worker,code.slice(0,start)+'/* OFFLINE_ASSETS_START */'+JSON.stringify(assets)+'/* OFFLINE_ASSETS_END */'+code.slice(end+'/* OFFLINE_ASSETS_END */'.length));
+console.log(JSON.stringify({assets:assets.length,bytes:assets.reduce((sum,name)=>sum+fs.statSync(path.join(root,name)).size,0)}));

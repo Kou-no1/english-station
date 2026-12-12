@@ -1,0 +1,25 @@
+/* A32/A36: real artwork, demonstrations and optional work files. */
+.theme-card .theme-picture{height:100px;width:100%;border:0;border-radius:12px;background:#fcfaf4;overflow:hidden;padding:0;display:block}
+.theme-picture img{display:block;width:100%;height:100%;object-fit:contain}
+.studio-cover{display:block;width:100%;height:70px;object-fit:contain;border-radius:9px;background:#fcfaf4}
+.studio-gallery-grid .studio-entry{gap:7px}
+.library-links{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.library-links a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 13px;border:1px solid #bbcdd9;border-radius:12px;background:#fff;text-decoration:none;font-weight:700}
+.work-shelf,.studio-howto{border:1px solid #c1d2dd;border-radius:16px;background:#fff;padding:14px;margin:16px 0}
+.work-shelf summary,.studio-howto summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center;gap:8px}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.work-card{border:1px solid #c7d5df;border-radius:14px;padding:12px;min-width:0}
+.work-card h3{overflow-wrap:anywhere;font-size:1.1rem}.work-card p{margin:5px 0}
+.work-card .row button{flex:1;font-size:16px;padding:8px}.work-card .work-date{font-size:14px;color:#4c6477}
+.work-tools{border-top:1px solid #c5d3df;margin-top:18px;padding-top:14px}.work-tools summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}.work-tools h4{margin:0 0 8px}.work-tools input{display:block;font:inherit;min-height:48px;padding:8px;border:1px solid #8ba5bb;border-radius:9px;width:100%;max-width:360px;margin:5px 0 10px}.work-tools button{font-size:16px;min-height:48px}
+.work-message{margin:7px 0;color:#22576c;font-size:16px;min-height:1.5em}.work-tools .muted,.work-shelf .muted{font-size:15px;line-height:1.7}
+.import-preview{margin:12px 0;padding:14px;border:2px solid #7b9fb9;border-radius:14px;background:#f5fafc;overflow-wrap:anywhere}
+.howto-steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.howto-steps button{flex:1;min-width:100px}
+.howto-display{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:15px;align-items:center;padding:15px;border-radius:15px;background:#f0f7fa;min-height:150px}.howto-display img{width:100%;border-radius:12px}.howto-display p{margin:5px 0}.howto-display strong{font-size:1.2rem}.howto-phrase{font-size:1.1rem;font-weight:700}
+.work-print-sheet{display:none}
+@media(max-width:500px){.theme-card .theme-picture{height:78px}.howto-display{grid-template-columns:90px minmax(0,1fr);gap:10px;padding:11px}.work-tools .row{display:grid;grid-template-columns:1fr}.studio-cover{height:59px}.library-links a{flex:1;font-size:15px;min-width:120px}}
+@media print{.library-links,.work-shelf,.studio-howto,.work-tools{display:none!important}body[data-printing-work=true]>:not(#work-print-sheet){display:none!important}body[data-printing-work=true] #work-print-sheet{display:block!important;background:#fff;color:#111;padding:10mm;font-size:15pt}#work-print-sheet h1{font-size:24pt}#work-print-sheet .studio-board-panel{width:110mm;margin:10mm auto}#work-print-sheet .studio-spot{cursor:default;display:flex!important;align-items:center;justify-content:center}#work-print-sheet .studio-count{display:none}#work-print-sheet .work-english{break-inside:avoid;border-top:1px solid #bbb;padding-top:7mm}#work-print-sheet .work-english p{margin:3mm 0}#work-print-sheet .writing-lines{height:28mm;background:repeating-linear-gradient(to bottom,#fff 0 8mm,#bfc9d1 8mm 8.25mm)}#work-print-sheet .print-source{font-size:10pt;overflow-wrap:anywhere;margin-top:6mm}}
+
+#work-print-sheet,#work-print-sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+body[data-playing=true] .library-links{display:none}

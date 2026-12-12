@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14364b">
+  <meta name="description" content="英語の授業を5分・15分・45分から選ぶ先生用ハブ。制作、聞き取り、やり取りの授業案と、印刷して使える役割カード・聞き取りメモ。">
+  <title>先生の授業づくり｜星間通信局</title>
+  <link rel="icon" href="station.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="teach.css">
+  <link rel="stylesheet" href="station-tools.css">
+  <script src="station-tools.js" defer></script>
+  <script src="curriculum-data.js" defer></script>
+  <script src="lessons-data.js" defer></script>
+  <script src="teach.js" defer></script>
+</head>
+<body data-page="teach">
+  <a class="skip-link" href="#main">本文へ</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ES</span><span>星間通信局<small>ENGLISH STATION</small></span></a>
+      <nav class="site-nav" aria-label="共通メニュー">
+        <a href="index.html">ホーム</a><a href="activities.html">英語であそぶ</a><a href="teach.html" aria-current="page">先生の授業づくり</a><a href="guide.html">はじめての方へ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">TEACHER'S ROOM</p>
+        <h1 id="page-title">授業の時間から、<br>はじめよう。</h1>
+        <p class="lead">つくる、聞く、伝え合う。ねらいに合う教材と、準備から振り返りまでの授業案を選べます。紙のカードだけでも活動できます。</p>
+        <div class="hero-actions"><a class="button primary" href="#lesson-settings">授業を選ぶ</a><a class="button" href="#downloads">印刷できる教材を受け取る</a></div>
+      </div>
+      <div class="hero-number" aria-label="16の授業、3つの時間から"><div><strong>16</strong><span>授業のアイデア</span><small>5 / 15 / 45 min</small></div></div>
+    </section>
+
+    <section id="lesson-settings" class="setup-grid section" aria-label="授業の条件">
+      <div class="panel"><span class="control-label" id="minutes-label"><span class="step-number">01</span>使える時間</span><div class="segmented" id="minutes-controls" role="group" aria-labelledby="minutes-label"><button type="button" data-minutes="5" aria-pressed="false"><span class="minutes">5</span>分</button><button type="button" data-minutes="15" aria-pressed="true"><span class="minutes">15</span>分</button><button type="button" data-minutes="45" aria-pressed="false"><span class="minutes">45</span>分</button></div><p class="results-note">5分はひとつ体験、15分は交代まで、45分はやり直しと共有まで。</p></div>
+      <div class="panel"><span class="control-label" id="mode-label"><span class="step-number">02</span>端末の使い方</span><div class="segmented" id="mode-controls" role="group" aria-labelledby="mode-label"><button class="choice-card" type="button" data-mode="pair" aria-pressed="true"><span><strong>2人に端末1台</strong><small>画面を隠して、役割を交代</small></span></button><button class="choice-card" type="button" data-mode="projection" aria-pressed="false"><span><strong>先生の端末を投影</strong><small>みんなは紙で聞く・つくる</small></span></button></div><p class="results-note">端末や音声が使えないときは、紙と先生の読み上げへ切り替えられます。</p></div>
+    </section>
+
+    <section class="section" id="lesson-filters" aria-labelledby="filter-title">
+      <div class="section-heading"><h2 id="filter-title">ねらい・テーマから探す</h2><button type="button" class="filter-reset" id="reset-filters">すべての授業を表示</button></div>
+      <p class="filter-label" id="goal-label">ねらいを選ぶ</p><div class="choice-grid" id="goal-filters" role="group" aria-labelledby="goal-label"></div>
+      <p class="filter-label" id="theme-label">テーマを選ぶ</p><div class="choice-grid" id="theme-filters" role="group" aria-labelledby="theme-label"></div>
+    </section>
+
+    <section class="section" id="lesson-catalog" aria-labelledby="catalog-title">
+      <div class="section-heading"><h2 id="catalog-title">今日の授業</h2><p id="lesson-count" role="status" aria-live="polite"></p></div>
+      <p class="results-note">学年は独自のおすすめです。教科書の単元配当や公式な準拠を示すものではありません。</p>
+      <div class="card-grid" id="lesson-cards"></div>
+    </section>
+
+    <section class="section" id="selected-plan" aria-labelledby="plan-title">
+      <div id="plan-content"></div>
+      <p class="status no-print" id="speech-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section download-section" id="downloads" aria-labelledby="downloads-title">
+      <div class="section-heading"><h2 id="downloads-title">そのまま使える印刷セット</h2><p>ログイン不要・無料の全文サンプル</p></div>
+      <div class="download-grid">
+        <article class="download-card"><p class="eyebrow">FOR THE CLASSROOM</p><h3>先生用授業パック</h3><p>16授業の進め方、5・15・45分の時間配分、A/B役割カード、聞き取りメモと授業の振り返り。A4で必要なページだけ印刷できます。</p><div class="actions"><a class="button primary" href="resources/teacher-pack.pdf" download="english-station-teacher-pack-A37.pdf">PDFをダウンロード</a><a class="button" href="resources/teacher-pack.html" download="english-station-teacher-pack-A37.html">HTMLを保存</a><a class="button" href="resources/teacher-pack.html">開いて印刷</a></div><p class="download-meta">A4・19ページのPDFと、単独で開けるHTML。必要なページだけ印刷できます。</p></article>
+        <article class="download-card"><p class="eyebrow">AT HOME, FIVE MINUTES</p><h3>おうちの英語あそびカード</h3><p>8つの制作テーマと身近な英語あそび。大人が英語を教え込まなくても、選ぶ・聞く・一言伝える時間を作れます。</p><div class="actions"><a class="button primary" href="resources/family-cards.pdf" download="english-station-family-cards-A37.pdf">PDFをダウンロード</a><a class="button" href="resources/family-cards.html" download="english-station-family-cards-A37.html">HTMLを保存</a><a class="button" href="resources/family-cards.html">開いて印刷</a></div><p class="download-meta">A4・4ページ。紙と筆記具で使えます。名前・成績の記入や送信はありません。</p></article>
+      </div>
+      <div class="resource-links"><a href="resources/teaching-guide.md" download>授業ガイドを保存</a><a href="resources/source-and-updates.md" download>出典・更新の案内を保存</a><a href="resources/privacy.md" download>データの扱いを保存</a><a href="resources/support.md" download>困ったときの案内を保存</a></div>
+    </section>
+    <noscript><div class="panel"><h2>紙の授業パックを使えます</h2><p>授業案の切り替えにはJavaScriptが必要です。<a href="resources/teacher-pack.html">先生用授業パック</a>には16授業の全文があり、JavaScriptを使わずに読んで印刷できます。</p><p><a href="activities.html?studio=pizza">ピザ工房</a> ／ <a href="guide.html">使い方の案内</a></p></div></noscript>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p>星間通信局 / 授業・家庭向け教材セット A37<br>2026年12月版。実際の授業・各端末での人による確認は今後の課題です。</p><div><a href="guide.html#storage">保存とプライバシー</a> ・ <a href="guide.html#support">困ったとき</a></div></div></footer>
+</body>
+</html>

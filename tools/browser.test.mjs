@@ -369,12 +369,12 @@ try {
   await until('audioOverrides.has("ph_a")');
   assert.equal(await evaluate('JSON.stringify({profiles:Object.keys(workspace.profiles),snapshots:workspace.snapshots.length,packs:workspace.packs.length,checks:workspace.audioChecks})'), advancedPersistence);
   const directory = path.dirname(htmlPath);
-  const allowedAssets = new Set(['index.html', 'activities.html', 'activities-data.js', 'sw.js', 'station.css', 'assets/guide.webp', 'manifest.webmanifest', 'station.svg']);
+  const allowedAssets = new Set(['sw.js', ...JSON.parse(fs.readFileSync(new URL('../offline-assets.json', import.meta.url), 'utf8'))]);
   server = http.createServer((request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     const filename = pathname === '/english-station/' ? 'index.html' : pathname.slice('/english-station/'.length);
     if (!pathname.startsWith('/english-station/') || !allowedAssets.has(filename)) { response.writeHead(404); response.end(); return; }
-    const mime = filename.endsWith('.js') ? 'application/javascript' : filename.endsWith('.css') ? 'text/css' : filename.endsWith('.webp') ? 'image/webp' : filename.endsWith('.svg') ? 'image/svg+xml' : filename.endsWith('.webmanifest') ? 'application/manifest+json' : 'text/html';
+    const mime = filename.endsWith('.js') ? 'application/javascript' : filename.endsWith('.css') ? 'text/css' : filename.endsWith('.webp') ? 'image/webp' : filename.endsWith('.svg') ? 'image/svg+xml' : filename.endsWith('.webmanifest') ? 'application/manifest+json' : filename.endsWith('.json') ? 'application/json' : filename.endsWith('.png') ? 'image/png' : filename.endsWith('.pdf') ? 'application/pdf' : filename.endsWith('.md') ? 'text/markdown' : 'text/html';
     response.writeHead(200, { 'Content-Type': `${mime};charset=utf-8` });
     response.end(fs.readFileSync(path.join(directory, filename)));
   });

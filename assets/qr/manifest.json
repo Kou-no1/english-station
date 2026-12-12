@@ -1,0 +1,101 @@
+{
+  "generator": "ReportLab QrCodeWidget, error correction M, quiet zone 4",
+  "targets": [
+    {
+      "id": "studio-pizza",
+      "url": "https://manabitane.jp/english-station/activities.html?studio=pizza",
+      "file": "assets/qr/studio-pizza.png",
+      "size": 6416
+    },
+    {
+      "id": "studio-parfait",
+      "url": "https://manabitane.jp/english-station/activities.html?studio=parfait",
+      "file": "assets/qr/studio-parfait.png",
+      "size": 6551
+    },
+    {
+      "id": "studio-bento",
+      "url": "https://manabitane.jp/english-station/activities.html?studio=bento",
+      "file": "assets/qr/studio-bento.png",
+      "size": 6695
+    },
+    {
+      "id": "studio-dress",
+      "url": "https://manabitane.jp/english-station/activities.html?studio=dress",
+      "file": "assets/qr/studio-dress.png",
+      "size": 6314
+    },
+    {
+      "id": "studio-room",
+      "url": "https://manabitane.jp/english-station/activities.html?studio=room",
+      "file": "assets/qr/studio-room.png",
+      "size": 6631
+    },
+    {
+      "id": "studio-robot",
+      "url": "https://manabitane.jp/english-station/activities.html?studio=robot",
+      "file": "assets/qr/studio-robot.png",
+      "size": 6551
+    },
+    {
+      "id": "studio-monster",
+      "url": "https://manabitane.jp/english-station/activities.html?studio=monster",
+      "file": "assets/qr/studio-monster.png",
+      "size": 6462
+    },
+    {
+      "id": "studio-pet",
+      "url": "https://manabitane.jp/english-station/activities.html?studio=pet",
+      "file": "assets/qr/studio-pet.png",
+      "size": 6633
+    },
+    {
+      "id": "activity-badge",
+      "url": "https://manabitane.jp/english-station/activities.html?activity=badge",
+      "file": "assets/qr/activity-badge.png",
+      "size": 6659
+    },
+    {
+      "id": "activity-pizza-shop",
+      "url": "https://manabitane.jp/english-station/activities.html?activity=pizza-shop",
+      "file": "assets/qr/activity-pizza-shop.png",
+      "size": 6711
+    },
+    {
+      "id": "activity-town-guide",
+      "url": "https://manabitane.jp/english-station/activities.html?activity=town-guide",
+      "file": "assets/qr/activity-town-guide.png",
+      "size": 6597
+    },
+    {
+      "id": "activity-fruit-market",
+      "url": "https://manabitane.jp/english-station/activities.html?activity=fruit-market",
+      "file": "assets/qr/activity-fruit-market.png",
+      "size": 6600
+    },
+    {
+      "id": "activity-food-listener",
+      "url": "https://manabitane.jp/english-station/activities.html?activity=food-listener",
+      "file": "assets/qr/activity-food-listener.png",
+      "size": 6605
+    },
+    {
+      "id": "activity-animal-bingo",
+      "url": "https://manabitane.jp/english-station/activities.html?activity=animal-bingo",
+      "file": "assets/qr/activity-animal-bingo.png",
+      "size": 6651
+    },
+    {
+      "id": "activity-hello-profile",
+      "url": "https://manabitane.jp/english-station/activities.html?activity=hello-profile",
+      "file": "assets/qr/activity-hello-profile.png",
+      "size": 6555
+    },
+    {
+      "id": "activity-clock-listener",
+      "url": "https://manabitane.jp/english-station/activities.html?activity=clock-listener",
+      "file": "assets/qr/activity-clock-listener.png",
+      "size": 6725
+    }
+  ]
+}

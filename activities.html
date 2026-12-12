@@ -521,85 +521,85 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 .studio-entry>span:first-child{font-size:39px;line-height:1}.studio-entry strong{display:block;font-size:21px;line-height:1.25}.studio-entry small{font-size:16px}.studio-entry .studio-arrow{margin-left:auto;font-size:28px}
 #library[data-mode=teacher] .studio-entry{display:none}
 #detail .game-ui .pizza-studio{max-width:930px;margin:auto}
-#detail .game-ui .studio-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
-#detail .game-ui .studio-board-panel{display:grid;justify-items:center;gap:4px;padding:8px;background:#fcf5e8;border:1px solid #d5bea0;border-radius:16px;min-width:0}
-#detail .game-ui .studio-pizza{position:relative;width:min(100%,310px);aspect-ratio:1;border:10px solid #c78a49;border-radius:50%;background:var(--studio-sauce);box-shadow:inset 0 0 0 7px #f7ca78,0 4px 0 #a9754355;box-sizing:border-box}
-#detail .game-ui .studio-spots{position:absolute;inset:12%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:2px}
-#detail .game-ui .studio-spot{display:grid;place-items:center;min-width:0;min-height:0;border:2px dashed #81533799;border-radius:50%;background:#fff6;color:#714522;font-size:23px;padding:0;line-height:1;touch-action:manipulation}
-#detail .game-ui .studio-spot[data-filled=true]{border:2px solid transparent;background:none}
-#detail .game-ui .studio-spot .food-art{width:90%;height:auto;aspect-ratio:1;max-width:64px}
-#detail .game-ui .studio-spot[data-over=true]{border:3px solid #196d58;background:#dff1d4}
-#detail .game-ui .studio-pizza[data-finished=true] .studio-spot{border-color:transparent;background:none}
-#detail .game-ui .studio-pizza[data-finished=true] .studio-spot:disabled{opacity:1}
-#detail .game-ui .studio-count{font-size:18px;font-weight:800;color:#65431e;margin:3px 0}
-#detail .game-ui .studio-palette{min-width:0}
-#detail .game-ui .studio-label{margin:8px 0 5px;color:#4d3825;font-size:18px}
-#detail .game-ui .studio-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#detail .game-ui .studio-options button{min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;font-size:16px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;background:#fff;color:#4e3929;border:2px solid #bda88f}
-#detail .game-ui .studio-options button[aria-pressed=true]{border:3px solid #226d5c;background:#e8f4e9}
-#detail .game-ui .studio-options button .food-art{width:48px;height:48px}
-#detail .game-ui .studio-options button .studio-grip{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;touch-action:none;user-select:none;cursor:grab}
-#detail .game-ui .studio-grip img{pointer-events:none;-webkit-user-drag:none}
-#detail .game-ui .studio-options button strong{font-size:16px}
-#detail .game-ui .studio-sauces button{min-height:64px}
-#detail .game-ui .studio-sauces button .food-art{width:37px;height:37px}
-#detail .game-ui .studio-tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-#detail .game-ui .studio-tools button{flex:1 1 auto;min-height:48px;font-size:16px;padding:5px 8px}
-#detail .game-ui .studio-tools button[aria-pressed=true]{background:#e6f3e9;border-color:#267d69}
-#detail .game-ui .studio-finish{display:grid;gap:9px;margin:12px 0}
-#detail .game-ui .studio-finish .primary{min-height:60px;font-size:21px}
-#detail .game-ui .studio-sentence{font-size:21px;line-height:1.45;color:#173e5b;font-weight:700;overflow-wrap:anywhere}
-#detail .game-ui .studio-summary{background:#eef6fa;border:2px solid #a9c6d8;border-radius:14px;padding:10px;margin:10px 0}
-#detail .game-ui .studio-summary .row{justify-content:space-between;align-items:center;gap:5px;margin:5px 0}
-#detail .game-ui .studio-summary .listen{min-height:48px}
-@media(min-width:700px){#detail .game-ui .studio-layout{grid-template-columns:minmax(235px,.95fr) minmax(0,1.05fr);gap:14px}}
-@media(max-width:420px){#detail .game-ui .studio-pizza{width:min(100%,240px);border-width:8px}#detail .game-ui .studio-options button{min-height:80px;padding:4px 2px}#detail .game-ui .studio-options button strong{font-size:16px}#detail .game-ui .studio-options button .food-art{width:44px;height:44px}#detail .game-ui .studio-sauces button{min-height:60px}}
+:is(#detail .game-ui,#work-print-sheet) .studio-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+:is(#detail .game-ui,#work-print-sheet) .studio-board-panel{display:grid;justify-items:center;gap:4px;padding:8px;background:#fcf5e8;border:1px solid #d5bea0;border-radius:16px;min-width:0}
+:is(#detail .game-ui,#work-print-sheet) .studio-pizza{position:relative;width:min(100%,310px);aspect-ratio:1;border:10px solid #c78a49;border-radius:50%;background:var(--studio-sauce);box-shadow:inset 0 0 0 7px #f7ca78,0 4px 0 #a9754355;box-sizing:border-box}
+:is(#detail .game-ui,#work-print-sheet) .studio-spots{position:absolute;inset:12%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:2px}
+:is(#detail .game-ui,#work-print-sheet) .studio-spot{display:grid;place-items:center;min-width:0;min-height:0;border:2px dashed #81533799;border-radius:50%;background:#fff6;color:#714522;font-size:23px;padding:0;line-height:1;touch-action:manipulation}
+:is(#detail .game-ui,#work-print-sheet) .studio-spot[data-filled=true]{border:2px solid transparent;background:none}
+:is(#detail .game-ui,#work-print-sheet) .studio-spot .food-art{width:90%;height:auto;aspect-ratio:1;max-width:64px}
+:is(#detail .game-ui,#work-print-sheet) .studio-spot[data-over=true]{border:3px solid #196d58;background:#dff1d4}
+:is(#detail .game-ui,#work-print-sheet) .studio-pizza[data-finished=true] .studio-spot{border-color:transparent;background:none}
+:is(#detail .game-ui,#work-print-sheet) .studio-pizza[data-finished=true] .studio-spot:disabled{opacity:1}
+:is(#detail .game-ui,#work-print-sheet) .studio-count{font-size:18px;font-weight:800;color:#65431e;margin:3px 0}
+:is(#detail .game-ui,#work-print-sheet) .studio-palette{min-width:0}
+:is(#detail .game-ui,#work-print-sheet) .studio-label{margin:8px 0 5px;color:#4d3825;font-size:18px}
+:is(#detail .game-ui,#work-print-sheet) .studio-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+:is(#detail .game-ui,#work-print-sheet) .studio-options button{min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px;font-size:16px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;background:#fff;color:#4e3929;border:2px solid #bda88f}
+:is(#detail .game-ui,#work-print-sheet) .studio-options button[aria-pressed=true]{border:3px solid #226d5c;background:#e8f4e9}
+:is(#detail .game-ui,#work-print-sheet) .studio-options button .food-art{width:48px;height:48px}
+:is(#detail .game-ui,#work-print-sheet) .studio-options button .studio-grip{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;touch-action:none;user-select:none;cursor:grab}
+:is(#detail .game-ui,#work-print-sheet) .studio-grip img{pointer-events:none;-webkit-user-drag:none}
+:is(#detail .game-ui,#work-print-sheet) .studio-options button strong{font-size:16px}
+:is(#detail .game-ui,#work-print-sheet) .studio-sauces button{min-height:64px}
+:is(#detail .game-ui,#work-print-sheet) .studio-sauces button .food-art{width:37px;height:37px}
+:is(#detail .game-ui,#work-print-sheet) .studio-tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+:is(#detail .game-ui,#work-print-sheet) .studio-tools button{flex:1 1 auto;min-height:48px;font-size:16px;padding:5px 8px}
+:is(#detail .game-ui,#work-print-sheet) .studio-tools button[aria-pressed=true]{background:#e6f3e9;border-color:#267d69}
+:is(#detail .game-ui,#work-print-sheet) .studio-finish{display:grid;gap:9px;margin:12px 0}
+:is(#detail .game-ui,#work-print-sheet) .studio-finish .primary{min-height:60px;font-size:21px}
+:is(#detail .game-ui,#work-print-sheet) .studio-sentence{font-size:21px;line-height:1.45;color:#173e5b;font-weight:700;overflow-wrap:anywhere}
+:is(#detail .game-ui,#work-print-sheet) .studio-summary{background:#eef6fa;border:2px solid #a9c6d8;border-radius:14px;padding:10px;margin:10px 0}
+:is(#detail .game-ui,#work-print-sheet) .studio-summary .row{justify-content:space-between;align-items:center;gap:5px;margin:5px 0}
+:is(#detail .game-ui,#work-print-sheet) .studio-summary .listen{min-height:48px}
+@media(min-width:700px){:is(#detail .game-ui,#work-print-sheet) .studio-layout{grid-template-columns:minmax(235px,.95fr) minmax(0,1.05fr);gap:14px}}
+@media(max-width:420px){:is(#detail .game-ui,#work-print-sheet) .studio-pizza{width:min(100%,240px);border-width:8px}:is(#detail .game-ui,#work-print-sheet) .studio-options button{min-height:80px;padding:4px 2px}:is(#detail .game-ui,#work-print-sheet) .studio-options button strong{font-size:16px}:is(#detail .game-ui,#work-print-sheet) .studio-options button .food-art{width:44px;height:44px}:is(#detail .game-ui,#work-print-sheet) .studio-sauces button{min-height:60px}}
 /* A24: three independent kitchens, shared placement and speech model. */
 .studio-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .studio-entries .studio-entry{margin:0;min-width:0;min-height:100px;padding:8px;justify-content:center;flex-wrap:wrap;gap:5px;text-align:center}
 .studio-entries .studio-entry>span:first-child{font-size:37px}.studio-entries .studio-entry strong{font-size:19px;overflow-wrap:anywhere}
 #library[data-mode=teacher] .studio-entries{display:none}
-#detail .game-ui .studio-parfait{position:relative;width:min(100%,230px);height:290px;box-sizing:border-box;border:3px solid #85aebc;border-radius:23px 23px 76px 76px;background:linear-gradient(90deg,#e5f8ff,#fff8,#d9eff8);box-shadow:inset 5px 0 0 #fff,0 3px 0 #a4bccb;overflow:hidden}
-#detail .game-ui .studio-parfait .studio-spots{inset:12px 12px 42px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
-#detail .game-ui .studio-parfait:after{content:"";position:absolute;bottom:0;left:0;right:0;height:42px;background:var(--studio-sauce);opacity:.85;pointer-events:none}
-#detail .game-ui .studio-bento{position:relative;width:min(100%,320px);aspect-ratio:1.2;box-sizing:border-box;border:8px solid #634a38;border-radius:18px;background:#a16b43;box-shadow:0 3px 0 #744b2a}
-#detail .game-ui .studio-bento .studio-spots{inset:5px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
-#detail .game-ui .studio-bento .studio-spot{border:2px solid #c4a97a;border-radius:10px;background:#fff6e2}
-#detail .game-ui .studio-bento .studio-spot[data-over=true],#detail .game-ui .studio-parfait .studio-spot[data-over=true]{border-color:#196d58;background:#dff1d4}
-#detail .game-ui .studio-parfait .studio-spot{border-radius:20px}
-#detail .game-ui .studio-parfait[data-finished=true] .studio-spot{border-color:transparent;background:none}
-#detail .game-ui .studio-bento[data-finished=true] .studio-spot:disabled,#detail .game-ui .studio-parfait[data-finished=true] .studio-spot:disabled{opacity:1}
-@media(max-width:420px){.studio-entries{gap:4px}.studio-entries .studio-entry{min-height:104px;padding:4px 3px}.studio-entries .studio-entry strong{font-size:16px}.studio-entries .studio-entry>span:first-child{font-size:30px}#detail .game-ui .studio-parfait{height:225px;width:min(100%,190px)}#detail .game-ui .studio-bento{width:min(100%,260px)}}
+:is(#detail .game-ui,#work-print-sheet) .studio-parfait{position:relative;width:min(100%,230px);height:290px;box-sizing:border-box;border:3px solid #85aebc;border-radius:23px 23px 76px 76px;background:linear-gradient(90deg,#e5f8ff,#fff8,#d9eff8);box-shadow:inset 5px 0 0 #fff,0 3px 0 #a4bccb;overflow:hidden}
+:is(#detail .game-ui,#work-print-sheet) .studio-parfait .studio-spots{inset:12px 12px 42px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+:is(#detail .game-ui,#work-print-sheet) .studio-parfait:after{content:"";position:absolute;bottom:0;left:0;right:0;height:42px;background:var(--studio-sauce);opacity:.85;pointer-events:none}
+:is(#detail .game-ui,#work-print-sheet) .studio-bento{position:relative;width:min(100%,320px);aspect-ratio:1.2;box-sizing:border-box;border:8px solid #634a38;border-radius:18px;background:#a16b43;box-shadow:0 3px 0 #744b2a}
+:is(#detail .game-ui,#work-print-sheet) .studio-bento .studio-spots{inset:5px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+:is(#detail .game-ui,#work-print-sheet) .studio-bento .studio-spot{border:2px solid #c4a97a;border-radius:10px;background:#fff6e2}
+:is(#detail .game-ui,#work-print-sheet) .studio-bento .studio-spot[data-over=true],:is(#detail .game-ui,#work-print-sheet) .studio-parfait .studio-spot[data-over=true]{border-color:#196d58;background:#dff1d4}
+:is(#detail .game-ui,#work-print-sheet) .studio-parfait .studio-spot{border-radius:20px}
+:is(#detail .game-ui,#work-print-sheet) .studio-parfait[data-finished=true] .studio-spot{border-color:transparent;background:none}
+:is(#detail .game-ui,#work-print-sheet) .studio-bento[data-finished=true] .studio-spot:disabled,:is(#detail .game-ui,#work-print-sheet) .studio-parfait[data-finished=true] .studio-spot:disabled{opacity:1}
+@media(max-width:420px){.studio-entries{gap:4px}.studio-entries .studio-entry{min-height:104px;padding:4px 3px}.studio-entries .studio-entry strong{font-size:16px}.studio-entries .studio-entry>span:first-child{font-size:30px}:is(#detail .game-ui,#work-print-sheet) .studio-parfait{height:225px;width:min(100%,190px)}:is(#detail .game-ui,#work-print-sheet) .studio-bento{width:min(100%,260px)}}
 /* A25: keep position diagrams wide inside the drag grip, and add non-food studios. */
 #detail .game-ui .creation-workbench .room-options [data-creation-grip]{width:100%;align-self:stretch}
 #detail .game-ui .creation-workbench .room-options [data-creation-grip] .room-choice-preview{width:100%;max-width:150px}
 .studio-entries{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
-#detail .game-ui .studio-dress{width:min(100%,240px);padding:12px;box-sizing:border-box;background:linear-gradient(#e4f2ff,#fff5e4);border:2px solid #9eb9d0;border-radius:24px}
-#detail .game-ui .studio-dress .studio-spots{position:static;display:flex;flex-direction:column;align-items:center;gap:3px}
-#detail .game-ui .studio-dress .studio-spot{width:100%;min-height:62px;height:68px;border-radius:12px;background:#fff9}
-#detail .game-ui .studio-dress .studio-spot[data-studio-slot="1"]{height:100px}
-#detail .game-ui .studio-dress .studio-spot[data-filled=true]{border-color:#b7cbd9;background:#fff}
-#detail .game-ui .studio-dress .studio-spot:disabled{opacity:1}
-#detail .game-ui .studio-dress .studio-spot .garment{height:78px;width:100px}
-#detail .game-ui .studio-room{position:relative;width:min(100%,330px);aspect-ratio:1;border:8px solid #a87a53;box-sizing:border-box;border-radius:12px;background:repeating-linear-gradient(90deg,#f0d3a9 0 24px,#e9c89d 24px 48px);box-shadow:0 3px 0 #a57b4e}
-#detail .game-ui .studio-room .studio-spots{inset:4px;gap:4px}
-#detail .game-ui .studio-room .studio-spot{border-color:#a67a55;border-radius:8px;background:#fff5}
-#detail .game-ui .studio-room .studio-spot[data-filled=true]{background:#fff8;border-color:#c6a684}
-#detail .game-ui .studio-room .studio-spot:disabled{opacity:1}
-#detail .game-ui .studio-room[data-finished=true] .studio-spot{border-color:transparent;background:transparent}
+:is(#detail .game-ui,#work-print-sheet) .studio-dress{width:min(100%,240px);padding:12px;box-sizing:border-box;background:linear-gradient(#e4f2ff,#fff5e4);border:2px solid #9eb9d0;border-radius:24px}
+:is(#detail .game-ui,#work-print-sheet) .studio-dress .studio-spots{position:static;display:flex;flex-direction:column;align-items:center;gap:3px}
+:is(#detail .game-ui,#work-print-sheet) .studio-dress .studio-spot{width:100%;min-height:62px;height:68px;border-radius:12px;background:#fff9}
+:is(#detail .game-ui,#work-print-sheet) .studio-dress .studio-spot[data-studio-slot="1"]{height:100px}
+:is(#detail .game-ui,#work-print-sheet) .studio-dress .studio-spot[data-filled=true]{border-color:#b7cbd9;background:#fff}
+:is(#detail .game-ui,#work-print-sheet) .studio-dress .studio-spot:disabled{opacity:1}
+:is(#detail .game-ui,#work-print-sheet) .studio-dress .studio-spot .garment{height:78px;width:100px}
+:is(#detail .game-ui,#work-print-sheet) .studio-room{position:relative;width:min(100%,330px);aspect-ratio:1;border:8px solid #a87a53;box-sizing:border-box;border-radius:12px;background:repeating-linear-gradient(90deg,#f0d3a9 0 24px,#e9c89d 24px 48px);box-shadow:0 3px 0 #a57b4e}
+:is(#detail .game-ui,#work-print-sheet) .studio-room .studio-spots{inset:4px;gap:4px}
+:is(#detail .game-ui,#work-print-sheet) .studio-room .studio-spot{border-color:#a67a55;border-radius:8px;background:#fff5}
+:is(#detail .game-ui,#work-print-sheet) .studio-room .studio-spot[data-filled=true]{background:#fff8;border-color:#c6a684}
+:is(#detail .game-ui,#work-print-sheet) .studio-room .studio-spot:disabled{opacity:1}
+:is(#detail .game-ui,#work-print-sheet) .studio-room[data-finished=true] .studio-spot{border-color:transparent;background:transparent}
 .studio-icon-art{display:inline-grid;place-items:center;font-size:42px;line-height:1;width:56px;height:56px;flex:none}
 .studio-icon-art.skirt{background:#bc6d8f;clip-path:polygon(28% 8%,72% 8%,98% 92%,2% 92%);border-top:8px solid #914b6d}
 .studio-icon-art.desk{background:linear-gradient(#aa7445,#aa7445) center 24%/90% 15% no-repeat,linear-gradient(#885b39,#885b39) 15% 72%/12% 55% no-repeat,linear-gradient(#885b39,#885b39) 85% 72%/12% 55% no-repeat}
 .studio-icon-art.lamp{background:linear-gradient(#c09249,#c09249) center 88%/70% 10% no-repeat,linear-gradient(#92703c,#92703c) center 65%/10% 50% no-repeat;position:relative}
 .studio-icon-art.lamp:before{content:"";position:absolute;inset:3px 10px 24px;background:#f0c969;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
 .studio-grip .garment,.creation-drag-ghost .garment{width:58px;height:50px}
-#detail .game-ui .studio-spot[data-over=true]{outline:3px solid #196d58;outline-offset:-3px}
-#detail .game-ui .studio-spot[data-invalid=true]{opacity:.65}
-#detail .game-ui .studio-slot-label{font-size:16px;line-height:1.2;color:#4b5d70}
-#detail .game-ui .studio-options button .studio-icon-art{width:48px;height:48px;font-size:37px}
-@media(max-width:420px){.studio-entries{grid-template-columns:repeat(3,minmax(0,1fr))}#detail .game-ui .studio-room{width:min(100%,260px)}#detail .game-ui .studio-dress{width:min(100%,180px);padding:7px}}
+:is(#detail .game-ui,#work-print-sheet) .studio-spot[data-over=true]{outline:3px solid #196d58;outline-offset:-3px}
+:is(#detail .game-ui,#work-print-sheet) .studio-spot[data-invalid=true]{opacity:.65}
+:is(#detail .game-ui,#work-print-sheet) .studio-slot-label{font-size:16px;line-height:1.2;color:#4b5d70}
+:is(#detail .game-ui,#work-print-sheet) .studio-options button .studio-icon-art{width:48px;height:48px;font-size:37px}
+@media(max-width:420px){.studio-entries{grid-template-columns:repeat(3,minmax(0,1fr))}:is(#detail .game-ui,#work-print-sheet) .studio-room{width:min(100%,260px)}:is(#detail .game-ui,#work-print-sheet) .studio-dress{width:min(100%,180px);padding:7px}}
 /* A26: live characters with exact visible counts. All parts use the same model as speech. */
-#detail .game-ui .character-stage{position:relative;width:min(100%,270px);aspect-ratio:1;isolation:isolate;background:radial-gradient(ellipse at 50% 90%,#c6dbeb 0 10%,transparent 45%),linear-gradient(160deg,#f1faff,#e2eff6);border:2px solid #bdd2e1;border-radius:20px;overflow:hidden}
+:is(#detail .game-ui,#work-print-sheet) .character-stage{position:relative;width:min(100%,270px);aspect-ratio:1;isolation:isolate;background:radial-gradient(ellipse at 50% 90%,#c6dbeb 0 10%,transparent 45%),linear-gradient(160deg,#f1faff,#e2eff6);border:2px solid #bdd2e1;border-radius:20px;overflow:hidden}
 .character-body{position:absolute;z-index:2;left:24%;top:24%;width:52%;height:52%;background:var(--character-ink);border:3px solid #44637a;border-radius:50%;box-shadow:inset -8px -7px 0 #233d5517;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14%;box-sizing:border-box}
 .character-body[data-shape=square]{border-radius:10%}.character-body[data-shape=oval]{left:20%;width:60%;top:29%;height:46%;border-radius:50%}
 .character-stage[data-kind=robot] .character-body{box-shadow:inset -8px -7px 0 #233d5525,inset 0 0 0 6px #ffffff25}
@@ -617,11 +617,11 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 .character-progress{display:flex;justify-content:center;gap:6px;margin:5px 0}
 .character-progress span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;border:2px solid #a1b8cb;background:white;color:#246b55;font-weight:800}
 .character-progress span[data-selected=true]{border-color:#267d69;background:#e4f4e9}
-#detail .game-ui .character-options{display:grid;gap:8px}
-#detail .game-ui .character-group{min-width:0;border:1px solid #c8d8e5;border-radius:12px;padding:7px;background:#f6fafe}
-#detail .game-ui .character-group h3{margin:0 0 5px;font-size:17px;color:#254d69}
-#detail .game-ui .character-group .studio-options{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
-#detail .game-ui .character-group .studio-options button{min-height:66px;gap:4px;padding:4px 2px}
+:is(#detail .game-ui,#work-print-sheet) .character-options{display:grid;gap:8px}
+:is(#detail .game-ui,#work-print-sheet) .character-group{min-width:0;border:1px solid #c8d8e5;border-radius:12px;padding:7px;background:#f6fafe}
+:is(#detail .game-ui,#work-print-sheet) .character-group h3{margin:0 0 5px;font-size:17px;color:#254d69}
+:is(#detail .game-ui,#work-print-sheet) .character-group .studio-options{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+:is(#detail .game-ui,#work-print-sheet) .character-group .studio-options button{min-height:66px;gap:4px;padding:4px 2px}
 .character-choice-art{display:flex;align-items:center;justify-content:center;gap:3px;min-height:27px;line-height:1;color:#37576c}
 .character-choice-art .swatch{width:30px;height:30px;border-radius:50%;border:2px solid #40566a;background:var(--choice-color)}
 .character-choice-art .shape{width:30px;height:30px;border:2px solid #466785;background:#a6c9e7;border-radius:50%;box-sizing:border-box}
@@ -630,8 +630,8 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 .character-choice-art .mini-part.eye{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#334c65 0 31%,white 35% 100%)}
 .character-choice-art .mini-part.ear{width:11px;height:21px;border-radius:60% 60% 25% 25%}
 .character-choice-art .zero-part{font-weight:800;font-size:24px}
-#detail .game-ui .character-actions{margin-top:8px}
-@media(max-width:420px){#detail .game-ui .character-stage{width:min(100%,218px)}#detail .game-ui .character-group .studio-options button{min-height:62px;font-size:16px}}
+:is(#detail .game-ui,#work-print-sheet) .character-actions{margin-top:8px}
+@media(max-width:420px){:is(#detail .game-ui,#work-print-sheet) .character-stage{width:min(100%,218px)}:is(#detail .game-ui,#work-print-sheet) .character-group .studio-options button{min-height:62px;font-size:16px}}
 /* A27: studio gallery, distinct character materials and one-sentence presentation. */
 .studio-entries{display:block;margin:14px 0;padding:10px;border:1px solid #d2dfeb;border-radius:18px;background:#f8fbfd}
 .studio-gallery-title{margin:0 0 8px;font-size:20px;color:#254b69}
@@ -642,10 +642,10 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 .studio-gallery-group[data-group=life] .studio-entry{background:#eaf5ff;border-color:#a5c6e0}
 .studio-gallery-group[data-group=character] .studio-entry{background:#f1ebfb;border-color:#c4b4e4}
 .studio-gallery-grid .studio-entry:focus-visible{outline:3px solid #306d9d;outline-offset:2px}
-#detail .game-ui .character-stage{background:radial-gradient(ellipse at 50% 89%,#718caf40 0 10%,transparent 34%),linear-gradient(160deg,#f8fcff,#d9eaf6);border-radius:22px}
-#detail .game-ui .character-stage[data-kind=robot]{background:radial-gradient(ellipse at 50% 89%,#657e9b45 0 10%,transparent 34%),linear-gradient(135deg,#e2eff9,#c6dbe9)}
-#detail .game-ui .character-stage[data-kind=monster]{background:radial-gradient(ellipse at 50% 89%,#7d9b6350 0 10%,transparent 34%),linear-gradient(135deg,#fff5db,#dcefc8)}
-#detail .game-ui .character-stage[data-kind=pet]{background:radial-gradient(ellipse at 50% 89%,#a18ea750 0 10%,transparent 34%),linear-gradient(135deg,#fff6e8,#f1dfef)}
+:is(#detail .game-ui,#work-print-sheet) .character-stage{background:radial-gradient(ellipse at 50% 89%,#718caf40 0 10%,transparent 34%),linear-gradient(160deg,#f8fcff,#d9eaf6);border-radius:22px}
+:is(#detail .game-ui,#work-print-sheet) .character-stage[data-kind=robot]{background:radial-gradient(ellipse at 50% 89%,#657e9b45 0 10%,transparent 34%),linear-gradient(135deg,#e2eff9,#c6dbe9)}
+:is(#detail .game-ui,#work-print-sheet) .character-stage[data-kind=monster]{background:radial-gradient(ellipse at 50% 89%,#7d9b6350 0 10%,transparent 34%),linear-gradient(135deg,#fff5db,#dcefc8)}
+:is(#detail .game-ui,#work-print-sheet) .character-stage[data-kind=pet]{background:radial-gradient(ellipse at 50% 89%,#a18ea750 0 10%,transparent 34%),linear-gradient(135deg,#fff6e8,#f1dfef)}
 .character-figure{position:absolute;inset:0;isolation:isolate}
 .character-body{background:linear-gradient(145deg,#ffffff42 0%,transparent 43%,#15263b20 100%),var(--character-ink);box-shadow:inset -7px -7px 0 #233d5517,0 4px 9px #293f5533}
 .character-stage[data-kind=robot] .character-body{background:linear-gradient(130deg,#ffffff75 0%,transparent 42%,#1b365944 100%),var(--character-ink);border:3px solid #4d627a;box-shadow:inset 0 0 0 5px #ffffff45,inset -6px -6px 0 #2c496d30,0 4px 9px #293f5533}
@@ -658,7 +658,7 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 .character-stage[data-kind=pet] .character-mouth{width:22%;height:8%;border-bottom:3px solid #695a78}
 .character-figure[data-reaction=true]{animation:character-pop .38s cubic-bezier(.18,.72,.29,1.2)}
 @keyframes character-pop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-5%) scale(1.035)}100%{transform:translateY(0) scale(1)}}
-#detail .game-ui .studio-presentation{display:grid;gap:14px;padding:14px;border:2px solid #b5d0e2;border-radius:17px;background:#f5fbff;min-width:0}
+:is(#detail .game-ui,#work-print-sheet) .studio-presentation{display:grid;gap:14px;padding:14px;border:2px solid #b5d0e2;border-radius:17px;background:#f5fbff;min-width:0}
 .studio-presentation .presentation-line{min-height:130px;display:grid;place-items:center;padding:12px;background:#fff;border:1px solid #c8dce9;border-radius:12px;text-align:center;font-size:clamp(24px,4.3vw,36px);font-weight:750;line-height:1.35;color:#183e5b;overflow-wrap:anywhere}
 .studio-presentation .presentation-line[data-hidden=true]{font-size:22px;color:#5f7689}
 .studio-presentation .presentation-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -666,68 +666,69 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 .studio-presentation .presentation-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .studio-presentation .presentation-count{margin:0;text-align:center;color:#48677d;font-weight:700}
 .studio-presentation .presentation-back{width:100%}
-@media(min-width:700px) and (min-height:680px){#detail .game-ui .character-board{position:sticky;top:12px}}
+@media(min-width:700px) and (min-height:680px){:is(#detail .game-ui,#work-print-sheet) .character-board{position:sticky;top:12px}}
 @media(prefers-reduced-motion:reduce){.character-figure[data-reaction=true]{animation:none}}
 @media(max-width:420px){.studio-entries{padding:7px}.studio-gallery-grid{gap:4px}.studio-gallery-grid .studio-entry{min-height:88px}.studio-gallery-grid .studio-entry strong{font-size:16px}}
 /* A28: private handoffs, a separate listening work and a shared comparison. */
-#detail .game-ui .studio-exchange-intro{padding:12px 14px;margin:10px 0;border:2px solid #b8c9e0;border-radius:14px;background:#edf4ff;color:#234a70}
-#detail .game-ui .studio-exchange-intro h3{margin:0 0 6px;font-size:22px;line-height:1.3}
-#detail .game-ui .studio-exchange-intro p{margin:5px 0;font-size:17px;line-height:1.5}
-#detail .game-ui .studio-exchange-rule{padding:8px 10px;border-left:4px solid #5278a2;font-size:16px;line-height:1.5;background:#f3f7fc}
-#detail .game-ui .studio-exchange-speech{display:grid;gap:9px;min-width:0}
-#detail .game-ui .studio-exchange-speech .row{padding:9px;background:#fff;border:1px solid #ccdae5;border-radius:12px;align-items:center;justify-content:space-between;gap:8px}
-#detail .game-ui .studio-exchange-speech .studio-sentence{font-size:21px;flex:1 1 160px}
-#detail .game-ui .studio-exchange-help{padding:12px;border:1px solid #b5c7db;border-radius:13px;margin-top:12px;background:#f1f6fc}
-#detail .game-ui .studio-exchange-help p{margin:0 0 8px;font-size:17px}
-#detail .game-ui .studio-exchange-help .row{justify-content:space-between;gap:8px}
-#detail .game-ui .studio-exchange-help button{min-height:50px;white-space:normal}
-#detail .game-ui .studio-exchange-help>[data-studio-action]{width:100%;margin-top:10px}
-#detail .game-ui .studio-exchange-works{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
-#detail .game-ui .studio-exchange-work{min-width:0}
-#detail .game-ui .studio-exchange-work>h3{font-size:19px;text-align:center;margin:0 0 7px;color:#294c6a}
-#detail .game-ui .studio-exchange-work .character-board{position:static}
-#detail .game-ui .studio-exchange-result{padding:14px;margin:10px 0;border:2px solid #83acb8;border-radius:15px;background:#e6f4f3;font-size:22px;font-weight:800;text-align:center;color:#245d63}
-#detail .game-ui .studio-exchange-result[data-equal=false]{background:#f4f5fb;border-color:#a5b3d0;color:#42577d}
-#detail .game-ui .studio-exchange-details summary{min-height:52px;display:flex;align-items:center;font-size:18px;font-weight:700;cursor:pointer}
-#detail .game-ui .studio-exchange-checks{display:grid;gap:9px;margin-top:8px}
-#detail .game-ui .studio-exchange-checks section{padding:10px;border:1px solid #bdd2da;border-radius:12px;background:#f4faf9}
-#detail .game-ui .studio-exchange-checks [data-match=false]{border:2px dashed #93a2bb;background:#f5f6fb}
-#detail .game-ui .studio-exchange-checks h4{margin:0 0 7px;font-size:18px}
-#detail .game-ui .studio-exchange-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#detail .game-ui .studio-exchange-values div{padding:8px;background:white;border-radius:8px;overflow-wrap:anywhere}
-#detail .game-ui .studio-exchange-values small{display:block;font-size:14px;color:#536d81}
-#detail .game-ui .studio-exchange-values strong{font-size:20px}
-#detail .game-ui .studio-exchange-checks p{margin:7px 0 0;font-size:16px;font-weight:700}
-@media(min-width:700px){#detail .game-ui .studio-exchange-works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-intro{padding:12px 14px;margin:10px 0;border:2px solid #b8c9e0;border-radius:14px;background:#edf4ff;color:#234a70}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-intro h3{margin:0 0 6px;font-size:22px;line-height:1.3}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-intro p{margin:5px 0;font-size:17px;line-height:1.5}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-rule{padding:8px 10px;border-left:4px solid #5278a2;font-size:16px;line-height:1.5;background:#f3f7fc}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-speech{display:grid;gap:9px;min-width:0}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-speech .row{padding:9px;background:#fff;border:1px solid #ccdae5;border-radius:12px;align-items:center;justify-content:space-between;gap:8px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-speech .studio-sentence{font-size:21px;flex:1 1 160px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-help{padding:12px;border:1px solid #b5c7db;border-radius:13px;margin-top:12px;background:#f1f6fc}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-help p{margin:0 0 8px;font-size:17px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-help .row{justify-content:space-between;gap:8px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-help button{min-height:50px;white-space:normal}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-help>[data-studio-action]{width:100%;margin-top:10px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-works{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-work{min-width:0}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-work>h3{font-size:19px;text-align:center;margin:0 0 7px;color:#294c6a}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-work .character-board{position:static}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-result{padding:14px;margin:10px 0;border:2px solid #83acb8;border-radius:15px;background:#e6f4f3;font-size:22px;font-weight:800;text-align:center;color:#245d63}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-result[data-equal=false]{background:#f4f5fb;border-color:#a5b3d0;color:#42577d}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-details summary{min-height:52px;display:flex;align-items:center;font-size:18px;font-weight:700;cursor:pointer}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-checks{display:grid;gap:9px;margin-top:8px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-checks section{padding:10px;border:1px solid #bdd2da;border-radius:12px;background:#f4faf9}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-checks [data-match=false]{border:2px dashed #93a2bb;background:#f5f6fb}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-checks h4{margin:0 0 7px;font-size:18px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-values div{padding:8px;background:white;border-radius:8px;overflow-wrap:anywhere}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-values small{display:block;font-size:14px;color:#536d81}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-values strong{font-size:20px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-checks p{margin:7px 0 0;font-size:16px;font-weight:700}
+@media(min-width:700px){:is(#detail .game-ui,#work-print-sheet) .studio-exchange-works{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* A29: short speaking cues and sentence-level feedback use the same work data. */
-#detail .game-ui .studio-exchange-cue{min-width:0;padding:14px;border:2px solid #b2cbe0;border-radius:17px;background:#eef6fc;display:grid;gap:12px}
-#detail .game-ui .studio-cue-meta{display:flex;align-items:center;justify-content:space-between;gap:9px}
-#detail .game-ui .studio-cue-label{font-size:21px;margin:0;line-height:1.3;color:#2b4f70}
-#detail .game-ui .studio-cue-count{margin:0;color:#4d6d85;font-size:17px;font-weight:700;white-space:nowrap}
-#detail .game-ui .studio-cue-line{min-height:120px;padding:12px;border:1px solid #bdd3e3;border-radius:12px;background:white;display:grid;place-items:center;text-align:center;font-size:clamp(24px,4vw,32px);line-height:1.4;font-weight:750;color:#193f5c;overflow-wrap:anywhere}
-#detail .game-ui .studio-cue-line[data-hidden=true]{font-size:23px;color:#506f85}
-#detail .game-ui .studio-cue-controls,#detail .game-ui .studio-cue-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#detail .game-ui .studio-exchange-cue button{min-width:0;min-height:52px;padding:8px;font-size:17px;white-space:normal}
-#detail .game-ui .studio-exchange-review{padding:12px;border:1px solid #c1d2e3;border-radius:14px;background:#f5f9fd}
-#detail .game-ui .studio-exchange-review>p{font-size:17px;line-height:1.5;margin:0 0 10px}
-#detail .game-ui .studio-review-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
-#detail .game-ui .studio-review-filters button{min-width:0;min-height:52px;padding:8px;font-size:17px;white-space:normal}
-#detail .game-ui .studio-review-filters button[aria-pressed=true]{background:#e0edf9;border:3px solid #386c97;color:#214b6d}
-#detail .game-ui .studio-exchange-values [data-review-side]{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:6px}
-#detail .game-ui .studio-exchange-checks .studio-review-sentence{font-size:20px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;margin:0}
-#detail .game-ui .studio-exchange-values [data-say]{min-height:50px;margin-top:auto;white-space:normal;font-size:17px}
-#detail .game-ui .studio-exchange-checks .studio-review-empty{font-size:17px;font-weight:500;color:#586f81;margin:0}
-#detail .game-ui .studio-review-empty-state{padding:14px;border:1px solid #b8d3ce;border-radius:12px;background:#eaf7f1;color:#315e54;font-size:19px;line-height:1.5}
-@media(max-width:559px){#detail .game-ui .studio-exchange-values{grid-template-columns:minmax(0,1fr)}#detail .game-ui .studio-exchange-cue{padding:11px}}
-</style></head><body data-library-mode="child"><main>
-<header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-cue{min-width:0;padding:14px;border:2px solid #b2cbe0;border-radius:17px;background:#eef6fc;display:grid;gap:12px}
+:is(#detail .game-ui,#work-print-sheet) .studio-cue-meta{display:flex;align-items:center;justify-content:space-between;gap:9px}
+:is(#detail .game-ui,#work-print-sheet) .studio-cue-label{font-size:21px;margin:0;line-height:1.3;color:#2b4f70}
+:is(#detail .game-ui,#work-print-sheet) .studio-cue-count{margin:0;color:#4d6d85;font-size:17px;font-weight:700;white-space:nowrap}
+:is(#detail .game-ui,#work-print-sheet) .studio-cue-line{min-height:120px;padding:12px;border:1px solid #bdd3e3;border-radius:12px;background:white;display:grid;place-items:center;text-align:center;font-size:clamp(24px,4vw,32px);line-height:1.4;font-weight:750;color:#193f5c;overflow-wrap:anywhere}
+:is(#detail .game-ui,#work-print-sheet) .studio-cue-line[data-hidden=true]{font-size:23px;color:#506f85}
+:is(#detail .game-ui,#work-print-sheet) .studio-cue-controls,:is(#detail .game-ui,#work-print-sheet) .studio-cue-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-cue button{min-width:0;min-height:52px;padding:8px;font-size:17px;white-space:normal}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-review{padding:12px;border:1px solid #c1d2e3;border-radius:14px;background:#f5f9fd}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-review>p{font-size:17px;line-height:1.5;margin:0 0 10px}
+:is(#detail .game-ui,#work-print-sheet) .studio-review-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+:is(#detail .game-ui,#work-print-sheet) .studio-review-filters button{min-width:0;min-height:52px;padding:8px;font-size:17px;white-space:normal}
+:is(#detail .game-ui,#work-print-sheet) .studio-review-filters button[aria-pressed=true]{background:#e0edf9;border:3px solid #386c97;color:#214b6d}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-values [data-review-side]{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:6px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-checks .studio-review-sentence{font-size:20px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;margin:0}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-values [data-say]{min-height:50px;margin-top:auto;white-space:normal;font-size:17px}
+:is(#detail .game-ui,#work-print-sheet) .studio-exchange-checks .studio-review-empty{font-size:17px;font-weight:500;color:#586f81;margin:0}
+:is(#detail .game-ui,#work-print-sheet) .studio-review-empty-state{padding:14px;border:1px solid #b8d3ce;border-radius:12px;background:#eaf7f1;color:#315e54;font-size:19px;line-height:1.5}
+@media(max-width:559px){:is(#detail .game-ui,#work-print-sheet) .studio-exchange-values{grid-template-columns:minmax(0,1fr)}:is(#detail .game-ui,#work-print-sheet) .studio-exchange-cue{padding:11px}}
+</style><link rel="stylesheet" href="activities-upgrade.css"><link rel="stylesheet" href="station-tools.css"><script defer src="station-tools.js"></script></head><body data-library-mode="child"><main>
+<header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header><nav class="library-links" aria-label="学び方をえらぶ"><a href="family.html">おうちで5分</a><a href="skills.html">聞く・読む・書く・話す</a><a href="teach.html">先生の授業づくり</a></nav>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
-<h2 class="child-intro" id="library-heading">なにしてあそぶ？</h2><section class="theme-section" id="child-themes" aria-label="テーマをえらぶ"><div id="theme-current" class="theme-current" hidden></div><div id="theme-grid" class="theme-grid" role="group" aria-label="あそびのテーマ"></div></section><div id="play-types" class="chips" role="group" aria-label="何人で遊ぶ"><button type="button" data-play-type="all" aria-pressed="true">ぜんぶ見る</button><button type="button" data-play-type="solo" aria-pressed="false">ひとりで</button><button type="button" data-play-type="pair" aria-pressed="false">ふたりで</button></div><section class="studio-entries" aria-label="じゆう工房"><h2 class="studio-gallery-title">つくってあそぼう！</h2><section class="studio-gallery-group" data-group="food"><h3>🍴 料理</h3><div class="studio-gallery-grid"><button type="button" id="studio-entry" class="studio-entry" data-studio-action="open" data-studio-value="pizza"><span aria-hidden="true">🍕</span><span><strong>ピザ工房</strong></span></button><button type="button" id="studio-entry-parfait" class="studio-entry" data-studio-action="open" data-studio-value="parfait"><span aria-hidden="true">🍨</span><span><strong>パフェ工房</strong></span></button><button type="button" id="studio-entry-bento" class="studio-entry" data-studio-action="open" data-studio-value="bento"><span aria-hidden="true">🍱</span><span><strong>お弁当工房</strong></span></button></div></section><section class="studio-gallery-group" data-group="life"><h3>👕 くらし</h3><div class="studio-gallery-grid"><button type="button" id="studio-entry-dress" class="studio-entry" data-studio-action="open" data-studio-value="dress"><span aria-hidden="true">👕</span><span><strong>きせかえ工房</strong></span></button><button type="button" id="studio-entry-room" class="studio-entry" data-studio-action="open" data-studio-value="room"><span aria-hidden="true">🏠</span><span><strong>お部屋工房</strong></span></button></div></section><section class="studio-gallery-group" data-group="character"><h3>✨ キャラクター</h3><div class="studio-gallery-grid"><button type="button" id="studio-entry-robot" class="studio-entry" data-studio-action="open" data-studio-value="robot"><span aria-hidden="true">🤖</span><span><strong>ロボット工房</strong></span></button><button type="button" id="studio-entry-monster" class="studio-entry" data-studio-action="open" data-studio-value="monster"><span aria-hidden="true">👾</span><span><strong>モンスター工房</strong></span></button><button type="button" id="studio-entry-pet" class="studio-entry" data-studio-action="open" data-studio-value="pet"><span aria-hidden="true">🐾</span><span><strong>ペット工房</strong></span></button></div></section></section><details class="grade-filter" id="grade-filter" hidden><summary>学年でしぼる</summary><div id="grades"></div></details>
-<div id="teacher-filters" class="teacher-filters" hidden><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7"><section class="theme-section" aria-label="テーマ検索"><h3>テーマ</h3><div id="teacher-themes" class="theme-teacher" role="group" aria-label="テーマで絞り込む"></div></section><div id="modes"></div><div id="skills"></div><div id="times"></div><button id="clear" type="button">条件をリセット</button><p class="muted">学年はおすすめ。教科書別の対応は確認した一部の単元だけを表示します。</p></div>
-</section><section id="activity-results" hidden aria-labelledby="results-heading"><div class="results-top"><h2 id="results-heading" tabindex="-1">すべてのあそび</h2><span id="count" role="status"></span><button type="button" class="reset-result" id="reset-results" hidden>リセット</button></div><div class="catalog" id="cards"></div></section></section>
+<h2 class="child-intro" id="library-heading">なにしてあそぶ？</h2><section class="theme-section" id="child-themes" aria-label="テーマをえらぶ"><div id="theme-current" class="theme-current" hidden></div><div id="theme-grid" class="theme-grid" role="group" aria-label="あそびのテーマ"></div></section><div id="play-types" class="chips" role="group" aria-label="何人で遊ぶ"><button type="button" data-play-type="all" aria-pressed="true">ぜんぶ見る</button><button type="button" data-play-type="solo" aria-pressed="false">ひとりで</button><button type="button" data-play-type="pair" aria-pressed="false">ふたりで</button></div><section class="studio-entries" aria-label="じゆう工房"><h2 class="studio-gallery-title">つくってあそぼう！</h2><section class="studio-gallery-group" data-group="food"><h3>🍴 料理</h3><div class="studio-gallery-grid"><button type="button" id="studio-entry" class="studio-entry" data-studio-action="open" data-studio-value="pizza"><img class="studio-cover" src="assets/illustrations/food-v1.webp" width="720" height="480" alt="" loading="lazy"><span><strong>ピザ工房</strong></span></button><button type="button" id="studio-entry-parfait" class="studio-entry" data-studio-action="open" data-studio-value="parfait"><img class="studio-cover" src="assets/illustrations/food-v1.webp" width="720" height="480" alt="" loading="lazy"><span><strong>パフェ工房</strong></span></button><button type="button" id="studio-entry-bento" class="studio-entry" data-studio-action="open" data-studio-value="bento"><img class="studio-cover" src="assets/illustrations/food-v1.webp" width="720" height="480" alt="" loading="lazy"><span><strong>お弁当工房</strong></span></button></div></section><section class="studio-gallery-group" data-group="life"><h3>👕 くらし</h3><div class="studio-gallery-grid"><button type="button" id="studio-entry-dress" class="studio-entry" data-studio-action="open" data-studio-value="dress"><img class="studio-cover" src="assets/illustrations/daily-v1.webp" width="720" height="480" alt="" loading="lazy"><span><strong>きせかえ工房</strong></span></button><button type="button" id="studio-entry-room" class="studio-entry" data-studio-action="open" data-studio-value="room"><img class="studio-cover" src="assets/illustrations/daily-v1.webp" width="720" height="480" alt="" loading="lazy"><span><strong>お部屋工房</strong></span></button></div></section><section class="studio-gallery-group" data-group="character"><h3>✨ キャラクター</h3><div class="studio-gallery-grid"><button type="button" id="studio-entry-robot" class="studio-entry" data-studio-action="open" data-studio-value="robot"><img class="studio-cover" src="assets/illustrations/craft-v1.webp" width="720" height="480" alt="" loading="lazy"><span><strong>ロボット工房</strong></span></button><button type="button" id="studio-entry-monster" class="studio-entry" data-studio-action="open" data-studio-value="monster"><img class="studio-cover" src="assets/illustrations/craft-v1.webp" width="720" height="480" alt="" loading="lazy"><span><strong>モンスター工房</strong></span></button><button type="button" id="studio-entry-pet" class="studio-entry" data-studio-action="open" data-studio-value="pet"><img class="studio-cover" src="assets/illustrations/craft-v1.webp" width="720" height="480" alt="" loading="lazy"><span><strong>ペット工房</strong></span></button></div></section></section><details class="grade-filter" id="grade-filter" hidden><summary>学年でしぼる</summary><div id="grades"></div></details>
+<div id="teacher-filters" class="teacher-filters" hidden><label for="query">テーマ・英語の表現・単元</label><input id="query" type="search" placeholder="例：食べ物、What do you want、Unit 7"><section class="theme-section" aria-label="テーマ検索"><h3>テーマ</h3><div id="teacher-themes" class="theme-teacher" role="group" aria-label="テーマで絞り込む"></div></section><div id="modes"></div><div id="skills"></div><div id="times"></div><button id="clear" type="button">条件をリセット</button><p class="muted">学年はおすすめ。表示する単元は学習内容の関連候補で、教科書別の対応は未確認です。</p></div>
+</section><details class="studio-howto" id="studio-howto"><summary>つくって、伝える遊び方</summary><div class="howto-steps" role="group" aria-label="遊び方のステップ"><button type="button" data-demo-step="0" aria-pressed="true">1 つくる</button><button type="button" data-demo-step="1" aria-pressed="false">2 つたえる</button><button type="button" data-demo-step="2" aria-pressed="false">3 くらべる</button></div><div id="howto-display" class="howto-display" aria-live="polite"></div><p class="muted">ひとりなら、作品をつくって英語で発表。ふたりなら、作品をかくして伝えよう。</p><button type="button" data-demo-start>ピザでためす</button></details>
+<details class="work-shelf" id="work-shelf"><summary>作品をつづける・作品ファイルを開く</summary><p class="muted">「この端末に残す」を押した作品を12こまで表示します。同じ端末を使う人も開けます。作品ファイルには工房の部品と作品名が入ります。</p><div class="row"><button type="button" data-work-action="import">作品ファイルを選ぶ</button><button type="button" data-work-action="refresh">作品置き場をみる</button></div><input type="file" id="work-import" accept=".json,application/json" hidden><p id="work-library-status" class="work-message" role="status"></p><div id="work-import-preview" class="import-preview" hidden></div><div id="saved-works" class="work-grid"></div></details><section id="activity-results" hidden aria-labelledby="results-heading"><div class="results-top"><h2 id="results-heading" tabindex="-1">すべてのあそび</h2><span id="count" role="status"></span><button type="button" class="reset-result" id="reset-results" hidden>リセット</button></div><div class="catalog" id="cards"></div></section></section>
 <section id="detail" class="panel" hidden aria-labelledby="detail-title"></section>
 <section class="panel sources"><details><summary>先生・保護者の方へ：参考資料と対応範囲</summary><p>2026-12-11公開資料を調査。学習内容・言語活動の参考資料であり、本文・問題・音声・紙面は転載していません。令和6年度版6社の単元ごとの対応表は今後照合します。表示された学年は独自の目安。活動時間も目安です。</p><ul id="sources"></ul><p>音声は端末の合成音声です。録音・外部送信・児童名入力・進捗保存はこのページでは行いません。対面の会話が主役です。</p></details></section>
-</main><script src="activities-data.js"></script><script>
+</main><script src="activities-data.js"></script><script src="studio-library.js"></script><script>
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -874,18 +875,9 @@ function chips(){for(const [id,key,label,opts] of defs){$(id).innerHTML='<strong
 function tags(x){return '<div class="tags">'+[x.grade+"年おすすめ",x.minutes+"分",x.mode,...x.skills].map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>';}
 
 function themePicture(id){
- const glyph=s=>'<span class="theme-glyph" aria-hidden="true">'+s+'</span>';
- const art={
-  food:foodCardArt("strawberry")+foodCardArt("riceball")+foodCardArt("tomato-whole"),
-  craft:'<span class="badge-shape star" style="--ink:#dca735" aria-hidden="true"></span><span class="badge-shape circle" style="--ink:#4986c7" aria-hidden="true"></span><span class="badge-shape triangle" style="--ink:#d65b5b" aria-hidden="true"></span>',
-  adventure:pictureCardArt("vehicle:rocket")+glyph("🧭")+pictureCardArt("vehicle:airplane"),
-  friends:glyph("👋")+glyph("💬")+glyph("🤝"),
-  daily:calendarVisual("month",4)+clockFace(3)+glyph("☀️"),
-  school:pictureCardArt("school:bag")+pictureCardArt("school:pencil")+pictureCardArt("school:book"),
-  animals:pictureCardArt("animal:giraffe")+pictureCardArt("animal:elephant")+pictureCardArt("animal:panda"),
-  words:'<span class="theme-abc" aria-hidden="true">ABC</span>'+glyph("🔢")
- };
- return '<span class="theme-picture '+id+'" aria-hidden="true">'+(art[id]||"")+'</span>';
+ const known=["food","craft","adventure","friends","daily","school","animals","words"];
+ if(!known.includes(id))return "";
+ return '<span class="theme-picture '+id+'" aria-hidden="true"><img src="assets/illustrations/'+id+'-v1.webp" width="720" height="480" alt="" decoding="async"></span>';
 }
 function renderThemes(base){
  const active=ACTIVITY_THEMES.find(t=>t.id===selectedTheme);
@@ -950,6 +942,7 @@ function renderCards(){
 }
 function notice(s){const n=$("audio-notice");if(n)n.textContent=s;}
 function sound(s,onFailure=null){
+ cancelSound();
  const fail=msg=>{if(onFailure)onFailure();else notice(msg);};
  if(!("speechSynthesis" in window)){fail("この端末では音声が聞けません。先生や友だちと話そう。");return false;}
  try{
@@ -957,12 +950,12 @@ function sound(s,onFailure=null){
  if(!voice){fail("端末内の英語音声が見つかりません。文字を見て話そう。");return false;}
  const u=new SpeechSynthesisUtterance(s);u.lang=voice.lang;u.rate=.85;u.voice=voice;
  u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))fail("音声を再生できませんでした。文字を見て話そう。");};
- notice("");speechSynthesis.cancel();speechSynthesis.speak(u);return true;
+ notice("");speechSynthesis.speak(u);return true;
  }catch{fail("音声を再生できませんでした。文字を見て話そう。");return false;}
 }
-function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+function cancelSound(){window.StationTools?.stopSpeech("legacy",{fromLegacy:true});if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
-function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
+function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元の候補（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
 function openCard(id){clearStudioDrag();pizzaStudio=null;studioPresentation=null;studioExchange=null;studioExchangeReading=null;current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
 function back(){const id=current?.id;clearPlayDock();clearCreationDrag();if(pizzaStudio){exitPizzaStudio();return;}cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
 
@@ -1343,16 +1336,79 @@ function renderDetail(focus=false){
  configurePlayDock();
  if(focus){($("task-title")||$("detail-title")).focus({preventScroll:true});window.scrollTo(0,0);}
 }
-// Free studios and their oral exchanges use only transient, independent work states.
+let pendingImportedWork=null,lastSavedWork="",activeWorkTitle="";
+function studioWorkActions(s){
+ return '<details class="work-tools"><summary>作品を残す・印刷する</summary><label for="work-title">作品名（名前を書かなくて大丈夫）</label><input id="work-title" maxlength="40" value="'+esc(activeWorkTitle||studioSpec(s.kind).title)+'"><div class="row"><button type="button" data-work-action="save">この端末に残す</button><button type="button" data-work-action="download-current">作品ファイルにする</button><button type="button" data-work-action="print">作品カードを印刷・PDF</button></div><p class="muted">保存はこのボタンを押したときだけ。同じ端末を使う人も作品を開けます。</p><p id="work-status" class="work-message" role="status"></p></details>';
+}
+function workMessage(message){const target=$("work-status")||$("work-library-status");if(target)target.textContent=message;}
+function renderSavedWorks(){
+ const result=StationCreations.readLocal();
+ $("work-library-status").textContent=result.ok?(result.works.length?result.works.length+' / 12こ':'まだ作品はありません。工房で作って、完成画面から残せます。'):result.message;
+ $("saved-works").innerHTML=result.works.map(entry=>'<article class="work-card"><h3>'+esc(entry.title)+'</h3><p>'+esc(studioSpec(entry.work.kind).title)+'</p><p class="work-date">'+esc(new Date(entry.createdAt).toLocaleDateString("ja-JP"))+'</p><div class="row"><button type="button" data-work-action="open" data-work-id="'+esc(entry.id)+'">つづきを開く</button><button type="button" data-work-action="download" data-work-id="'+esc(entry.id)+'">ファイル</button><button type="button" data-work-action="remove" data-work-id="'+esc(entry.id)+'">削除</button></div></article>').join("");
+}
+function restoreStudioWork(work,label){
+ const restored=StationCreations.normalizeWork(work);
+ openPizzaStudio(restored.kind);activeWorkTitle=label||studioSpec(restored.kind).title;pizzaStudio=restored;studioPresentation=null;studioExchange=null;studioExchangeReading=null;lastSavedWork="";renderPizzaStudio(true);
+}
+async function readWorkFile(event){
+ const file=event.target.files?.[0];event.target.value="";pendingImportedWork=null;
+ $("work-import-preview").hidden=true;
+ if(!file)return;
+ if(file.size>StationCreations.MAX_BYTES){$("work-library-status").textContent="100KB以下の作品ファイルを選んでください。";return;}
+ try{
+  const imported=StationCreations.decode(await file.text());pendingImportedWork=imported;
+  $("work-import-preview").innerHTML='<h3>'+esc(imported.title)+'</h3><p>'+esc(studioSpec(imported.work.kind).title)+'・部品 '+imported.work.slots.filter(Boolean).length+'こ</p><p>内容を確認してから開こう。端末への保存は、完成画面で選べます。</p><button type="button" class="primary" data-work-action="open-import">この作品を開く</button>';
+  $("work-import-preview").hidden=false;$("work-library-status").textContent="作品ファイルを確認できました。";
+ }catch(error){$("work-library-status").textContent=error.message||"作品ファイルを開けませんでした。";}
+}
+function printStudioWork(work){
+ const safe=StationCreations.normalizeWork(work);safe.done=true;
+ const sheet=document.createElement("section");sheet.id="work-print-sheet";sheet.className="work-print-sheet";
+ sheet.innerHTML='<h1>'+esc($("work-title")?.value||studioSpec(safe.kind).title)+'</h1>'+renderStudioBoard(safe)+'<div class="work-english">'+pizzaStudioSpeech(safe).map(line=>'<p lang="en">'+esc(line)+'</p>').join("")+'</div><h2>伝えてみたこと・聞き返したこと</h2><div class="writing-lines"></div><p class="print-source">星間通信局 · '+esc(new URL("activities.html",location.href).href)+'<br>工房の作品カード · 自分のペースで、英語で話そう。</p>';
+ sheet.querySelectorAll("button").forEach(button=>{const part=document.createElement("span");part.className=button.className;part.innerHTML=button.innerHTML;part.dataset.filled=button.dataset.filled;part.setAttribute("aria-label",button.getAttribute("aria-label")||"");button.replaceWith(part);});
+ $("work-print-sheet")?.remove();document.body.append(sheet);document.body.dataset.printingWork="true";cancelSound();window.print();
+}
+function handleWorkButton(button){
+ const action=button.dataset.workAction;if(!action)return false;
+ if(action==="refresh"){renderSavedWorks();return true;}
+ if(action==="import"){$("work-import").click();return true;}
+ if(action==="open-import"&&pendingImportedWork){restoreStudioWork(pendingImportedWork.work,pendingImportedWork.title);pendingImportedWork=null;return true;}
+ if(["open","download","remove"].includes(action)){
+  const result=StationCreations.readLocal(),entry=result.ok?result.works.find(w=>w.id===button.dataset.workId):null;
+  if(!entry){workMessage(result.message||"作品が見つかりません。");return true;}
+  if(action==="open")restoreStudioWork(entry.work,entry.title);
+  if(action==="download")StationCreations.download(entry.work,entry.title);
+  if(action==="remove"&&window.confirm("この端末の「"+entry.title+"」を削除します。必要な場合は先に作品ファイルに残してください。")){const removed=StationCreations.removeLocal(entry.id);renderSavedWorks();if(!removed.ok)workMessage(removed.message);}
+  return true;
+ }
+ if(!pizzaStudio||studioExchange||!pizzaStudio.done)return true;
+ if(action==="save"){
+  const label=$("work-title")?.value,stamp=StationCreations.encode(pizzaStudio,label);
+  const saved=StationCreations.readLocal();
+  if(stamp===lastSavedWork&&saved.ok&&saved.works.some(entry=>StationCreations.encode(entry.work,entry.title)===stamp)){workMessage("この作品はすでに残しました。作品置き場から開けます。");return true;}
+  const result=StationCreations.saveLocal(pizzaStudio,label);if(result.ok)lastSavedWork=stamp;workMessage(result.message);
+ }else if(action==="download-current")StationCreations.download(pizzaStudio,$("work-title")?.value);
+ else if(action==="print")printStudioWork(pizzaStudio);
+ return true;
+}
+function showStudioDemo(index){
+ const steps=[{title:"すきなものを、つくろう",text:"具材をえらんで、置きたい場所をタップ。できたら英語で紹介しよう。",en:"This is my pizza.",art:"food"},{title:"作品をかくして、伝えよう",text:"Aさんが一文ずつ伝える。Bさんは聞いたことをもとに作ろう。",en:"It has one tomato slice.",art:"friends"},{title:"見くらべて、もう一度話そう",text:"同じところ・ちがうところを見つけて、聞き返したり言い直したりしよう。",en:"One more time, please.",art:"craft"}];
+ const step=steps[index];if(!step)return;
+ document.querySelectorAll('[data-demo-step]').forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.demoStep)===index)));
+ $("howto-display").innerHTML='<img src="assets/illustrations/'+step.art+'-v1.webp" alt="" width="720" height="480"><div><strong>'+esc(step.title)+'</strong><p>'+esc(step.text)+'</p><p class="howto-phrase" lang="en">'+esc(step.en)+'</p></div>';
+}
+
+// Oral exchange states remain transient. Optional work files use an independent, explicit save action.
 function openPizzaStudio(kind="pizza"){
  if(!studioSpec(kind))return;
+ activeWorkTitle=studioSpec(kind).title;lastSavedWork="";$("work-print-sheet")?.remove();delete document.body.dataset.printingWork;
  clearCreationDrag();clearStudioDrag();clearPlayDock();cancelSound();studioSuppressClick=false;studioPresentation=null;studioExchange=null;studioExchangeReading=null;
  current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;
  pizzaStudio=createPizzaStudio(kind);$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing="true";
  renderPizzaStudio(true);
 }
 function exitPizzaStudio(){
- const kind=pizzaStudio?.kind||"pizza";clearStudioDrag();cancelSound();clearPlayDock();pizzaStudio=null;studioSuppressClick=false;studioPresentation=null;studioExchange=null;studioExchangeReading=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";$(kind==="pizza"?"studio-entry":"studio-entry-"+kind).focus();
+ const kind=pizzaStudio?.kind||"pizza";clearStudioDrag();cancelSound();clearPlayDock();pizzaStudio=null;studioSuppressClick=false;studioPresentation=null;studioExchange=null;studioExchangeReading=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";if($("work-shelf").open)renderSavedWorks();$(kind==="pizza"?"studio-entry":"studio-entry-"+kind).focus();
 }
 function studioItemArt(id,kind){
  const item=pizzaStudioTopping(id,kind);if(!item)return "";
@@ -1383,7 +1439,7 @@ function renderStudioSummary(s){
    return '<section class="studio-summary studio-presentation" aria-label="発表モード"><h3 id="task-title" tabindex="-1">発表モード</h3><p class="presentation-count" role="status">'+(slide.index+1)+' / '+slide.total+'</p><div class="presentation-line" tabindex="-1" data-hidden="'+p.hidden+'" '+(p.hidden?'':'lang="en"')+'>'+esc(line)+'</div><div class="presentation-controls"><button type="button" data-studio-action="present-hide">'+(p.hidden?"英文をみる":"英文をかくす")+'</button>'+'<button type="button" class="listen" data-say="'+esc(slide.line)+'" aria-label="お手本を聞く">🔊 お手本</button></div><div class="presentation-nav"><button type="button" data-studio-action="present-prev" '+(!slide.hasPrevious?"disabled":"")+'>← まえ</button><button type="button" class="primary" data-studio-action="'+(slide.hasNext?"present-next":"present-close")+'">'+(slide.hasNext?"つぎ →":"発表おしまい")+'</button></div><button type="button" class="presentation-back" data-studio-action="present-close">紹介文の一覧へ</button></section>';
   }
  }
- return '<div class="studio-summary"><h3 id="task-title" tabindex="-1">英語で紹介しよう！</h3>'+lines.map(line=>'<div class="row"><span class="studio-sentence" lang="en">'+esc(line)+'</span>'+phraseButton(line)+'</div>').join("")+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="present">▶ 発表する</button><button type="button" data-studio-action="exchange-start">👥 ふたりで伝えよう</button><button type="button" data-say="'+esc(lines.join(" "))+'">🔊 ぜんぶ聞く</button><button type="button" data-studio-action="edit">つづきをつくる</button><button type="button" data-studio-action="new">新しくつくる</button></div></div>';
+ return '<div class="studio-summary"><h3 id="task-title" tabindex="-1">英語で紹介しよう！</h3>'+lines.map(line=>'<div class="row"><span class="studio-sentence" lang="en">'+esc(line)+'</span>'+phraseButton(line)+'</div>').join("")+studioWorkActions(s)+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="present">▶ 発表する</button><button type="button" data-studio-action="exchange-start">👥 ふたりで伝えよう</button><button type="button" data-say="'+esc(lines.join(" "))+'">🔊 ぜんぶ聞く</button><button type="button" data-studio-action="edit">つづきをつくる</button><button type="button" data-studio-action="new">新しくつくる</button></div></div>';
 }
 function renderStudioBoard(s){
  const spec=studioSpec(s.kind),m=characterModel(s),count=s.slots.filter(Boolean).length;
@@ -1648,6 +1704,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&creationDrag)clearC
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
  if(studioSuppressClick&&e.detail>0&&b.dataset.studioAction){studioSuppressClick=false;e.preventDefault();return;}
+ if(handleWorkButton(b))return;
+ if(b.dataset.demoStep!==undefined){showStudioDemo(Number(b.dataset.demoStep));return;}
+ if(b.hasAttribute("data-demo-start")){openPizzaStudio("pizza");return;}
  if(handleStudioButton(b))return;
  if(suppressChoiceClick&&e.detail>0&&b.dataset.choice!==undefined){suppressChoiceClick=false;e.preventDefault();return;}
  if(b.dataset.mode){setLibraryMode(b.dataset.mode);return;}
@@ -1679,5 +1738,15 @@ document.addEventListener("click",e=>{
 $("query").addEventListener("input",e=>{filters.query=e.target.value;renderCards();});
 $("sources").innerHTML=ACTIVITY_SOURCES.map(([t,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a></li>').join("");
 chips();renderCards();
+showStudioDemo(0);
+$("work-shelf").addEventListener("toggle",()=>{if($("work-shelf").open)renderSavedWorks();});
+$("work-import").addEventListener("change",readWorkFile);
+document.addEventListener("input",event=>{if(event.target.id==="work-title")activeWorkTitle=event.target.value;});
+window.addEventListener("afterprint",()=>{delete document.body.dataset.printingWork;$("work-print-sheet")?.remove();});
+document.addEventListener("DOMContentLoaded",()=>window.StationTools?.mount({page:"activities"}));
+const entryParams=new URLSearchParams(location.search);
+if(entryParams.get("studio")&&studioSpec(entryParams.get("studio")))openPizzaStudio(entryParams.get("studio"));
+else if(entryParams.get("activity")&&ACTIVITY_CATALOG.some(x=>x.id===entryParams.get("activity")))openCard(entryParams.get("activity"));
+else if(entryParams.get("works")==="1"){$("work-shelf").open=true;renderSavedWorks();}
 if(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"){if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script></body></html>

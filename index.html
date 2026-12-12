@@ -8,6 +8,8 @@
   <link rel="icon" href="station.svg" type="image/svg+xml">
   <title>星間通信局 | 英語学習ステーション</title>
   <link rel="stylesheet" href="station.css">
+  <link rel="stylesheet" href="station-tools.css">
+  <script src="station-tools.js" defer></script>
 </head>
   <body>
   <div class="app-shell">
@@ -1691,6 +1693,7 @@
     const audioSession = { epoch: 0, player: null, resolve: null };
 
     function stopAudio() {
+      window.StationTools?.stopSpeech("legacy", { fromLegacy: true });
       audioSession.epoch++;
       if (audioSession.player) { audioSession.player.pause(); audioSession.player = null; }
       window.speechSynthesis?.cancel();
@@ -1699,6 +1702,7 @@
 
     function speak(text, lang = "en-US", speaker = "A", queued = false, localOnly = false) {
       if (!queued) stopAudio();
+      else window.StationTools?.stopSpeech("legacy", { fromLegacy: true });
       if (!("speechSynthesis" in window)) {
         setFeedback("このブラウザでは音声再生に対応していません。", "bad");
         return Promise.resolve(false);
@@ -2000,6 +2004,38 @@
         '<details class="learning-source"><summary>先生・保護者の方へ（学年の目安）</summary><p>文部科学省の学習指導要領（平成29年告示）解説では3・4年、5・6年のまとまりで目標が示されています。ここでは既存教材を学年別のおすすめに整理しています。教科書ごとの単元・時期を指定するものではありません。フォニックスの発展練習も含みます。読み書き・語彙の全範囲を網羅するものではありません。</p><a href="https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf#page=175" target="_blank" rel="noopener noreferrer">学習指導要領解説（外国語活動・外国語編）</a></details></section>';
     }
 
+    function renderStationEntrances() {
+      if (ui.pack) return "";
+      const entries = [
+        ["skills.html", "読む・聞く・書く・話す", "英検につながる技能練習", "4 SKILLS"],
+        ["family.html", "おうちで5分", "短い練習をえらんで、ひとつやってみよう", "HOME"],
+        ["teach.html", "先生の授業づくり", "時間や人数に合わせて活動を組み立てる", "TEACH"],
+        ["guide.html", "はじめての方へ", "つかい方・音・端末の準備をたしかめる", "GUIDE"]
+      ];
+      return '<section class="station-entrances" aria-label="目的から学び方をえらぶ"><h2>どんなふうに学ぶ？</h2><div class="station-entry-grid">' + entries.map(([href, title, description, mark]) => '<a class="station-entry" href="' + href + '"><span class="station-entry-mark" aria-hidden="true">' + mark + '</span><span><strong>' + title + '</strong><small>' + description + '</small></span>' + icon("arrow-right") + '</a>').join("") + '</div></section>';
+    }
+
+    function renderSkyCategories() {
+      const categories = availableCategories();
+      const selected = categories.find(category => category.id === ui.skyCategory);
+      const groups = Object.entries(vocabularyGroups).map(([id, label]) => {
+        const choices = categories.filter(category => vocabularyGroup(category) === id);
+        if (!choices.length) return "";
+        return '<section><h3>' + escapeHtml(label) + '</h3><div class="sky-category-grid">' + choices.map(category => {
+          const count = category.words.filter(word => state.vocab.mastered.includes(word.id)).length;
+          return '<button type="button" class="sky-category-card" data-sky-category="' + category.id + '" aria-pressed="' + (category.id === ui.skyCategory) + '"><strong>' + escapeHtml(category.label) + '</strong><span>星 ' + count + ' / ' + category.words.length + '</span></button>';
+        }).join("") + '</div></section>';
+      }).join("");
+      return '<details class="sky-category-picker"><summary id="sky-category-summary">星座をえらぶ：' + escapeHtml(selected?.label || "えらんでね") + '</summary>' + groups + '</details>';
+    }
+
+    function selectSkyCategory(id) {
+      if (ui.activeView !== "home" || !availableCategories().some(category => category.id === id)) return false;
+      stopAudio(); ui.skyCategory = id; renderHome();
+      document.getElementById("sky-category-summary")?.focus?.({ preventScroll: true });
+      return true;
+    }
+
 
     // Scene practice is deliberately session-only: no storage keys, scores, student data or new awards.
     const sceneProducts = [
@@ -2231,6 +2267,7 @@
 
       renderInto("view-home", `
         ${renderLearningNav()}
+        ${renderStationEntrances()}
         <section class="home-learning" id="free-learning">
             ${renderSituationEntrance()}
             ${!(state.learningNav.grade >= 5) ? renderSentenceEntrance() + renderVisualEntrance() : ""}
@@ -2242,7 +2279,8 @@
         </section>
         <div class="home-lower">
           <section class="sky-surface star-map">
-            <div class="section-head"><h2>自分の星図</h2>${topicSelect("sky", availableCategories(), ui.skyCategory, "星座")}</div>
+            <div class="section-head"><h2>自分の星図</h2></div>
+            ${renderSkyCategories()}
             ${renderSkyMap(ui.skyCategory)}
             ${renderSkyWords()}
             <div class="badge-list">${state.vocab.badges.map(id => vocabCategories.find(category => category.id === id)).filter(Boolean).map(category => `<span class="badge">★ ${escapeHtml(category.label)}星座</span>`).join("")}</div>
@@ -3133,6 +3171,7 @@
       if (handleEikenClick(target)) return;
       if (target.dataset.catalogGroup && !ui.pack && ui.activeView==="word-catalog") { ui.catalogGroup=Object.hasOwn(vocabularyGroups,target.dataset.catalogGroup)?target.dataset.catalogGroup:"";renderWordCatalog();return; }
       if (target.dataset.catalogCategory && !ui.pack && ui.activeView==="word-catalog") { startCatalogCategory(target.dataset.catalogCategory);return; }
+      if (target.dataset.skyCategory) { selectSkyCategory(target.dataset.skyCategory); return; }
       if (target.dataset.learningGrade) { selectLearningGrade(Number(target.dataset.learningGrade)); return; }
       if (target.dataset.learningUnit) { startLearningUnit(target.dataset.learningUnit); return; }
       if (target.hasAttribute("data-learning-free")) { if (!ui.pack) { state.learningNav = { grade: null, lastUnit: "" }; saveState(); renderHome(); document.getElementById("free-learning")?.scrollIntoView?.({ block: "start" }); document.querySelector("#free-learning .dept-card")?.focus?.({ preventScroll: true }); } return; }
@@ -3162,7 +3201,7 @@
         return;
       }
       if (target.dataset.signal) { playSignal(target.dataset.signal); return; }
-      if (target.hasAttribute("data-stop-audio")) { stopAudio(); return; }
+      if (target.hasAttribute("data-stop-audio")) { window.StationTools?.stopSpeech(); stopAudio(); return; }
       if (target.id === "teacher-button") { renderTeacherSettings(); document.getElementById("teacher-dialog").showModal(); return; }
       if (target.hasAttribute("data-export-progress")) { const url = URL.createObjectURL(new Blob([exportProgress()], { type: "application/json" })); const link = document.createElement("a"); link.href = url; link.download = "interstellar-english-progress.json"; link.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); return; }
       if (target.hasAttribute("data-import-progress")) { document.getElementById("progress-file").click(); return; }
@@ -4123,6 +4162,17 @@
       return true;
     }
 
+    function initializeEntryRoute(search = window.location?.search || "") {
+      if (ui.pack) return false;
+      const parameters = new URLSearchParams(search);
+      if (parameters.get("view") !== "junior") return false;
+      const unit = parameters.get("unit");
+      if (unit && !juniorLessons.some(lesson => lesson.id === unit)) return false;
+      setView("junior");
+      if (unit) openJuniorLesson(unit);
+      return true;
+    }
+
     document.getElementById("brand-icon").innerHTML = icon("rocket");
     document.getElementById("profile-icon").innerHTML = icon("user-round");
     document.getElementById("subtitle-icon").innerHTML = icon("captions");
@@ -4132,6 +4182,10 @@
     saveState();
     render();
     initializeExtensions();
+    initializeEntryRoute();
+    document.addEventListener("DOMContentLoaded", () => window.StationTools?.mount({ page: "home", onStop: stopAudio }));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopAudio(); });
+    window.addEventListener?.("pagehide", stopAudio);
   </script>
 </body>
 </html>

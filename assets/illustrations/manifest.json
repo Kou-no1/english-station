@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-12",
+  "generator": "built-in image_gen",
+  "use": "Decorative theme navigation, never a scored answer or quantity diagram",
+  "style": "Polished matte clay 3D. White-and-turquoise robot, ivory backdrop, navy/coral/yellow accents. Landscape 3:2. No labels, watermarks or logos.",
+  "assets": [
+    {
+      "id": "food",
+      "subject": "a friendly white-and-turquoise communication robot wearing a small chef apron, proudly showing a colorful homemade pizza, a fruit parfait and a small bento lunch box on a simple rounded table",
+      "file": "assets/illustrations/food-v1.webp",
+      "bytes": 35798
+    },
+    {
+      "id": "craft",
+      "subject": "a delightful little workshop with a white-and-turquoise communications robot building a round violet toy monster and a small orange robot pet from smooth colorful parts",
+      "file": "assets/illustrations/craft-v1.webp",
+      "bytes": 44892
+    },
+    {
+      "id": "adventure",
+      "subject": "a white-and-turquoise communications robot with a tiny backpack setting off beside a soft toy rocket and a folded illustrated map, an inviting miniature adventure",
+      "file": "assets/illustrations/adventure-v1.webp",
+      "bytes": 35028
+    },
+    {
+      "id": "friends",
+      "subject": "two friendly communication robots, one white-and-turquoise and one white-and-coral, facing each other and exchanging a small star-shaped greeting card, expressive friendly poses",
+      "file": "assets/illustrations/friends-v1.webp",
+      "bytes": 26512
+    },
+    {
+      "id": "daily",
+      "subject": "a cozy miniature bedroom scene with a white-and-turquoise communication robot choosing a jacket beside a small chair, a bed and a simple round wall clock, welcoming and tidy",
+      "file": "assets/illustrations/daily-v1.webp",
+      "bytes": 46242
+    },
+    {
+      "id": "school",
+      "subject": "a white-and-turquoise communication robot beside a school backpack, two closed picture books, a pencil and a cheerful small classroom desk, an inviting school-learning scene",
+      "file": "assets/illustrations/school-v1.webp",
+      "bytes": 30026
+    },
+    {
+      "id": "animals",
+      "subject": "a white-and-turquoise communication robot observing a small friendly cat, a tiny bird on a branch, a butterfly and a simple potted plant, gentle nature-discovery scene",
+      "file": "assets/illustrations/animals-v1.webp",
+      "bytes": 32022
+    },
+    {
+      "id": "words",
+      "subject": "a white-and-turquoise communication robot joyfully arranging colorful alphabet toy blocks with only A, B, C clearly printed, three softly glowing star-shaped objects floating nearby, playful word-learning scene",
+      "file": "assets/illustrations/words-v1.webp",
+      "bytes": 23430
+    }
+  ],
+  "promptTemplate": "Use case: stylized-concept. Asset type: final standalone theme-card illustration for the Japanese elementary English app English Station. Primary subject: {subject}. Style: premium polished matte clay 3D children's educational illustration, tangible rounded objects, delicate surface detail, friendly expressive charcoal face screen and coral antenna on robot, coherent navy, turquoise, coral and warm yellow accents. Composition: landscape 3:2, entire scene centered in the middle 75% of frame with generous clear margins, one cohesive scene, no divided panels, clear readable silhouettes even at small card size. Backdrop: uniform very light warm ivory with a subtle soft contact shadow. Soft studio lighting, refined and charming, suitable for ages 8-12. No logos, watermark, UI, paragraphs, labels or typography except the A B C toy blocks only if explicitly requested in subject. This is decorative navigation artwork, not an answer key or a diagram. Produce this one image.",
+  "delivery": {
+    "width": 720,
+    "encoding": "WebP",
+    "quality": 84,
+    "purpose": "navigation cards and three-step explanatory demo",
+    "review": "All eight generated images visually reviewed. Scored ingredient, shape and quantity models remain data-driven."
+  }
+}
