@@ -5954,7 +5954,7 @@ function studioCanPlace(s,index,id=s?.selected){
 }
 function studioReady(s){return !!s&&(Object.hasOwn(CHARACTER_SLOTS,s.kind)?s.slots.every(Boolean):s.slots.some(Boolean));}
 function pizzaStudioEdit(s,action,value){
- if(!s)return false;
+ if(!s||Object.isFrozen(s))return false;
  if(action==="voice"){s.voice=!s.voice;return true;}
  if(action==="edit"&&s.done){s.done=false;return true;}
  if(s.done)return false;
@@ -5989,4 +5989,77 @@ function studioPresentationSlide(s,index){
  const lines=pizzaStudioSpeech(s);
  if(index<0||index>=lines.length)return null;
  return {index,total:lines.length,line:lines[index],hasPrevious:index>0,hasNext:index+1<lines.length};
+}
+
+// A28: one-device oral exchanges keep the original work separate from the listener's work.
+const STUDIO_EXCHANGES=new WeakSet();
+function validStudioWork(s){
+ if(!s||typeof s!=="object"||typeof s.kind!=="string")return false;
+ const spec=studioSpec(s.kind);
+ if(!spec||!Array.isArray(s.slots)||s.slots.length!==spec.count)return false;
+ if(!Array.from(s.slots).every((id,index)=>{
+  if(id===null)return true;
+  if(typeof id!=="string")return false;
+  const item=pizzaStudioTopping(id,s.kind);
+  return !!item&&(!Number.isInteger(item.slot)||item.slot===index);
+ }))return false;
+ return spec.sauces.length?!!pizzaStudioSauce(s.sauce,s.kind):s.sauce===null;
+}
+function createStudioExchange(completed){
+ if(!validStudioWork(completed)||completed.done!==true||!studioReady(completed))return null;
+ const target=createPizzaStudio(completed.kind),receiver=createPizzaStudio(completed.kind);
+ target.sauce=completed.sauce;
+ target.slots=Object.freeze(completed.slots.slice());
+ target.history=Object.freeze([]);
+ target.selected=completed.selected===null||pizzaStudioTopping(completed.selected,completed.kind)?completed.selected:null;
+ target.voice=receiver.voice=completed.voice!==false;
+ target.done=true;
+ Object.freeze(target);
+ const e={stage:"sender"};
+ Object.defineProperties(e,{
+  kind:{value:completed.kind,enumerable:true},
+  target:{value:target,enumerable:true},
+  receiver:{value:receiver,enumerable:true}
+ });
+ STUDIO_EXCHANGES.add(e);
+ return e;
+}
+function studioExchangeEdit(e,action,value){
+ if(!STUDIO_EXCHANGES.has(e)||e.stage!=="listener"||!["select","place","sauce","undo","clear","voice"].includes(action))return false;
+ return pizzaStudioEdit(e.receiver,action,value);
+}
+function studioExchangeAction(e,action){
+ if(!STUDIO_EXCHANGES.has(e))return false;
+ if(e.stage==="sender"&&action==="hide"){e.stage="handoff-listener";return true;}
+ if(e.stage==="handoff-listener"&&action==="ready-listener"){e.stage="listener";return true;}
+ if(e.stage==="listener"&&action==="sender"){e.stage="handoff-sender";return true;}
+ if(e.stage==="handoff-sender"&&action==="ready-sender"){e.stage="sender";return true;}
+ if(e.stage==="listener"&&action==="check"){
+  if(!validStudioWork(e.receiver)||!studioReady(e.receiver))return false;
+  e.receiver.done=true;e.stage="result";return true;
+ }
+ if(e.stage==="result"&&action==="retry"){
+  e.receiver.done=false;e.stage="handoff-listener";return true;
+ }
+ return false;
+}
+function studioExchangeComparison(e){
+ if(!STUDIO_EXCHANGES.has(e)||e.stage!=="result")return null;
+ const spec=studioSpec(e.kind),target=e.target,receiver=e.receiver;
+ const counts=["pizza","parfait","bento"].includes(e.kind),items=[];
+ const add=(key,label,expected,actual)=>items.push({key,label,expected,actual,match:expected===actual});
+ if(counts){
+  for(const item of spec.toppings){
+   const expected=target.slots.filter(id=>id===item.id).length,actual=receiver.slots.filter(id=>id===item.id).length;
+   if(expected||actual)add(item.id,item.ja,expected,actual);
+  }
+  if(spec.sauces.length)add("sauce","ソース",pizzaStudioSauce(target.sauce,e.kind).ja,pizzaStudioSauce(receiver.sauce,e.kind).ja);
+ }else{
+  const labels=e.kind==="room"?["左上","上","右上","左","真ん中","右","左下","下","右下"]:e.kind==="dress"?STUDIO_CLOTHES_SLOTS:CHARACTER_SLOTS[e.kind];
+  for(let i=0;i<spec.count;i++){
+   const expected=pizzaStudioTopping(target.slots[i],e.kind)?.ja??"なし",actual=pizzaStudioTopping(receiver.slots[i],e.kind)?.ja??"なし";
+   add("slot-"+i,labels[i],expected,actual);
+  }
+ }
+ return {kind:e.kind,mode:counts?"counts":"slots",equal:items.every(item=>item.match),items};
 }

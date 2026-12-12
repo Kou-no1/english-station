@@ -1432,3 +1432,122 @@ test('A27 presentation slides are bounded read-only views of all eight completed
  const html=fs.readFileSync(new URL('../activities.html',import.meta.url),'utf8');
  assert.match(html,/function renderStudioSummary/);assert.match(html,/class="character-figure"/);assert.match(html,/\.character-figure\[data-reaction=true\]\{animation:none\}/);
 });
+
+function studioExchangeFixture(){
+ const c=vm.createContext({});
+ vm.runInContext(fs.readFileSync(new URL('../activities-data.js',import.meta.url),'utf8'),c);
+ vm.runInContext(`
+  function finishedStudio(kind,ids){
+   const s=createPizzaStudio(kind);
+   for(const [i,id] of ids.entries())if(id!==null){pizzaStudioEdit(s,"select",id);pizzaStudioEdit(s,"place",i);}
+   pizzaStudioEdit(s,"finish");return s;
+  }
+  function enterStudioListener(e){return studioExchangeAction(e,"hide")&&studioExchangeAction(e,"ready-listener");}
+  function fillStudioListener(e,ids){for(const [i,id] of ids.entries())if(id!==null){studioExchangeEdit(e,"select",id);studioExchangeEdit(e,"place",i);}}
+ `,c);
+ return s=>vm.runInContext(s,c);
+}
+
+test('A28 exchanges snapshot valid finished works without changing or sharing source data',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`(()=>{
+  const source=finishedStudio("pizza",["tomato",null,"mushroom"]),before=JSON.stringify(source),e=createStudioExchange(source),other=createStudioExchange(source);
+  if(!e||e.stage!=="sender"||e.target===source||e.target.slots===source.slots||e.target.history===source.history||!Object.isFrozen(e.target)||!Object.isFrozen(e.target.slots))return false;
+  if(!e.receiver.slots.every(id=>id===null)||e.receiver.history.length||e.target.history.length)return false;
+  for(const action of ["edit","voice","clear","undo","finish"])if(pizzaStudioEdit(e.target,action))return false;
+  if(!enterStudioListener(e))return false;
+  fillStudioListener(e,["chicken"]);
+  if(JSON.stringify(source)!==before||other.receiver.slots.some(Boolean)||e.target.slots[0]!=="tomato")return false;
+  pizzaStudioEdit(source,"edit");pizzaStudioEdit(source,"select","olive");pizzaStudioEdit(source,"place",0);
+  source.history[0].slots[0]="carrot";
+  return e.target.slots[0]==="tomato"&&e.receiver.slots[0]==="chicken"&&other.target.slots[0]==="tomato";
+ })()`),true);
+ assert.equal(run(`(()=>{
+  const good=finishedStudio("dress",["cap"]),sparse=Array(4);
+  const invalid=[null,undefined,[],{},createPizzaStudio("pizza"),{...good,done:false},{...good,kind:"constructor"},{...good,kind:"__proto__"},{...good,kind:null},{...good,slots:["cap"]},{...good,slots:sparse},{...good,slots:["jeans",null,null,null]},{...good,slots:["unknown",null,null,null]},{...good,sauce:"tomato-sauce"}];
+  const pizza=finishedStudio("pizza",["tomato"]);
+  return invalid.every(s=>createStudioExchange(s)===null)&&createStudioExchange({...pizza,sauce:"unknown"})===null&&createStudioExchange({...pizza,slots:Array(9).fill(null)})===null;
+ })()`),true);
+});
+
+test('A28 handoffs hide comparisons and only listeners can edit or submit a ready work',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`(()=>{
+  const e=createStudioExchange(finishedStudio("pizza",["tomato"]));
+  if(studioExchangeAction(null,"hide")||studioExchangeEdit({},"clear")||studioExchangeComparison({})!==null)return false;
+  if(studioExchangeComparison(e)!==null||studioExchangeAction(e,"check")||studioExchangeEdit(e,"place",0))return false;
+  if(!studioExchangeAction(e,"hide")||studioExchangeAction(e,"hide")||studioExchangeEdit(e,"place",0)||studioExchangeComparison(e)!==null)return false;
+  if(!studioExchangeAction(e,"ready-listener")||studioExchangeAction(e,"ready-listener")||studioExchangeAction(e,"check"))return false;
+  if(studioExchangeEdit(e,"finish")||studioExchangeEdit(e,"edit"))return false;
+  fillStudioListener(e,["tomato"]);
+  if(!studioExchangeAction(e,"sender")||studioExchangeEdit(e,"clear")||studioExchangeComparison(e)!==null||!studioExchangeAction(e,"ready-sender"))return false;
+  if(e.receiver.slots[0]!=="tomato"||!enterStudioListener(e)||!studioExchangeAction(e,"check"))return false;
+  if(e.stage!=="result"||!e.receiver.done||!studioExchangeComparison(e).equal||studioExchangeEdit(e,"clear")||studioExchangeAction(e,"check"))return false;
+  const snapshot=JSON.stringify(e),result=studioExchangeComparison(e);result.items[0].actual=99;
+  if(JSON.stringify(e)!==snapshot||studioExchangeComparison(e).items[0].actual!==1)return false;
+  if(!studioExchangeAction(e,"retry")||e.stage!=="handoff-listener"||e.receiver.done||studioExchangeComparison(e)!==null||studioExchangeEdit(e,"clear"))return false;
+  if(!studioExchangeAction(e,"ready-listener")||e.receiver.slots[0]!=="tomato"||!studioExchangeEdit(e,"undo"))return false;
+  return !studioExchangeAction(e,"check")&&!studioExchangeAction(e,"unknown")&&e.receiver.slots.every(id=>id===null);
+ })()`),true);
+});
+
+test('A28 food comparisons follow spoken ingredient counts and sauce rather than unspoken positions',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`["pizza","parfait","bento"].every(kind=>{
+  const spec=studioSpec(kind),a=spec.toppings[0].id,b=spec.toppings[1].id;
+  const source=finishedStudio(kind,[a,a,null,b]),e=createStudioExchange(source);enterStudioListener(e);
+  fillStudioListener(e,[null,b,a,a]);studioExchangeAction(e,"check");
+  const match=studioExchangeComparison(e);
+  if(match.mode!=="counts"||!match.equal||!match.items.every(item=>item.match))return false;
+  studioExchangeAction(e,"retry");studioExchangeAction(e,"ready-listener");
+  studioExchangeEdit(e,"select",b);studioExchangeEdit(e,"place",3);studioExchangeAction(e,"check");
+  const wrong=studioExchangeComparison(e);
+  if(wrong.equal||wrong.items.find(item=>item.key===a).actual!==1||wrong.items.find(item=>item.key===b).actual!==2)return false;
+  if(!spec.sauces.length)return !wrong.items.some(item=>item.key==="sauce");
+  studioExchangeAction(e,"retry");studioExchangeAction(e,"ready-listener");
+  studioExchangeEdit(e,"select",a);studioExchangeEdit(e,"place",3);studioExchangeEdit(e,"sauce",spec.sauces[1].id);studioExchangeAction(e,"check");
+  const sauce=studioExchangeComparison(e);
+  return !sauce.equal&&sauce.items.filter(item=>!item.match).length===1&&sauce.items.find(item=>item.key==="sauce").actual===spec.sauces[1].ja;
+ })`),true);
+ assert.equal(run(`(()=>{
+  const e=createStudioExchange(finishedStudio("bento",["riceball"]));enterStudioListener(e);fillStudioListener(e,["riceball","fish"]);studioExchangeAction(e,"check");
+  const extra=studioExchangeComparison(e).items.find(item=>item.key==="fish");
+  return !extra.match&&extra.expected===0&&extra.actual===1;
+ })()`),true);
+});
+
+test('A28 room and clothing comparisons retain each spoken position or clothing slot',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`(()=>{
+  const e=createStudioExchange(finishedStudio("room",["bed",null,null,null,"chair"]));enterStudioListener(e);
+  fillStudioListener(e,["chair",null,null,null,"bed"]);studioExchangeAction(e,"check");
+  const wrong=studioExchangeComparison(e);
+  if(wrong.mode!=="slots"||wrong.equal||wrong.items.filter(item=>!item.match).length!==2||wrong.items[0].label!=="左上"||wrong.items[4].label!=="真ん中")return false;
+  studioExchangeAction(e,"retry");studioExchangeAction(e,"ready-listener");fillStudioListener(e,["bed",null,null,null,"chair"]);studioExchangeAction(e,"check");
+  return studioExchangeComparison(e).equal;
+ })()`),true);
+ assert.equal(run(`(()=>{
+  const e=createStudioExchange(finishedStudio("dress",[null,"shirt-red",null,"sneakers"]));enterStudioListener(e);
+  if(studioExchangeEdit(e,"select","jeans")!==true||studioExchangeEdit(e,"place",0)!==false)return false;
+  fillStudioListener(e,["cap","shirt-red",null,"sneakers"]);studioExchangeAction(e,"check");
+  const wrong=studioExchangeComparison(e);
+  if(wrong.equal||wrong.items[0].expected!=="なし"||wrong.items[0].actual!=="キャップ")return false;
+  studioExchangeAction(e,"retry");studioExchangeAction(e,"ready-listener");studioExchangeEdit(e,"select",null);studioExchangeEdit(e,"place",0);studioExchangeAction(e,"check");
+  return studioExchangeComparison(e).equal;
+ })()`),true);
+});
+
+test('A28 every character feature is required and zero arms or legs remain valid choices',()=>{
+ const run=studioExchangeFixture();
+ assert.equal(run(`["robot","monster","pet"].every(kind=>{
+  const ids=["color-purple","shape-oval","eye-1",kind==="pet"?"ear-3":"arm-0","leg-0"];
+  const source=finishedStudio(kind,ids),e=createStudioExchange(source);enterStudioListener(e);
+  fillStudioListener(e,ids.slice(0,4));if(studioExchangeAction(e,"check"))return false;
+  studioExchangeEdit(e,"select","leg-0");studioExchangeEdit(e,"place",4);studioExchangeAction(e,"check");
+  const match=studioExchangeComparison(e);
+  if(!match.equal||match.items.length!==5||match.items[4].actual!=="0つ")return false;
+  studioExchangeAction(e,"retry");studioExchangeAction(e,"ready-listener");studioExchangeEdit(e,"select","eye-3");studioExchangeEdit(e,"place",2);studioExchangeAction(e,"check");
+  const wrong=studioExchangeComparison(e);
+  return !wrong.equal&&wrong.items.filter(item=>!item.match).length===1&&wrong.items[2].expected==="1つ"&&wrong.items[2].actual==="3つ";
+ })`),true);
+});

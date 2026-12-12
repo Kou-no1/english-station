@@ -669,6 +669,36 @@ header{padding:12px 16px;border-radius:16px}header a{font-size:16px}header .kick
 @media(min-width:700px) and (min-height:680px){#detail .game-ui .character-board{position:sticky;top:12px}}
 @media(prefers-reduced-motion:reduce){.character-figure[data-reaction=true]{animation:none}}
 @media(max-width:420px){.studio-entries{padding:7px}.studio-gallery-grid{gap:4px}.studio-gallery-grid .studio-entry{min-height:88px}.studio-gallery-grid .studio-entry strong{font-size:16px}}
+/* A28: private handoffs, a separate listening work and a shared comparison. */
+#detail .game-ui .studio-exchange-intro{padding:12px 14px;margin:10px 0;border:2px solid #b8c9e0;border-radius:14px;background:#edf4ff;color:#234a70}
+#detail .game-ui .studio-exchange-intro h3{margin:0 0 6px;font-size:22px;line-height:1.3}
+#detail .game-ui .studio-exchange-intro p{margin:5px 0;font-size:17px;line-height:1.5}
+#detail .game-ui .studio-exchange-rule{padding:8px 10px;border-left:4px solid #5278a2;font-size:16px;line-height:1.5;background:#f3f7fc}
+#detail .game-ui .studio-exchange-speech{display:grid;gap:9px;min-width:0}
+#detail .game-ui .studio-exchange-speech .row{padding:9px;background:#fff;border:1px solid #ccdae5;border-radius:12px;align-items:center;justify-content:space-between;gap:8px}
+#detail .game-ui .studio-exchange-speech .studio-sentence{font-size:21px;flex:1 1 160px}
+#detail .game-ui .studio-exchange-help{padding:12px;border:1px solid #b5c7db;border-radius:13px;margin-top:12px;background:#f1f6fc}
+#detail .game-ui .studio-exchange-help p{margin:0 0 8px;font-size:17px}
+#detail .game-ui .studio-exchange-help .row{justify-content:space-between;gap:8px}
+#detail .game-ui .studio-exchange-help button{min-height:50px;white-space:normal}
+#detail .game-ui .studio-exchange-help>[data-studio-action]{width:100%;margin-top:10px}
+#detail .game-ui .studio-exchange-works{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
+#detail .game-ui .studio-exchange-work{min-width:0}
+#detail .game-ui .studio-exchange-work>h3{font-size:19px;text-align:center;margin:0 0 7px;color:#294c6a}
+#detail .game-ui .studio-exchange-work .character-board{position:static}
+#detail .game-ui .studio-exchange-result{padding:14px;margin:10px 0;border:2px solid #83acb8;border-radius:15px;background:#e6f4f3;font-size:22px;font-weight:800;text-align:center;color:#245d63}
+#detail .game-ui .studio-exchange-result[data-equal=false]{background:#f4f5fb;border-color:#a5b3d0;color:#42577d}
+#detail .game-ui .studio-exchange-details summary{min-height:52px;display:flex;align-items:center;font-size:18px;font-weight:700;cursor:pointer}
+#detail .game-ui .studio-exchange-checks{display:grid;gap:9px;margin-top:8px}
+#detail .game-ui .studio-exchange-checks section{padding:10px;border:1px solid #bdd2da;border-radius:12px;background:#f4faf9}
+#detail .game-ui .studio-exchange-checks [data-match=false]{border:2px dashed #93a2bb;background:#f5f6fb}
+#detail .game-ui .studio-exchange-checks h4{margin:0 0 7px;font-size:18px}
+#detail .game-ui .studio-exchange-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#detail .game-ui .studio-exchange-values div{padding:8px;background:white;border-radius:8px;overflow-wrap:anywhere}
+#detail .game-ui .studio-exchange-values small{display:block;font-size:14px;color:#536d81}
+#detail .game-ui .studio-exchange-values strong{font-size:20px}
+#detail .game-ui .studio-exchange-checks p{margin:7px 0 0;font-size:16px;font-weight:700}
+@media(min-width:700px){#detail .game-ui .studio-exchange-works{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body data-library-mode="child"><main>
 <header><a href="index.html">← 星間通信局へ</a><p class="kicker">ENGLISH STATION / CLASSROOM MISSIONS</p><h1>英語であそぼう！</h1><p class="header-intro">きいて、はなして、あそぼう。</p></header>
 <section id="library" data-mode="child"><div id="child-modes" role="group" aria-label="使い方"><button type="button" class="mode-choice" data-mode="child" aria-pressed="true">あそぶ</button><button type="button" class="mode-choice" data-mode="teacher" aria-pressed="false">先生用・活動を探す</button></div><section class="panel filters" aria-label="活動検索">
@@ -683,7 +713,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let filters={query:"",grade:"",mode:"",skill:"",time:""}, libraryMode="child", playType="all", selectedTheme="", themeExpanded=true, current=null, exchange=null, routeGame=null, shopGame=null, soloGame=null, miniGame=null;
 let playDockObserver=null;
-let pizzaStudio=null,studioDrag=null,studioSuppressClick=false,studioPresentation=null;
+let pizzaStudio=null,studioDrag=null,studioSuppressClick=false,studioPresentation=null,studioExchange=null;
 const defs=[["grades","grade","なんねんせい？",[["","すべて"],["3","小3"],["4","小4"],["5","小5"],["6","小6"]]],["modes","mode","活動の形",[["","すべて"],["ペア端末","ペア・端末"],["ペア対面","ペア・対面"],["グループ","グループ"],["全体","学級全体"],["個人","個人"]]],["skills","skill","育てたい力",[["","すべて"],...["聞く","やり取り","発表","読む","書く"].map(x=>[x,x])]],["times","time","時間のめやす",[["","すべて"],["5","5分以内"],["10","10分以内"],["15","15分以内"]]]];
 const colors={red:"#d94747",blue:"#3b73cc",yellow:"#f7cf4a",green:"#329a63"};
 function pictureCardArt(id){
@@ -913,7 +943,7 @@ function sound(s,onFailure=null){
 function cancelSound(){if("speechSynthesis" in window)speechSynthesis.cancel();}
 function phraseButton(s,label="聞く"){return '<button class="listen" type="button" data-say="'+esc(s)+'" aria-label="'+esc(label+"："+s)+'">🔊 '+esc(label)+'</button>';}
 function teacherGuide(x){const phrases=x.slots?x.slots.map(s=>s.q):x.phrases||[];return '<div><p>'+esc(x.goal)+'</p><h3>使う英語</h3>'+phrases.map(p=>'<div class="row"><span class="phrase" lang="en">'+esc(p)+'</span>'+phraseButton(p)+'</div>').join("")+'<h3>準備するもの</h3><p>'+esc(x.prep)+'</p><h3>活動の進め方</h3><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="note">'+esc(x.support)+'</p>'+(x.book?'<p>関連単元（独自活動）：'+esc(x.book)+'</p>':'')+'</div>';}
-function openCard(id){clearStudioDrag();pizzaStudio=null;studioPresentation=null;current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
+function openCard(id){clearStudioDrag();pizzaStudio=null;studioPresentation=null;studioExchange=null;current=ACTIVITY_CATALOG.find(x=>x.id===id);if(!current)return;cancelSound();exchange=current.kind==="pair"?createExchange(current):null;routeGame=current.kind==="route"?createRouteGame(ROUTE_MAPS[current.id]):null;shopGame=current.kind==="shop"?createShopGame(SHOP_MAPS[current.id]):null;soloGame=current.kind==="solo"?createSoloGame(SOLO_GAMES[current.id]):null;miniGame=current.kind==="mini"?newMiniGame(MINI_GAMES[current.id]):null;$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing=String(current.kind!=="guide");renderDetail(true);}
 function back(){const id=current?.id;clearPlayDock();clearCreationDrag();if(pizzaStudio){exitPizzaStudio();return;}cancelSound();current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";const target=[...$("cards").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id);(target||$("results-heading")).focus();}
 
 function routeBoard(map,view,sample=false){
@@ -1293,16 +1323,16 @@ function renderDetail(focus=false){
  configurePlayDock();
  if(focus){($("task-title")||$("detail-title")).focus({preventScroll:true});window.scrollTo(0,0);}
 }
-// Free studio: no secret orders, scoring, identity or persisted records.
+// Free studios and their oral exchanges use only transient, independent work states.
 function openPizzaStudio(kind="pizza"){
  if(!studioSpec(kind))return;
- clearCreationDrag();clearStudioDrag();clearPlayDock();cancelSound();studioSuppressClick=false;studioPresentation=null;
+ clearCreationDrag();clearStudioDrag();clearPlayDock();cancelSound();studioSuppressClick=false;studioPresentation=null;studioExchange=null;
  current=null;exchange=null;routeGame=null;shopGame=null;soloGame=null;miniGame=null;
  pizzaStudio=createPizzaStudio(kind);$("library").hidden=true;$("detail").hidden=false;document.body.dataset.playing="true";
  renderPizzaStudio(true);
 }
 function exitPizzaStudio(){
- const kind=pizzaStudio?.kind||"pizza";clearStudioDrag();cancelSound();clearPlayDock();pizzaStudio=null;studioSuppressClick=false;studioPresentation=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";$(kind==="pizza"?"studio-entry":"studio-entry-"+kind).focus();
+ const kind=pizzaStudio?.kind||"pizza";clearStudioDrag();cancelSound();clearPlayDock();pizzaStudio=null;studioSuppressClick=false;studioPresentation=null;studioExchange=null;$("detail").hidden=true;$("detail").innerHTML="";$("library").hidden=false;document.body.dataset.playing="false";$(kind==="pizza"?"studio-entry":"studio-entry-"+kind).focus();
 }
 function studioItemArt(id,kind){
  const item=pizzaStudioTopping(id,kind);if(!item)return "";
@@ -1333,35 +1363,87 @@ function renderStudioSummary(s){
    return '<section class="studio-summary studio-presentation" aria-label="発表モード"><h3 id="task-title" tabindex="-1">発表モード</h3><p class="presentation-count" role="status">'+(slide.index+1)+' / '+slide.total+'</p><div class="presentation-line" tabindex="-1" data-hidden="'+p.hidden+'" '+(p.hidden?'':'lang="en"')+'>'+esc(line)+'</div><div class="presentation-controls"><button type="button" data-studio-action="present-hide">'+(p.hidden?"英文をみる":"英文をかくす")+'</button>'+'<button type="button" class="listen" data-say="'+esc(slide.line)+'" aria-label="お手本を聞く">🔊 お手本</button></div><div class="presentation-nav"><button type="button" data-studio-action="present-prev" '+(!slide.hasPrevious?"disabled":"")+'>← まえ</button><button type="button" class="primary" data-studio-action="'+(slide.hasNext?"present-next":"present-close")+'">'+(slide.hasNext?"つぎ →":"発表おしまい")+'</button></div><button type="button" class="presentation-back" data-studio-action="present-close">紹介文の一覧へ</button></section>';
   }
  }
- return '<div class="studio-summary"><h3 id="task-title" tabindex="-1">英語で紹介しよう！</h3>'+lines.map(line=>'<div class="row"><span class="studio-sentence" lang="en">'+esc(line)+'</span>'+phraseButton(line)+'</div>').join("")+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="present">▶ 発表する</button><button type="button" data-say="'+esc(lines.join(" "))+'">🔊 ぜんぶ聞く</button><button type="button" data-studio-action="edit">つづきをつくる</button><button type="button" data-studio-action="new">新しくつくる</button></div></div>';
+ return '<div class="studio-summary"><h3 id="task-title" tabindex="-1">英語で紹介しよう！</h3>'+lines.map(line=>'<div class="row"><span class="studio-sentence" lang="en">'+esc(line)+'</span>'+phraseButton(line)+'</div>').join("")+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="present">▶ 発表する</button><button type="button" data-studio-action="exchange-start">👥 ふたりで伝えよう</button><button type="button" data-say="'+esc(lines.join(" "))+'">🔊 ぜんぶ聞く</button><button type="button" data-studio-action="edit">つづきをつくる</button><button type="button" data-studio-action="new">新しくつくる</button></div></div>';
 }
-function renderCharacterStudio(s,focus=false){
+function renderStudioBoard(s){
  const spec=studioSpec(s.kind),m=characterModel(s),count=s.slots.filter(Boolean).length;
- const title='<div class="exchange-top"><button type="button" data-studio-action="exit">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(spec.title)+'</h2></div>';
- const progress='<div class="character-progress" aria-label="'+count+' / 5">'+s.slots.map(id=>'<span data-selected="'+!!id+'" aria-hidden="true">'+(id?"✓":"")+'</span>').join("")+'</div>';
- const board='<section class="studio-board-panel character-board">'+characterArt(m)+progress+'</section>';
- const options='<div class="character-options">'+CHARACTER_SLOTS[s.kind].map((label,i)=>'<section class="character-group"><h3>'+esc(label)+'</h3><div class="studio-options" role="group" aria-label="'+esc(label)+'">'+spec.toppings.filter(o=>o.slot===i).map(o=>'<button type="button" data-studio-action="character" data-studio-value="'+esc(o.id)+'" aria-pressed="'+(s.slots[i]===o.id)+'" aria-label="'+esc(label+"："+o.ja)+'">'+characterChoiceArt(o)+'<strong lang="en">'+esc(o.word)+'</strong></button>').join("")+'</div></section>').join("")+'<div class="studio-tools character-actions"><button type="button" data-studio-action="undo" '+(!s.history.length?"disabled":"")+'>↶ もどす</button><button type="button" data-studio-action="clear" '+(!count?"disabled":"")+'>リセット</button><button type="button" data-studio-action="voice" aria-pressed="'+s.voice+'">'+(s.voice?"🔊 音声":"🔇 音声")+'</button></div><div class="studio-finish"><button type="button" class="primary" data-studio-action="finish" '+(!studioReady(s)?"disabled":"")+'>できた！</button></div></div>';
- const summary=renderStudioSummary(s);
- $("detail").innerHTML='<div class="exchange game-ui"><section class="pizza-studio">'+title+'<div class="studio-layout">'+board+(s.done?summary:options)+'</div><p id="audio-notice" class="audio-notice" role="status"></p></section></div>';
- if(focus){($("task-title")||$("detail-title")).focus({preventScroll:true});window.scrollTo(0,0);}
-}
-function renderPizzaStudio(focus=false){
- clearStudioDrag();const s=pizzaStudio;if(!s)return;
- if(characterModel(s)){renderCharacterStudio(s,focus);return;}
- const spec=studioSpec(s.kind),sauce=pizzaStudioSauce(s.sauce,s.kind),count=s.slots.filter(Boolean).length;
+ if(m){
+  const progress='<div class="character-progress" aria-label="'+count+' / 5">'+s.slots.map(id=>'<span data-selected="'+!!id+'" aria-hidden="true">'+(id?"✓":"")+'</span>').join("")+'</div>';
+  return '<section class="studio-board-panel character-board">'+characterArt(m)+progress+'</section>';
+ }
+ const sauce=pizzaStudioSauce(s.sauce,s.kind);
  const slots=s.slots.map((id,i)=>'<button type="button" class="studio-spot" data-studio-action="place" data-studio-slot="'+i+'" data-filled="'+!!id+'" data-invalid="'+(!s.done&&!studioCanPlace(s,i))+'" aria-label="'+esc((s.kind==="dress"?STUDIO_CLOTHES_SLOTS[i]:(i+1)+"の場所")+"："+(pizzaStudioTopping(id,s.kind)?.ja||"空き"))+'" '+(s.done?"disabled":"")+'>'+(id?studioItemArt(id,s.kind):s.kind==="dress"?'<span class="studio-slot-label">'+esc(STUDIO_CLOTHES_SLOTS[i])+'</span>':s.done?"":"+")+'</button>').join("");
- const board='<section class="studio-board-panel"><div class="studio-'+spec.id+'" data-finished="'+s.done+'" data-sauce="'+esc(s.sauce)+'"'+(sauce?' style="--studio-sauce:'+sauce.color+'"':"")+'><div class="studio-spots" role="group" aria-label="'+esc(spec.board+"の"+spec.count+"つの場所")+'">'+slots+'</div></div><p class="studio-count" role="status">'+count+' / '+spec.count+'</p></section>';
+ return '<section class="studio-board-panel"><div class="studio-'+spec.id+'" data-finished="'+s.done+'" data-sauce="'+esc(s.sauce)+'"'+(sauce?' style="--studio-sauce:'+sauce.color+'"':"")+'><div class="studio-spots" role="group" aria-label="'+esc(spec.board+"の"+spec.count+"つの場所")+'">'+slots+'</div></div><p class="studio-count" role="status">'+count+' / '+spec.count+'</p></section>';
+}
+function renderStudioControls(s,paired=false){
+ const spec=studioSpec(s.kind),count=s.slots.filter(Boolean).length;
+ if(characterModel(s))return '<div class="character-options">'+CHARACTER_SLOTS[s.kind].map((label,i)=>'<section class="character-group"><h3>'+esc(label)+'</h3><div class="studio-options" role="group" aria-label="'+esc(label)+'">'+spec.toppings.filter(o=>o.slot===i).map(o=>'<button type="button" data-studio-action="character" data-studio-value="'+esc(o.id)+'" aria-pressed="'+(s.slots[i]===o.id)+'" aria-label="'+esc(label+"："+o.ja)+'">'+characterChoiceArt(o)+'<strong lang="en">'+esc(o.word)+'</strong></button>').join("")+'</div></section>').join("")+'<div class="studio-tools character-actions"><button type="button" data-studio-action="undo" '+(!s.history.length?"disabled":"")+'>↶ もどす</button><button type="button" data-studio-action="clear" '+(!count?"disabled":"")+'>リセット</button><button type="button" data-studio-action="voice" aria-pressed="'+s.voice+'">'+(s.voice?"🔊 音声":"🔇 音声")+'</button></div><div class="studio-finish"><button type="button" class="primary" data-studio-action="'+(paired?"exchange-check":"finish")+'" '+(!studioReady(s)?"disabled":"")+'>'+(paired?"ふたりで見くらべる":"できた！")+'</button></div></div>';
+ return '<div class="studio-palette">'+(spec.sauces.length?'<h3 class="studio-label">ソース</h3><div class="studio-options studio-sauces" role="group" aria-label="ソース">'+spec.sauces.map(o=>'<button type="button" data-studio-action="sauce" data-studio-value="'+o.id+'" aria-pressed="'+(s.sauce===o.id)+'" aria-label="'+esc(o.ja)+'">'+foodCardArt(o.id)+'<strong lang="en">'+esc(o.en)+'</strong></button>').join("")+'</div>':"")+'<h3 class="studio-label">'+(s.kind==="dress"?"服":s.kind==="room"?"家具":"具材")+'をえらぶ → '+esc(spec.board)+'へ</h3><div class="studio-options" role="group" aria-label="選ぶもの">'+spec.toppings.map(o=>'<button type="button" data-studio-action="select" data-studio-value="'+o.id+'" data-studio-topping="'+o.id+'" aria-pressed="'+(s.selected===o.id)+'" aria-label="'+esc(o.ja)+'"><span class="studio-grip">'+studioItemArt(o.id,s.kind)+'</span><strong lang="en">'+esc(o.word)+'</strong></button>').join("")+'</div><div class="studio-tools"><button type="button" data-studio-action="erase" aria-pressed="'+(s.selected===null)+'">消しゴム</button><button type="button" data-studio-action="undo" '+(!s.history.length?"disabled":"")+'>↶ もどす</button><button type="button" data-studio-action="clear" '+(!count?"disabled":"")+'>ぜんぶ消す</button><button type="button" data-studio-action="voice" aria-pressed="'+s.voice+'">'+(s.voice?"🔊 音声":"🔇 音声")+'</button></div><div class="studio-finish"><button type="button" class="primary" data-studio-action="'+(paired?"exchange-check":"finish")+'" '+(!count?"disabled":"")+'>'+(paired?"ふたりで見くらべる":"できた！")+'</button></div></div>';
+}
+function focusStudio(){($("task-title")||$("detail-title"))?.focus({preventScroll:true});window.scrollTo(0,0);}
+function renderPizzaStudio(focus=false){
+ clearStudioDrag();if(!pizzaStudio)return;
+ if(studioExchange){renderStudioExchange(focus);return;}
+ const s=pizzaStudio,spec=studioSpec(s.kind);
  const top='<div class="exchange-top"><button type="button" data-studio-action="exit">← もどる</button><h2 id="detail-title" tabindex="-1">'+esc(spec.title)+'</h2></div>';
- const palettes='<div class="studio-palette">'+(spec.sauces.length?'<h3 class="studio-label">ソース</h3><div class="studio-options studio-sauces" role="group" aria-label="ソース">'+spec.sauces.map(o=>'<button type="button" data-studio-action="sauce" data-studio-value="'+o.id+'" aria-pressed="'+(s.sauce===o.id)+'" aria-label="'+esc(o.ja)+'">'+foodCardArt(o.id)+'<strong lang="en">'+esc(o.en)+'</strong></button>').join("")+'</div>':"")+'<h3 class="studio-label">'+(s.kind==="dress"?"服":s.kind==="room"?"家具":"具材")+'をえらぶ → '+esc(spec.board)+'へ</h3><div class="studio-options" role="group" aria-label="選ぶもの">'+spec.toppings.map(o=>'<button type="button" data-studio-action="select" data-studio-value="'+o.id+'" data-studio-topping="'+o.id+'" aria-pressed="'+(s.selected===o.id)+'" aria-label="'+esc(o.ja)+'"><span class="studio-grip">'+studioItemArt(o.id,s.kind)+'</span><strong lang="en">'+esc(o.word)+'</strong></button>').join("")+'</div><div class="studio-tools"><button type="button" data-studio-action="erase" aria-pressed="'+(s.selected===null)+'">消しゴム</button><button type="button" data-studio-action="undo" '+(!s.history.length?"disabled":"")+'>↶ もどす</button><button type="button" data-studio-action="clear" '+(!count?"disabled":"")+'>ぜんぶ消す</button><button type="button" data-studio-action="voice" aria-pressed="'+s.voice+'">'+(s.voice?"🔊 音声":"🔇 音声")+'</button></div><div class="studio-finish"><button type="button" class="primary" data-studio-action="finish" '+(!count?"disabled":"")+'>できた！</button></div></div>';
- const summary=renderStudioSummary(s);
- $("detail").innerHTML='<div class="exchange game-ui"><section class="pizza-studio">'+top+'<div class="studio-layout">'+board+(s.done?summary:palettes)+'</div><p id="audio-notice" class="audio-notice" role="status"></p></section></div>';
- if(focus){($("task-title")||$("detail-title")).focus({preventScroll:true});window.scrollTo(0,0);}
+ $("detail").innerHTML='<div class="exchange game-ui"><section class="pizza-studio">'+top+'<div class="studio-layout">'+renderStudioBoard(s)+(s.done?renderStudioSummary(s):renderStudioControls(s))+'</div><p id="audio-notice" class="audio-notice" role="status"></p></section></div>';
+ if(focus)focusStudio();
+}
+function studioExchangeRule(kind){
+ return ["pizza","parfait","bento"].includes(kind)?"具材の種類と数"+(["pizza","parfait"].includes(kind)?"・ソース":"")+"を伝えよう。置く場所は自由だよ。":kind==="room"?"家具の種類と、置いた場所を伝えよう。":kind==="dress"?"身につけた服を、ぜんぶ伝えよう。聞こえたものだけ選んでね。":"色・からだの形・部位の数を伝えよう。0も選べるよ。";
+}
+function exchangeWork(s,role,title){
+ return '<section class="studio-exchange-work" data-exchange-work="'+role+'"><h3>'+esc(title)+'</h3>'+renderStudioBoard(s)+'</section>';
+}
+function renderStudioExchange(focus=false){
+ const e=studioExchange;if(!e)return;
+ const spec=studioSpec(e.kind),stage=e.stage,rule='<p class="studio-exchange-rule">'+esc(studioExchangeRule(e.kind))+'</p>';
+ const top='<div class="exchange-top"><button type="button" data-studio-action="exit">← あそびをえらぶ</button><h2 id="detail-title" tabindex="-1">ふたりで伝えよう</h2></div>';
+ let body='';
+ if(stage==="sender"){
+  body='<div class="studio-exchange-intro"><h3 id="task-title" tabindex="-1">Aさん：作品を英語で伝えよう</h3><p>Bさんには、作品と英文を見せないでね。</p><p>言うことを確かめたら、画面をかくして渡そう。Bさんが作る間も話していいよ。</p></div>'+rule;
+  const speech='<div class="studio-exchange-speech">'+pizzaStudioSpeech(e.target).map(line=>'<div class="row"><span class="studio-sentence" lang="en">'+esc(line)+'</span>'+phraseButton(line)+'</div>').join('')+'<div class="studio-finish"><button type="button" class="primary" data-studio-action="exchange-hide">かくしてBさんへ</button><button type="button" data-studio-action="exchange-close">自分の作品にもどる</button></div></div>';
+  body+='<div class="studio-layout">'+exchangeWork(e.target,"target","Aさんの作品")+speech+'</div>';
+ }else if(stage==="handoff-listener"||stage==="handoff-sender"){
+  const listener=stage==="handoff-listener",who=listener?"B":"A";
+  body='<div class="handoff"><h3 id="task-title" tabindex="-1">'+who+'さんに渡そう</h3>'+handoffVisual(who)+'<p>作品と英文をかくしたよ。</p><div class="studio-finish"><button type="button" class="primary" data-studio-action="exchange-ready-'+(listener?"listener":"sender")+'">'+who+'さんです：'+(listener?"聞いてつくる":"作品を見直す")+'</button></div></div>';
+ }else if(stage==="listener"){
+  body='<div class="studio-exchange-intro"><h3 id="task-title" tabindex="-1">Bさん：聞いてつくろう</h3><p>Aさんの英語を聞いて、同じ作品をつくろう。</p></div>'+rule+'<div class="studio-layout">'+exchangeWork(e.receiver,"receiver","Bさんの作品")+'<div>'+renderStudioControls(e.receiver,true)+'<section class="studio-exchange-help"><p>もう一度聞きたいときは</p><div class="row"><strong lang="en">One more time, please.</strong>'+phraseButton("One more time, please.")+'</div><button type="button" data-studio-action="exchange-sender">かくしてAさんに渡す</button></section></div></div>';
+ }else if(stage==="result"){
+  const result=studioExchangeComparison(e);if(!result)return;
+  body='<div class="studio-exchange-intro"><h3 id="task-title" tabindex="-1">ふたりで見くらべよう</h3><p>同じところや、ちがうところを英語で話してみよう。</p></div><div class="studio-exchange-result" data-equal="'+result.equal+'" role="status">'+(result.equal?"✓ つたわったね！":"もう一度、伝え合ってみよう")+'</div>'+rule;
+  body+='<div class="studio-exchange-works">'+exchangeWork(e.target,"target","Aさんが伝えた作品")+exchangeWork(e.receiver,"receiver","Bさんが聞いて作った作品")+'</div><div class="studio-finish"><button type="button" class="primary" data-studio-action="exchange-retry">もう一度、聞いてつくる</button><button type="button" data-studio-action="exchange-close">Aさんの作品にもどる</button><button type="button" data-studio-action="exchange-new">交代して、新しくつくる</button></div>';
+  body+='<details class="studio-exchange-details"><summary>こまかく見くらべる</summary><div class="studio-exchange-checks">'+result.items.map(item=>'<section data-match="'+item.match+'"><h4>'+esc(item.label)+'</h4><div class="studio-exchange-values"><div><small>伝えた作品</small><strong>'+esc(item.expected)+'</strong></div><div><small>聞いて作った作品</small><strong>'+esc(item.actual)+'</strong></div></div><p>'+(item.match?"✓ 同じだね":"ここを、もう一度話そう")+'</p></section>').join('')+'</div></details>';
+ }
+ $("detail").innerHTML='<div class="exchange game-ui"><section class="pizza-studio" data-studio-exchange="'+esc(stage)+'">'+top+body+'<p id="audio-notice" class="audio-notice" role="status"></p></section></div>';
+ if(focus)focusStudio();
+}
+function activeStudio(){return studioExchange?(studioExchange.stage==="listener"?studioExchange.receiver:null):pizzaStudio;}
+function editActiveStudio(action,value){return studioExchange?studioExchangeEdit(studioExchange,action,value):pizzaStudioEdit(pizzaStudio,action,value);}
+function handleStudioExchangeAction(a){
+ if(a==="exchange-start"){
+  if(studioExchange)return true;
+  const next=createStudioExchange(pizzaStudio);if(!next)return true;
+  studioExchange=next;
+ }else if(!studioExchange)return true;
+ else if(a==="exchange-close"){
+  if(!["sender","result"].includes(studioExchange.stage))return true;
+  studioExchange=null;
+ }else if(a==="exchange-new"){
+  if(studioExchange.stage!=="result")return true;
+  const kind=studioExchange.kind,voice=pizzaStudio.voice;
+  studioExchange=null;pizzaStudio=createPizzaStudio(kind);pizzaStudio.voice=voice;
+ }else if(!studioExchangeAction(studioExchange,a.slice("exchange-".length)))return true;
+ clearStudioDrag();cancelSound();studioPresentation=null;studioSuppressClick=false;renderPizzaStudio(true);return true;
 }
 function handleStudioButton(b){
  const a=b.dataset.studioAction;if(!a)return false;
  if(a==="open"){if(libraryMode==="child")openPizzaStudio(b.dataset.studioValue||"pizza");return true;}
- const s=pizzaStudio;if(!s)return true;
+ if(!pizzaStudio)return true;
  if(a==="exit"){exitPizzaStudio();return true;}
+ if(a.startsWith("exchange-"))return handleStudioExchangeAction(a);
+ const s=activeStudio();if(!s)return true;
+ if(studioExchange&&!["character","select","place","sauce","erase","undo","clear","voice"].includes(a))return true;
  if(a==="new"){cancelSound();studioPresentation=null;pizzaStudio=createPizzaStudio(s.kind);pizzaStudio.voice=s.voice;renderPizzaStudio(true);return true;}
  if(a==="present"&&s.done){cancelSound();studioPresentation={state:s,index:0,hidden:false};renderPizzaStudio(true);return true;}
  if(a.startsWith("present-")){
@@ -1381,15 +1463,15 @@ function handleStudioButton(b){
  if(a==="character"){
   const item=pizzaStudioTopping(b.dataset.studioValue,s.kind);
   if(!characterModel(s)||!item||!studioCanPlace(s,item.slot,item.id))return true;
-  pizzaStudioEdit(s,"select",item.id);const changed=pizzaStudioEdit(s,"place",item.slot);cancelSound();renderPizzaStudio();
+  editActiveStudio("select",item.id);const changed=editActiveStudio("place",item.slot);cancelSound();renderPizzaStudio();
   if(changed)$("detail").querySelector(".character-figure")?.setAttribute("data-reaction","true");
   $("detail").querySelector('[data-studio-action="character"][data-studio-value="'+item.id+'"]')?.focus({preventScroll:true});
   if(s.voice)sound(item.word);return true;
  }
  const value=a==="place"?Number(b.dataset.studioSlot):a==="erase"?null:b.dataset.studioValue;
  const edit=a==="erase"?"select":a;
- if(!pizzaStudioEdit(s,edit,value))return true;
- cancelSound();renderPizzaStudio(a==="finish");
+ if(!editActiveStudio(edit,value))return true;
+ cancelSound();renderPizzaStudio(a==="finish"||a==="edit");
  let next;
  if(a==="place")next=$("detail").querySelector('[data-studio-slot="'+value+'"]');
  else if(a==="select"||a==="sauce")next=$("detail").querySelector('[data-studio-action="'+a+'"][data-studio-value="'+value+'"]');
@@ -1407,20 +1489,20 @@ function clearStudioDrag(){
 }
 function studioSlotAt(x,y,id){
  const target=document.elementFromPoint(x,y)?.closest("#detail [data-studio-slot]");
- return target&&!target.disabled&&studioCanPlace(pizzaStudio,Number(target.dataset.studioSlot),id)?target:null;
+ return target&&!target.disabled&&studioCanPlace(activeStudio(),Number(target.dataset.studioSlot),id)?target:null;
 }
 document.addEventListener("pointerdown",e=>{
  if(!e.isPrimary||e.button!==0)return;
  studioSuppressClick=false;
- if(!pizzaStudio||pizzaStudio.done||studioDrag)return;
+ const s=activeStudio();if(!s||s.done||studioDrag)return;
  const grip=e.target.closest(".studio-grip"),button=grip?.closest("[data-studio-topping]");
  if(!button)return;
- studioDrag={state:pizzaStudio,button,grip,pointerId:e.pointerId,id:button.dataset.studioTopping,x:e.clientX,y:e.clientY,moved:false,ghost:null};
+ studioDrag={state:s,button,grip,pointerId:e.pointerId,id:button.dataset.studioTopping,x:e.clientX,y:e.clientY,moved:false,ghost:null};
  try{button.setPointerCapture(e.pointerId);}catch{}
 });
 document.addEventListener("pointermove",e=>{
  const d=studioDrag;if(!d||d.pointerId!==e.pointerId)return;
- if(d.state!==pizzaStudio||pizzaStudio.done||!d.button.isConnected){clearStudioDrag();return;}
+ const s=activeStudio();if(d.state!==s||s.done||!d.button.isConnected){clearStudioDrag();return;}
  if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return;
  if(!d.moved){d.moved=true;d.ghost=document.createElement("div");d.ghost.className="creation-drag-ghost";d.ghost.setAttribute("aria-hidden","true");d.ghost.append(...[...d.grip.children].map(n=>n.cloneNode(true)));document.body.append(d.ghost);}
  if(e.cancelable)e.preventDefault();d.ghost.style.left=e.clientX+"px";d.ghost.style.top=e.clientY+"px";
@@ -1429,11 +1511,11 @@ document.addEventListener("pointermove",e=>{
 },{passive:false});
 document.addEventListener("pointerup",e=>{
  const d=studioDrag;if(!d||d.pointerId!==e.pointerId)return;
- const slot=d.moved&&d.state===pizzaStudio&&!pizzaStudio.done?studioSlotAt(e.clientX,e.clientY,d.id):null;
+ const s=activeStudio(),slot=d.moved&&d.state===s&&!s.done?studioSlotAt(e.clientX,e.clientY,d.id):null;
  if(d.moved&&e.cancelable)e.preventDefault();
  clearStudioDrag();if(!slot)return;
- const s=pizzaStudio,i=Number(slot.dataset.studioSlot);
- pizzaStudioEdit(s,"select",d.id);pizzaStudioEdit(s,"place",i);cancelSound();renderPizzaStudio();
+ const i=Number(slot.dataset.studioSlot);
+ editActiveStudio("select",d.id);editActiveStudio("place",i);cancelSound();renderPizzaStudio();
  $("detail").querySelector('[data-studio-slot="'+i+'"]')?.focus({preventScroll:true});if(s.voice)sound(pizzaStudioTopping(d.id,s.kind).word);
 });
 document.addEventListener("pointercancel",e=>{if(studioDrag?.pointerId===e.pointerId)clearStudioDrag();});

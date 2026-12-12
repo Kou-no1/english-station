@@ -1015,6 +1015,106 @@ try {
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".character-figure")).animationName==="none"'),true);
   await call('Emulation.setEmulatedMedia',{features:[]});
   await evaluate('exitPizzaStudio()');
+  // A28: private handoffs and oral reconstruction use only the listener's editor.
+  const exchangeFixtures={
+    pizza:{slots:['tomato','mushroom',null,null,null,null,null,null,'tomato'],sauce:'basil-sauce'},
+    parfait:{slots:['vanilla',null,'chocolate',null,null,'strawberry'],sauce:'berry-sauce'},
+    bento:{slots:['riceball','chicken',null,'chicken',null,'broccoli']},
+    dress:{slots:['cap','shirt-red',null,'sneakers']},
+    room:{slots:['bed',null,null,null,'chair',null,null,null,'lamp']},
+    robot:{slots:['color-blue','shape-square','eye-3','arm-0','leg-0']},
+    monster:{slots:['color-green','shape-oval','eye-1','arm-4','leg-2']},
+    pet:{slots:['color-purple','shape-circle','eye-2','ear-3','leg-4']}
+  };
+  const exchangeClick=async action=>evaluate('document.querySelector('+JSON.stringify('#detail [data-studio-action="'+action+'"]')+').click()');
+  const exchangeStage=async stage=>{
+    assert.equal(await evaluate('studioExchange.stage==='+JSON.stringify(stage)+'&&document.querySelector("#detail [data-studio-exchange]").dataset.studioExchange==='+JSON.stringify(stage)+'&&JSON.stringify(pizzaStudio)===window.a28Source&&JSON.stringify([Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])===window.a28Storage&&document.documentElement.scrollWidth<=innerWidth'),true,'exchange stage '+stage);
+  };
+  const exchangePrivate=async()=>{
+    assert.equal(await evaluate('!document.querySelector("#detail [data-exchange-work=target], #detail .studio-summary, #detail .studio-sentence, #detail .studio-presentation")&&[...document.querySelectorAll("#detail [data-say]")].every(b=>b.dataset.say==="One more time, please.")'),true,'target is absent from listener DOM and audio');
+  };
+  const exchangeHandoff=async stage=>{
+    await exchangeStage(stage);
+    assert.equal(await evaluate('!document.querySelector("#detail [data-exchange-work], #detail .studio-board-panel, #detail [data-studio-slot], #detail [data-studio-topping], #detail [data-say], #detail .studio-summary, #detail .studio-sentence, #detail .studio-presentation")'),true,'handoff contains no work, choices or target audio');
+  };
+  const exchangeScreenshot=async(kind,stage,width)=>{
+    if(['pizza','robot'].includes(kind)&&[390,768].includes(width)){
+      const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      fs.writeFileSync(path.join(screenshots,'studio-exchange-'+kind+'-'+stage+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
+    }
+  };
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    for(const [kind,fixture] of Object.entries(exchangeFixtures)){
+      // Only prepare the sender fixture through the model. Every listener change uses actual controls.
+      await evaluate('setLibraryMode("child");openPizzaStudio('+JSON.stringify(kind)+');pizzaStudio.voice=false;(()=>{const fixture='+JSON.stringify(fixture)+';fixture.slots.forEach((id,index)=>{if(id!==null){pizzaStudioEdit(pizzaStudio,"select",id);pizzaStudioEdit(pizzaStudio,"place",index);}});if(fixture.sauce)pizzaStudioEdit(pizzaStudio,"sauce",fixture.sauce);pizzaStudioEdit(pizzaStudio,"finish");renderPizzaStudio(true);window.a28Source=JSON.stringify(pizzaStudio);window.a28Storage=JSON.stringify([Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()]);})()');
+      await exchangeClick('exchange-start');
+      await exchangeStage('sender');
+      assert.equal(await evaluate('studioExchange.target!==pizzaStudio&&studioExchange.target.slots!==pizzaStudio.slots&&studioExchange.receiver.slots.every(id=>id===null)&&!!document.querySelector("#detail [data-exchange-work=target]")&&!document.querySelector("#detail [data-exchange-work=receiver]")'),true,'independent sender target and empty receiver');
+      // Closing the sender view returns the untouched completed work, then starts a new exchange.
+      await exchangeClick('exchange-close');
+      assert.equal(await evaluate('studioExchange===null&&JSON.stringify(pizzaStudio)===window.a28Source&&!!document.querySelector("#detail [data-studio-action=exchange-start]")'),true,'sender close restores source');
+      await exchangeClick('exchange-start');
+      await exchangeScreenshot(kind,'sender',width);
+      await exchangeClick('exchange-hide');
+      await exchangeHandoff('handoff-listener');
+      await exchangeClick('exchange-ready-listener');
+      await exchangeStage('listener');
+      await exchangePrivate();
+      assert.equal(await evaluate('!!document.querySelector("#detail [data-exchange-work=receiver]")&&document.querySelector("#detail [data-studio-action=exchange-check]").disabled'),true,'incomplete listener cannot reveal');
+      // Asking again passes the device through a second private handoff before showing the target.
+      await exchangeClick('exchange-sender');
+      await exchangeHandoff('handoff-sender');
+      await exchangeClick('exchange-ready-sender');
+      await exchangeStage('sender');
+      assert.equal(await evaluate('!!document.querySelector("#detail [data-exchange-work=target]")&&studioExchange.receiver.slots.every(id=>id===null)'),true);
+      await exchangeClick('exchange-hide');
+      await exchangeHandoff('handoff-listener');
+      await exchangeClick('exchange-ready-listener');
+      await evaluate('if(studioExchange.receiver.voice)document.querySelector("#detail [data-studio-action=voice]").click()');
+      if(fixture.sauce)await evaluate('document.querySelector('+JSON.stringify('#detail [data-studio-action="sauce"][data-studio-value="'+fixture.sauce+'"]')+').click()');
+      const listenerSlots=['pizza','parfait','bento'].includes(kind)?fixture.slots.slice().reverse():fixture.slots.slice();
+      if(kind==='room'){listenerSlots[2]=listenerSlots[0];listenerSlots[0]=null;}
+      for(const [index,id] of listenerSlots.entries()){
+        if(id===null)continue;
+        if(['robot','monster','pet'].includes(kind)){
+          await evaluate('document.querySelector('+JSON.stringify('#detail [data-studio-action="character"][data-studio-value="'+id+'"]')+').click()');
+        }else{
+          await evaluate('document.querySelector('+JSON.stringify('#detail [data-studio-action="select"][data-studio-value="'+id+'"]')+').click();[...document.querySelectorAll("#detail [data-studio-slot]")].find(b=>Number(b.dataset.studioSlot)==='+index+').click()');
+        }
+      }
+      await exchangeStage('listener');
+      await exchangePrivate();
+      assert.deepEqual(await evaluate('studioExchange.receiver.slots'),listenerSlots,'listener controls build the intended work');
+      assert.equal(await evaluate('!document.querySelector("#detail [data-studio-action=exchange-check]").disabled&&JSON.stringify(pizzaStudio)===window.a28Source'),true);
+      if(kind==='robot')assert.equal(await evaluate('document.querySelectorAll("#detail [data-character-part=arm], #detail [data-character-part=leg]").length===0&&studioReady(studioExchange.receiver)'),true,'zero parts are complete selections');
+      await exchangeScreenshot(kind,'listener',width);
+      await exchangeClick('exchange-check');
+      await exchangeStage('result');
+      assert.equal(await evaluate('document.querySelector("#detail .studio-exchange-result").dataset.equal'),String(kind!=='room'),'semantic comparison for '+kind);
+      assert.equal(await evaluate('document.querySelectorAll("#detail [data-exchange-work=target]").length===1&&document.querySelectorAll("#detail [data-exchange-work=receiver]").length===1'),true,'both works are revealed once');
+      if(kind==='room'){
+        assert.equal(await evaluate('document.querySelectorAll("#detail [data-match=false]").length===2'),true,'room mismatch is position-sensitive');
+        await exchangeClick('exchange-retry');
+        await exchangeHandoff('handoff-listener');
+        assert.deepEqual(await evaluate('studioExchange.receiver.slots'),listenerSlots,'retry keeps listener work');
+        await exchangeClick('exchange-ready-listener');
+        await exchangePrivate();
+        await exchangeClick('erase');
+        await evaluate('[...document.querySelectorAll("#detail [data-studio-slot]")].find(b=>Number(b.dataset.studioSlot)===2).click();document.querySelector("#detail [data-studio-action=select][data-studio-value=bed]").click();[...document.querySelectorAll("#detail [data-studio-slot]")].find(b=>Number(b.dataset.studioSlot)===0).click()');
+        await exchangeClick('exchange-check');
+        await exchangeStage('result');
+      }
+      assert.equal(await evaluate('document.querySelector("#detail .studio-exchange-result").dataset.equal==="true"&&document.querySelectorAll("#detail [data-match=false]").length===0&&document.querySelectorAll("#detail [data-match=true]").length>0'),true,'all stated features match');
+      await exchangeScreenshot(kind,'result',width);
+      await exchangeClick('exchange-close');
+      assert.equal(await evaluate('studioExchange===null&&JSON.stringify(pizzaStudio)===window.a28Source&&!!document.querySelector("#detail [data-studio-action=exchange-start]")&&JSON.stringify([Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])===window.a28Storage'),true,'exchange leaves source and saved records unchanged');
+      await exchangeClick('exchange-start');
+      await exchangeClick('exchange-hide');
+      await exchangeClick('exit');
+      assert.equal(await evaluate('studioExchange===null&&pizzaStudio===null&&document.getElementById("detail").innerHTML===""&&document.activeElement.id==='+JSON.stringify(kind==='pizza'?'studio-entry':'studio-entry-'+kind)),true,'exit clears exchange and restores gallery focus');
+    }
+  }
   // Visible robot motion, blocked moves and shop basket updates at four widths.
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
