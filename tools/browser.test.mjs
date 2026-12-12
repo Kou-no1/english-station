@@ -986,6 +986,35 @@ try {
       assert.equal(await evaluate('pizzaStudio===null&&document.activeElement.id==="studio-entry-'+kind+'"'),true);
     }
   }
+  // A27: categorized entrance, live preview and read-only presentation for all eight studios.
+  for(const width of [320,390,768,1280]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
+    await evaluate('setLibraryMode("child")');
+    assert.equal(await evaluate('document.querySelectorAll(".studio-gallery-group").length===3&&document.querySelectorAll(".studio-gallery-grid [data-studio-action=open]").length===8&&document.documentElement.scrollWidth<=innerWidth'),true);
+    for(const kind of Object.keys({pizza:1,parfait:1,bento:1,dress:1,room:1,robot:1,monster:1,pet:1})){
+      await evaluate('openPizzaStudio('+JSON.stringify(kind)+');pizzaStudio.voice=false;(()=>{const p27Spec=studioSpec(pizzaStudio.kind);for(let i=0;i<p27Spec.count;i++){const o=p27Spec.toppings.find(o=>!Number.isInteger(o.slot)||o.slot===i);pizzaStudioEdit(pizzaStudio,"select",o.id);pizzaStudioEdit(pizzaStudio,"place",i);}pizzaStudioEdit(pizzaStudio,"finish");renderPizzaStudio(true);window.p27Snapshot=JSON.stringify(pizzaStudio);})()');
+      await evaluate('document.querySelector("[data-studio-action=present]").click()');
+      assert.equal(await evaluate('document.querySelector(".presentation-line").textContent===pizzaStudioSpeech(pizzaStudio)[0]&&document.querySelector("[data-studio-action=present-prev]").disabled&&document.querySelector(".studio-board-panel")!==null&&document.documentElement.scrollWidth<=innerWidth'),true);
+      await evaluate('document.querySelector("[data-studio-action=present-hide]").click()');
+      assert.equal(await evaluate('document.querySelector(".presentation-line").dataset.hidden==="true"&&!document.querySelector(".presentation-line").textContent.includes(pizzaStudioSpeech(pizzaStudio)[0])&&document.querySelector(".presentation-controls [data-say]").dataset.say===pizzaStudioSpeech(pizzaStudio)[0]'),true);
+      await evaluate('document.querySelector("[data-studio-action=present-next]").click()');
+      assert.equal(await evaluate('studioPresentation.index===1&&document.querySelector(".presentation-line").dataset.hidden==="true"&&document.querySelector(".presentation-controls [data-say]").dataset.say===pizzaStudioSpeech(pizzaStudio)[1]'),true);
+      await evaluate('document.querySelector("[data-studio-action=present-hide]").click();document.querySelector("[data-studio-action=present-prev]").click()');
+      assert.equal(await evaluate('document.querySelector(".presentation-line").textContent===pizzaStudioSpeech(pizzaStudio)[0]&&JSON.stringify(pizzaStudio)===window.p27Snapshot'),true);
+      if(kind==="robot"&&(width===390||width===768)){const shot=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,"studio-presentation-"+width+".png"),Buffer.from(shot.data,"base64"));}
+      await evaluate('document.querySelector(".presentation-back").click()');
+      assert.equal(await evaluate('studioPresentation===null&&document.querySelector("[data-studio-action=present]")&&JSON.stringify(pizzaStudio)===window.p27Snapshot'),true);
+      await evaluate('exitPizzaStudio()');
+    }
+    await evaluate('setLibraryMode("teacher")');
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".studio-entries")).display==="none"'),true);
+  }
+  await evaluate('setLibraryMode("child");openPizzaStudio("robot");pizzaStudio.voice=false;document.querySelector("[data-studio-value=color-blue]").click()');
+  assert.equal(await evaluate('document.querySelector(".character-figure").dataset.reaction==="true"'),true);
+  await call('Emulation.setEmulatedMedia',{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".character-figure")).animationName==="none"'),true);
+  await call('Emulation.setEmulatedMedia',{features:[]});
+  await evaluate('exitPizzaStudio()');
   // Visible robot motion, blocked moves and shop basket updates at four widths.
   for(const width of [320,390,768,1280]){
     await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<620});
