@@ -62,5 +62,7 @@
   "studio-library.js",
   "teach.css",
   "teach.html",
-  "teach.js"
+  "teach.js",
+  "trial.html",
+  "trial.js"
 ]

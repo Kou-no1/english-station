@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const chromePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const phases = new Set((process.env.PHASE_BROWSER_SCOPE || 'activities,family,teach,guide,skills,preflight,offline').split(',').map(value => value.trim()));
+const phases = new Set((process.env.PHASE_BROWSER_SCOPE || 'activities,family,teach,guide,skills,preflight,trial,offline').split(',').map(value => value.trim()));
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'english-a37-profile-'));
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), 'english-a37-'));
 const downloads = path.join(artifacts, 'downloads'); fs.mkdirSync(downloads);
@@ -357,6 +357,12 @@ try {
     evidence.flows.push('A38 read-only cache observation, manual check separation and four widths');
   }
 
+  if (phases.has('trial')) {
+    stage='A40 trial'; await navigate('trial.html'); await checkLayout('trial');
+    assert.equal(await evaluate('document.querySelectorAll("#trial-items fieldset").length'),6);
+    await tap('#trial-items fieldset:first-child button:nth-child(2)');
+    assert.ok(await evaluate('document.getElementById("trial-summary").textContent.includes("観察できた 1件")'));
+  }
   if (phases.has('offline')) {
     stage = 'offline application and resource entries';
     const expectedAssets = JSON.parse(fs.readFileSync(path.join(repository, 'offline-assets.json'), 'utf8'));
@@ -368,7 +374,7 @@ try {
     assert.ok(assets.every(asset => asset.ok && asset.bytes > 0), 'Every precached asset must be available without network');
     evidence.offlineAssets = assets.length;
     evidence.offlineCache = expectedCache;
-    for (const relative of ['activities.html', 'family.html', 'skills.html', 'teach.html', 'guide.html', 'preflight.html', 'index.html']) {
+    for (const relative of ['activities.html', 'family.html', 'skills.html', 'teach.html', 'guide.html', 'preflight.html', 'trial.html', 'index.html']) {
       const expectedTitle = fs.readFileSync(path.join(repository, relative), 'utf8').match(/<title>([^<]+)<\/title>/)[1];
       await navigate(relative);
       const origin = await evaluate('performance.timeOrigin');
@@ -393,7 +399,7 @@ try {
       assert.equal(received, text);
     }
     await call('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-    evidence.flows.push('seven distinct offline application reloads and individually cached printable HTML and Markdown resources');
+    evidence.flows.push('eight distinct offline application reloads and individually cached printable HTML and Markdown resources');
   }
 
   assert.deepEqual(evidence.errors, [], 'No uncaught JavaScript errors');
